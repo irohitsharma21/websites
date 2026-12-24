@@ -80,6 +80,33 @@ const drifting = [
   { left: '84%', delay: '1.5s', dur: '12s', fill: '#4fae7c', size: 20 },
 ]
 
+// The lawn: tufts and flowers placed by hand, [x, y, size].
+const tufts = [
+  [70, 80, 1.1],
+  [250, 44, 0.9],
+  [432, 86, 1],
+  [556, 40, 1.2],
+  [690, 78, 0.9],
+  [828, 46, 1.1],
+  [905, 88, 0.8],
+  [1036, 58, 1.3],
+  [1178, 84, 1],
+  [1262, 38, 0.9],
+  [1388, 70, 1.2],
+]
+const flowers = [
+  [612, 62, 1],
+  [744, 30, 0.8],
+  [873, 66, 1.1],
+  [968, 28, 0.8],
+  [1104, 74, 1],
+  [1216, 52, 0.9],
+  [1330, 26, 1.1],
+  [1414, 80, 0.8],
+  [322, 70, 0.9],
+  [152, 36, 1],
+]
+
 export default function Home() {
   return (
     <>
@@ -120,6 +147,23 @@ export default function Home() {
           </div>
           <div className={`${s.layer} ${s.ground}`}>
             <div className={s.road} />
+            <svg className={s.lawn} viewBox="0 0 1440 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+              {tufts.map(([x, y, k], i) => (
+                <path
+                  key={i}
+                  d="M0 0c-2-9-7-14-12-16c6 0 9 3 11 8c0-9 2-16 7-21c0 7-1 14-3 21c3-6 7-9 12-10c-6 4-9 10-11 18z"
+                  fill={i % 2 ? '#57b77d' : '#237450'}
+                  transform={`translate(${x} ${y}) scale(${k})`}
+                />
+              ))}
+              {flowers.map(([x, y, k], i) => (
+                <g key={i} transform={`translate(${x} ${y}) scale(${k})`}>
+                  <path d="M0 0v14" stroke="#237450" strokeWidth="2.500" strokeLinecap="round" />
+                  <circle r="6.500" fill={i % 2 ? '#fff' : '#ffd75e'} />
+                  <circle r="2.600" fill={i % 2 ? '#ffc83d' : '#d9981a'} />
+                </g>
+              ))}
+            </svg>
             <div className={s.busWrap}>
               <Bus className={s.bus} />
             </div>

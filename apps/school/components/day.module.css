@@ -50,13 +50,13 @@
     radial-gradient(circle, #fff 1.4px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.6px),
     radial-gradient(circle, #ffe9a8 1.6px, transparent 2.2px);
   background-size:
-    173px 149px,
-    97px 131px,
-    251px 211px;
+    311px 277px,
+    223px 199px,
+    389px 331px;
   background-position:
     20px 30px,
-    61px 83px,
-    140px 20px;
+    131px 113px,
+    240px 70px;
 }
 .hills {
   position: absolute;

@@ -230,22 +230,13 @@
   background: linear-gradient(#57b77d 0 14px, #2f8d5d 14px);
   --d: 0;
 }
-.ground::after {
-  content: '';
+.lawn {
   display: none;
   position: absolute;
-  inset: 106px 0 0;
-  background-image:
-    radial-gradient(circle, #ffd75e 4px, transparent 4.6px), radial-gradient(circle, #fff 3px, transparent 3.6px),
-    radial-gradient(circle, #45a571 7px, transparent 7.6px);
-  background-size:
-    173px 61px,
-    131px 47px,
-    89px 53px;
-  background-position:
-    20px 12px,
-    70px 30px,
-    40px 20px;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 96px;
 }
 .road {
   position: absolute;
@@ -413,7 +404,7 @@
     left: 40%;
     --wheel: 64px;
   }
-  .ground::after {
+  .lawn {
     display: block;
   }
   .wide {

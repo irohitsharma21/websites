@@ -26,7 +26,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 | hotel | cinematic | upgraded and live; passes eye check (1440) | https://rohit-hotel.vercel.app | builder report not received before the restart | builder to confirm at 390 and report; then review |
 | jewellery | cinematic | upgraded and live 02:23 IST; passes eye check against docs/RAISE.md | https://rohit-jewellery.vercel.app | reduced-motion / no-WebGL get stacked stills; 768 and 1920 not re-shot | independent review running |
 | travel | cinematic | building | | | |
-| interiors | cinematic | building | | | |
+| interiors | cinematic | upgraded and live 03:00 IST; passes eye check at 1440 and 390 | https://rohit-interiors.vercel.app | room is a clean CG render, not photographic; scroll scenes are CSS scroll-driven (Chrome-tested only); no keyboard pass after rebuild | independent review |
 | portfolio | crafted | upgraded and live; passes eye check (1440) | https://rohit-photo-portfolio.vercel.app | builder report not received before the restart | builder to confirm at 390 and report; then review |
 | store | crafted | building | | | |
 | gym | crafted | building | | | |

@@ -1,0 +1,26 @@
+{
+  "slug": "industrial",
+  "base": "http://127.0.0.1:4120",
+  "when": "2026-12-24T21:30:29.677Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/export/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 305,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Export terms, packing and inspection · Varpal Valves",
+      "pageHeight": 3122,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    }
+  ]
+}

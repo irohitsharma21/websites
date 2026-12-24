@@ -18,14 +18,14 @@
     "poster": "samples/hotel/desktop",
     "w": 960,
     "h": 600,
-    "seconds": 6.5
+    "seconds": 17.2
   },
   "jewellery": {
     "mp4": "/clips/jewellery.mp4",
     "poster": "samples/jewellery/desktop",
     "w": 960,
     "h": 600,
-    "seconds": 6.5
+    "seconds": 12.1
   },
   "travel": {
     "mp4": "/clips/travel.mp4",
