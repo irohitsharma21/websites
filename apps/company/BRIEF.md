@@ -8,7 +8,7 @@ driving time count up.
 
 **Colour pair.** Night green-black `#04130F` (panels `#0A211A`) with amber `#FFB020` for anything that is "your
 consignment": the selected lane, the destination, primary buttons, the figures band. Lanes and hubs are mint
-light `#4FE3BC` / `#B6FFE7`. Text `#EAF2EE`, `#B9C9C2`, `#8FA39B`. The wordmark behind the map is `#10463A`.
+light `#4FE3BC` / `#B6FFE7`. Text `#EAF2EE`, `#B9C9C2`, `#8FA39B`. The wordmark behind the map is `#1D7560`.
 
 **Type.** Red Hat Display 700–900 for display (wordmark fitted to the full width with SVG textLength; panel and
 place names up to 11 rem, tracking −0.055em), Red Hat Text for reading. Tabular figures everywhere numbers move.
@@ -26,10 +26,12 @@ frame of the lit network, no pinned scene, no ticker, film posters only.
 
 **Scroll, section by section.** (1) Amber field with four figures that count up. (2) Pinned scene, 430 svh: the
 camera rides with one part load from Ludhiana to Kanpur, scrubbed exactly by scroll; day and time, place and a
-kilometre counter change beside it. (3) Four services as full-screen filmed panels that stack over each other
+kilometre counter change beside it. (3) Four services as full-screen filmed panels one after another
 (highway at night, warehouse aisle, cold vapour, loaded delivery van), each with its name set huge.
 (4) The trunk cities run past as an outlined ticker above the story of the name. (5) Openings. (6) "Tell us the
-lane." with the enquiry button.
+lane.": an amber wall where the company's own truck drives in with the scroll, lettered with the lane the visitor
+picks; change a city and it leaves and returns with the new name. The enquiry form opens with that lane filled in.
+The header folds to a compact bar after the first screen and stays, with Contact in amber.
 
 **Working feature and pages.** `/` · `/services/` · `/network/` (SVG lane planner with layer filter, table view,
 locations) · `/careers/` (function, city, experience filters, URL-synced) · `/careers/<slug>/` (demo application)

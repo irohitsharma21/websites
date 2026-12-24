@@ -162,6 +162,15 @@ export function EnquiryForm() {
   const done = form.status === 'success'
   const doneRef = useFocusOnDone(done)
   const f = (n: keyof typeof enquiryInitial) => form.field(n, 'en')
+  // The lane picked on the truck arrives in the address: /contact/?from=ludhiana&to=kanpur
+  const { set } = form
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    for (const k of ['from', 'to'] as const) {
+      const c = cities.find((x) => x.id === q.get(k))
+      if (c) set(k, c.name)
+    }
+  }, [set])
 
   if (done) {
     return (

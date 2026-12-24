@@ -39,9 +39,10 @@ function layers(q: 'low' | 'mid' | 'high'): [HairLayerCfg, HairLayerCfg] {
   ]
 }
 
-export default function Hero() {
+/** `poster`: one settled frame with share-image words, for /og/. */
+export default function Hero({ poster = false }: { poster?: boolean }) {
   const quality = useQuality()
-  const reduced = usePrefersReducedMotion()
+  const reduced = usePrefersReducedMotion() || poster
   const host = useRef<HTMLElement>(null)
   const back = useRef<HTMLCanvasElement>(null)
   const front = useRef<HTMLCanvasElement>(null)
@@ -82,6 +83,12 @@ export default function Hero() {
       </h1>
       <canvas className={`${s.layer} ${s.front}`} ref={front} aria-hidden="true" />
       <div className={s.floor} aria-hidden="true" />
+      {poster ? (
+        <>
+          <p className={s.posterWhat}>Salon &amp; Spa, Ludhiana</p>
+          <p className={s.posterLine}>Cut, colour, facial, champi. One sitting, one bill.</p>
+        </>
+      ) : (
       <div className={s.copy}>
         <p className={s.line}>Cut, colour, facial, champi. One sitting, one bill.</p>
         <a className={s.cta} href="#what">
@@ -95,6 +102,7 @@ export default function Hero() {
           <span className={s.hintTouch}>Run a finger through it</span>
         </p>
       </div>
+      )}
     </section>
   )
 }

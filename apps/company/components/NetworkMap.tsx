@@ -111,7 +111,7 @@ export default function NetworkMap({ variant = 'full', children, after }: Props)
         <text x={SCALE_100KM + 8} y={1}>100 km</text>
       </g>
       {variant !== 'og' && (
-      <g className={s.north} transform={`translate(${MAP.w - 40} ${MAP.h - 28})`}>
+      <g className={s.north} transform={`translate(36 ${MAP.h - 66})`}>
         <path d="M0 0 V-34 M-6 -24 L0 -36 L6 -24" />
         <text x={0} y={-42} textAnchor="middle">N</text>
       </g>

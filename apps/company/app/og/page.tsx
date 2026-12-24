@@ -1,5 +1,5 @@
 import { NightStill } from '@/components/Bits'
-import { Mark } from '@/components/Header'
+import Mark from '@/components/Mark'
 import s from './og.module.css'
 
 export const metadata = { title: 'Share image', robots: { index: false, follow: false } }

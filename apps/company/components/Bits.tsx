@@ -3,28 +3,93 @@ import { useEffect, useRef, useState } from 'react'
 import { drawNight, fitView } from '@/lib/nightmap'
 import { route } from '@/content/network'
 
-/** A muted loop that only downloads and plays while its slot is on screen. */
-export function LoopVideo({ name, watch, className }: { name: string; watch: string; className?: string }) {
-  const ref = useRef<HTMLVideoElement | null>(null)
+type FrameVideo = HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number }
+
+/**
+ * A muted loop that only downloads and plays while its slot is on screen. The frames are painted on a canvas:
+ * a 24 fps <video> on the page makes Chrome drop the whole page to 30 fps, scrolling included.
+ */
+export function LoopVideo({ name, watch, className, warm = false }: { name: string; watch: string; className?: string; warm?: boolean }) {
+  const ref = useRef<HTMLCanvasElement | null>(null)
   useEffect(() => {
-    const v = ref.current
+    const c = ref.current
     const slot = document.getElementById(watch)
-    if (!v || !slot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const ctx = c?.getContext('2d', { alpha: false })
+    if (!c || !slot || !ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let v: FrameVideo | null = null
+    let on = false
+    let warming = false
+    let queued = false
+    const next = () => {
+      if (queued || !v) return
+      queued = true
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(paint)
+      else window.setTimeout(paint, 42)
+    }
+    const paint = () => {
+      queued = false
+      if (!v || (!on && !warming)) return
+      if (v.readyState >= 2) {
+        ctx.drawImage(v, 0, 0, c.width, c.height)
+        c.dataset.on = 'true'
+        if (warming) {
+          warming = false
+          if (!on) return v.pause()
+        }
+      }
+      next()
+    }
+    const start = () => {
+      if (!v) {
+        v = document.createElement('video')
+        v.muted = v.loop = v.playsInline = true
+        v.src = `/media/${name}.${v.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4'}`
+      }
+      v.play().catch(() => {})
+      next()
+    }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {})
-        else v.pause()
+        on = e.isIntersecting
+        if (on) start()
+        else if (!warming) v?.pause()
       },
       { rootMargin: '10% 0px' },
     )
     io.observe(slot)
-    return () => io.disconnect()
-  }, [watch])
+    // The browser's very first film frame costs it up to half a second. Spend that while the page rests after
+    // loading, not in the middle of a scroll. Wide screens only: a phone does not need it and should not pay the data.
+    let id = 0
+    if (warm && window.matchMedia('(min-width: 760px)').matches) {
+      let y = window.scrollY
+      const rest = () => {
+        if (v) return
+        if (y !== window.scrollY) {
+          y = window.scrollY
+          id = window.setTimeout(rest, 300)
+          return
+        }
+        warming = true
+        start()
+      }
+      id = window.setTimeout(rest, 2200) // after the map has lit up
+    }
+    return () => {
+      window.clearTimeout(id)
+      io.disconnect()
+      v?.pause()
+      v?.removeAttribute('src')
+      v = null
+    }
+  }, [name, watch, warm])
   return (
-    <video ref={ref} className={className} muted loop playsInline preload="none" poster={`/media/${name}.jpg`} aria-hidden="true" tabIndex={-1} width={1280} height={720}>
-      <source src={`/media/${name}.webm`} type="video/webm" />
-      <source src={`/media/${name}.mp4`} type="video/mp4" />
-    </video>
+    <div className={className} aria-hidden="true">
+      <picture>
+        <source srcSet={`/media/${name}.avif`} type="image/avif" />
+        <img src={`/media/${name}.jpg`} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+      </picture>
+      <canvas ref={ref} width={1280} height={720} />
+    </div>
   )
 }
 

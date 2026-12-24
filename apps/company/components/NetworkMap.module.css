@@ -121,7 +121,7 @@
 .workMain, .workSide { grid-column: 1 / -1; min-width: 0; }
 @media (min-width: 960px) {
   .workMain { grid-column: 1 / span 7; }
-  .workSide { grid-column: 8 / -1; position: sticky; top: 20px; }
+  .workSide { grid-column: 8 / -1; position: sticky; top: calc(var(--bar) + 16px); }
 }
 
 .tableWrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }

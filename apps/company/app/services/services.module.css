@@ -2,7 +2,7 @@
 .jump ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .jump a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 600; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .service .in { border-top: 1px solid var(--rule-strong); padding-block: clamp(32px, 4.5vw, 64px); }
-.service { scroll-margin-top: 12px; }
+.service { scroll-margin-top: -16px; }
 .detail { display: grid; gap: clamp(22px, 2.6vw, 36px); }
 .intro { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.45; max-width: 36em; }
 .included h3, .facts dt { font-family: var(--display); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }

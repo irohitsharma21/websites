@@ -19,6 +19,8 @@ export default function JourneyScene() {
   useEffect(() => {
     const el = wrap.current!
     const canvas = canvasRef.current!
+    const pin = canvas.parentElement!
+    let bar = 0
     const ctx = canvas.getContext('2d')
     if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const coarse = window.matchMedia('(pointer: coarse)').matches
@@ -38,6 +40,7 @@ export default function JourneyScene() {
     function size() {
       w = canvas.clientWidth
       h = canvas.clientHeight
+      bar = parseFloat(getComputedStyle(pin).top) || 0
       dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2)
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
@@ -45,7 +48,7 @@ export default function JourneyScene() {
     function frame(now: number) {
       raf = 0
       const rect = el.getBoundingClientRect()
-      const p = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)))
+      const p = Math.max(0, Math.min(1, (bar - rect.top) / Math.max(1, rect.height - h)))
       const f = p < 0.1 ? 0 : p < 0.46 ? smooth((p - 0.1) / 0.36) * fFar : p < 0.56 ? fFar : p < 0.9 ? fFar + smooth((p - 0.56) / 0.34) * (1 - fFar) : 1
       const st = p < 0.08 ? 0 : p < 0.44 ? 1 : p < 0.86 ? 2 : p < 0.95 ? 3 : 4
       if (st !== last) {
@@ -78,6 +81,8 @@ export default function JourneyScene() {
         labels: 'all',
         font,
         labelPx: wide ? 15 : 13,
+        // names stay whole: they fade before they reach an edge or the words beside the map
+        keep: wide ? { l: w * 0.5, t: 26, r: w - 14, b: h - 128 } : { l: 10, t: 128, r: w - 10, b: h - 300 },
         movers: true,
       })
       if (visible && !document.hidden) raf = requestAnimationFrame(frame)

@@ -19,12 +19,17 @@
   --gap: clamp(12px, 1.7vw, 24px);
   --max: 1520px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* the header: how far it folds away when the page scrolls, and what stays */
+  --fold: 57px;
+  --bar: 49px;
   --display: var(--font-display), 'Helvetica Neue', Arial, sans-serif;
   --text: var(--font-text), 'Helvetica Neue', Arial, sans-serif;
   color-scheme: dark;
 }
+@media (min-width: 480px) { :root { --fold: 0px; --bar: 57px; } }
+@media (min-width: 760px) { :root { --fold: 16px; --bar: 57px; } }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); scroll-padding-top: calc(var(--bar) + 20px); }
 body {
   margin: 0;
   font-family: var(--text);

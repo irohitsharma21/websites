@@ -69,6 +69,14 @@ function sprite(r: number, g: number, b: number): HTMLCanvasElement {
   return c
 }
 
+const widths = new Map<string, number>()
+function nameWidth(ctx: CanvasRenderingContext2D, name: string): number {
+  const key = ctx.font + name
+  let v = widths.get(key)
+  if (v === undefined) widths.set(key, (v = ctx.measureText(name).width))
+  return v
+}
+
 export interface Frame {
   ctx: CanvasRenderingContext2D
   w: number
@@ -90,6 +98,8 @@ export interface Frame {
   labels: 'all' | 'hubs' | 'none'
   font: string
   labelPx: number
+  /** Names fade out before they leave this box (CSS pixels), so none is ever cut in half. */
+  keep?: { l: number; t: number; r: number; b: number }
   movers: boolean
 }
 
@@ -320,7 +330,15 @@ export function drawNight(f: Frame) {
       if (x < -80 || y < -20 || x > w + 80 || y > h + 20) continue
       ctx.font = `${c.hub || chosen ? 800 : 500} ${c.hub ? f.labelPx + 1.5 : f.labelPx}px ${f.font}`
       ctx.textAlign = c.label[2] === 'middle' ? 'center' : c.label[2]
-      ctx.globalAlpha = a
+      let show = a
+      if (f.keep) {
+        const tw = nameWidth(ctx, c.name)
+        const left = ctx.textAlign === 'center' ? x - tw / 2 : ctx.textAlign === 'end' ? x - tw : x
+        const gap = Math.min(left - f.keep.l, f.keep.r - left - tw, y - f.labelPx - f.keep.t, f.keep.b - y)
+        show *= Math.max(0, Math.min(1, gap / 18))
+        if (show <= 0) continue
+      }
+      ctx.globalAlpha = show
       ctx.strokeStyle = 'rgba(4,19,15,0.88)'
       ctx.lineWidth = 4.5
       ctx.strokeText(c.name, x, y)

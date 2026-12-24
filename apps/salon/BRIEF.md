@@ -29,7 +29,8 @@ pointer drag with decay, Kajiya–Kay-style highlight whose light direction drif
 `<h1>` between them. 4,500 strands on desktop, 2,250 on phones, 1,080 on weak devices; pauses off-screen;
 reduced motion gets one settled frame over the photograph; no WebGL gets the photograph alone.
 
-**Working feature (unchanged logic, restaged).** Services are 14 pressable keys (they travel 4 px and sit on
+**Working feature.** The board starts empty; "Show me an example" fills in one labelled sitting. A paper slip
+under the diary lists the sitting in order with clock times. Services are 14 pressable keys (they travel 4 px and sit on
 a hard shadow); pressed keys turn tomato. The canvas ribbon (`lib/ribbon.ts`, up to 260 strands, dark edges
 and a bright middle so it reads as a glossy lock) runs behind the keys from each pressed one to the chosen
 stylist to the chosen start time, re-routing through a two-stage damped filter. Stylists filtered to those
@@ -40,14 +41,13 @@ review sheet with validation and a labelled demo confirmation. Pages: `/`, `/pri
 
 **Scroll: each section its own move.** Hero: scrolling shifts the wave phase, so the hair moves with the
 page. Booking: the ribbon. Hygiene: a UV lamp crosses a photograph of scissors and clips, tied exactly to
-scroll, and the six facts light up one by one as it passes. Visit: the photograph of hands and foils opens
-from the right with a scroll-linked clip (where the browser supports view timelines).
+scroll, and the six facts light up one by one as it passes. Visit: seven locks hang from a rail, one per day, and
+swing with the scroll; Tuesday, when the salon is shut, is cut short.
 
 **Motion.** One curve `cubic-bezier(.3,.7,.1,1)`; keys 160 ms; fills 300 ms; ribbon settles in about a
 second; name scales in over 1.3 s while the hair grows across in 1.9 s.
 
-**Pictures.** Three free-licence photographs, graded as one dark set (hair macro, tools, hands with foils —
-no faces); everything else is drawn in code. Sources in ASSETS.md.
+**Pictures.** Two free-licence photographs, graded as one dark set (hair macro, tools); everything else is drawn in code. Sources in ASSETS.md.
 
 **Different from its neighbours.** The only site whose subject is generated hair you can comb, with the
 name woven into it; night aubergine and tomato with Syne is unlike the café's butter, the gym's cobalt, the

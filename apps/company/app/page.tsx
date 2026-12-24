@@ -2,6 +2,7 @@ import Link from 'next/link'
 import NightHero from '@/components/NightHero'
 import JourneyScene from '@/components/JourneyScene'
 import { CountUp, LoopVideo } from '@/components/Bits'
+import LaneTruck from '@/components/LaneTruck'
 import Arrow from '@/components/Arrow'
 import ui from '@/components/ui.module.css'
 import { brand, services } from '@/content/site'
@@ -72,7 +73,7 @@ export default function Home() {
           {services.map((v) => (
             <article key={v.id} className={s.panel} data-film={film[v.id]}>
               <i id={`slot-${v.id}`} className={s.slot} aria-hidden="true" />
-              <LoopVideo name={film[v.id]} watch={`slot-${v.id}`} className={s.film} />
+              <LoopVideo name={film[v.id]} watch={`slot-${v.id}`} className={s.film} warm={film[v.id] === 'road'} />
               <div className={`${ui.frame} ${s.panelText}`}>
                 <h3>{v.name}</h3>
                 <div className={s.panelBar}>
@@ -146,17 +147,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={s.close} aria-labelledby="h-close">
-        <div className={`${ui.frame} ${s.closeIn}`}>
-          <h2 id="h-close">Tell us the lane.</h2>
-          <div className={s.closeSide}>
-            <p>Send the origin, the destination and what is moving. The branch nearest your pickup point replies with a time and a rate within one working day.</p>
-            <Link href="/contact/" className={ui.btn}>
-              Send a freight enquiry <Arrow />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <LaneTruck />
     </>
   )
 }

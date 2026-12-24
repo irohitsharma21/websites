@@ -7,24 +7,11 @@
       480,
       768,
       1080,
+      1440,
       1600
     ],
     "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBgCdASoUAB4APu1qr1CppaQiqAqpMB2JbAC7MuOCyN2Dx2ffPB5BkoAdaeb7GptC8NqfqeBRu+AA/vhMiSGUcm6Ni5I428OndM4MXpB2qWSLLT4s24VviayZpuefheI/Xxn65/bpN985TaALTs600A6DrX1zd2wvnkKpy81BoRLHqwuq/bXb762nEzbyBbqGrQcqwP5DOQ5h+KX8FznEDxT/pYv8c+oMNMunWbkT4LQxpAAAAA==",
     "color": "#661203"
-  },
-  "hands": {
-    "src": "/img/hands",
-    "w": 1840,
-    "h": 1143,
-    "widths": [
-      480,
-      768,
-      1080,
-      1600,
-      1600
-    ],
-    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JQBZwBDucitFCuQFFLKM+AAD+9CKtxeSeAE64TcturGooG/CGK50fue9LTmpflarVra49XFYSptT57EGgkRJQw/KJB+jm8P5D9DmoNPdZoJfxwAA=",
-    "color": "#352925"
   },
   "tools-day": {
     "src": "/img/tools-day",
@@ -34,8 +21,8 @@
       480,
       768,
       1080,
-      1600,
-      1600
+      1440,
+      1880
     ],
     "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoUAAkAPu1iqk2ppaQiMAgBMB2JaQAAXlvwAQRA6aAAAP7sIiP2+OZUF3XG7InAQDoW3KJvvUVQAAAA",
     "color": "#252525"
@@ -48,8 +35,8 @@
       480,
       768,
       1080,
-      1600,
-      1600
+      1440,
+      1880
     ],
     "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUAAkAPu1iqU2ppaQiMAgBMB2JaQAAYffg8G+XJpW3AAD+vGONzfjk+1j0uyU1a0KOVAifuAP+s1pL1yBvjBobtFdDio9cdSaEiOPt0yn5x02S6q4qW/GsAAA=",
     "color": "#4e4e4e"

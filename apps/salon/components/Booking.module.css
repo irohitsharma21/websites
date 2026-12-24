@@ -23,6 +23,35 @@
   font-size: clamp(1rem, 0.95rem + 0.35vw, 1.25rem);
   line-height: 1.4;
 }
+.leadSide {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.example {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--tomato);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.example:active {
+  background: var(--tomato);
+  color: var(--on-tomato);
+}
+@media (hover: hover) {
+  .example:hover {
+    background: var(--tomato);
+    color: var(--on-tomato);
+  }
+}
 .board {
   --flow: v;
   position: relative;
@@ -281,7 +310,8 @@
   font-weight: 700;
   line-height: 1.15;
 }
-.tileRole {
+.tileRole,
+.tileDoes {
   display: none;
 }
 .tile[aria-disabled='true'] {
@@ -458,6 +488,62 @@
   box-shadow: inset 0 0 0 1px rgba(240, 74, 50, 0.6);
 }
 
+/* the sitting in order: a slip of paper */
+.plan {
+  margin-top: 18px;
+  padding: 16px 16px 14px;
+  border-radius: 4px;
+  background: var(--ink) repeating-linear-gradient(180deg, transparent 0 39px, rgba(27, 17, 36, 0.16) 39px 40px) 0 38px no-repeat;
+  color: #1b1124;
+}
+.plan h4 {
+  margin: 0;
+  height: 22px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 18px;
+}
+.plan p {
+  max-width: 34ch;
+  min-height: 80px;
+  margin: 0;
+  color: #4a3a58;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 40px;
+}
+.plan ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan li {
+  display: grid;
+  grid-template-columns: 4.9rem minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  min-height: 40px;
+  padding: 10px 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.planAt {
+  color: #b02d1b;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.planMin {
+  color: #4a3a58;
+  white-space: nowrap;
+}
+.plan .planEnd,
+.planEnd .planMin {
+  color: #1b1124;
+  font-weight: 800;
+}
+
 /* the sum, as a wall of colour */
 .sitting {
   background: var(--tomato);
@@ -548,6 +634,18 @@
 }
 
 /* running total: a paper slip that follows you */
+/* read aloud, not drawn */
+.say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* nothing that takes focus may stop behind the bar */
+html:has(.bar) {
+  scroll-padding-bottom: 104px;
+}
 .bar {
   position: fixed;
   inset: auto 0 0 0;
@@ -651,6 +749,15 @@
   }
 }
 
+@media (max-width: 599px) {
+  .sumMain {
+    gap: 9px;
+    font-size: 1.1875rem;
+  }
+  .cta {
+    padding: 0 14px 0 16px;
+  }
+}
 @media (min-width: 600px) and (max-width: 899px) {
   .group {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -680,6 +787,13 @@
 }
 
 @media (min-width: 900px) {
+  .leadSide {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+    margin-top: 10px;
+  }
   .board {
     --flow: h;
     grid-template-columns: minmax(0, 1.2fr) minmax(190px, 0.54fr) minmax(0, 0.96fr);
@@ -751,9 +865,50 @@
     scroll-margin-top: 28px;
   }
 }
+/* wide: the three columns end on one line, so nothing hangs in the air under Who and When */
 @media (min-width: 1280px) {
   .group {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .board {
+    grid-template-columns: minmax(0, 1.2fr) minmax(210px, 0.62fr) minmax(0, 0.96fr);
+    align-items: stretch;
+  }
+  .stay {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .tiles {
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+  .tile {
+    --mono: 58px;
+    gap: 14px;
+    padding-left: 14px;
+  }
+  .tileName {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.1875rem;
+    letter-spacing: -0.03em;
+  }
+  .tileDoes {
+    display: block;
+    margin-top: 5px;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .tile[aria-pressed='true'] .tileDoes {
+    color: #4a3a58;
+  }
+  .slot {
+    min-height: 56px;
+  }
+  .plan {
+    flex: 1;
   }
 }
 

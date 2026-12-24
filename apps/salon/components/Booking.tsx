@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatINR } from '@rohit/kit/inr'
 import { useQuality } from '@rohit/kit/quality'
 import { usePrefersReducedMotion } from '@rohit/kit/reduced-motion'
-import { DEFAULT_PICK, groups, serviceById, services, stylists, type Stylist } from '@/content/salon'
+import { EXAMPLE, groups, serviceById, services, stylists, type Stylist } from '@/content/salon'
 import { Ribbon, type Pt, type RibbonLayout } from '@/lib/ribbon'
 import { STARTS, busyBlocks, fmtDuration, fmtTime, nextDays, slotState, type Day } from '@/lib/slots'
 import Monogram from './Monogram'
@@ -47,12 +47,13 @@ function useRolling(value: number, animate: boolean): number {
 export default function Booking() {
   const quality = useQuality()
   const reduced = usePrefersReducedMotion()
-  const [picked, setPicked] = useState<string[]>(DEFAULT_PICK)
+  const [picked, setPicked] = useState<string[]>([])
   const [stylistId, setStylistId] = useState<string | null>(null)
   const [days, setDays] = useState<Day[] | null>(null)
   const [dayIdx, setDayIdx] = useState(0)
   const [slot, setSlot] = useState<number | null>(null)
   const [why, setWhy] = useState<string | null>(null)
+  const [example, setExample] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [engineNo, setEngineNo] = useState(0)
   const [barOn, setBarOn] = useState(false)
@@ -80,7 +81,7 @@ export default function Booking() {
   const eligible = useMemo(() => stylists.filter((st) => picked.every((id) => st.does.includes(id))), [picked])
   const stylist = stylistId ? (stylists.find((x) => x.id === stylistId) ?? null) : null
   const day = days?.[dayIdx] ?? null
-  const blocks = useMemo(() => (stylistId && day && !day.closed ? busyBlocks(stylistId, day.key) : null), [stylistId, day])
+  const blocks = useMemo(() => (stylistId && totalMin && day && !day.closed ? busyBlocks(stylistId, day.key) : null), [stylistId, totalMin, day])
   const states = useMemo(() => STARTS.map((t) => (blocks ? slotState(t, totalMin, blocks) : 'none')), [blocks, totalMin])
   const freeCount = states.filter((x) => x === 'free').length
 
@@ -92,17 +93,19 @@ export default function Booking() {
     const next = services.filter((x) => (x.id === id ? !picked.includes(id) : picked.includes(x.id))).map((x) => x.id)
     setPicked(next)
     setWhy(null)
+    setExample(false)
     let keep = stylist
     if (keep) {
       const missing = next.filter((x) => !keep!.does.includes(x))
-      if (missing.length || next.length === 0) {
-        if (missing.length) setWhy(`${keep.name} doesn’t do ${listNames(missing)}. The ribbon is loose again.`)
+      if (missing.length) {
+        setWhy(`${keep.name} doesn’t do ${listNames(missing)}. The ribbon is loose again.`)
         keep = null
         setStylistId(null)
         setSlot(null)
       }
     }
-    if (keep && slot != null && day) {
+    if (keep && next.length === 0) setSlot(null)
+    else if (keep && slot != null && day) {
       const min = next.reduce((a, x) => a + serviceById(x).min, 0)
       if (slotState(slot, min, busyBlocks(keep.id, day.key)) !== 'free') setSlot(null)
     }
@@ -110,15 +113,12 @@ export default function Booking() {
 
   const chooseStylist = (st: Stylist) => {
     const missing = picked.filter((x) => !st.does.includes(x))
-    if (picked.length === 0) {
-      setWhy('Add a service first, then choose who does it.')
-      return
-    }
     if (missing.length) {
       setWhy(`${st.name} doesn’t do ${listNames(missing)}.`)
       return
     }
     setWhy(null)
+    setExample(false)
     if (stylistId === st.id) {
       setStylistId(null)
       setSlot(null)
@@ -131,13 +131,33 @@ export default function Booking() {
   const chooseDay = (i: number) => {
     setDayIdx(i)
     setSlot(null)
+    setExample(false)
   }
 
   const reset = () => {
-    setPicked(DEFAULT_PICK)
+    setPicked([])
     setStylistId(null)
     setSlot(null)
     setWhy(null)
+    setExample(false)
+  }
+
+  // A whole sitting, filled in and labelled as an example: two services, one person, her first free time after eleven.
+  const showExample = () => {
+    const min = EXAMPLE.picks.reduce((a, id) => a + serviceById(id).min, 0)
+    let at: [number, number] | null = null
+    for (let i = 0; days && i < days.length && !at; i++) {
+      if (days[i].closed) continue
+      const b = busyBlocks(EXAMPLE.stylist, days[i].key)
+      const t = STARTS.find((x) => x >= 11 * 60 && slotState(x, min, b) === 'free')
+      if (t != null) at = [i, t]
+    }
+    setPicked(EXAMPLE.picks)
+    setStylistId(EXAMPLE.stylist)
+    if (at) setDayIdx(at[0])
+    setSlot(at ? at[1] : null)
+    setWhy(null)
+    setExample(true)
   }
 
   const goTo = (id: string) => {
@@ -277,7 +297,7 @@ export default function Booking() {
   /* ───────── words ───────── */
   let whoLine: string
   if (why) whoLine = why
-  else if (picked.length === 0) whoLine = 'Add a service first, then choose who does it.'
+  else if (picked.length === 0) whoLine = stylist ? `${stylist.name} it is. Now add what you want done.` : 'Five people. Pick a favourite, or start with the services.'
   else if (eligible.length === 0) {
     const drop = picked.find((id) => stylists.some((st) => picked.filter((x) => x !== id).every((x) => st.does.includes(x))))
     whoLine = drop
@@ -287,7 +307,8 @@ export default function Booking() {
   else whoLine = `${eligible.length} of ${stylists.length} can do everything on your list.`
 
   let whenLine: string
-  if (!stylist) whenLine = 'Choose who first. The diary below is theirs.'
+  if (picked.length === 0) whenLine = 'Days fill in once we know how long you need.'
+  else if (!stylist) whenLine = 'Choose who first. The diary below is theirs.'
   else if (day?.closed) whenLine = 'We are closed on Tuesdays. Try another day.'
   else if (freeCount === 0) whenLine = `${stylist.name} has nothing long enough on ${day?.label}. Try another day.`
   else if (slot != null) whenLine = `${fmtTime(slot)} to ${fmtTime(slot + totalMin)} with ${stylist.name}.`
@@ -303,7 +324,7 @@ export default function Booking() {
           ? { label: 'Choose a time', run: () => goTo('when') }
           : { label: 'Review booking', run: () => setReviewOpen(true) }
   const sub = [
-    `${picked.length} ${picked.length === 1 ? 'service' : 'services'}`,
+    `${example ? 'Example: ' : ''}${picked.length} ${picked.length === 1 ? 'service' : 'services'}`,
     stylist ? stylist.name : null,
     slot != null && day ? `${day.label}, ${fmtTime(slot)}` : null,
   ]
@@ -315,7 +336,12 @@ export default function Booking() {
     <div className={s.wrap} ref={wrapRef}>
       <header className={s.lead}>
         <h2>Build your sitting.</h2>
-        <p>Tap what you want done. The ribbon gathers it into one appointment, with one person, and keeps count.</p>
+        <div className={s.leadSide}>
+          <p>Tap what you want done. The ribbon gathers it into one appointment, with one person, and keeps count.</p>
+          <button type="button" className={s.example} onClick={() => (picked.length ? reset() : showExample())}>
+            {picked.length ? 'Clear and start again' : 'Show me an example'}
+          </button>
+        </div>
       </header>
       <div className={s.board} ref={boardRef}>
         <canvas className={s.canvas} ref={canvasRef} aria-hidden="true" />
@@ -323,8 +349,8 @@ export default function Booking() {
         <section className={s.col} id="what" aria-labelledby="what-h">
           <div className={s.head}>
             <h3 id="what-h">What</h3>
-            <p>
-              <span>{picked === DEFAULT_PICK ? 'Two are picked as an example. Tap any to change.' : 'Add as many as you like.'}</span>
+            <p aria-live="polite">
+              <span>{example ? 'This is only an example. Change anything, or clear it.' : 'Add as many as you like.'}</span>
             </p>
           </div>
           {groups.map((g) => (
@@ -369,7 +395,7 @@ export default function Booking() {
           <div className={s.band} ref={band1Ref} aria-hidden="true" />
           <div className={s.tiles} ref={tilesRef}>
             {stylists.map((st) => {
-              const can = picked.length > 0 && picked.every((id) => st.does.includes(id))
+              const can = picked.every((id) => st.does.includes(id))
               return (
                 <button
                   key={st.id}
@@ -387,6 +413,7 @@ export default function Booking() {
                   <span className={s.tileText}>
                     <span className={s.tileName}>{st.name}</span>
                     <span className={s.tileRole}>{st.role}</span>
+                    <span className={s.tileDoes}>{st.does.map((id) => serviceById(id).short).join(', ')}</span>
                   </span>
                 </button>
               )
@@ -411,10 +438,10 @@ export default function Booking() {
                 aria-pressed={d != null && i === dayIdx}
                 disabled={!d || d.closed}
                 onClick={() => chooseDay(i)}
-                aria-label={d ? (d.closed ? `${d.label}, closed` : d.label) : 'Loading days'}
               >
-                <span className={s.dayWk}>{d ? d.wk : '···'}</span>
-                <span className={s.dayNum}>{d ? d.num : '–'}</span>
+                <span className={s.dayWk}>{d ? d.wk : '···'}</span>{' '}
+                <span className={s.dayNum}>{d ? d.num : '–'}</span>{' '}
+                <span className={s.say}>{d ? d.label.split(' ').pop() : ''}</span>
                 {d?.closed ? <span className={s.dayShut}>shut</span> : null}
               </button>
             ))}
@@ -437,7 +464,10 @@ export default function Booking() {
                   ref={(el) => {
                     slotRefs.current[t] = el
                   }}
-                  onClick={() => setSlot(slot === t ? null : t)}
+                  onClick={() => {
+                    setSlot(slot === t ? null : t)
+                    setExample(false)
+                  }}
                 >
                   {fmtTime(t).replace(' ', '\u00a0')}
                 </button>
@@ -455,6 +485,30 @@ export default function Booking() {
               <i className={s.keyCover} aria-hidden="true" /> your time in the chair
             </span>
           </p>
+          <div className={s.plan} data-empty={picked.length === 0 || undefined}>
+            <h4>{example ? 'How it would run (an example)' : 'How it will run'}</h4>
+            {picked.length ? (
+              <ol>
+                {picked.map((id, i) => {
+                  const before = picked.slice(0, i).reduce((a, x) => a + serviceById(x).min, 0)
+                  return (
+                    <li key={id}>
+                      <span className={s.planAt}>{slot != null ? fmtTime(slot + before) : i === 0 ? 'First' : 'Then'}</span>
+                      <span>{serviceById(id).name}</span>
+                      <span className={s.planMin}>{fmtDuration(serviceById(id).min)}</span>
+                    </li>
+                  )
+                })}
+                <li className={s.planEnd}>
+                  <span className={s.planAt}>{slot != null ? fmtTime(slot + totalMin) : 'Done'}</span>
+                  <span>{slot != null ? 'All done' : `in ${fmtDuration(totalMin)}`}</span>
+                  <span className={s.planMin}>{formatINR(totalPrice)}</span>
+                </li>
+              </ol>
+            ) : (
+              <p>Services land here in the order we do them.</p>
+            )}
+          </div>
         </section>
       </div>
 
@@ -465,13 +519,20 @@ export default function Booking() {
           <h2 id="sit-h" className={s.sitLabel}>
             Your sitting
           </h2>
-          <p className={s.bigRow}>
-            <span className={s.big}>{picked.length ? fmtDuration(shownMin) : '0 min'}</span>
-            <span className={`${s.big} ${s.bigPrice}`}>{formatINR(picked.length ? shownPrice : 0)}</span>
-          </p>
+          {picked.length ? (
+            <p className={s.bigRow}>
+              <span className={s.big}>{fmtDuration(shownMin)}</span>
+              <span className={`${s.big} ${s.bigPrice}`}>{formatINR(shownPrice)}</span>
+            </p>
+          ) : (
+            <p className={s.bigRow}>
+              <span className={s.big}>The chair</span> <span className={`${s.big} ${s.bigPrice}`}>is free.</span>
+            </p>
+          )}
           <p className={s.sitLine}>
-            {picked.length ? picked.map((id) => serviceById(id).name).join(' + ') : 'Nothing added yet.'}
-            {stylist ? `, with ${stylist.name}` : ''}
+            {example ? 'Example: ' : ''}
+            {picked.length ? picked.map((id) => serviceById(id).name).join(' + ') : 'Your time and your total land here as you add services.'}
+            {picked.length && stylist ? `, with ${stylist.name}` : ''}
             {slot != null && day ? `, ${day.label} at ${fmtTime(slot)}` : ''}
             {picked.length ? '.' : ''}
           </p>
@@ -494,13 +555,13 @@ export default function Booking() {
               </p>
             ) : (
               <p className={s.sumMain}>
-                <span>Nothing added yet</span>
+                <span>Nothing yet</span>
               </p>
             )}
             <p className={s.sumSub}>{picked.length ? sub : 'Tap a service to start the ribbon.'}</p>
           </div>
           <button type="button" className={s.cta} data-ready={complete || undefined} onClick={cta.run}>
-            {cta.label}
+            {complete ? 'Review' : cta.label}
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d={complete ? 'M3 8h10M9 4l4 4-4 4' : 'M8 3v10M4 9l4 4 4-4'} />
             </svg>

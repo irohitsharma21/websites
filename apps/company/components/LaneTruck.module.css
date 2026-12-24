@@ -1,0 +1,42 @@
+/* A wall of amber, the promise set behind the truck, and the road it stands on. */
+.close { position: relative; overflow: hidden; background: var(--amber); color: var(--amber-ink); }
+.title { position: relative; padding: clamp(56px, 7vw, 104px) var(--gutter) 0; font-size: 21.5vw; font-weight: 800; letter-spacing: -0.06em; line-height: 0.84; margin-left: -0.04em; }
+.title span { display: block; }
+.stage { position: relative; z-index: 1; margin-top: 4vw; }
+.truck { position: relative; width: 96vw; aspect-ratio: 1800 / 801; margin-inline: auto; will-change: transform; }
+.truck picture img { width: 100%; height: 100%; }
+@media (scripting: enabled) { .truck:not([data-painted]) .side, .truck:not([data-painted]) .door, .truck:not([data-painted]) .rim { visibility: hidden; } }
+/* the plain side of the box, in the drawing's own coordinates */
+.side { position: absolute; left: 3.6%; top: 7.5%; width: 67%; height: 55%; display: grid; align-content: center; gap: 0.08em; container-type: size; }
+.side b { display: flex; align-items: center; gap: 0.14em; font-family: var(--display); font-weight: 800; font-size: min(47cqh, calc(100cqw / (var(--n) * 0.69))); line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; color: #f3faf6; }
+.side .dest { color: var(--amber); }
+.dest svg { flex: none; width: 0.74em; height: 0.74em; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: square; }
+.door { position: absolute; left: 82.6%; top: 52.6%; width: 3.6%; }
+.door svg { width: 100%; height: auto; }
+.rim { position: absolute; width: 7.38%; height: auto; }
+.front { left: 83.45%; bottom: 5.62%; }
+.rear { left: 14.76%; bottom: 5.62%; }
+.road { position: relative; margin-top: -3.4vw; padding: calc(3.4vw + 34px) 0 clamp(40px, 5vw, 72px); background: var(--paper); color: var(--ink); }
+.road::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: #1d4538; }
+.road::after { content: ''; position: absolute; left: 0; right: 0; top: calc(3.4vw + 12px); height: 4px; background: repeating-linear-gradient(90deg, rgba(234, 242, 238, 0.5) 0 44px, transparent 44px 84px); }
+.controls { position: relative; display: grid; gap: 18px; }
+.pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pickers label { color: var(--ink-2); }
+.fact { font-family: var(--display); font-weight: 500; font-size: 1.125rem; line-height: 1.35; color: var(--ink-2); }
+.fact strong { font-weight: 800; color: var(--amber); }
+.note { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); max-width: 44em; }
+@media (min-width: 640px) {
+  .title { font-size: 11.6vw; white-space: nowrap; }
+  .title span { display: inline; }
+  .stage { margin-top: 1.2vw; }
+}
+@media (min-width: 900px) {
+  .title { padding-top: clamp(40px, 4.4vw, 80px); }
+  .stage { margin-top: -1.1vw; }
+  .truck { width: min(76vw, 152svh, 1500px); }
+  .road { margin-top: -26px; padding-top: 62px; }
+  .road::after { top: 38px; }
+  .controls { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto; align-items: end; gap: 14px clamp(24px, 3vw, 56px); padding-top: 14px; }
+  .fact { min-height: 50px; display: block; align-self: end; }
+  .note { grid-column: 1 / -1; }
+}
