@@ -10,12 +10,14 @@ export const metadata = {
 export default function Visit() {
   return (
     <main id="main" className={css.page}>
-      <h1>One room in C-Scheme, one bench, one visitor at a time.</h1>
+      <h1>
+        One room in <span className="nb">C-Scheme</span>, one bench, one visitor at a time.
+      </h1>
       <dl className={css.facts}>
         <div>
           <dt>Where</dt>
           <dd>
-            First floor, C-Scheme
+            First floor, <span className="nb">C-Scheme</span>
             <br />
             Jaipur, Rajasthan 302001
             <small>Near Statue Circle. Parking in the lane behind.</small>

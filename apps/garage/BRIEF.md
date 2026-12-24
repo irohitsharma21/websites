@@ -7,7 +7,8 @@ has a price."
 
 **Colours.** Concrete `#C9CCCB` (page = workshop floor), pale slab `#E4E6E5`, paper `#F6F7F6`, ink `#15181A`,
 grey text `#454B4E`, Girari red `#E1251B` (state, price, one button), deep red `#B5170F` for small text on
-concrete. Hazard stripe (red/ink 45°) appears exactly twice: the estimate bar edge and the 404.
+concrete. Hazard stripe (red/ink 45°) is kept as a thin edge on the things that carry the estimate (its bar, its summary), one rule above the
+address and the 404. Never as a background.
 
 **Type.** Saira Extra Condensed 800/600 for display, upper-case, line-height .84: h1 `clamp(4.6rem, 19.5vw,
 15rem)`, part names `clamp(3.4rem, 9vw, 8.5rem)`, section heads `clamp(2.8rem, 7vw, 6rem)`. Saira 400/500/600
@@ -40,7 +41,9 @@ by the scene, the header, the estimate page and the booking page.
 **Pages.** `/`, `/estimate/`, `/book/`, 404, `/og/`.
 
 **Pictures.** All from one Blender scene (`blender/corner.py`) lit with the Poly Haven "Studio Small 09" HDRI
-(CC0). No photographs, no brand marks.
+(CC0): the 32-frame sequence, and one close still of the wheel back together for the detailing section. The
+floor shadow in every frame is cleaned in `blender/frames.mjs` so the picture has no visible rectangle on the
+page. No photographs, no brand marks.
 
 **Different from its neighbours.** The only light industrial site: grey floor, black rubber, one red. Type is
 extra-condensed and enormous where realestate is wide, jewellery is a didone, travel is a soft grotesque. The

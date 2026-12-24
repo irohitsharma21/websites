@@ -32,7 +32,7 @@ export default function Home() {
   })
   const stripW = shops.reduce((n, x) => n + x.w, 0) + 2 * street.cap
   // street furniture in the foreground, spread along the strip (it moves a little faster than the shops)
-  const plan: [string, number][] = [['lamp', 0.02], ['cycle', 0.1], ['tree', 0.2], ['lamp', 0.33], ['postbox', 0.4], ['pole', 0.5], ['planters', 0.58], ['lamp', 0.66], ['tree', 0.8], ['lamp', 0.93], ['pole', 1.04], ['lamp', 1.12]]
+  const plan: [string, number][] = [['cycle', 0.06], ['lamp', 0.17], ['postbox', 0.29], ['lamp', 0.42], ['planters', 0.53], ['lamp', 0.66], ['cycle', 0.78], ['lamp', 0.9], ['postbox', 1.0], ['lamp', 1.1]]
   const sprites = plan.flatMap(([name, at]) => {
     const sp = street.sprites.find((x) => x.name === name)
     const image = img(`street/fg/${name}`)

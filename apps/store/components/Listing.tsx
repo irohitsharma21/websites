@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import { lamps, TYPES, MATERIALS, ROOMS, PRICES } from '@/content/lamps'
+import { useShop } from '@/lib/shop'
 import { LampTile } from './Lamp'
 import { Search, Close } from './icons'
 import ui from './ui.module.css'
@@ -27,6 +28,7 @@ function write(f: Filters) {
 }
 
 export function Listing() {
+  const { lit, allOn, allOff } = useShop()
   const [f, setF] = useState<Filters>(EMPTY)
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -123,12 +125,20 @@ export function Listing() {
           {active > 0 && (
             <button type="button" className={ui.textLink} onClick={reset}>Clear all filters</button>
           )}
+          <button type="button" className={`${ui.btn} ${s.done}`} onClick={() => setOpen(false)}>
+            Show <span className="num">{results.length}</span> {results.length === 1 ? 'lamp' : 'lamps'}
+          </button>
         </aside>
         <div className={s.results}>
-          <p className={s.count} aria-live="polite">
-            <span className="num">{results.length}</span> {results.length === 1 ? 'lamp' : 'lamps'}
-            {active || f.q ? ' match' + (results.length === 1 ? 'es' : '') : ''}
-          </p>
+          <div className={s.countRow}>
+            <p className={s.count} aria-live="polite">
+              <span className="num">{results.length}</span> {results.length === 1 ? 'lamp' : 'lamps'}
+              {active || f.q ? ' match' + (results.length === 1 ? 'es' : '') : ''}
+            </p>
+            <button type="button" className={ui.textLink} onClick={lit.length >= lamps.length ? allOff : allOn}>
+              {lit.length >= lamps.length ? 'Switch all off' : lit.length ? 'Switch the rest on' : 'Switch them all on'}
+            </button>
+          </div>
           {results.length ? (
             <div className={s.grid}>
               {results.map((l) => (

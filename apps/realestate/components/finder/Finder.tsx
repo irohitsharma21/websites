@@ -129,6 +129,14 @@ export function Finder() {
   const anyFilter = activeCount > 0 || st.type !== 'all'
   const selected = st.flat ? (homeById(st.flat) ?? null) : null
 
+  // the assistant's launcher makes itself small while a home is open, so it never sits on the sheet
+  useEffect(() => {
+    const root = document.documentElement
+    if (selected) root.setAttribute('data-flat-open', 'true')
+    else root.removeAttribute('data-flat-open')
+    return () => root.removeAttribute('data-flat-open')
+  }, [selected])
+
   const pick = useCallback(
     (id: string, el?: HTMLElement) => {
       if (el) opener.current = el

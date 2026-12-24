@@ -85,7 +85,7 @@ export function Story() {
         <section className={`${css.chapter} ${css.hero}`} data-chapter>
           <h1>A ring you can turn before it exists.</h1>
           <p>
-            Ratti &amp; Tola makes rings to order in C-Scheme, Jaipur. This one is drawn live on your screen. Turn it, then change its metal, stone and size, and watch the
+            Ratti &amp; Tola makes rings to order in <span className="nb">C-Scheme</span>, Jaipur. This one is drawn live on your screen. Turn it, then change its metal, stone and size, and watch the
             price add up line by line.
           </p>
           <Link href="/make/" className="go">

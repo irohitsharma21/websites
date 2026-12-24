@@ -65,7 +65,7 @@ export function Header({ home = false }: { home?: boolean }) {
   const base = home ? '' : '/'
   return (
     <header className={s.bar}>
-      <Link href="/" className={s.mark} aria-label="Chaar Rasmein, home">
+      <Link href="/" className={s.mark}>
         <span className={s.name}>Chaar Rasmein</span>
         <span className={s.desc}>{STUDIO.descriptor} · Jaipur</span>
       </Link>

@@ -110,7 +110,7 @@ export default function EnquiryForm() {
             </div>
             <div className={s.field}><label htmlFor="e-timeline">When would you like to start?</label><select {...f.field('timeline', 'e')}><option value="">Choose</option>{timelines.map((c) => <option key={c}>{c}</option>)}</select>{err('timeline')}</div>
             <div className={s.field}><label htmlFor="e-note">Anything we should know <span>(optional)</span></label><textarea rows={3} {...f.field('note', 'e')} />{err('note')}</div>
-            <label className={s.attach}><input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} /><span>Attach the look shown here</span></label>
+            <label className={s.attach}><input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} /><span>Attach the look from the room</span></label>
             {f.formError && <p className={s.formErr} role="alert">{f.formError}</p>}
             <div className={s.submitRow}>
               <button type="submit" className={s.btn} disabled={f.status === 'submitting'} data-busy={f.status === 'submitting'}>{f.status === 'submitting' ? 'Sending…' : 'Send enquiry'}</button>

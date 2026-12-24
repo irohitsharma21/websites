@@ -112,7 +112,8 @@
 }
 @media (max-width: 520px) {
   .tag {
-    font-size: 19px;
+    font-size: 20px;
+    letter-spacing: 0.03em;
   }
   .dimText {
     font-size: 24px;

@@ -35,7 +35,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 button, input, select, textarea { font: inherit; color: inherit; }
 ::selection { background: #FFC64A; color: #2B2136; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-main { flex: 1; position: relative; }
+main { flex: 1; position: relative; overflow-x: clip; padding-bottom: 1px; }
+html { overflow-x: clip; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--btn); color: var(--btn-ink); padding: 10px 14px; border-radius: 8px; transition: top .2s var(--ease); }
 .skip:focus { top: 12px; }
 .num { font-variant-numeric: tabular-nums; }

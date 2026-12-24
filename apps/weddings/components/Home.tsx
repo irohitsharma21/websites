@@ -191,8 +191,8 @@ export default function Home() {
                   {x.when}. {x.change}.
                 </span>
                 <span className={`${s.rowSum} num`}>{SOLO[x.id]}</span>
-                <Link className={`link ${s.rowLink}`} href={`/plan/?f=${x.code}&g=150&c=jai&s=2`} aria-label={`Plan a ${x.name.toLowerCase()} budget`}>
-                  Plan it
+                <Link className={`link ${s.rowLink}`} href={`/plan/?f=${x.code}&g=150&c=jai&s=2`}>
+                  Plan it<span className="sr-only"> for the {x.name.toLowerCase()}</span>
                 </Link>
               </div>
             ))}
@@ -200,8 +200,8 @@ export default function Home() {
               <span className={s.rowName}>All four</span>
               <span className={s.rowWhen}>One planning fee across the lot.</span>
               <span className={`${s.rowSum} num`}>{ALL_FOUR}</span>
-              <Link className={`link ${s.rowLink}`} href={`/plan/?${encodePlan(TYPICAL)}`} aria-label="Plan a budget for all four functions">
-                Plan it
+              <Link className={`link ${s.rowLink}`} href={`/plan/?${encodePlan(TYPICAL)}`}>
+                Plan it<span className="sr-only"> for all four functions</span>
               </Link>
             </div>
           </div>

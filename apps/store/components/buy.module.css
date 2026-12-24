@@ -1,4 +1,4 @@
-.page { padding: clamp(14px, 3vw, 40px) var(--gutter) 0; display: grid; gap: 20px; position: relative; z-index: 1; }
+.page { padding: clamp(14px, 3vw, 40px) var(--gutter) 0; display: grid; gap: 20px; align-content: start; min-height: 78svh; position: relative; z-index: 1; }
 .page h1 { font-size: clamp(40px, 7.4vw, 88px); font-weight: 300; letter-spacing: -0.045em; line-height: .96; max-width: 14ch; }
 .muted { color: var(--ink2); max-width: 54ch; }
 .banner { padding: 14px 16px; border-radius: 10px; background: var(--panel); box-shadow: inset 3px 0 0 #FFB02E; max-width: 70ch; }

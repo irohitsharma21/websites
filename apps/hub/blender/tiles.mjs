@@ -51,9 +51,10 @@ async function glow(buf) {
       { input: wide, blend: 'screen' },
       { input: halo, blend: 'screen' },
     ])
+    .removeAlpha()
     .png()
     .toBuffer()
-  return sharp(lit, { limitInputPixels: false }).joinChannel(alpha).png().toBuffer()
+  return sharp(lit, { limitInputPixels: false }).removeAlpha().joinChannel(alpha).png().toBuffer()
 }
 
 const cut = (buf, left, width, top = 0, height = H) =>

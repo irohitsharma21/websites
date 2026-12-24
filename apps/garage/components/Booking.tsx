@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
 import { formatINR } from '@rohit/kit/inr'
 import { sizes, totals, timeLabel } from '@/content/services'
@@ -70,13 +70,20 @@ export function Booking() {
     if (now && iso(d) === iso(now) && h <= now.getHours()) return false
     return baysFree(iso(d), h, d.getDay() === 0) > 0
   }
+  const doneRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (status !== 'success' || !doneRef.current) return
+    const top = doneRef.current.getBoundingClientRect().top + window.scrollY - 76
+    window.scrollTo({ top, behavior: 'auto' })
+    doneRef.current.focus({ preventScroll: true })
+  }, [status])
   const current = days.find((d) => iso(d) === day)
   const [slotDay, slotHour] = values.slot ? values.slot.split('T') : ['', '']
   const chosenDate = days.find((d) => iso(d) === slotDay)
 
   if (status === 'success' && chosenDate) {
     return (
-      <div className={s.done} role="status">
+      <div className={s.done} role="status" ref={doneRef} tabIndex={-1}>
         <div className={s.doneMark} aria-hidden>
           <Check width={34} height={34} />
         </div>
@@ -117,6 +124,8 @@ export function Booking() {
       </div>
     )
   }
+
+  if (days.length === 0) return <div className={s.wait} aria-busy="true" aria-label="Loading the bay diary" />
 
   return (
     <form ref={form.formRef} className={s.book} onSubmit={form.submit} noValidate>
@@ -174,15 +183,7 @@ export function Booking() {
         <h2 id="b-when" className={`display ${s.stepH}`}>
           Day and hour
         </h2>
-        {days.length === 0 ? (
-          <div className={s.loading} aria-hidden>
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        ) : (
+        {
           <>
             <div className={s.days} role="radiogroup" aria-label="Day">
               {days.map((d, i) => {
@@ -220,7 +221,7 @@ export function Booking() {
               </p>
             ) : null}
           </>
-        )}
+        }
       </section>
 
       <section className={s.step} aria-labelledby="b-you">

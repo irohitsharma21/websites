@@ -75,7 +75,7 @@
 .figDraw {
   max-width: 500px;
   margin-inline: auto;
-  padding: 12px clamp(8px, 4vw, 28px) 0;
+  padding: 12px clamp(8px, 4vw, 28px) 8px;
 }
 .legend {
   display: flex;
@@ -172,7 +172,7 @@
 }
 .relList a {
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 48px 1fr;
   gap: 12px;
   align-items: center;
   padding: 8px 12px;
@@ -430,7 +430,7 @@
 }
 .itemHead {
   display: grid;
-  grid-template-columns: 44px 1fr auto;
+  grid-template-columns: 48px 1fr auto;
   gap: 12px;
   align-items: center;
 }

@@ -4,6 +4,8 @@ import { DetailingTable } from '@/components/DetailingTable'
 import { Arrow } from '@/components/icons'
 import { business, PICKUP_FEE, PICKUP_FREE_ABOVE } from '@/content/services'
 import { formatINR } from '@rohit/kit/inr'
+import { Picture, type ImgEntry } from '@rohit/kit/picture'
+import images from '@/content/images.json'
 import s from './home.module.css'
 
 const day = [
@@ -21,16 +23,25 @@ export default function Home() {
 
       <section id="detailing" className={s.detail}>
         <div className={s.detailHead}>
-          <h2 className={`display ${s.h2}`}>
-            The part of
-            <br />
-            the job you
-            <br />
-            can <span className={s.red}>see.</span>
-          </h2>
-          <p className={s.copy}>
-            Detailing happens in two closed bays at the back, lit like a paint booth and kept away from the grinding. A ceramic coat laid down next to an angle grinder is money wasted, so we built a wall.
-          </p>
+          <div>
+            <h2 className={`display ${s.h2}`}>
+              The part of
+              <br />
+              the job you
+              <br />
+              can <span className={s.red}>see.</span>
+            </h2>
+            <p className={s.copy}>
+              Detailing happens in two closed bays at the back, lit like a paint booth and kept away from the grinding. A ceramic coat laid down next to an angle grinder is money wasted, so we built a wall.
+            </p>
+          </div>
+          <Picture
+            img={(images as Record<string, ImgEntry>)['detail/alloy']}
+            alt="The same wheel close up after detailing: clean alloy spokes, a red caliper behind them and a dressed tyre"
+            sizes="(min-width: 860px) 42vw, 100vw"
+            className={s.shot}
+            placeholder="color"
+          />
         </div>
         <DetailingTable />
       </section>

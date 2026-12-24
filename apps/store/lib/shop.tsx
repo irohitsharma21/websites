@@ -2,7 +2,7 @@
 // Cart, the lamps that are switched on, and the last demo order. All kept on this device only.
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react'
 import { useLocalState } from '@rohit/kit/storage'
-import { bySlug, defaultChoice, priceOf, type Choice } from '@/content/lamps'
+import { bySlug, defaultChoice, lamps, priceOf, type Choice } from '@/content/lamps'
 import { shop } from '@/content/info'
 
 export interface Line { id: string; slug: string; choice: Choice; qty: number }
@@ -19,6 +19,7 @@ interface ShopState {
   isLit: (slug: string) => boolean
   toggle: (slug: string) => void
   allOff: () => void
+  allOn: () => void
   cart: Line[]
   count: number
   subtotal: number
@@ -43,6 +44,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
   const toggle = useCallback((slug: string) => setLit((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : [...p, slug])), [setLit])
   const allOff = useCallback(() => setLit([]), [setLit])
+  const allOn = useCallback(() => setLit(lamps.map((l) => l.slug)), [setLit])
   const add = useCallback(
     (slug: string, choice?: Choice, qty = 1) => {
       const lamp = bySlug(slug)
@@ -71,12 +73,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     const subtotal = lines.reduce((s, l) => s + priceOf(bySlug(l.slug)!, l.choice) * l.qty, 0)
     return {
       ready: litReady && cartReady,
-      lit, isLit: (slug) => lit.includes(slug), toggle, allOff,
+      lit, isLit: (slug) => lit.includes(slug), toggle, allOff, allOn,
       cart: lines, count: lines.reduce((s, l) => s + l.qty, 0), subtotal,
       shipping: subtotal === 0 || subtotal >= shop.freeShippingFrom ? 0 : shop.shipping,
       add, setQty, remove, clear, order, setOrder,
     }
-  }, [lit, cart, order, litReady, cartReady, toggle, allOff, add, setQty, remove, clear, setOrder])
+  }, [lit, cart, order, litReady, cartReady, toggle, allOff, allOn, add, setQty, remove, clear, setOrder])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 export function useShop() {

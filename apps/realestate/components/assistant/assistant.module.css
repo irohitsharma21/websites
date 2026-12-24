@@ -58,6 +58,16 @@
     right: max(24px, env(safe-area-inset-right));
     bottom: 24px;
   }
+  /* a home is open in the finder's side panel: shrink to the icon and sit in the page margin */
+  :global(html[data-flat-open='true']) .launcher {
+    right: 6px;
+    padding: 0;
+    width: 48px;
+    justify-content: center;
+  }
+  :global(html[data-flat-open='true']) .launcher .launcherFull {
+    display: none;
+  }
 }
 
 .panel {

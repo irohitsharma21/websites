@@ -10,13 +10,13 @@ schedule of finishes on the other, each line with its rate.
 opacity) · rule `#1B211D` at 14 % and 28 % · neel indigo `#27356F` (state only: selected, focus, links).
 No cream, no terracotta, no gradients in the interface.
 
-**Type.** Familjen Grotesk only, 400/500/600/700. Display 500 at `clamp(34px, 5.6vw, 84px)`, tracking −0.035em,
+**Type.** Familjen Grotesk only, 400/500/600/700. Display 500 at `clamp(28px, 3.35vw, 60px)` (closing line up to 96 px), tracking −0.036em,
 line-height 0.98. Text 16–18 px / 1.55. Schedule figures in tabular numerals. Labels are sentence case, not
 uppercase micro-labels.
 
-**First screen, 390 px.** Wordmark and "Enquire" in one 56 px row. Headline in two lines. The room as a 4:5 crop
+**First screen, 390 px.** Wordmark and "Enquire" in one 60 px row. Headline in two lines. The room as a 5:6 crop
 of the centre of the frame (sofa, wall, floor all in view), edge to edge. Directly under it the schedule: one row
-per surface with square swatches (44 px), then "Save this look".
+per surface with square swatches (46 px), then the rough cost and "Save this look".
 
 **First screen, 1440 px.** The room at 4:3 fills the left two thirds, bleeding off the left edge. The right third
 is the schedule sheet: headline, four schedule lines (Wall, Floor, Sofa, Hour), the rough cost of the look, and

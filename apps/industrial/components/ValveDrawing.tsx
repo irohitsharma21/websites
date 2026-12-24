@@ -456,15 +456,38 @@ function Strainer({ c }: Part) {
   )
 }
 
+/** Each kind is framed to its own extent so short valves do not sit in a tall empty sheet. */
+const VB_FULL: Record<DrawingKind, string> = {
+  gate: '0 0 400 440',
+  globe: '0 0 400 440',
+  'swing-check': '30 164 350 262',
+  'lift-check': '30 158 350 262',
+  ball: '30 146 360 264',
+  butterfly: '40 84 360 356',
+  strainer: '70 190 310 256',
+}
+const VB_THUMB: Record<DrawingKind, string> = {
+  gate: '14 36 372 372',
+  globe: '14 36 372 372',
+  'swing-check': '85 190 230 230',
+  'lift-check': '85 195 230 230',
+  ball: '88 170 260 260',
+  butterfly: '95 122 290 290',
+  strainer: '85 222 230 230',
+}
+
 export function ValveDrawing({ kind, ends, variant = 'full', label, className }: ValveDrawingProps) {
   const full = variant !== 'thumb'
   const id = `${kind}-${ends}-${variant}`
   const c: Ctx = { full, a: `vh-a-${id}`, b: `vh-b-${id}`, ends }
   const cls = [s.drawing, full ? '' : s.thumb, className ?? ''].filter(Boolean).join(' ')
+  const vb = (full ? VB_FULL : VB_THUMB)[kind]
+  const [, , vbW, vbH] = vb.split(' ').map(Number)
   return (
     <svg
       className={cls}
-      viewBox="0 0 400 440"
+      viewBox={vb}
+      style={full ? { aspectRatio: `${vbW} / ${vbH}` } : undefined}
       preserveAspectRatio="xMidYMid meet"
       role={label ? 'img' : undefined}
       aria-label={label}

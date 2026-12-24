@@ -132,12 +132,12 @@ export function Corner() {
         const a = AT[k][fi], b = AT[k][fi + 1]
         el.style.transform = `translate3d(${((a[0] + (b[0] - a[0]) * ft) * S).toFixed(1)}px, ${((a[1] + (b[1] - a[1]) * ft) * S).toFixed(1)}px, 0)`
       }
-      const so = clamp((f - (LAST - 7)) / 5)
+      const so = clamp((f - 9) / 6)
       if (spotsWrap.current) {
         spotsWrap.current.style.opacity = String(so)
         spotsWrap.current.style.visibility = so < 0.02 ? 'hidden' : 'visible'
       }
-      const ph = p < T.apart - 0.07 ? -1 : p >= T.parts ? 8 : clamp(Math.floor(((p - T.apart) / (T.parts - T.apart)) * 8), 0, 7)
+      const ph = p < 0.15 ? -1 : p >= T.parts ? 8 : clamp(Math.floor(((p - T.apart) / (T.parts - T.apart)) * 8), 0, 7)
       if (ph !== activeRef.current) {
         activeRef.current = ph
         setActive(ph)

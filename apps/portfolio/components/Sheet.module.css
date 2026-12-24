@@ -16,8 +16,9 @@
 }
 .ring {
   position: absolute; left: 0; top: 0; width: 60px; height: 40px; opacity: 0; overflow: visible; pointer-events: none;
-  transition: left 0.62s var(--ease), top 0.62s var(--ease), width 0.62s var(--ease), height 0.62s var(--ease), opacity 0.4s var(--ease);
+  transition: opacity 0.4s var(--ease);
 }
+.ring[data-moves] { transition: left 0.62s var(--ease), top 0.62s var(--ease), width 0.62s var(--ease), height 0.62s var(--ease), opacity 0.4s var(--ease); }
 .ring path { fill: none; stroke: var(--wax); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; }
 .blurb { max-width: 44rem; min-height: 4.5em; font-size: 1.0625rem; line-height: 1.45; animation: blurb 0.5s var(--ease) backwards; }
 .blurb strong { font-weight: 750; }
@@ -52,6 +53,7 @@
 }
 .num { left: 7px; }
 .numA { right: 7px; }
+.num::before, .numA::before { content: attr(data-n); }
 .num::after {
   content: ''; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 2px; background: var(--wax);
   transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease);
@@ -63,12 +65,12 @@
 .mark {
   position: absolute; z-index: 2; left: -3px; top: calc(var(--rt) - 6px);
   width: calc(100% + 6px); height: calc(100% - var(--rt) - var(--rb) + 12px);
-  overflow: visible; pointer-events: none;
+  overflow: visible; pointer-events: none; will-change: transform; /* own layer: drawing the wax never repaints the pictures */
 }
 .mark path {
   fill: none; stroke: var(--wax); stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; opacity: 0.96;
   stroke-dasharray: 1; stroke-dashoffset: 0;
-  animation: draw 0.95s cubic-bezier(0.5, 0, 0.2, 1) backwards; animation-delay: calc(0.55s + var(--o) * 0.14s);
+  animation: draw 0.8s cubic-bezier(0.5, 0, 0.2, 1) backwards; animation-delay: calc(0.4s + var(--o) * 0.1s);
 }
 @keyframes draw { 0% { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 0.96; } 100% { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .mark path { animation: none; } }

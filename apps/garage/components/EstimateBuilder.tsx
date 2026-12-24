@@ -59,7 +59,7 @@ export function EstimateBuilder() {
         <div className={s.sumStripe} aria-hidden />
         <h2 className={`display ${s.sumH}`}>Estimate</h2>
         <p className={s.sumFor}>
-          For a {sizes.find((z) => z.id === est.size)?.name.toLowerCase()}
+          Priced for: {sizes.find((z) => z.id === est.size)?.name}
         </p>
         {empty ? (
           <p className={s.empty}>Nothing added yet. Tick a job on this page, or go back to the wheel and add one from the part itself.</p>

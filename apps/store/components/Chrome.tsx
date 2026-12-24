@@ -38,6 +38,7 @@ export function Header() {
 
 export function Footer() {
   const c = conceptLink('store')
+  const { lit, allOff } = useShop()
   return (
     <footer className={s.foot}>
       <div>
@@ -48,6 +49,13 @@ export function Footer() {
           <br />
           <span className="num">{shop.phone}</span> · {shop.hours}
         </p>
+        {lit.length > 0 && (
+          <p>
+            <button type="button" className={s.textLink} onClick={allOff}>
+              Leaving? Switch all <span className="num">{lit.length}</span> off
+            </button>
+          </p>
+        )}
       </div>
       <nav aria-label="Lamps">
         <h2>Lamps</h2>

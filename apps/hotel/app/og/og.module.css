@@ -1,5 +1,5 @@
 .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #c9b7ce; }
-.og img { position: absolute; left: 0; top: -150px; width: 1200px; height: 750px; object-fit: cover; }
+.og img { position: absolute; left: 0; top: -120px; width: 1200px; height: 750px; object-fit: cover; }
 .text { position: absolute; left: 64px; top: 52px; color: #241b33; }
 .name { font-family: var(--font-d); font-size: 132px; line-height: 1; letter-spacing: -0.015em; }
 .line { margin-top: 14px; font-size: 40px; font-weight: 500; }

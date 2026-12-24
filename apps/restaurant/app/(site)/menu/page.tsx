@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <div className={s.page}>
-      <header className={s.head}>
+      <div className={s.head}>
         <div>
           <h1>The menu</h1>
           <p>{brand.name}, {brand.address}. Winter 2026.</p>
@@ -24,7 +24,7 @@ export default function MenuPage() {
           <PrintButton className="btn" />
           <Link href="/#menu" className="btn btn-line">See each dish on the table</Link>
         </div>
-      </header>
+      </div>
       <p className={s.key}>
         <span><i className={s.v} /> vegetarian</span>
         <span><i className={s.nv} /> non-vegetarian</span>

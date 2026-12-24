@@ -111,20 +111,33 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Thumbnail: heavier ink so the outline still reads at 56 px wide */
+/* Thumbnail: square frame, strokes held at a constant screen weight whatever the scale */
+.thumb {
+  aspect-ratio: 1 / 1;
+}
+.thumb * {
+  vector-effect: non-scaling-stroke;
+}
 .thumb .outline {
-  stroke-width: 3;
+  stroke-width: 1.3px;
 }
 .thumb .thin {
-  stroke-width: 2;
+  stroke-width: 0.9px;
+}
+.thumb .cutThumb {
+  stroke-width: 1px;
+  fill-opacity: 0.32;
 }
 .thumb .soft,
 .thumb .solid {
-  stroke-width: 1.4;
+  stroke-width: 0.8px;
 }
-.thumb .phantom {
-  stroke-width: 1.6;
+.thumb .phantom,
+.thumb .centre,
+.thumb .hidden {
+  display: none;
 }
 .thumb .perf {
-  stroke-width: 2.2;
+  stroke-width: 0.9px;
+  stroke-dasharray: none;
 }

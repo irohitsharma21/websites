@@ -17,8 +17,8 @@ export default function Strip({ ids, label }: { ids: string[]; label: string }) 
               <source type="image/webp" srcSet={srcSet(f, 'webp')} sizes="(max-width: 759px) 50vw, 340px" />
               <img src={`${f.src}-640.webp`} alt="" width={f.w} height={f.h} loading="lazy" decoding="async" style={{ backgroundColor: f.color }} />
             </picture>
-            <span className={s.num} aria-hidden="true">{f.n}</span>
-            <span className={s.numA} aria-hidden="true">{f.n}A</span>
+            <span className={s.num} data-n={f.n} aria-hidden="true" />
+            <span className={s.numA} data-n={`${f.n}A`} aria-hidden="true" />
           </a>
         )
       })}

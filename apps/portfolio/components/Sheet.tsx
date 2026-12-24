@@ -38,6 +38,7 @@ export default function Sheet() {
   const [viewer, setViewer] = useState<{ index: number; animate: boolean } | null>(null)
   const [rove, setRove] = useState(0)
   const [ring, setRing] = useState<{ left: number; top: number; width: number; height: number } | null>(null)
+  const [ringMoves, setRingMoves] = useState(false)
   const els = useRef(new Map<string, HTMLAnchorElement>())
   const btns = useRef(new Map<Filter, HTMLButtonElement>())
   const bar = useRef<HTMLDivElement>(null)
@@ -171,10 +172,15 @@ export default function Sheet() {
       setRing({ left: b.offsetLeft - 4, top: b.offsetTop + 3, width: b.offsetWidth + 8, height: b.offsetHeight - 6 })
     }
     place()
+    // the first placement is instant; after that the ring travels
+    const t = window.setTimeout(() => setRingMoves(true), 600)
     const ro = new ResizeObserver(place)
     if (bar.current) ro.observe(bar.current)
     document.fonts?.ready.then(place).catch(() => {})
-    return () => ro.disconnect()
+    return () => {
+      ro.disconnect()
+      window.clearTimeout(t)
+    }
   }, [active])
 
   /** Filter: frames that leave fade out, the rest travel to their new places (FLIP), new ones print in. */
@@ -297,6 +303,7 @@ export default function Sheet() {
           ))}
           <svg
             className={s.ring}
+            data-moves={ringMoves ? '' : undefined}
             viewBox="0 0 100 40"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -367,12 +374,8 @@ export default function Sheet() {
                   draggable={false}
                 />
               </picture>
-              <span className={s.num} aria-hidden="true">
-                {f.n}
-              </span>
-              <span className={s.numA} aria-hidden="true">
-                {f.n}A
-              </span>
+              <span className={s.num} data-n={f.n} aria-hidden="true" />
+              <span className={s.numA} data-n={`${f.n}A`} aria-hidden="true" />
               {f.pick && <Mark ar={ar} seed={f.n} order={picks++} />}
             </a>
           )

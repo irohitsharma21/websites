@@ -2,7 +2,7 @@
   "hub": {
     "slug": "hub",
     "project": "rohit-studio",
-    "url": "https://rohit-studio-azure.vercel.app",
+    "url": "https://rohit-sharma-studio.vercel.app",
     "live": true,
     "devPort": 3100,
     "servePort": 4100
@@ -26,7 +26,7 @@
       "category": "websites",
       "project": "rohit-garage",
       "url": "https://rohit-garage.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3102,
       "servePort": 4102
     },
@@ -59,7 +59,7 @@
       "category": "websites",
       "project": "rohit-travel",
       "url": "https://rohit-travel.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3105,
       "servePort": 4105
     },
@@ -70,7 +70,7 @@
       "category": "websites",
       "project": "rohit-interiors",
       "url": "https://rohit-interiors.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3106,
       "servePort": 4106
     },
@@ -80,7 +80,7 @@
       "tier": "crafted",
       "category": "websites",
       "project": "rohit-portfolio",
-      "url": "https://rohit-portfolio-gold-kappa.vercel.app",
+      "url": "https://rohit-photo-portfolio.vercel.app",
       "live": true,
       "devPort": 3107,
       "servePort": 4107

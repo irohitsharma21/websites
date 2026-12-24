@@ -14,7 +14,10 @@ export default function Footer() {
           <h2 className={s.h}>Find us</h2>
           <p>{gym.full}</p>
           <p>{gym.address}</p>
-          <p className="num">{gym.phone}</p>
+          <p className="num">
+            <span className={s.plus}>+</span>
+            {gym.phone.replace('+', '')}
+          </p>
         </div>
         <div>
           <h2 className={s.h}>Open</h2>

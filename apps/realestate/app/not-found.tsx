@@ -39,35 +39,35 @@ export default function NotFound() {
           </Link>
         </div>
 
-        <svg className={s.drawing} viewBox="0 0 620 440" role="img" aria-label="Section through the top of the tower. Levels 30 to 33 and the roof are drawn solid. A dashed floor above the roof is marked: level 34, not on the drawings.">
+        <svg className={s.drawing} viewBox="0 0 600 440" role="img" aria-label="Section through the top of the tower. Levels 30 to 33 and the roof are drawn solid. A dashed floor above the roof is marked: level 34, not on the drawings.">
           {/* the tower, cut */}
-          <path d="M150 440V168M400 440V168" className={s.wall} />
+          <path d="M70 440V168M290 440V168" className={s.wall} />
           {FLOORS.map((f) => (
             <g key={f.label}>
-              <path d={`M150 ${f.y}H400`} className={f.label === 'Roof' ? s.wall : s.slab} />
-              <path d={`M400 ${f.y}H452`} className={s.leader} />
-              <text x="462" y={f.y + 5} className={`fig ${s.tag}`}>
+              <path d={`M70 ${f.y}H290`} className={f.label === 'Roof' ? s.wall : s.slab} />
+              <path d={`M290 ${f.y}H326`} className={s.leader} />
+              <text x="336" y={f.y + 6} className={`fig ${s.tag}`}>
                 {f.label}
               </text>
             </g>
           ))}
           {/* lit windows on the floors that exist */}
-          <rect x="166" y="290" width="64" height="38" className={s.lit} />
-          <rect x="318" y="346" width="64" height="38" className={s.lit} />
-          <rect x="242" y="234" width="64" height="38" className={s.lit} />
+          <rect x="84" y="290" width="58" height="38" className={s.lit} />
+          <rect x="218" y="346" width="58" height="38" className={s.lit} />
+          <rect x="151" y="234" width="58" height="38" className={s.lit} />
           {/* the floor that is not there */}
-          <path d="M150 168V88H400V168" className={s.ghost} />
-          <path d="M400 88H452" className={s.ghostLeader} />
-          <text x="462" y="84" className={`fig ${s.tag} ${s.ghostTag}`}>
+          <path d="M70 168V88H290V168" className={s.ghost} />
+          <path d="M290 88H326" className={s.ghostLeader} />
+          <text x="336" y="82" className={`fig ${s.tag} ${s.ghostTag}`}>
             Level 34
           </text>
-          <text x="462" y="106" className={`fig ${s.tag} ${s.ghostTag}`}>
+          <text x="336" y="106" className={`fig ${s.tag} ${s.ghostTag}`}>
             Not on the drawings
           </text>
           {/* dimension string */}
-          <path d="M112 88V168M100 88H124M100 168H124" className={s.dim} />
-          <path d="M106 94l12-12M106 174l12-12" className={s.tick} />
-          <text x="96" y="128" transform="rotate(-90 96 128)" textAnchor="middle" className={`fig ${s.dimText}`}>
+          <path d="M40 88V168M28 88H52M28 168H52" className={s.dim} />
+          <path d="M34 94l12-12M34 174l12-12" className={s.tick} />
+          <text x="24" y="128" transform="rotate(-90 24 128)" textAnchor="middle" className={`fig ${s.dimText}`}>
             404
           </text>
         </svg>

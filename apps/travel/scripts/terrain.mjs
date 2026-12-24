@@ -70,7 +70,7 @@ console.log('route px', raw.length, 'length km', (cum[NR - 1] / 1000).toFixed(1)
 if (process.argv.includes('--route-only')) process.exit(0)
 
 // ---------- upsampled heights + detail ----------
-const TW = 2048, TH = Math.round(CH * TW / CW), S = TW / CW
+const TW = 4096, TH = Math.round(CH * TW / CW), S = TW / CW, K = TW / 2048
 const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295 }
 const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy); return mix(mix(hash(xi, yi), hash(xi + 1, yi), u), mix(hash(xi, yi + 1), hash(xi + 1, yi + 1), u), v) }
 const fbm = (x, y, o = 4) => { let a = 0.5, f = 1, s = 0; for (let i = 0; i < o; i++) { s += a * vn(x * f, y * f); a *= 0.5; f *= 2.03 } return s / (1 - Math.pow(0.5, o)) }
@@ -78,8 +78,8 @@ const Hh = new Float32Array(TW * TH), Hd = new Float32Array(TW * TH)
 for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
   const x = CX + (i + 0.5) / S - 0.5, y = CY + (j + 0.5) / S - 0.5, h = Hc(x, y)
   Hh[j * TW + i] = h
-  const rid = 1 - Math.abs(2 * fbm(i / 14, j / 14, 4) - 1)
-  Hd[j * TW + i] = h + (fbm(i / 40, j / 40, 4) - 0.5) * 26 + rid * 9 + (fbm(i / 5, j / 5, 2) - 0.5) * 3.2
+  const rid = 1 - Math.abs(2 * fbm(i / 14 / K, j / 14 / K, 4) - 1)
+  Hd[j * TW + i] = h + (fbm(i / 40 / K, j / 40 / K, 4) - 0.5) * 26 + rid * 9 + (fbm(i / 5 / K, j / 5 / K, 2) - 0.5) * 3.4 + (fbm(i / 2.6, j / 2.6, 2) - 0.5) * 1.5
 }
 // ---------- shadow + sky occlusion at DEM resolution (full DEM so outside peaks cast) ----------
 const SUN_AZ = 112 * Math.PI / 180, SUN_EL = 30 * Math.PI / 180
@@ -109,10 +109,10 @@ for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
   const k = j * TW + i, h = Hh[k]
   const i1 = Math.min(TW - 1, i + 1), i_ = Math.max(0, i - 1), j1 = Math.min(TH - 1, j + 1), j_ = Math.max(0, j - 1)
   const gx = (Hd[j * TW + i1] - Hd[j * TW + i_]) / ((i1 - i_) * pxm), gy = (Hd[j1 * TW + i] - Hd[j_ * TW + i]) / ((j1 - j_) * pxm)
-  const sgx = (Hh[j * TW + Math.min(TW - 1, i + 3)] - Hh[j * TW + Math.max(0, i - 3)]) / (6 * pxm), sgy = (Hh[Math.min(TH - 1, j + 3) * TW + i] - Hh[Math.max(0, j - 3) * TW + i]) / (6 * pxm)
+  const sgx = (Hh[j * TW + Math.min(TW - 1, i + 6)] - Hh[j * TW + Math.max(0, i - 6)]) / (12 * pxm), sgy = (Hh[Math.min(TH - 1, j + 6) * TW + i] - Hh[Math.max(0, j - 6) * TW + i]) / (12 * pxm)
   const inv = 1 / Math.hypot(gx, gy, 1), nx = -gx * inv, ny = -gy * inv, nz = inv
   const slope = Math.atan(Math.hypot(sgx, sgy)) * 180 / Math.PI
-  const n1 = fbm(i / 90, j / 90, 4), n2 = fbm(i / 22 + 40, j / 22 + 7, 3), n3 = hash(i, j)
+  const n1 = fbm(i / 90 / K, j / 90 / K, 4), n2 = fbm(i / 22 / K + 40, j / 22 / K + 7, 4), n3 = hash(i, j)
   const dx = CX + i / S, dy = CY + j / S
   const arid = ss(-0.25, 0.45, (dx - 520) / 210 + (425 - dy) / 190 + (n1 - 0.5) * 0.5)
   const hv = h + (n1 - 0.5) * 260
@@ -142,20 +142,21 @@ for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
 fs.mkdirSync(path.join(root, 'public/terrain'), { recursive: true })
 fs.mkdirSync(path.join(root, 'assets-src/img'), { recursive: true })
 const img = () => sharp(rgb, { raw: { width: TW, height: TH, channels: 3 } })
-const RC = { x: 150, y: 70, w: 1700, h: 1062 }
-await img().extract({ left: RC.x, top: RC.y, width: RC.w, height: RC.h }).png().toFile(path.join(root, 'assets-src/img/relief.png'))
+const RC = { x: 150 * K, y: 70 * K, w: 1700 * K, h: 1062 * K }
+await img().extract({ left: RC.x, top: RC.y, width: RC.w, height: RC.h }).resize(1700, 1062).png().toFile(path.join(root, 'assets-src/img/relief.png'))
 await img().resize(1000).jpeg({ quality: 82 }).toFile(path.join(root, 'assets-src/preview.jpg'))
 
 // dissolve the outer rim into the haze colour so the mesh has no visible edge in the 3D view
 const HAZE = [221, 232, 238]
 for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
-  const e = Math.min(i, TW - 1 - i, j, TH - 1 - j) / (TW * 0.07), f = 1 - ss(0, 1, e + (fbm(i / 60, j / 60, 3) - 0.5) * 0.5)
+  const e = Math.min(i, TW - 1 - i, j, TH - 1 - j) / (TW * 0.07), f = 1 - ss(0, 1, e + (fbm(i / 60 / K, j / 60 / K, 3) - 0.5) * 0.5)
   if (f > 0) for (let c = 0; c < 3; c++) rgb[(j * TW + i) * 3 + c] = Math.round(mix(rgb[(j * TW + i) * 3 + c], HAZE[c], f))
 }
-await img().avif({ quality: 52, effort: 5 }).toFile(path.join(root, 'public/terrain/color-2048.avif'))
-await img().webp({ quality: 74 }).toFile(path.join(root, 'public/terrain/color-2048.webp'))
-await img().resize(1280).avif({ quality: 50, effort: 5 }).toFile(path.join(root, 'public/terrain/color-1280.avif'))
-await img().resize(1280).webp({ quality: 72 }).toFile(path.join(root, 'public/terrain/color-1280.webp'))
+await img().avif({ quality: 46, effort: 4 }).toFile(path.join(root, 'public/terrain/color-4096.avif'))
+await img().webp({ quality: 70 }).toFile(path.join(root, 'public/terrain/color-4096.webp'))
+await img().resize(2048).avif({ quality: 52, effort: 5 }).toFile(path.join(root, 'public/terrain/color-2048.avif'))
+await img().resize(2048).webp({ quality: 74 }).toFile(path.join(root, 'public/terrain/color-2048.webp'))
+for (const f of ['color-1280.avif', 'color-1280.webp']) fs.rmSync(path.join(root, 'public/terrain', f), { force: true })
 // ---------- height grid ----------
 const GW = 321, GH = 257; let hMin = 1e9, hMax = -1e9
 const grid = new Float32Array(GW * GH)

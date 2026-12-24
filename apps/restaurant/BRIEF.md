@@ -13,7 +13,8 @@ bread, a clay shikora for phirni. Because every picture is the same table, same 
 things that differ change, so it looks as if a waiter you cannot see is doing the work.
 
 The first picture is the table before service: a hammered brass cover over the centre dish. The cover lifts
-towards you once (on load, and again each time a new course arrives), which is the reveal.
+towards you a moment after the page loads, and comes down and lifts again each time a new course arrives. When
+the filters leave nothing to serve, the covered plate comes back.
 
 ## Colours
 
@@ -22,44 +23,47 @@ towards you once (on load, and again each time a new course arrives), which is t
 | Cloth (page) | `#0F4C45` peacock green |
 | Deep cloth (bars, panels, footer) | `#0A3833` |
 | Shadow (deepest) | `#06211F` |
-| Ivory (text) | `#F4EDE0` at 100 / 78 / 60 % |
+| Ivory (text) | `#F4EDE0` at 100 / 82 / 70 % |
 | Brass (accent, state, prices) | `#E3C272` text, `#C9A24B` lines, `#F3DC9A` highlight |
 | Veg mark / non-veg mark | `#2F9E4F` / `#A4472A` on an ivory tile (the standard Indian marks) |
-| Ember (errors, "hot") | `#FF8A5B` |
+| Ember (errors, heat marks) | `#FF9A70` |
+| Booking slip | ivory card `#F4EDE0` with peacock ink, the one light surface on the site |
 
 No cream page, no terracotta, no gradients, no glass.
 
 ## Type
 
-- **Rozha One 400** (Latin + Devanagari): wordmark, headline `clamp(34px, 5.6vw, 84px)`/0.98, course titles
-  `clamp(28px, 3.4vw, 46px)`, dish names `clamp(20px, 1.7vw, 25px)`. Course titles carry their Hindi form
-  (सिगड़ी, हांडी, दाल, तंदूर, दम, मीठा) in brass.
-- **Mukta 400 / 500 / 600**: descriptions 16–17 px/1.5, labels 14 px, prices 500 with tabular figures.
+- **Rozha One 400** (Latin + Devanagari): wordmark, headline `clamp(46px, 4.7vw, 84px)`/0.98 on desktop and
+  `clamp(29px, 8.3vw, 46px)` on phones, course titles `clamp(27px, 3.3vw, 44px)`, dish names
+  `clamp(20px, 1.75vw, 26px)`. Course titles carry their Hindi form (सिगड़ी, हांडी, दाल, तंदूर, दम, मीठा) in brass.
+- **Mukta 400 / 600**: descriptions 16.5–17 px/1.5, small print 14.5 px, prices 600 with tabular figures.
 - No uppercase micro-labels, no italic accent word.
 
 ## First screen
 
-- **390 px**: slim bar (wordmark, "Book" button). Under it the table picture, full width, about 36 % of the
-  screen, sticky, fading into the cloth at its lower edge. Then the headline in one or two lines, the course
-  tabs + diet toggle (sticky under the picture), and the first dishes with prices. Scrolling the list moves a
-  focus line through the dishes; the table follows. Tap also selects.
-- **1440 px**: two columns on the cloth. Left 46 %: headline, one sentence, filters, then the menu (course by
-  course, long). Right 54 %: the table, sticky for the whole menu, not a framed photo but a lit area whose
-  edges melt into the page, with a one-line caption of what has been laid. Hover, focus or arrow keys move
-  through dishes.
+- **390 px**: slim bar (wordmark, Menu, Find us, "Book" button). The headline in two lines and one line saying
+  when the kitchen next opens. Under it the table picture, full width (about 37 % of the screen), sticky. Then
+  the course tabs and the Filter button (sticky under the picture) and the first dishes with prices. Scrolling
+  the list moves a reading line through the dishes; the table follows. Tap also selects.
+- **1440 px**: two columns on the cloth. Left 46 %: headline, one sentence, opening line, course tabs and
+  Filter, then the menu (course by course, long). Right 54 %: the table, sticky for the whole menu, not a
+  framed photo but a lit area whose edges melt into the page, with a caption of what has been laid. Hover,
+  focus or arrow keys move through dishes; with the mouse elsewhere the reading line does it while you scroll.
 
 Not a centred hero, no two buttons, no text on the picture.
 
 ## Motion
 
-One curve everywhere: `cubic-bezier(.2, .8, .2, 1)`. Table cross-fade 520 ms between pixel-registered frames.
-Cover lift 900 ms (scale up towards the camera, drift, soften, fade) with its shadow spreading and fading.
-Active dish: brass hairline draws from the left in 400 ms; other rows drop to 62 %. Filter results collapse
-and re-flow in 300 ms. Reduced motion: frames swap with a 150 ms fade, no cover lift, no smooth scrolling.
+One curve everywhere: `cubic-bezier(.2, .8, .2, 1)`. Table cross-fade 460 ms between pixel-registered frames.
+Cover lift 950 ms (scale up towards the camera, drift, fade) with its shadow spreading and fading; the drop
+before a new course takes 380 ms. Active dish: a brass hairline draws down its left edge in 450 ms and its
+name turns brass. Course tab underline slides in 550 ms. Reduced motion: frames swap with a 160 ms fade, no
+cover lift, no smooth scrolling. No scroll library: native scrolling only.
 
 ## Signature moment
 
-The changing table (above). 29 frames rendered from one Blender scene: 1 covered, 28 dishes.
+The changing table (above). 30 frames rendered from one Blender scene (1 covered, 1 empty, 28 dishes) and the
+cover alone as a transparent sprite.
 Hover on desktop, scroll focus-line / tap on phone, ↑ ↓ on keyboard (roving focus inside the menu).
 
 ## Working features and pages
@@ -72,13 +76,17 @@ Hover on desktop, scroll focus-line / tap on phone, ↑ ↓ on keyboard (roving 
   Validation, closed/sold-out empty states, error state, success slip that can be shared (WhatsApp, copy,
   calendar file). Clearly a demo; sends nothing.
 - `/menu/` — the full menu on one printable page (adds drinks and the tasting menu).
-- `/og/`, custom 404 (the cover lifted on an empty plate).
+- `/og/` (share image source, noindex), custom 404 (the cover lifted on an empty plate).
+
+Left out on purpose: a map (the location is given in words: landmarks, Metro, parking), photographs of people,
+reviews, awards, ratings.
 
 ## Pictures
 
 All from `blender/table.py` (Cycles): procedural linen, lathe-turned brass, copper and kansa, a diya flame as
 the key light, food built from simple generators (sauces, grains, patties, breads) seen from above in low warm
-light. Poly Haven studio HDRI for reflections only. No photographs, no people, no logos.
+light. Poly Haven studio HDRI for reflections only. No photographs, no people, no logos. `blender/grade.mjs`
+then nudges each frame's border to the exact page colour so the picture has no visible edge.
 
 ## Different from its neighbours
 

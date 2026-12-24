@@ -46,6 +46,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--ivory); color: var(--ink); text-decoration: none; transition: top 0.3s var(--ease);
 }
 .skip:focus { top: 12px; }
+
+.nb { white-space: nowrap; }
 .num { font-family: var(--display); font-variant-numeric: lining-nums tabular-nums; }
 /* the one link style of the house: a hairline that the metal colour draws over */
 .go {

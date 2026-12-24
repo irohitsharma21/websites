@@ -131,20 +131,23 @@ if (dep.status !== 0) {
 const deploymentUrl = (dep.stdout.match(/https:\/\/[^\s]+\.vercel\.app/g) ?? []).pop()
 console.log('Deployment:', deploymentUrl)
 
-// find the public address that serves this build
-const candidates = [`https://${info.project}.vercel.app`]
+// find the public address that serves this build. The address already recorded in sites.json wins when it
+// serves the new build (a clean name attached to the project by hand); otherwise the shortest one that does.
+const preferred = info.url && /^https:\/\//.test(info.url) ? info.url.replace(/\/$/, '') : null
+const candidates = [...new Set([preferred, `https://${info.project}.vercel.app`].filter(Boolean))]
 const insp = vrun(['inspect', deploymentUrl ?? ''])
 for (const m of (insp.stdout + insp.stderr).match(/https:\/\/[a-z0-9-]+\.vercel\.app/g) ?? []) if (!candidates.includes(m)) candidates.push(m)
 let liveUrl = null
-for (let attempt = 0; attempt < 8 && !liveUrl; attempt++) {
+for (let attempt = 0; attempt < 10 && !liveUrl; attempt++) {
+  const serving = []
   for (const c of candidates) {
     try {
       const r = await fetch(`${c}/build-id.txt`, { redirect: 'follow' })
-      if (r.ok && (await r.text()).trim() === buildId) {
-        if (!liveUrl || c.length < liveUrl.length) liveUrl = c
-      }
+      if (r.ok && (await r.text()).trim() === buildId) serving.push(c)
     } catch {}
   }
+  if (preferred && serving.includes(preferred)) liveUrl = preferred
+  else if (serving.length && (!preferred || attempt >= 4)) liveUrl = serving.sort((x, y) => x.length - y.length)[0]
   if (!liveUrl) await sleep(2500)
 }
 if (!liveUrl) {

@@ -139,7 +139,7 @@
   text-decoration: underline;
 }
 .thumb {
-  width: 34px;
+  width: 44px;
   flex: none;
   color: var(--ink);
 }

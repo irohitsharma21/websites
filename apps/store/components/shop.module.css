@@ -29,14 +29,17 @@
 .chip input:checked + span { background: var(--btn); color: var(--btn-ink); box-shadow: none; font-weight: 500; }
 .chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) { .chip:hover span { box-shadow: inset 0 0 0 1px var(--ink); } }
-.count { position: relative; z-index: 1; color: var(--ink2); margin-bottom: 16px; font-size: 15.5px; }
+.done { min-height: 48px; }
+.listing { min-height: 90svh; }
+.countRow { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
+.count { color: var(--ink2); font-size: 15.5px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
 .empty { position: relative; z-index: 1; padding: 40px 0 20px; display: grid; gap: 14px; justify-items: start; max-width: 44ch; }
 .empty h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 300; }
 .empty p { color: var(--ink2); }
 @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px clamp(18px, 2.4vw, 36px); } .tools { grid-template-columns: minmax(0, 420px) auto 1fr; } .search { grid-column: auto; } }
 @media (min-width: 1000px) {
-  .filterBtn { display: none; }
+  .filterBtn, .done { display: none; }
   .tools { grid-template-columns: minmax(0, 420px) 1fr; }
   .cols { grid-template-columns: 230px minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
   .filters { display: grid; background: none; padding: 0; position: sticky; top: 20px; }
