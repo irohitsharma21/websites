@@ -51,7 +51,7 @@ if (CI) {
 
 if (!args['no-build']) {
   console.log(`Building apps/${slug} …`)
-  const b = spawnSync('npm', ['run', 'build', '-w', `apps/${slug}`], { cwd: ROOT, stdio: 'inherit' })
+  const b = spawnSync('node', [path.join(ROOT, 'scripts/build.mjs'), slug], { cwd: ROOT, stdio: 'inherit' })
   if (b.status !== 0) process.exit(b.status ?? 1)
 }
 const out = path.join(dir, 'out')

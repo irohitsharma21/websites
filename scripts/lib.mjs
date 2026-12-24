@@ -38,58 +38,56 @@ export function parseArgs(argv = process.argv.slice(2)) {
 }
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-/** Cross-process named lock (directory based). Waits until free. Returns release(). */
-export async function acquireLock(name, { quiet = false } = {}) {
+/** Cross-process named lock (directory based) with N slots. Waits until a slot is free. Returns release(). */
+export async function acquireLock(name, { quiet = false, slots = 1 } = {}) {
   const dir = path.join(ROOT, '.locks')
   fs.mkdirSync(dir, { recursive: true })
-  const lock = path.join(dir, `${name}.lock`)
-  let announced = false
-  for (;;) {
+  const alive = (pid) => {
+    if (!pid) return false
     try {
-      fs.mkdirSync(lock)
-      fs.writeFileSync(path.join(lock, 'pid'), String(process.pid))
-      break
+      process.kill(pid, 0)
+      return true
     } catch {
-      let holder = NaN
+      return false
+    }
+  }
+  const readPid = (lock) => {
+    try {
+      return Number(fs.readFileSync(path.join(lock, 'pid'), 'utf8'))
+    } catch {
+      return NaN
+    }
+  }
+  let announced = false
+  let mine = null
+  while (!mine) {
+    for (let i = 0; i < slots && !mine; i++) {
+      const lock = path.join(dir, slots === 1 ? `${name}.lock` : `${name}.${i}.lock`)
       try {
-        holder = Number(fs.readFileSync(path.join(lock, 'pid'), 'utf8'))
-      } catch {}
-      let alive = false
-      if (holder) {
-        try {
-          process.kill(holder, 0)
-          alive = true
-        } catch {}
-      }
-      if (!alive) {
-        // stale lock (holder died) — or holder has not written its pid yet; re-check once
-        await sleep(400)
-        let again = NaN
-        try {
-          again = Number(fs.readFileSync(path.join(lock, 'pid'), 'utf8'))
-        } catch {}
-        let aliveAgain = false
-        if (again) {
-          try {
-            process.kill(again, 0)
-            aliveAgain = true
-          } catch {}
+        fs.mkdirSync(lock)
+        fs.writeFileSync(path.join(lock, 'pid'), String(process.pid))
+        mine = lock
+      } catch {
+        if (!alive(readPid(lock))) {
+          // holder died, or has not written its pid yet: look again shortly before stealing
+          await sleep(400)
+          if (!alive(readPid(lock))) fs.rmSync(lock, { recursive: true, force: true })
         }
-        if (!aliveAgain) fs.rmSync(lock, { recursive: true, force: true })
-        continue
       }
+    }
+    if (!mine) {
       if (!announced && !quiet) {
-        console.error(`[lock:${name}] busy (pid ${holder}), waiting for my turn…`)
+        console.error(`[lock:${name}] busy, waiting for my turn…`)
         announced = true
       }
-      await sleep(1500)
+      await sleep(1200 + Math.random() * 600)
     }
   }
   let released = false
   const release = () => {
     if (released) return
     released = true
-    fs.rmSync(lock, { recursive: true, force: true })
+    fs.rmSync(mine, { recursive: true, force: true })
   }
   process.on('exit', release)
   for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { release(); process.exit(130) })

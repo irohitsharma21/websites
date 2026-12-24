@@ -6,11 +6,31 @@ brief and it wins over anything here. This guide adds the working rules of this 
 The visitor is a business owner in North India on a mid-range Android phone, arriving from a WhatsApp link.
 In ten seconds they should think "I want this for my business". Design phone-first, then make desktop excellent.
 
+## Clock and machine rules (these override anything below)
+
+- **Deadline: your site must be LIVE by 02:30 IST** (`node scripts/deploy.mjs <slug>`; run `date` now and plan
+  backwards). Rough split: brief 5 min · visuals 20 min · build 30 min · checks and fixes 15 min. A complete,
+  working, good-looking site on time beats a perfect one late. Deploy at most twice: once when it is whole,
+  once after your final fixes. After 02:30 only fix what a reviewer sends you.
+- About 20 builders share this 16 GB Mac. **Never run `next dev`.** Build with
+  `node scripts/build.mjs <slug>` (queued, three at a time) and look at the result with
+  `node scripts/shots.mjs <slug>` (queued). Never `npm run build`, never `npm install` without the lock wrapper.
+- **Blender is one render at a time for everyone, so it is scarce.** Budget for your whole site: about
+  10 minutes of render time in total, each run under 90 seconds. Stills ≤ 1600 px on the long side,
+  sequences ≤ 36 frames at ≤ 1100 px, 32–64 samples with denoising; test at 15% size first. Start renders
+  with `run_in_background` and write code while they queue. If the queue would sink your deadline, choose a
+  visual you can make without Blender (hand-built SVG/canvas/shader work, or graded photographs) and make
+  that superb.
+- Lighthouse and fps numbers taken while others are compiling are pessimistic. Run each once near the end,
+  fix real causes (image weight, JS weight, layout shift, contrast, tap targets), do not chase noise.
+- Write files in few, large steps. Do not re-read documents you have already read. Do not narrate.
+
 ## Your inputs
 
 - Your row in the tables of `PROMPT.md` (signature moment / working feature / look).
 - `docs/brands.json` → your business name, city, address, demo phone, notes. Use the name exactly.
 - `docs/REFERENCE.md` → what "finish" means here (match the finish, never the style).
+- `docs/SITES.md` → the section for your site: direction for the visuals, pages and feature.
 - `packages/kit` → shared plumbing (see below). `apps/<slug>/` → your app. Nothing else is yours to edit.
 
 ## Order of work
@@ -169,8 +189,7 @@ glowing particles (that is the owner's own site).
 ## Commands
 
 ```bash
-npm run dev -w apps/<slug>                 # dev server on your fixed port (see packages/kit/data/sites.json)
-npm run build -w apps/<slug>               # static export to apps/<slug>/out  (run before every check below)
+node scripts/build.mjs <slug>              # static export to apps/<slug>/out (queued; run before every check below)
 node scripts/img.mjs <slug>                # AVIF/WebP + content/images.json from assets-src/img
 node scripts/shots.mjs <slug> --paths /,/your-page/   # real Chrome + GPU; 390/768/1440/1920; frames down the page
 node scripts/shots.mjs <slug> --script apps/<slug>/shots.script.mjs   # + your hover/click/drag sequence
@@ -191,8 +210,7 @@ node scripts/deploy.mjs <slug>             # build + publish to Vercel (prints t
 
 ## Machine manners
 
-Other builders share this Mac (16 GB). Run one dev server and one build at a time; stop your dev server
-(by PID) when you finish; never `killall node`/`pkill`; never touch other apps, root files, `packages/kit` or
+Other builders share this Mac (16 GB). No dev servers; one build at a time; never `killall node`/`pkill`; never touch other apps, root files, `packages/kit` or
 git (the orchestrator commits). Never run `npm install` without the lock wrapper. Do not open visible browser
 windows except your own Chrome-tools tab for photo search.
 

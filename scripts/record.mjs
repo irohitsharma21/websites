@@ -31,6 +31,7 @@ const scriptFile = args.script ? path.resolve(String(args.script)) : path.join(a
 const custom = fs.existsSync(scriptFile) ? (await import(pathToFileURL(scriptFile).href)).default : null
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `clip-${slug}-`))
+const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 3, quiet: true })
 const browser = await launchChrome()
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, locale: 'en-IN', timezoneId: 'Asia/Kolkata' })
 const page = await context.newPage()

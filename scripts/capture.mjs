@@ -17,6 +17,7 @@ if (!slug) {
 const server = args.url ? { url: String(args.url).replace(/\/$/, ''), close: async () => {} } : await serveSlug(slug)
 const outDir = path.join(appDir('hub'), 'assets-src/img/samples', slug)
 fs.mkdirSync(outDir, { recursive: true })
+const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 3, quiet: true })
 const browser = await launchChrome()
 for (const [name, vp] of [['desktop', VIEWPORTS[1440]], ['phone', VIEWPORTS[390]]]) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: Boolean(vp.isMobile), hasTouch: Boolean(vp.hasTouch), ...(vp.userAgent ? { userAgent: vp.userAgent } : {}), locale: 'en-IN', timezoneId: 'Asia/Kolkata' })
