@@ -3,26 +3,29 @@
     "name": "Surmai",
     "city": "Gurugram",
     "locality": "Sector 65, Golf Course Extension Road",
-    "descriptor": "A single luxury residential tower by the fictional developer Mehrab Estates",
+    "descriptor": "A single luxury residential tower by the fictional developer Dehleez Estates",
     "checked": true,
-    "notes": "Use \"Surmai\" as the tower/project name and \"Mehrab Estates\" as the developer. Do not show a RERA number that looks real; if one is needed for layout, write \"RERA no. shown here on a real project\". Second-choice tower names that also searched clean: Lajward, Ufaq.",
-    "developer": "Mehrab Estates",
-    "meaning": "\"Surmai\" is the Hindi/Urdu word for the kohl-grey blue of the sky just after sunset (as in \"surmai shaam\"), which is the hour the hero render shows. \"Mehrab\" is an arch. Write it as \"Surmai by Mehrab Estates\"; the tower alone is \"Surmai\".",
+    "notes": "Use \"Surmai\" as the tower/project name and \"Dehleez Estates\" as the developer. THE DEVELOPER NAME CHANGED: an earlier version of this file said \"Mehrab Estates\"; a later search found a real developer called Mehrab Group (Mehrab Villas, Lahore), so replace it everywhere. Do not show a RERA number that looks real; if one is needed for layout, write \"RERA no. shown here on a real project\". Spare tower names that also searched clean: Lajward, Ufaq.",
+    "developer": "Dehleez Estates",
+    "projectName": "Surmai",
+    "replaces": "Developer was first published here as \"Mehrab Estates\". Withdrawn: use \"Dehleez Estates\".",
+    "meaning": "\"Surmai\" is the Hindi/Urdu word for the kohl-grey blue of the sky just after sunset (as in \"surmai shaam\"), which is the hour the hero render shows. \"Dehleez\" is the threshold of a home, the step you cross to come in. Write it as \"Surmai by Dehleez Estates\"; the tower alone is \"Surmai\".",
     "address": "Site and sales gallery, Sector 65, Golf Course Extension Road, Gurugram, Haryana 122102",
     "phone": "+91 124 555 0101",
-    "rejected": "\"Shafaq\" (a listing for a real residential building called Shafaq Tower in Nagpada, Mumbai came up). \"Sahul Estates\" as developer (clean, but one letter away from the real Sahil Developers, Pune)."
+    "rejected": "\"Shafaq\" (a real residential building called Shafaq Tower is listed in Nagpada, Mumbai). \"Mehrab Estates\" as developer (real Mehrab Group / Mehrab Villas in Lahore, and Meerab Estates Brokerage in Dubai). \"Sahul Estates\" (one letter from the real Sahil Developers, Pune). \"Bargad Estates\" (one letter from Bagad Properties, Nashik). \"Dalaan Estates\" (close to Dalands, a Dubai developer). \"Deorhi Estates\" and \"Chaukhat Estates\" searched clean and are spares."
   },
   "restaurant": {
-    "name": "Sarposh",
+    "name": "Saleeqa",
     "city": "New Delhi",
     "locality": "Sunder Nagar",
     "descriptor": "North Indian fine-dining restaurant",
     "checked": true,
-    "notes": "One word, no \"The\". Pronounced sar-posh. Do not add a real shop number in Sunder Nagar Market.",
-    "meaning": "A sarposh is the domed metal cover placed over a dish before it is carried to the table (Urdu/Persian: sar \"head\" + posh \"cover\"). It suits the brass in the palette and a menu-led hero: lifting the cover is the reveal.",
+    "notes": "THE NAME CHANGED: an earlier version of this file said \"Sarposh\". A later search found a real restaurant called Sarposh (Kashmiri food, Indiranagar, Bengaluru), so replace it everywhere, including file names, page titles and share images. One word, no \"The\". Pronounced sa-lee-ka. Do not add a real shop number in Sunder Nagar Market.",
+    "replaces": "First published here as \"Sarposh\". Withdrawn: use \"Saleeqa\".",
+    "meaning": "\"Saleeqa\" (सलीक़ा) is the Hindi/Urdu word for doing a thing with grace and good order. \"Saleeqe se parosna\" means to serve a meal properly, which is the whole promise of a fine-dining room, and it suits a site where the table setting changes with every dish.",
     "address": "Sunder Nagar Market, New Delhi 110003",
     "phone": "+91 11 5550 0102",
-    "rejected": "\"Rikabdar\" / \"Rakabdar\" (a real Rakabdar Cafe exists in Bareilly)."
+    "rejected": "\"Sarposh\" (real Kashmiri restaurant in Bengaluru, sarposhfoods.com). \"Rikabdar\" / \"Rakabdar\" (real Rakabdar Cafe, Bareilly). \"Dhungar\" (Dhungari Kitchen, Udaipur; Dungar, New Delhi). \"Morpankhi\" and \"Khasdaan\" searched clean and are spares."
   },
   "lawfirm": {
     "name": "Raizada Kidwai & Bhalla",
@@ -156,6 +159,18 @@
     "address": "Sarabha Nagar, Ludhiana, Punjab 141001",
     "phone": "+91 161 555 0113",
     "rejected": "\"Lachha\" (clean, but it reads as paratha or onion rings to most people)."
+  },
+  "weddings": {
+    "name": "Chaar Rasmein",
+    "city": "Jaipur",
+    "locality": "Civil Lines",
+    "descriptor": "Wedding and event planner: design, decor and coordination for every function",
+    "checked": true,
+    "notes": "Two words: \"Chaar Rasmein\". Descriptor line: \"Weddings & events\". The budget planner's figures are estimates and must say so; no invented couples, testimonials or \"weddings done\" counts.",
+    "meaning": "\"Chaar rasmein\" is Hindi for \"four ceremonies\": haldi, mehndi, sangeet and reception, the four functions the site lets you pick, each with its own look. It reads like a planner who thinks function by function.",
+    "address": "Civil Lines, Jaipur, Rajasthan 302006",
+    "phone": "+91 141 555 0114",
+    "rejected": "\"Nyota\" (real wedding-invitation business Nyota by Classique, Delhi). \"Genda & Gota\" (real Genda Phool Weddings and The Genda Story). \"Bandhanwar\" (too close to the many real \"Bandhan\" planners). \"Rasm & Rang\" (real Rasm Events, Rang Rasm Studios). \"Peeli Chitthi\" searched clean but was not used because the lamp shop is already \"Peeli Batti\"."
   },
   "company": {
     "name": "Uttarpath",
