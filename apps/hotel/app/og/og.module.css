@@ -1,5 +1,6 @@
 .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #c9b7ce; }
-.og img { position: absolute; left: 0; top: -120px; width: 1200px; height: 750px; object-fit: cover; }
-.text { position: absolute; left: 64px; top: 52px; color: #241b33; }
-.name { font-family: var(--font-d); font-size: 132px; line-height: 1; letter-spacing: -0.015em; }
-.line { margin-top: 14px; font-size: 40px; font-weight: 500; }
+.og img { position: absolute; left: 0; top: -90px; width: 1200px; height: 750px; object-fit: cover; }
+/* the horizon of the picture sits at 60% of 750px, less the 90px crop */
+.name { position: absolute; left: 60px; right: 60px; bottom: 320px; margin: 0; display: flex; justify-content: space-between; font-family: var(--font-d); font-size: 172px; line-height: 0.74; color: #2a1f3d; }
+.name span { display: block; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+.line { position: absolute; left: 60px; bottom: 40px; margin: 0; font-family: var(--font-t); font-size: 34px; font-weight: 500; letter-spacing: 0; color: #fff3e2; }

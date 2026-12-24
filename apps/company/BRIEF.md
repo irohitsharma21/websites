@@ -1,45 +1,43 @@
-# BRIEF — company · Uttarpath Group (professional tier)
+# BRIEF — company · Uttarpath Group (raised version, 25 Dec)
 
-**Idea.** Uttarapatha is the old northern road. The site is laid out like a route chart: a strict twelve-column
-grid whose column lines are actually visible on the white ground, and one precise drawing, the network map,
-plotted from real latitude and longitude. The map is also a tool: pick two cities and it traces the lane,
-adds up the road distance and gives the typical transit time. No photographs at all: a logistics group that
-shows a stock lorry looks like every other one; a chart that answers "how long to Kanpur?" does not.
+**Idea.** North India at night, seen as a map of light. Uttarapatha is the old northern road; the first screen
+is that road and its branches glowing on deep green-black, with consignments travelling along it as points of
+amber light. The name UTTARPATH runs the full width behind the network so the lanes cross the letters. The map
+is also the working tool: pick two cities and a bright consignment is sent down the route while the distance and
+driving time count up.
 
-**Colours.** Paper `#FFFFFF` · ink `#0C1C18` · secondary text `#3D4B47`, `#5F6C68` · deep green `#00594C`
-(lanes, hubs, primary button, closing band) · dark green `#003F36` (hover) · tint `#F1F5F3` · cold-chain blue
-`#0A6CAD` (only for cold-chain marks) · amber `#F5A800` (only the selected destination and the moving
-consignment dot) · column rules ink at 9 %, dividers ink at 16 % and 100 %.
+**Colour pair.** Night green-black `#04130F` (panels `#0A211A`) with amber `#FFB020` for anything that is "your
+consignment": the selected lane, the destination, primary buttons, the figures band. Lanes and hubs are mint
+light `#4FE3BC` / `#B6FFE7`. Text `#EAF2EE`, `#B9C9C2`, `#8FA39B`. The wordmark behind the map is `#10463A`.
 
-**Type.** Red Hat Display (variable, 500–800) for headings: h1 `clamp(36px, 1.42rem + 3.4vw, 68px)`, weight 700,
-tracking −0.03em, line-height 1.02; h2 `clamp(26px, 1.2rem + 1.6vw, 40px)`. Red Hat Text (variable, 400–600)
-for body at 16–18 px, line-height 1.55. Tabular figures for km, hours and dates. No uppercase eyebrow labels.
+**Type.** Red Hat Display 700–900 for display (wordmark fitted to the full width with SVG textLength; panel and
+place names up to 11 rem, tracking −0.055em), Red Hat Text for reading. Tabular figures everywhere numbers move.
 
-**First screen, 390 px.** Wordmark and four text links (no hamburger). H1 left aligned: "Amritsar to Varanasi on
-one consignment note." One sentence. The square map (hub labels only at this size), then From / To selects and
-the lane read-out (km, hours, typical transit), then one button.
+**First screen, 390 px.** H1 and one line; then UTTAR / PATH stacked edge to edge with the network of light
+drawn over it (hubs named); From / To selects and the read-out directly below.
 
-**First screen, 1440 px.** Columns 1–6: H1, sentence, From / To planner with read-out. Columns 7–12: the map in
-a ruled sheet with graticule ticks, scale bar and legend, and under it one button and one text link. Column
-rules run the full height of the page behind everything.
+**First screen, 1440 px.** H1 top left; UTTARPATH across the whole width; the network fills the right two
+thirds and crosses the letters; planner and read-out bottom left; one amber button.
 
-**Motion.** Calm. 150–300 ms colour and border transitions on one curve `cubic-bezier(.2,.7,.2,1)`; the selected
-lane thickens and a single amber dot travels along it (SVG animateMotion, removed for reduced motion). No scroll
-effects, no reveal animations, no loader.
+**Motion.** The network comes on from the north-west in about two seconds (lanes, then towns), the first
+consignment leaves when it is lit, hubs pulse, towns twinkle, ambient consignments run every lane. Read-out
+numbers count. Buttons lift with an amber glow. One curve: `cubic-bezier(.2,.7,.2,1)`. Reduced motion: one still
+frame of the lit network, no pinned scene, no ticker, film posters only.
 
-**Signature.** The network map: 24 real cities, 5 hubs, 27 lanes, trunk (NH-44 / NH-19) drawn heavier than
-branches, no state or national boundaries. Click or tap a city (nearest-point hit testing, so it is forgiving on
-phones), use the selects, or focus the map and use the arrow keys. Layer filter (warehousing, cold chain, last
-mile) and a table view of the same data with distance and transit from the chosen origin.
+**Scroll, section by section.** (1) Amber field with four figures that count up. (2) Pinned scene, 430 svh: the
+camera rides with one part load from Ludhiana to Kanpur, scrubbed exactly by scroll; day and time, place and a
+kilometre counter change beside it. (3) Four services as full-screen filmed panels that stack over each other
+(highway at night, warehouse aisle, cold vapour, loaded delivery van), each with its name set huge.
+(4) The trunk cities run past as an outlined ticker above the story of the name. (5) Openings. (6) "Tell us the
+lane." with the enquiry button.
 
-**Working feature and pages.** `/` home · `/services/` four services: what is included, who it is for, how it
-is charged · `/network/` full map tool, table view, locations by state · `/careers/` openings with function,
-city and experience filters (URL-synced, empty state) · `/careers/<slug>/` role page with demo application
-form · `/contact/` demo freight enquiry · `/og/` share image · custom 404.
+**Working feature and pages.** `/` · `/services/` · `/network/` (SVG lane planner with layer filter, table view,
+locations) · `/careers/` (function, city, experience filters, URL-synced) · `/careers/<slug>/` (demo application)
+· `/contact/` (demo freight enquiry) · `/og/` · custom 404. All in the same night palette.
 
-**Pictures.** None downloaded. Everything is drawn in SVG from `content/network.ts` (coordinates listed in
-ASSETS.md).
+**Pictures.** The network is drawn on a 2D canvas from `content/network.ts` (real coordinates, no boundary
+lines). Four free-licence Pexels clips, graded as one set, re-encoded to 7-second silent 720p loops; credits in
+ASSETS.md.
 
-**Different from the neighbours.** The only sample with a visible column grid and a data-drawn map as its hero;
-white and one green, no photography, no cards. Clinic is navy/coral with large friendly type, lawfirm is a
-printed book, accountants are ledger green with calculators, industrial is steel blue and condensed.
+**Different from the neighbours.** The only sample whose subject is a living map; night green and amber are used
+by no other sample; type sits behind a data drawing rather than a product render or a photograph.

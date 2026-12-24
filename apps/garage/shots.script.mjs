@@ -21,6 +21,20 @@ export default async function ({ page, shot, width, path }) {
     await at(0.83, 'scene-arm')
     await at(0.92, 'scene-closing')
     await at(0.99, 'scene-back')
+    for (const [sel, name, block] of [
+      ['#menu', 'menu', 'start'],
+      ['#menu ul', 'menu-cards', 'center'],
+      ['section[aria-labelledby="torque-h"]', 'torque-rolling', 'end'],
+      ['section[aria-labelledby="torque-h"]', 'torque', 'center'],
+      ['#detailing', 'detailing', 'start'],
+      ['#detailing ul', 'detailing-table', 'center'],
+      ['section[aria-labelledby="day-h"]', 'day', 'center'],
+      ['#visit', 'visit', 'center'],
+    ]) {
+      await page.evaluate(([q, b]) => document.querySelector(q).scrollIntoView({ block: b }), [sel, block])
+      await page.waitForTimeout(1100)
+      await shot(name)
+    }
   }
   if (path === '/book/') {
     await page.locator('button[type="submit"]').click()

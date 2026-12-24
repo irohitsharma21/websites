@@ -15,8 +15,11 @@ export interface FinderEntry extends Matchable {
 const TRY = ['cheque bounce ho gaya', 'landlord wants me to vacate', 'partner wants to exit the business', 'father died without a will']
 const KEY = 'rkb.finder.q'
 
-export function Finder({ entries, areas }: { entries: FinderEntry[]; areas: Record<string, string> }) {
+const SAY = ['my tenant has stopped paying rent', 'cheque bounce ho gaya', 'my father died without a will', 'the builder has not given possession', 'salary not paid for three months']
+
+export function Finder({ entries, areas, big }: { entries: FinderEntry[]; areas: Record<string, string>; big?: boolean }) {
   const [q, setQ] = useState('')
+  const [ghost, setGhost] = useState(SAY[0])
   const input = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
@@ -29,6 +32,31 @@ export function Finder({ entries, areas }: { entries: FinderEntry[]; areas: Reco
       /* storage unavailable */
     }
   }, [])
+  // in the big setting the examples type themselves into the empty field, one after another
+  useEffect(() => {
+    if (!big || q || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let line = 0
+    let n = SAY[0].length
+    let hold = 26
+    let dir = -1
+    const id = window.setInterval(() => {
+      if (document.activeElement === input.current || document.hidden) return
+      if (hold > 0) {
+        hold--
+        return
+      }
+      n += dir
+      if (n <= 0) {
+        dir = 1
+        line = (line + 1) % SAY.length
+      } else if (n >= SAY[line].length) {
+        dir = -1
+        hold = 30
+      }
+      setGhost(SAY[line].slice(0, Math.max(1, n)))
+    }, 55)
+    return () => window.clearInterval(id)
+  }, [big, q])
   const update = (v: string) => {
     setQ(v)
     try {
@@ -56,7 +84,7 @@ export function Finder({ entries, areas }: { entries: FinderEntry[]; areas: Reco
   }
 
   return (
-    <div className={`${s.finder} wide`}>
+    <div className={`${s.finder} ${big ? s.big : ''} wide`}>
       <form onSubmit={submit} role="search" className={s.form}>
         <label htmlFor="finder-q" className={s.label}>
           Describe it in a few words
@@ -73,7 +101,7 @@ export function Finder({ entries, areas }: { entries: FinderEntry[]; areas: Reco
             autoCapitalize="none"
             spellCheck={false}
             maxLength={160}
-            placeholder="my tenant has stopped paying"
+            placeholder={big ? ghost : 'my tenant has stopped paying'}
             data-filled={q ? true : undefined}
             value={q}
             onChange={(e) => update(e.target.value)}
@@ -95,7 +123,7 @@ export function Finder({ entries, areas }: { entries: FinderEntry[]; areas: Reco
         <p id="finder-hint" className={s.hint}>
           English or Hinglish. Matched on this page; nothing you type is sent anywhere.
         </p>
-        {!asked ? (
+        {!asked && !big ? (
           <p className={s.try}>
             <span>For example</span>
             {TRY.map((t) => (

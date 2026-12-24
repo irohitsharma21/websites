@@ -1,0 +1,97 @@
+.care {
+  --pn: 0;
+  --x: calc(var(--pn) * 150% - 25%);
+  display: grid;
+  background: #0d0613;
+  color: #f1e9f6;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 1880 / 890;
+  overflow: hidden;
+  background: #130a1a;
+}
+.pic {
+  position: absolute;
+  inset: 0;
+}
+.pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.uv {
+  -webkit-mask-image: linear-gradient(100deg, transparent calc(var(--x) - 30%), #000 calc(var(--x) - 9%), #000 calc(var(--x) + 9%), transparent calc(var(--x) + 30%));
+  mask-image: linear-gradient(100deg, transparent calc(var(--x) - 30%), #000 calc(var(--x) - 9%), #000 calc(var(--x) + 9%), transparent calc(var(--x) + 30%));
+}
+.track {
+  position: absolute;
+  inset: 0;
+  transform: translateX(var(--x));
+  pointer-events: none;
+}
+.lamp {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 3px;
+  background: #d9ccff;
+  box-shadow:
+    0 0 18px 5px rgba(150, 120, 255, 0.75),
+    0 0 90px 36px rgba(120, 90, 255, 0.28);
+  transform: translateX(-50%) rotate(10deg);
+}
+.text {
+  padding: clamp(34px, 6vw, 88px) var(--gutter) clamp(44px, 7vw, 96px);
+}
+.text h2 {
+  max-width: 9em;
+  margin: 0 0 22px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  --lit: clamp(0, calc((var(--pn) * 1.3 - var(--i) * 0.13 - 0.12) * 7), 1);
+  display: grid;
+  gap: 2px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(241, 233, 246, 0.16);
+  transform: translateX(calc((1 - var(--lit)) * -14px));
+}
+.list strong {
+  color: #cdbcff;
+  color: color-mix(in srgb, #cdbcff calc(var(--lit) * 100%), #857a96);
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+.list span {
+  color: #d9cde4;
+  color: color-mix(in srgb, #e6dcef calc(var(--lit) * 100%), #8d829c);
+}
+.care[data-still] .list li {
+  --lit: 1;
+}
+@media (min-width: 900px) {
+  .care {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .stage {
+    aspect-ratio: auto;
+    min-height: min(72vh, 640px);
+  }
+  .text {
+    display: grid;
+    align-content: center;
+    padding-left: clamp(36px, 5vw, 84px);
+  }
+}

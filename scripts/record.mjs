@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Record a short silent clip of a sample's best moment, in real Chrome with the GPU, for the main site.
 //   node scripts/record.mjs <slug> [--script apps/<slug>/record.script.mjs] [--url https://live-site] [--path /]
-//                                  [--width 1280] [--height 800] [--seconds 8] [--fps 30]
+//                                  [--width 1280] [--height 800] [--seconds 8] [--fps 30] [--out-width 960] [--crf 27]
+// --out-width: the page is still laid out at --width, only the saved clip is scaled down (smaller files).
+// --webm 0: write the .mp4 only (quicker; every browser plays it).
 // The script module: export default async function ({ page, glide, scrollSmooth, sleep, base }) { … }
 //   glide(x1, y1, x2, y2, ms)   moves the mouse smoothly      scrollSmooth(toY, ms)   eased scroll
 // Without a script it scrolls gently down the first two screens.
@@ -26,6 +28,9 @@ const W = Number(args.width ?? 1280)
 const H = Number(args.height ?? 800)
 const FPS = Number(args.fps ?? 30)
 const seconds = Number(args.seconds ?? 8)
+// saved size: same shape as the viewport, even numbers (H.264 needs them)
+const OW = Math.round(Number(args['out-width'] ?? args.outWidth ?? W) / 2) * 2
+const OH = Math.round((OW * H) / W / 2) * 2
 const server = args.url ? { url: String(args.url).replace(/\/$/, ''), close: async () => {} } : await serveSlug(slug)
 const scriptFile = args.script ? path.resolve(String(args.script)) : path.join(appDir(slug), 'record.script.mjs')
 const custom = fs.existsSync(scriptFile) ? (await import(pathToFileURL(scriptFile).href)).default : null
@@ -105,16 +110,18 @@ const outDir = path.join(appDir('hub'), 'public/clips')
 fs.mkdirSync(outDir, { recursive: true })
 const mp4 = path.join(outDir, `${slug}.mp4`)
 const webm = path.join(outDir, `${slug}.webm`)
-const base = ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-vf', `fps=${FPS},scale=${W}:${H}:flags=lanczos,format=yuv420p`, '-an']
+const base = ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-vf', `fps=${FPS},scale=${OW}:${OH}:flags=lanczos,format=yuv420p`, '-an']
 const a = spawnSync(ffmpegPath, [...base, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(args.crf ?? 27), '-movflags', '+faststart', '-pix_fmt', 'yuv420p', mp4], { stdio: 'inherit' })
-const b = spawnSync(ffmpegPath, [...base, '-c:v', 'libvpx-vp9', '-crf', String(Number(args.crf ?? 27) + 9), '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', webm], { stdio: 'inherit' })
+const wantWebm = String(args.webm ?? '1') !== '0'
+if (!wantWebm) fs.rmSync(webm, { force: true })
+const b = !wantWebm ? { status: 0 } : spawnSync(ffmpegPath, [...base, '-c:v', 'libvpx-vp9', '-crf', String(Number(args.crf ?? 27) + 9), '-b:v', '0', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', webm], { stdio: 'inherit' })
 fs.rmSync(tmp, { recursive: true, force: true })
 if (a.status !== 0 || b.status !== 0) process.exit(1)
 const clipsFile = path.join(appDir('hub'), 'content/clips.json')
 const clips = fs.existsSync(clipsFile) ? JSON.parse(fs.readFileSync(clipsFile, 'utf8')) : {}
-clips[slug] = { mp4: `/clips/${slug}.mp4`, webm: `/clips/${slug}.webm`, poster: `samples/${slug}/desktop`, w: W, h: H, seconds: Number(took.toFixed(1)) }
+clips[slug] = { mp4: `/clips/${slug}.mp4`, ...(wantWebm ? { webm: `/clips/${slug}.webm` } : {}), poster: `samples/${slug}/desktop`, w: OW, h: OH, seconds: Number(took.toFixed(1)) }
 fs.mkdirSync(path.dirname(clipsFile), { recursive: true })
 fs.writeFileSync(clipsFile, JSON.stringify(clips, null, 2) + '\n')
 const kb = (f) => (fs.statSync(f).size / 1024).toFixed(0)
-console.log(`${frames.length} frames over ${took.toFixed(1)} s (${(frames.length / took).toFixed(0)} fps captured)  →  ${slug}.mp4 ${kb(mp4)} KB, ${slug}.webm ${kb(webm)} KB`)
+console.log(`${frames.length} frames over ${took.toFixed(1)} s (${(frames.length / took).toFixed(0)} fps captured)  →  ${slug}.mp4 ${kb(mp4)} KB${wantWebm ? `, ${slug}.webm ${kb(webm)} KB` : ''}`)
 process.exit(0)

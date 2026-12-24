@@ -8,7 +8,7 @@ const VERT = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = vec2(p.x*0.
 const FRAG = `precision highp float;
 varying vec2 vUv;
 uniform sampler2D uA0, uA1, uF0, uF1, uM;
-uniform vec3 uW0, uW1, uS0, uS1;
+uniform vec3 uW0, uW1, uS0, uS1, uI0, uI1;
 uniform vec4 uP;
 uniform float uMode, uSplit, uFloorLine, uFloorRef;
 uniform vec2 uVan;
@@ -53,13 +53,15 @@ vec3 room(sampler2D a, vec2 uv, vec3 Aw, vec3 Af, vec3 As, vec3 bounce){
 }
 void main(){
   vec2 uv = vUv;
-  float ww, wf, ws, wt, wb;
-  if (uMode > 1.5) { ww = uP.x; wf = uP.y; ws = uP.z; wt = uP.w; wb = uP.x; }
-  else if (uMode > 0.5) { float c = step(uSplit, uv.x); ww = c; wf = c; ws = c; wt = c; wb = c; }
-  else { ww = wipeWall(uv, uP.x); wf = wipeFloor(uv, uP.y); ws = wipeSofa(uv, uP.z); wt = wipeTime(uv, uP.w); wb = uP.x; }
-  vec3 Aw = mix(uW0, uW1, ww);
+  float ww, wf, ws, wt, wb, wl;
+  if (uMode > 1.5) { ww = uP.x; wf = uP.y; ws = uP.z; wt = uP.w; wb = uP.x; wl = uP.x; }
+  else if (uMode > 0.5) { float c = step(uSplit, uv.x); ww = c; wf = c; ws = c; wt = c; wb = c; wl = c; }
+  else { ww = wipeWall(uv, min(uP.x*1.3, 1.0)); wl = wipeWall(uv, clamp(uP.x*1.3 - 0.3, 0.0, 1.0)); wf = wipeFloor(uv, uP.y); ws = wipeSofa(uv, uP.z); wt = wipeTime(uv, uP.w); wb = uP.x; }
+  vec3 mk = texture2D(uM, uv).rgb;
+  // the name is paint on the wall: it takes the wall's light and shadow, and furniture stands in front of it
+  vec3 Aw = mix(mix(uW0, uW1, ww), mix(uI0, uI1, wl), mk.g);
   vec3 Af = mix(lin(texture2D(uF0, uv).rgb), lin(texture2D(uF1, uv).rgb), wf)/uFloorRef;
-  float m = texture2D(uM, uv).r;
+  float m = mk.r;
   vec3 As = mix(vec3(1.0), mix(uS0, uS1, ws), m);
   vec3 bounce = mix(vec3(1.0), mix(uW0, uW1, wb), 0.14);
   vec3 c = mix(room(uA0, uv, Aw, Af, As, bounce), room(uA1, uv, Aw, Af, As, bounce), wt);
@@ -68,6 +70,7 @@ void main(){
 
 const hexLin = (hex: string): [number, number, number] => [1, 3, 5].map((i) => Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 2.2)) as [number, number, number]
 const wallK = (id: string) => hexLin(find.wall(id).hex).map((v) => v / REF.wall) as [number, number, number]
+const inkK = (id: string) => hexLin(find.wall(id).ink).map((v) => v / REF.wall) as [number, number, number]
 const sofaK = (id: string) => hexLin(find.sofa(id).hex).map((v) => v / REF.sofa) as [number, number, number]
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const DUR = { wall: 1100, floor: 1150, sofa: 800, time: 1300 }
@@ -76,7 +79,7 @@ const KEYS: Key[] = ['wall', 'floor', 'sofa', 'time']
 
 export interface CompositorOptions {
   canvas: HTMLCanvasElement
-  size: 1600 | 1000
+  size: 1600 | 1280 | 1000
   webgl: boolean
   plain: boolean // reduced motion: cross-fades instead of wipes
   onBusy?: (busy: boolean) => void
@@ -134,7 +137,7 @@ export class Compositor {
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b)
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
     const loc = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-    for (const n of ['uA0', 'uA1', 'uF0', 'uF1', 'uM', 'uW0', 'uW1', 'uS0', 'uS1', 'uP', 'uMode', 'uSplit', 'uFloorLine', 'uFloorRef', 'uVan', 'uSofaBox']) this.u[n] = gl.getUniformLocation(p, n)
+    for (const n of ['uA0', 'uA1', 'uF0', 'uF1', 'uM', 'uW0', 'uW1', 'uS0', 'uS1', 'uI0', 'uI1', 'uP', 'uMode', 'uSplit', 'uFloorLine', 'uFloorRef', 'uVan', 'uSofaBox']) this.u[n] = gl.getUniformLocation(p, n)
     ;['uA0', 'uA1', 'uF0', 'uF1', 'uM'].forEach((n, i) => gl.uniform1i(this.u[n], i))
     gl.uniform1f(this.u.uFloorLine, FRAME.floorLine); gl.uniform1f(this.u.uFloorRef, REF.floor)
     gl.uniform2f(this.u.uVan, FRAME.vanish[0], FRAME.vanish[1]); gl.uniform4f(this.u.uSofaBox, ...FRAME.sofaBox)
@@ -187,6 +190,7 @@ export class Compositor {
   }
 
   /** Move to a new look; each surface that changed gets its own wipe. */
+  slow = false // idle light: the hour changes in a long, soft sweep
   async set(next: Look, instant = false) {
     await this.ensure(next)
     if (this.dead) return
@@ -207,7 +211,7 @@ export class Compositor {
       let running = false
       for (const k of KEYS) {
         if (this.prog01[k] >= 1) continue
-        const d = this.o.plain ? 220 : DUR[k]
+        const d = this.o.plain ? 220 : k === 'time' && this.slow ? 3600 : DUR[k]
         this.prog01[k] = Math.min(1, Math.max(0, (t - this.start[k]) / d))
         if (this.prog01[k] < 1) running = true
         else this.from[k] = this.to[k]
@@ -236,6 +240,7 @@ export class Compositor {
       need.forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.tex.get(n)!) })
       gl.uniform3f(this.u.uW0, ...wallK(a.wall)); gl.uniform3f(this.u.uW1, ...wallK(b.wall))
       gl.uniform3f(this.u.uS0, ...sofaK(a.sofa)); gl.uniform3f(this.u.uS1, ...sofaK(b.sofa))
+      gl.uniform3f(this.u.uI0, ...inkK(a.wall)); gl.uniform3f(this.u.uI1, ...inkK(b.wall))
       const P = this.prog01
       const e = this.o.plain ? (x: number) => x : ease
       gl.uniform4f(this.u.uP, e(P.wall), e(P.floor), e(P.sofa), e(P.time))
@@ -260,13 +265,13 @@ export class Compositor {
     for (const [look, x0, x1] of [[a, 0, sx], [b, sx, W]] as [Look, number, number][]) {
       if (x1 <= x0) continue
       const at = this.pix.get(this.url('atlas', look.time))!, fl = this.pix.get(this.url('floor', look.floor))!
-      const Aw = wallK(look.wall), As = sofaK(look.sofa), bo = Aw.map((v) => 1 + (v - 1) * 0.14)
+      const Aw = wallK(look.wall), Ai = inkK(look.wall), As = sofaK(look.sofa), bo = Aw.map((v) => 1 + (v - 1) * 0.14)
       const AW = W * 2
       for (let y = 0; y < H; y++) for (let x = x0; x < x1; x++) {
         const i = (y * W + x) * 4, o = (y * AW + x) * 4, w = o + W * 4, f = ((y + H) * AW + x) * 4, s = f + W * 4
-        const m = mask[i] / 255
+        const m = mask[i] / 255, kk = mask[i + 1] / 255
         for (let ch = 0; ch < 3; ch++) {
-          const v = (lut[at[o + ch]] + (lut[at[f + ch]] * lut[fl[i + ch]]) / REF.floor + lut[at[s + ch]] * (1 + (As[ch] - 1) * m)) * bo[ch] + lut[at[w + ch]] * Aw[ch]
+          const v = (lut[at[o + ch]] + (lut[at[f + ch]] * lut[fl[i + ch]]) / REF.floor + lut[at[s + ch]] * (1 + (As[ch] - 1) * m)) * bo[ch] + lut[at[w + ch]] * (Aw[ch] + (Ai[ch] - Aw[ch]) * kk)
           out.data[i + ch] = inv[v >= 1 ? 4096 : v <= 0 ? 0 : (v * 4096) | 0]
         }
         out.data[i + 3] = 255

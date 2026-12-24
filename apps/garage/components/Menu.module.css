@@ -1,0 +1,146 @@
+.rail {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 5.5rem var(--gutter) 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.card {
+  position: relative;
+  flex: none;
+  width: min(76vw, 21rem);
+  display: flex;
+  flex-direction: column;
+  padding: 9.5rem 1.1rem 1.1rem;
+  scroll-snap-align: start;
+  background: var(--red);
+  color: #fff;
+  transition: transform 0.5s var(--ease);
+}
+.card[data-tone='1'] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.card[data-tone='2'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.art {
+  position: absolute;
+  left: 50%;
+  top: -5rem;
+  width: 17rem;
+  max-width: none;
+  height: auto;
+  margin-left: -8.5rem;
+  filter: drop-shadow(0 18px 14px rgb(0 0 0 / 0.35));
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+.card:nth-child(odd) .art {
+  rotate: -6deg;
+}
+.card:nth-child(even) .art {
+  rotate: 5deg;
+}
+.name,
+.job,
+.price,
+.add {
+  position: relative;
+  z-index: 1;
+}
+.name {
+  font-size: clamp(3.2rem, 15vw, 4.4rem);
+  line-height: 0.82;
+}
+.job {
+  margin: 0.6rem 0 0;
+  min-height: 2.7em;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.price {
+  margin: 0.3rem 0 0.9rem;
+  font-size: clamp(3rem, 13vw, 3.8rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  margin-top: auto;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.15s var(--ease);
+}
+.add svg {
+  color: var(--yellow);
+}
+.add:hover {
+  background: #000;
+}
+.add:active {
+  transform: scale(0.97);
+}
+.add[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.add[aria-pressed='true'] svg {
+  color: var(--red-deep);
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-8px);
+  }
+  .card:hover .art {
+    transform: translateY(-14px) scale(1.07) rotate(4deg);
+  }
+}
+@media (min-width: 1000px) {
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7rem 14px;
+    overflow: visible;
+    padding-top: 7rem;
+  }
+  .card {
+    width: auto;
+    padding-top: 11rem;
+  }
+  .art {
+    width: min(21rem, 24vw);
+    margin-left: calc(min(21rem, 24vw) / -2);
+    top: -6.5rem;
+  }
+  .name {
+    font-size: clamp(3.4rem, 5.4vw, 5.6rem);
+  }
+  .price {
+    font-size: clamp(3rem, 4.6vw, 4.8rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .art {
+    transition: none;
+  }
+}

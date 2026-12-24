@@ -1,0 +1,237 @@
+/* stacked by default (no script, reduced motion) */
+.run {
+  --p: 0;
+  position: relative;
+}
+.pin {
+  position: relative;
+}
+.track {
+  display: block;
+}
+.desk {
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem var(--gutter);
+  border-top: 1px solid rgba(245, 239, 230, 0.25);
+}
+.desk:nth-child(1) {
+  background: #2c060b;
+}
+.desk:nth-child(2) {
+  background: #4a0a13;
+}
+.desk:nth-child(3) {
+  background: #6b0f1a;
+}
+.desk:nth-child(4) {
+  background: #151011;
+}
+.word {
+  position: absolute;
+  left: -0.04em;
+  bottom: -0.2em;
+  font-size: 46vw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'opsz' 72;
+  color: rgba(245, 239, 230, 0.07);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.word::before {
+  content: attr(data-word);
+}
+.text {
+  position: relative;
+  max-width: 30rem;
+}
+.deskName {
+  font-size: clamp(2rem, 8.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.deskLine {
+  margin-top: 0.8rem;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: rgba(245, 239, 230, 0.86);
+}
+.fileWrap {
+  display: none;
+}
+
+/* live: pinned, the desks slide beneath one file */
+.run[data-live] {
+  height: 380svh;
+}
+.run[data-live] .pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.run[data-live] .track {
+  display: flex;
+  width: 400%;
+  height: 100%;
+  transform: translate3d(calc(var(--p) * -75%), 0, 0);
+  will-change: transform;
+}
+.run[data-live] .desk {
+  flex: 0 0 25%;
+  height: 100%;
+  border-top: 0;
+  padding: 5.5rem var(--gutter) 0;
+}
+.run[data-live] .word {
+  bottom: auto;
+  top: 34%;
+  transform: translate3d(calc((var(--p) - 0.5) * 30vw), 0, 0);
+}
+.run[data-live] .fileWrap {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 9svh;
+  width: min(62vw, 17rem);
+  aspect-ratio: 3 / 4;
+  transform: translate3d(-50%, 0, 0) translate3d(calc((var(--p) - 0.5) * 14vw), calc(sin(var(--p) * 9.42rad) * -1.2rem), 0)
+    rotate(calc(-7deg + var(--p) * 13deg));
+  will-change: transform;
+  filter: drop-shadow(0 1.6rem 1.4rem rgba(0, 0, 0, 0.55));
+}
+.file {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 7%, rgba(255, 255, 255, 0.06) 8%, rgba(0, 0, 0, 0) 12%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(0, 0, 0, 0.03) 1px 3px), #cfae74;
+  color: #1b1411;
+}
+.punch {
+  position: absolute;
+  left: 9%;
+  top: 6%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #151011;
+}
+.label {
+  position: absolute;
+  left: 16%;
+  right: 9%;
+  top: 11%;
+  padding: 0.6rem 0.7rem 0.7rem;
+  background: #f6f1e7;
+  outline: 1px solid rgba(20, 14, 12, 0.7);
+  outline-offset: -5px;
+}
+.label span {
+  display: block;
+  font-size: 0.625rem;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #6b0f1a;
+}
+.label b {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.tape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 0.75rem;
+  background: linear-gradient(180deg, #c22a37, #a81c29);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.stamp {
+  position: absolute;
+  padding: 0.2em 0.55em 0.15em;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  color: #6b0f1a;
+  font-size: 0.8125rem;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: rotate(var(--r)) scale(1.9);
+  transition:
+    opacity 0.18s linear,
+    transform 0.38s var(--ease);
+}
+.stamp[data-n='1'] {
+  --r: -9deg;
+  left: 12%;
+  top: 53%;
+}
+.stamp[data-n='2'] {
+  --r: 6deg;
+  right: 8%;
+  top: 63%;
+  color: #1f3a5f;
+}
+.stamp[data-n='3'] {
+  --r: -4deg;
+  left: 16%;
+  top: 74%;
+}
+.stamp[data-n='4'] {
+  --r: 8deg;
+  right: 10%;
+  top: 85%;
+  color: #1b4a34;
+}
+.run[data-step='1'] .stamp[data-n='1'],
+.run[data-step='2'] .stamp:is([data-n='1'], [data-n='2']),
+.run[data-step='3'] .stamp:is([data-n='1'], [data-n='2'], [data-n='3']),
+.run[data-step='4'] .stamp {
+  opacity: 0.9;
+  transform: rotate(var(--r)) scale(1);
+}
+@media (min-width: 44rem) {
+  .desk {
+    padding: 5rem clamp(2.5rem, 6vw, 5rem);
+  }
+  .run[data-live] .desk {
+    padding: 0 clamp(2.5rem, 6vw, 5rem);
+    display: flex;
+    align-items: center;
+  }
+  .run[data-live] .text {
+    width: 38%;
+    max-width: 34rem;
+  }
+  .word {
+    font-size: 34vw;
+  }
+  .run[data-live] .word {
+    top: auto;
+    bottom: -0.16em;
+  }
+  .run[data-live] .fileWrap {
+    left: 70%;
+    bottom: auto;
+    top: 50%;
+    width: min(26vw, 22rem);
+    transform: translate3d(-50%, -50%, 0) translate3d(calc((var(--p) - 0.5) * 12vw), calc(sin(var(--p) * 9.42rad) * -1.5rem), 0)
+      rotate(calc(-7deg + var(--p) * 13deg));
+  }
+  .label b {
+    font-size: 1.7rem;
+  }
+  .stamp {
+    font-size: 1rem;
+  }
+}

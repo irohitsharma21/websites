@@ -9,7 +9,7 @@ const glyphs = [
   { w: 46, d: [`M2,112 L23,-2 L44,112`], bar: `M11,71 H35` }, // A
 ]
 const GAP = 7
-export const lettersBox = { x: 352, y: 222, w: 896, h: 348 } // on the back wall, in frame pixels
+export const lettersBox = { x: 384, y: 226, w: 832, h: 340 } // on the back wall, in frame pixels
 export function lettersSvg(W = 1600, H = 1200) {
   const total = glyphs.reduce((a, g) => a + g.w, 0) + GAP * (glyphs.length - 1)
   const sx = lettersBox.w / total, sy = lettersBox.h / 100

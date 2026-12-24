@@ -1,44 +1,41 @@
-# Us Paar — design brief (travel, cinematic)
+# Us Paar — design brief (travel, cinematic) — raised version
 
-**Idea.** "Us paar" means the other side. The site is one pass crossing told as a flight: you scroll, and the
-camera flies the real Hampta Pass route over real terrain (Mapzen/AWS Terrarium elevation tiles), from the green
-Kullu side at Jobra, up the Hamta nala, over the 4,270 m pass and down into dry Lahaul at Chhatru, easing to a
-stop at every camp. The elevation profile of the trek is the page's scrubber: a tent-orange marker walks along
-it as you scroll, and tapping a camp on it flies there.
+**Idea.** "Us paar" means the other side. The first screen is a poster that moves: the real mountains between
+Kullu and Lahaul fill the screen edge to edge (a WebGL terrain built from open elevation tiles, lit by a low
+afternoon sun, haze in the valleys, cloud shadow drifting), and US PAAR stands in the sky in tent orange,
+enormous, BEHIND the ridge, so the snow peaks cut across the letters. Scroll and the camera leaves the poster,
+drops into the Hamta valley and flies the actual route camp to camp; the altitude is a huge counting numeral.
+At every camp a photograph opens out of the terrain through a growing circle and pushes in slowly.
 
-**Colours.** Snow `#F3F6F7` (page), paper `#FFFFFF`, ink `#0F2029`, glacier `#1E6F8C`, ice `#CFE6EE`,
-deep `#0B3B4F`, tent orange `#FF5A1F` (route line, marker, primary button, nothing else), meadow `#4F7446`.
-Text tones are ink at 100 / 78 / 66 %. Dividers ink at 14 % and 28 %.
+**Colours.** Sky blue `#0F5FA8 → #86BDE3`, haze `#D3E4EE`, tent orange `#FF5A1F` (wordmark, route, buttons, the
+whole dates section), night blue `#0A2A3A` (bars, day section, date blocks), snow `#F3F6F7`, ink `#0F2029`.
 
-**Type.** Bricolage Grotesque only (variable: wght 300–800, wdth 75–100, opsz). Display 700 at
-`clamp(34px, 7.6vw, 84px)`, tracking −0.035em, line-height .95. Altitudes are set condensed (wdth 75, 800) and
-very large with tabular figures. Body 400 at 16–18 px, 1.5. No uppercase micro-labels, no numbered sections.
+**Type.** Bricolage Grotesque only (variable: wght, wdth, opsz). Wordmark 800 at 24.4vw (37vw on phones, two
+lines). Altitudes and dates 800 condensed (wdth 75) up to 330 px. Headings 800, −0.045em. Body 16.5–20 px.
 
-**First screen, 390 px.** Solid snow bar (logo "Us Paar · Himalayan treks", Plan a trip). Terrain view takes the
-top 54 svh: morning light up the Hamta valley from Jobra, orange route line running ahead. Under it, on solid
-snow (never over the picture): the headline "Walk up one valley. Come down in another.", one line of what it
-is, and the elevation profile strip with the camps. Nothing centred.
+**First screen, 390 px.** Sky, US / PAAR in two lines of orange, the snow ridge rising over PAAR's feet, the
+green valley falling away below; over the dark foot of the picture the line "Walk up one valley. Come down in
+another.", the trek in one bold line, one orange button, a scroll cue. Clear bar on top.
 
-**First screen, 1440 px.** Split: a 440 px snow column on the left (headline, lede, the day card that swaps at
-each camp), terrain fills the rest edge to edge; the profile scrubber sits in the column foot.
+**First screen, 1440 px.** Same picture wider: US PAAR on one line across the full width, the peaks
+overlapping it; the line and button bottom-left on the shaded foreground.
 
-**Motion.** Scroll position is the timeline: camera on a spline over the route, eased to zero speed at each
-camp, damped so it glides to rest; renders only while something moves. Day cards swap with a short masked
-slide; altitude digits roll. One curve everywhere: `cubic-bezier(.2,.8,.2,1)`. Reduced motion / low quality /
-no WebGL: the same six stops as rendered stills that cross-fade, with the same profile and cards.
+**Motion.** Letters rise from behind the ridge on load (staggered, 1.25 s); the terrain is alive from the
+first frame (cloud shadow, slow camera sway, pointer parallax on desktop). Scroll is the timeline: poster →
+dive to Jobra → five legs, eased to rest at each camp, altitude counting; photo opens (circle mask) and
+pushes in at each camp; the profile strip at the foot is the scrubber and camp-to-camp navigation. Below:
+departures run sideways as dark blocks on an orange field; the map draws its own route; a photo wipes open;
+trek rows flood orange under the pointer. One curve: `cubic-bezier(.2,.8,.2,1)`.
 
-**Signature moment.** Terrain mesh from a 16-bit height grid; colour texture computed in Node from the DEM
-(altitude- and slope-based meadow / rock / scree / snow, sun shading with cast shadows, sky occlusion, noise
-break-up), no boundary lines, no labels baked in. Route computed on the DEM along the valley floors, camps at
-their real positions; little orange tents at camps; haze to the horizon.
+**Fallbacks.** First paint and no-WebGL / low quality: the same views as transparent-sky stills captured from
+the scene (so the wordmark is still behind the peaks), cross-fading camp to camp with the photos. Reduced
+motion: the still poster only, no pinned scene; everything else is in the sections below.
 
-**Working feature.** `/plan/` trip builder: trek, days, group size, fitness, month, add-ons (Delhi–Manali
-Volvo, mule/porter, gear rental, acclimatisation day) → day-by-day itinerary and cost per person; shareable
-link (state in the URL); enquiry form (demo).
+**Working feature.** `/plan/` trip builder: trek, days, group size, fitness, month, add-ons → day-by-day
+itinerary, cost per person, share link, enquiry (demo). Departure blocks and trek rows open it pre-filled.
 
-**Pictures.** All generated from open elevation data in `scripts/terrain.mjs`; stills captured from the same
-scene. No stock photos.
+**Pictures.** Terrain, texture, relief map, poster and stills are all computed from Mapzen/AWS Terrarium
+elevation tiles in `scripts/`; five free-licence Unsplash photographs open at the camps (see ASSETS.md).
 
-**Different from neighbours.** hotel = photoreal valley, serif, sky colours; jewellery = oxblood product;
-garage = red/concrete exploded part; realestate = dusk + blueprint lens; interiors = sage room. This one is
-cold daylight, snow-white and one orange line, a map-maker's site: data-drawn terrain, a profile as navigation.
+**Different from neighbours.** No other sample is a landscape you fly through; the palette is cold daylight
+blue with one orange, and the navigation is an elevation profile.

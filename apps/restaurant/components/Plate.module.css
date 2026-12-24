@@ -1,0 +1,6 @@
+.plate {
+  --turn: 0deg; --lift: 0; position: relative; width: min(74vw, 340px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--cloth);
+  transform: rotate(var(--turn)) scale(calc(1 - var(--lift))); will-change: transform;
+  box-shadow: 0 0 0 1px rgba(227, 194, 114, 0.35), 0 0 0 10px rgba(6, 33, 31, 0.55), 0 0 0 11px rgba(227, 194, 114, 0.2), 0 40px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.plate img { position: absolute; width: 222%; max-width: none; height: auto; left: -70.3%; top: -41.8%; }

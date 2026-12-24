@@ -75,6 +75,8 @@ export function Order() {
   const blocked = inCart.filter((r) => !r.a.ok)
   const count = inCart.reduce((n, r) => n + r.qty, 0)
   const total = inCart.reduce((n, r) => n + r.qty * r.b.price, 0)
+  // What sits on the drawn tray: up to three of each bake, fourteen in all.
+  const pieces = inCart.flatMap((r) => Array.from({ length: Math.min(r.qty, 3) }, (_, n) => ({ key: `${r.b.id}-${n}`, id: r.b.id }))).slice(0, 14)
   const whenText = `${DAY_NAMES[day]}${dates[day] ? `, ${dates[day]}` : ''} at ${fmtClock(slot)}`
 
   const setQty = (b: Bake, q: number) => {
@@ -99,7 +101,7 @@ export function Order() {
       phone: all(rules.required('We need a number to call if a batch runs late'), rules.phoneIN('Enter a 10-digit mobile number')),
       note: rules.maxLength(140, 'Keep the note under 140 characters'),
     },
-    delay: 1100,
+    delay: 380,
     onSuccess: (v) => {
       setTicket({
         no: `PK-${String(Math.floor(slot / 30)).padStart(2, '0')}${String(((count * 7 + total) % 90) + 10)}`,
@@ -241,7 +243,7 @@ export function Order() {
           <ul className={s.items} id="tray-list">
             {rows.map(({ b, a, qty }) => (
               <li key={b.id} className={s.item} data-ok={a.ok} data-in={qty > 0}>
-                <Picture img={IMG[b.img]} alt="" sizes="96px" className={s.thumb} imgClassName={s.thumbImg} />
+                <Picture img={IMG[`cut/${b.id}`]} alt="" sizes="120px" placeholder="none" className={s.thumb} imgClassName={s.thumbImg} />
                 <div className={s.itemText}>
                   <p className={s.itemName}>
                     <strong>{b.name}</strong>
@@ -332,6 +334,19 @@ export function Order() {
 
       <aside className={s.summary} id="summary" aria-label="Your tray">
         <h2 className="display">Your tray</h2>
+        <div className={s.tray} aria-hidden="true">
+          <div className={s.bed} data-empty={pieces.length === 0}>
+            {pieces.map((p, i) => (
+              <span
+                key={p.key}
+                className={s.piece}
+                style={{ left: `${4 + ((i * 37) % 62)}%`, top: `${2 + ((i * 53) % 44)}%`, rotate: `${((i * 47) % 44) - 22}deg`, zIndex: i }}
+              >
+                <Picture img={IMG[`cut/${p.id}`]} alt="" sizes="140px" placeholder="none" imgClassName={s.pieceImg} />
+              </span>
+            ))}
+          </div>
+        </div>
         <p className={s.when}>
           Collect <strong>{ready ? whenText.charAt(0).toLowerCase() + whenText.slice(1) : '…'}</strong>
         </p>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
+import Banner from '../../components/Banner'
 import Strip from '../../components/Strip'
 import { commissions, person } from '../../content/site'
 import p from '../page.module.css'
@@ -12,8 +13,10 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
+    <>
+    <Banner id="offseason-03" word="How she works" size={11.4} tone="light" />
     <div className={p.page}>
-      <h1 className={p.title}>She edits on paper, a day after the shoot, with a white pencil.</h1>
+      <p className={p.title}>She edits on paper, a day after the shoot, with a white pencil.</p>
       <div className={p.cols}>
         <div className={p.prose}>
           <p className={p.lead}>
@@ -97,5 +100,6 @@ export default function About() {
         </p>
       </section>
     </div>
+    </>
   )
 }

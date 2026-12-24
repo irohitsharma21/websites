@@ -4,10 +4,10 @@ import { business } from '@/content/salon'
 import { SLUG } from '@/site'
 import s from './Chrome.module.css'
 
-export function Header() {
+export function Header({ over = false }: { over?: boolean }) {
   return (
-    <header className={s.header}>
-      <Link href="/" className={s.brand} aria-label="Gesu Salon & Spa, home">
+    <header className={s.header} data-over={over || undefined}>
+      <Link href="/" className={s.brand}>
         <span className={s.word}>
           Gesu
           <svg viewBox="0 0 44 18" aria-hidden="true" focusable="false">

@@ -11,32 +11,48 @@ img, picture, video, canvas, svg { display: block; max-width: 100%; }
   --ease: cubic-bezier(.22, 1, .36, 1);
   --gutter: clamp(18px, 3.4vw, 48px);
   --bar: 60px;
+  --name: #B5124E; --name-dim: #B5124E;
   --ink-2: rgba(var(--ink-rgb), .8);
   --line: rgba(var(--ink-rgb), .22);
   --line-2: rgba(var(--ink-rgb), .5);
 }
-html[data-fn='mehndi'] {
+[data-fn='mehndi'] {
   --ground: #D3E29A; --ground-2: #BFD27A; --paper: #E4EEBB;
   --ink: #1E3813; --ink-rgb: 30, 56, 19;
   --accent: #8C3410; --ornament: #8C3410;
   --btn-bg: #1E3813; --btn-fg: #E4EEBB;
   --trim: var(--trim-mehndi); --bullet: var(--b-mehndi);
+  --ink-2: rgba(var(--ink-rgb), .8);
+  --name: #1E3813; --name-dim: #1E3813;
 }
-html[data-fn='sangeet'] {
+[data-fn='sangeet'] {
   --ground: #5A0A31; --ground-2: #470726; --paper: #6E1440;
   --ink: #FFE9D6; --ink-rgb: 255, 233, 214;
   --accent: #FFC95C; --ornament: #FFC95C;
   --btn-bg: #FFC95C; --btn-fg: #3A0620;
   --trim: var(--trim-sangeet); --bullet: var(--b-sangeet);
   --ink-2: rgba(var(--ink-rgb), .86);
+  --name: #FFE9D6; --name-dim: #8A2458;
 }
-html[data-fn='reception'] {
-  --ground: #F2C6BF; --ground-2: #E9B1A9; --paper: #F9DDD7;
-  --ink: #40101E; --ink-rgb: 64, 16, 30;
-  --accent: #9E1045; --ornament: #9E1045;
-  --btn-bg: #40101E; --btn-fg: #F9DDD7;
+[data-fn='reception'] {
+  --ground: #0B3A2E; --ground-2: #072B22; --paper: #124A3B;
+  --ink: #FBF1DC; --ink-rgb: 251, 241, 220;
+  --accent: #F0C35A; --ornament: #F0C35A;
+  --btn-bg: #F0C35A; --btn-fg: #0B2A21;
   --trim: var(--trim-reception); --bullet: var(--t-blossom);
+  --ink-2: rgba(var(--ink-rgb), .86);
+  --name: #FBF1DC; --name-dim: #1F5A49;
 }
+[data-fn='haldi'] {
+  --ground: #FFC72C; --ground-2: #FFB300; --paper: #FFDC73;
+  --ink: #3B1206; --ink-rgb: 59, 18, 6;
+  --accent: #A00F45; --ornament: #B5124E;
+  --btn-bg: #3B1206; --btn-fg: #FFD65C;
+  --trim: var(--trim-haldi); --bullet: var(--t-genda);
+  --ink-2: rgba(var(--ink-rgb), .8);
+  --name: #B5124E; --name-dim: #B5124E;
+}
+[data-fn] { --line: rgba(var(--ink-rgb), .22); --line-2: rgba(var(--ink-rgb), .5); background-color: var(--ground); color: var(--ink); }
 @media (min-width: 768px) { :root { --bar: 72px; } }
 
 html { background: var(--ground); }

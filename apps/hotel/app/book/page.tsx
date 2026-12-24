@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import SiteHeader from '../../components/SiteHeader'
+import BookHero from '../../components/BookHero'
 import SiteFooter from '../../components/SiteFooter'
 import Booking from '../../components/booking/Booking'
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BookPage() {
   return (
     <>
-      <SiteHeader variant="page" />
+      <BookHero />
       <main id="main">
         <Booking />
       </main>

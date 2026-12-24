@@ -28,11 +28,12 @@ export function RfqLink() {
   const { rfq } = useLists()
   const n = rfq.length
   return (
-    <Link href="/quote/" className={s.rfq} aria-label={`Quote request list, ${n} ${n === 1 ? 'item' : 'items'}`}>
+    <Link href="/quote/" className={s.rfq}>
       RFQ list
-      <span className={s.count} data-on={n > 0} aria-hidden="true">
+      <span className={s.count} data-on={n > 0}>
         {n}
       </span>
+      <span className="vh">{n === 1 ? ' item' : ' items'}</span>
     </Link>
   )
 }
@@ -101,7 +102,7 @@ export function CompareTray() {
   return (
     <>
       <div className={`${s.spacer} no-print`} aria-hidden="true" />
-      <aside className={`${s.tray} no-print`} aria-label="Compare tray">
+      <aside className={`${s.tray} light no-print`} aria-label="Compare tray">
         <div className={`wrap ${s.trayIn}`}>
           <p className={s.trayTitle}>
             Compare {compare.length} of {MAX_COMPARE}

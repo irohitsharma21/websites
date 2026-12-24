@@ -3,44 +3,115 @@
   width: 1200px;
   height: 630px;
   overflow: hidden;
-  background: var(--sky);
-  padding: 48px 72px 56px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  background: linear-gradient(#0b4fb0 0%, #0f5fc2 13%, #2496f0 32%, #58b8ff 56%, #bfe3ff 84%);
+}
+.og * {
+  animation: none !important;
+}
+.sun {
+  position: absolute;
+  right: 300px;
+  top: 40px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ffd75e;
+  box-shadow:
+    0 0 0 22px rgba(255, 215, 94, 0.34),
+    0 0 0 50px rgba(255, 215, 94, 0.16);
+}
+.cloud {
+  position: absolute;
+  left: 640px;
+  top: 250px;
+  width: 150px;
+}
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 96px;
+  width: 100%;
+  height: 150px;
+}
+.og h1 {
+  position: absolute;
+  left: 52px;
+  top: 46px;
+  font-size: 160px;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+  color: var(--navy);
+}
+.line {
+  position: absolute;
+  left: 58px;
+  top: 334px;
+  font-size: 27px;
+  font-weight: 650;
+  color: var(--navy);
+}
+.kite {
+  position: absolute;
+  left: 586px;
+  top: 150px;
+  width: 78px;
+  transform: rotate(8deg);
+}
+.school {
+  position: absolute;
+  right: 60px;
+  bottom: 92px;
+  width: 560px;
+}
+.tree {
+  position: absolute;
+  right: -170px;
+  bottom: 86px;
+  height: 540px;
 }
 .sprig {
   position: absolute;
-  right: -48px;
-  top: -30px;
-  width: 590px;
+  right: 150px;
+  top: 0;
+  width: 230px;
   height: auto;
 }
-.mark {
+.ground {
   position: absolute;
-  left: 72px;
-  top: 44px;
-  width: 68px;
-  height: 68px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100px;
+  background: linear-gradient(#57b77d 0 12px, #2f8d5d 12px);
 }
-.og h1 {
-  font-size: 98px;
-  line-height: 0.97;
-  letter-spacing: -0.035em;
-  text-wrap: nowrap;
+.road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 46px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 24px, transparent 24px 58px) 0 50% / 100% 3px no-repeat,
+    #26346f;
 }
-.line {
-  margin-top: 24px;
-  font-size: 36px;
-  font-weight: 550;
+.bus {
+  position: absolute;
+  left: 700px;
+  top: -34px;
+  width: 190px;
 }
 .tag {
-  margin-top: 20px;
-  align-self: flex-start;
+  position: absolute;
+  left: 52px;
+  bottom: 24px;
   background: var(--red);
   color: #fff;
-  font-size: 32px;
-  font-weight: 650;
-  padding: 10px 22px;
-  border-radius: 12px;
+  font-size: 31px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 0 rgba(14, 25, 66, 0.3);
 }

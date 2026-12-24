@@ -1,88 +1,55 @@
 .card {
-  display: grid;
-  grid-template-columns: 1fr 440px;
-  gap: 48px;
+  position: relative;
   width: 1200px;
   height: 630px;
-  padding: 56px 60px;
-  background: #f4f7fa;
-  font-size: 18px;
+  background: radial-gradient(700px 520px at 82% 30%, #ff9a78, rgba(255, 154, 120, 0) 70%), #f95d3b;
+  color: #0b2440;
   overflow: hidden;
 }
-.left {
-  display: grid;
-  align-content: space-between;
+.card p {
+  position: absolute;
+  margin: 0;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  color: #12355b;
-  font-size: 40px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.word {
+  left: 52px;
+  top: 6px;
+  font-size: 264px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
-.brand > span {
-  display: grid;
+.wordHi {
+  left: 62px;
+  top: 252px;
+  color: #fff;
+  font-size: 92px;
+  font-weight: 900;
+  line-height: 1.2;
 }
-.brand span span {
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.5;
-  color: #3d5673;
+.still {
+  position: absolute;
+  right: -26px;
+  top: 34px;
+  width: 640px;
+  height: auto;
 }
 .q {
-  color: #12355b;
-  font-size: 82px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-  margin-top: 8px;
-}
-.qHi {
-  color: #b5371f;
+  left: 60px;
+  bottom: 96px;
+  display: grid;
   font-size: 50px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.q span {
+  font-size: 38px;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 .where {
-  color: #10294a;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.tiles {
-  display: grid;
-  gap: 14px;
-  align-content: center;
-}
-.tiles li {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 88px;
-  padding: 14px 20px;
-  background: #fff;
-  border: 2px solid #a9b8c9;
-  border-radius: 16px;
-  color: #0b2440;
+  left: 60px;
+  bottom: 38px;
   font-size: 27px;
   font-weight: 700;
-  line-height: 1.25;
-}
-.tiles li > span:first-child {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  background: #ffede7;
-  color: #b5371f;
-}
-.tiles svg {
-  width: 34px;
-  height: 34px;
 }

@@ -41,7 +41,7 @@ export default function Timetable() {
   const stateOf = (x: Session) => (nn?.now?.id === x.id ? 'now' : nn?.next?.id === x.id ? 'next' : undefined)
   const dayList = shown.filter((x) => x.day === day)
 
-  const card = (x: Session, compact: boolean) => {
+  const card = (x: Session, compact: boolean, i = 0) => {
     const st = stateOf(x)
     const on = match(x)
     return (
@@ -49,6 +49,7 @@ export default function Timetable() {
         key={x.id}
         href={`/trial/?s=${x.id}`}
         className={compact ? s.cell : s.row}
+        style={{ ['--i' as string]: i }}
         data-state={st}
         data-off={on ? undefined : ''}
         tabIndex={on ? undefined : -1}
@@ -147,7 +148,7 @@ export default function Timetable() {
         </div>
         <div role="tabpanel" aria-label={DAY_NAMES[day]} className={s.dayList}>
           {dayList.length ? (
-            dayList.map((x) => card(x, false))
+            dayList.map((x, i) => card(x, false, i))
           ) : (
             <p className={s.empty}>
               Nothing on {DAY_NAMES[day]} matches those filters.{' '}
@@ -174,7 +175,7 @@ export default function Timetable() {
               const x = sessions.find((q) => q.day === i && q.start === slot)
               return (
                 <span role="cell" key={d} className={s.wcell} data-today={today === i ? '' : undefined}>
-                  {x ? card(x, true) : null}
+                  {x ? card(x, true, i + SLOTS.indexOf(slot) * 2) : null}
                 </span>
               )
             })}

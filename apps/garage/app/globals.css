@@ -4,14 +4,15 @@
   --paper: #f6f7f6;
   --ink: #15181a;
   --grey: #3f4548;
-  --red: #e1251b;
+  --red: #d9231a;
   --red-deep: #b5170f;
+  --yellow: #ffd21f;
   --line: rgb(21 24 26 / 0.16);
   --line-strong: rgb(21 24 26 / 0.34);
   --gutter: clamp(1rem, 3.4vw, 3rem);
   --header: 60px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --hazard: repeating-linear-gradient(135deg, var(--red) 0 10px, var(--ink) 10px 20px);
+  --hazard: repeating-linear-gradient(135deg, var(--yellow) 0 10px, var(--ink) 10px 20px);
 }
 *,
 *::before,
@@ -25,10 +26,8 @@ html {
 }
 body {
   margin: 0;
-  background-color: var(--concrete);
-  /* a trowelled floor: fine grain, no picture */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  color: var(--ink);
+  background-color: var(--ink);
+  color: #fff;
   font-family: var(--font-text), 'Helvetica Neue', Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
@@ -50,13 +49,13 @@ h3 {
   text-wrap: balance;
 }
 ::selection {
-  background: var(--red);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
 }
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--yellow);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--paper);
+  box-shadow: 0 0 0 6px var(--ink);
 }
 button,
 select,
@@ -88,39 +87,50 @@ textarea {
   margin: 0;
 }
 .btn {
+  /* a button with weight: it sits proud on a hard shadow and goes down when pressed */
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 52px;
-  padding: 0 1.25rem;
+  min-height: 54px;
+  padding: 0 1.3rem;
   border: 0;
-  background: var(--red-deep);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
   font-weight: 600;
   font-size: 1.05rem;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.25s var(--ease), transform 0.15s var(--ease);
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.55);
+  transition: background 0.25s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .btn svg {
   transition: transform 0.4s var(--ease);
 }
 .btn:hover {
-  background: #8f110b;
+  background: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.55);
 }
 .btn:hover svg {
   transform: translateX(5px);
 }
 .btn:active {
-  transform: translateY(2px);
+  transform: translate(5px, 5px);
+  box-shadow: 1px 1px 0 rgb(0 0 0 / 0.55);
 }
 .btn[disabled],
 .btn[aria-disabled='true'] {
   background: #8b9193;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 .btn.ink {
   background: var(--ink);
+  color: #fff;
+}
+.btn.ink svg {
+  color: var(--yellow);
 }
 .btn.ink:hover {
   background: #000;

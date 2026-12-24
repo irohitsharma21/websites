@@ -22,6 +22,7 @@ import {
 } from '@/lib/estimate'
 import { SITE_URL } from '@/site'
 import { Arrow, Glyph, Money } from './Chrome'
+import { useTween } from './motion'
 import s from './planner.module.css'
 
 const QUICK_GUESTS = [100, 250, 400, 600]
@@ -63,6 +64,8 @@ export default function Planner() {
   const sentence = planSentence(plan)
   const total = moneyRange(e.low, e.high)
   const none = plan.fns.length === 0
+  const runLow = useTween(e.low)
+  const runHigh = useTween(e.high)
   const touched = Object.values(plan.adj).some((n) => n) || plan.off.length > 0
   const shareText = `Wedding budget estimate from Chaar Rasmein: ${sentence}. About ${total}.`
 
@@ -247,9 +250,14 @@ export default function Planner() {
               </ul>
             )}
 
-            <div className={s.total} aria-live="polite">
+            <div className={s.total}>
               <span>Total estimate</span>
-              <strong className="num">{none ? '₹0' : <Money>{total}</Money>}</strong>
+              <strong className="num" aria-hidden="true">
+                {none ? '₹0' : <Money>{moneyRange(runLow, runHigh)}</Money>}
+              </strong>
+              <span className="sr-only" aria-live="polite">
+                {none ? 'Nothing chosen yet' : total}
+              </span>
               {!none && (
                 <small className="num">
                   About {moneyRange(e.perGuestLow, e.perGuestHigh)} a guest

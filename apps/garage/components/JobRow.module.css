@@ -24,8 +24,8 @@
   transform: scale(0.985);
 }
 .row[data-on='true'] {
-  background: var(--ink);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
 }
 .what {
   display: flex;
@@ -44,7 +44,7 @@
   transition: color 0.3s var(--ease);
 }
 .row[data-on='true'] .meta {
-  color: #c3c8ca;
+  color: #33383b;
 }
 .price {
   font-weight: 600;
@@ -76,8 +76,8 @@
   color: #fff;
 }
 .row[data-on='true'] .box {
-  background: var(--red);
-  color: #fff;
+  background: var(--ink);
+  color: var(--yellow);
   border-color: transparent;
 }
 .vh {

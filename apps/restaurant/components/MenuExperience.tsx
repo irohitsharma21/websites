@@ -308,9 +308,9 @@ export function MenuExperience() {
   return (
     <section className={s.wrap} id="menu" aria-label="Menu">
       <div className={s.intro}>
-        <h1 className={s.h1}>Every dish gets its own table.</h1>
+        <h2 className={s.h1}>Every dish gets its own table.</h2>
         <p className={s.lede}>
-          Saleeqa means doing a thing properly. Move through the menu and the table is laid for the dish you are on: the right platter, the right bread cloth, the right light.
+          Twenty-eight dishes. Move through them and the table beside you is laid for the one you are on.
         </p>
         <p className={s.status} aria-live="off">
           <span className={status?.open ? s.dotOn : s.dot} aria-hidden="true" />
@@ -436,6 +436,10 @@ export function MenuExperience() {
                   <li key={d.id} data-dish={d.id} className={on ? s.dishOn : s.dish}
                     onPointerEnter={(e) => { if (e.pointerType === 'mouse') { mode.current = 'pointer'; pointer.current = { x: e.clientX, y: e.clientY }; activate(d.id) } }}
                     onClick={() => activate(d.id)}>
+                    <span className={s.thumb} aria-hidden="true">
+                      {frame(d.frame) && <img src={`${frame(d.frame).src}-480.webp`} alt="" loading="lazy" decoding="async" width={480} height={384} />}
+                    </span>
+                    <div className={s.body}>
                     <div className={s.top}>
                       <VegMark veg={d.veg} />
                       <h3>
@@ -454,6 +458,7 @@ export function MenuExperience() {
                       <span className={s.has}>{d.allergens.length ? `Contains ${d.allergens.join(', ')}` : 'No listed allergens'}</span>
                       {d.note && <span className={s.season}>{d.note}</span>}
                     </p>
+                    </div>
                   </li>
                 )
               })}

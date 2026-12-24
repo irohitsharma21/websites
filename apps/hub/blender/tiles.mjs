@@ -24,6 +24,12 @@ const W = Math.round(layout.total * PX)
 // below this line the picture is only pavement and road (no plinths or steps), so lit ground can spill sideways
 const GROUND_PX = Math.round((-0.03 - layout.smin) * PX)
 const SPILL_M = 1.5
+// the road is wet: below the render the strip is continued downwards and mirrors the buildings
+const EXT = 300
+const ROAD_PX = 92
+const H2 = H + EXT
+const G2 = GROUND_PX + EXT
+const NIGHT = [10, 18, 32]
 const m2px = (m) => Math.round(m * PX)
 sharp.cache(false)
 
@@ -54,14 +60,69 @@ async function glow(buf) {
     .removeAlpha()
     .png()
     .toBuffer()
-  return sharp(lit, { limitInputPixels: false }).removeAlpha().joinChannel(alpha).png().toBuffer()
+  // put the render's own transparency back by hand (sky stays clear)
+  const l = await sharp(lit, { limitInputPixels: false }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const a = await sharp(alpha, { limitInputPixels: false }).extractChannel(0).raw().toBuffer()
+  const n = l.info.width * l.info.height
+  const out = Buffer.alloc(n * 4)
+  for (let i = 0; i < n; i++) {
+    out[i * 4] = l.data[i * 3]
+    out[i * 4 + 1] = l.data[i * 3 + 1]
+    out[i * 4 + 2] = l.data[i * 3 + 2]
+    out[i * 4 + 3] = a[i]
+  }
+  return sharp(out, { raw: { width: l.info.width, height: l.info.height, channels: 4 }, limitInputPixels: false }).png().toBuffer()
 }
 
-const cut = (buf, left, width, top = 0, height = H) =>
+async function wet(buf, gain) {
+  const opt = { limitInputPixels: false }
+  const RH = ROAD_PX + EXT
+  // what the road mirrors: everything above the foot of the buildings, upside down, squashed and smeared downwards
+  const src = await sharp(buf, opt).extract({ left: 0, top: 0, width: W, height: H - GROUND_PX }).flip().png().toBuffer()
+  const small = await sharp(src, opt).resize(Math.round(W / 3), Math.round(RH / 7), { fit: 'fill', kernel: 'cubic' }).png().toBuffer()
+  const r = await sharp(small, opt).resize(W, RH, { fit: 'fill', kernel: 'cubic' }).blur(1.4).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const d = r.data
+  for (let y = 0; y < RH; y++) {
+    const k = 1 - y / RH
+    const ripple = 0.84 + 0.16 * Math.sin(y * 0.55 + Math.sin(y * 0.13) * 2.2)
+    const fade = Math.pow(k, 1.2) * 0.96 * ripple
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4
+      d[i] = Math.min(255, d[i] * gain)
+      d[i + 1] = Math.min(255, d[i + 1] * gain)
+      d[i + 2] = Math.min(255, d[i + 2] * gain)
+      d[i + 3] = d[i + 3] * fade
+    }
+  }
+  const refl = await sharp(d, { raw: { width: W, height: RH, channels: 4 }, limitInputPixels: false }).png().toBuffer()
+  // the road itself, continued from the last rows of the render and sinking into the night
+  const e = await sharp(buf, opt).extract({ left: 0, top: H - 12, width: W, height: 12 }).removeAlpha().resize(W, EXT, { fit: 'fill' }).blur(10).raw().toBuffer({ resolveWithObject: true })
+  const ed = e.data
+  for (let y = 0; y < EXT; y++) {
+    const t = Math.pow(y / EXT, 0.9) * 0.94
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 3
+      ed[i] = ed[i] * (1 - t) + NIGHT[0] * t
+      ed[i + 1] = ed[i + 1] * (1 - t) + NIGHT[1] * t
+      ed[i + 2] = ed[i + 2] * (1 - t) + NIGHT[2] * t
+    }
+  }
+  const road = await sharp(ed, { raw: { width: W, height: EXT, channels: 3 }, limitInputPixels: false }).png().toBuffer()
+  return sharp(buf, opt)
+    .extend({ bottom: EXT, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .composite([
+      { input: road, left: 0, top: H },
+      { input: refl, left: 0, top: H - ROAD_PX, blend: 'screen' },
+    ])
+    .png()
+    .toBuffer()
+}
+
+const cut = (buf, left, width, top = 0, height = H2) =>
   sharp(buf, { limitInputPixels: false }).extract({ left: Math.max(0, left), top, width: Math.min(width, W - Math.max(0, left)), height })
 
-const off = await stitch('off')
-const on = await glow(await stitch('on'))
+const off = await wet(await stitch('off'), 0.85)
+const on = await wet(await glow(await stitch('on')), 1.35)
 for (const d of ['off', 'on', 'spill', 'fg']) fs.mkdirSync(path.join(OUT, d), { recursive: true })
 fs.mkdirSync(path.join(APP, 'assets-src/img/og'), { recursive: true })
 
@@ -74,7 +135,7 @@ for (const t of layout.tiles) {
   // lit pavement and road, reaching past the shop on both sides and fading out
   const sm = m2px(SPILL_M)
   const sw = width + 2 * sm
-  const band = await cut(on, left - sm, sw, H - GROUND_PX, GROUND_PX).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const band = await cut(on, left - sm, sw, H2 - G2, G2).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const { data, info } = band
   for (let y = 0; y < info.height; y++) {
     for (let x = 0; x < info.width; x++) {
@@ -108,16 +169,16 @@ for (const s of layout.sprites) {
 // share-image backdrop: the first shops, lit, on the dusk sky
 const ogW = 2400
 const ogH = 1260
-const stripH = 900
-const k = stripH / H
+const stripH = 1040
+const k = stripH / H2
 const crop = await cut(on, m2px(5.2), Math.round(ogW / k)).resize({ height: stripH }).png().toBuffer()
 const sky = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${ogW}" height="${ogH}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2f"/><stop offset="0.5" stop-color="#213657"/><stop offset="0.8" stop-color="#5a7090"/><stop offset="0.93" stop-color="#d9a78c"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${ogW}" height="${ogH}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d1f"/><stop offset="0.14" stop-color="#22305c"/><stop offset="0.22" stop-color="#4a3d66"/><stop offset="0.3" stop-color="#ee8d4a"/><stop offset="0.38" stop-color="#ffbf66"/><stop offset="0.6" stop-color="#0a1220"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`,
 )
 await sharp(sky).composite([{ input: crop, left: 0, top: ogH - stripH }]).png().toFile(path.join(APP, 'assets-src/img/og/street.png'))
 
 fs.writeFileSync(
   path.join(APP, 'content/street.json'),
-  JSON.stringify({ px: PX, height: H, ground: GROUND_PX, spill: m2px(SPILL_M), cap: capW, tiles, sprites }, null, 1) + '\n',
+  JSON.stringify({ px: PX, height: H2, base: H, ground: G2, spill: m2px(SPILL_M), cap: capW, tiles, sprites }, null, 1) + '\n',
 )
-console.log(`strip ${W}x${H}; ${tiles.length} shops; ${sprites.length} sprites; ground band ${GROUND_PX}px`)
+console.log(`strip ${W}x${H2}; ${tiles.length} shops; ${sprites.length} sprites; ground band ${GROUND_PX}px`)

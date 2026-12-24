@@ -13,7 +13,7 @@ import css from './Stage.module.css'
 
 export const SAMPLE_ENGRAVING = 'For Meera · 2027'
 export const FRAMES = 36
-const poster = (images as Record<string, ImgEntry>)['ring/poster']
+const poster = (images as unknown as Record<string, ImgEntry>)['ring/poster']
 
 export interface StageHandle {
   setPose(p: Pose): void
@@ -214,6 +214,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage({ className, 
       className={`${css.stage} ${className ?? ''}`}
       data-live={live ? '' : undefined}
       data-mode={mode}
+      data-turned={mode === 'frames' && (framesReady || frame !== 0 || !!still) ? '' : undefined}
       role="slider"
       tabIndex={0}
       aria-label="The ring. Turn it with the left and right arrow keys, or drag."

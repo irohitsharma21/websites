@@ -8,7 +8,7 @@ import { SITE_URL } from '@/site'
 import { shop } from '@/content/info'
 import './globals.css'
 
-const outfit = Outfit({ subsets: ['latin'], display: 'swap', variable: '--font', weight: ['300', '400', '500', '600'] })
+const outfit = Outfit({ subsets: ['latin'], display: 'swap', variable: '--font' })
 
 export const metadata = buildMetadata({
   siteName: 'Peeli Batti',

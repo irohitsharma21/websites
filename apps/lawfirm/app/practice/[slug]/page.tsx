@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { FileCover } from '@/components/FileCover'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
 import { PrintButton } from '@/components/PrintButton'
+import { COVERS } from '@/content/covers'
 import { firm } from '@/content/firm'
 import { practiceBySlug, practices } from '@/content/practices'
 import { situations } from '@/content/situations'
@@ -32,13 +34,14 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
   return (
     <Page current="practice">
       <article>
-        <header className="spread">
+        <header className="spread dark masthead">
           <p className={`side ${p.crumb} noprint`}>
             <Link href="/practice/">Practice areas</Link>
           </p>
           <div className="body">
-            <h1 className="title wide">{a.name}</h1>
-            <p className={`lead wide ${p.summary}`}>{a.summary}</p>
+            <h1 className="title">{a.name}</h1>
+            <FileCover name={a.name} cover={COVERS[a.slug][0]} stamp={COVERS[a.slug][1]} tilt={3.5} className={`${p.mastFile} noprint`} />
+            <p className={`lead ${p.summary}`}>{a.summary}</p>
           </div>
         </header>
 

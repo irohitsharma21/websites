@@ -1,0 +1,217 @@
+.band {
+  padding-block: clamp(2.75rem, 7vw, 5.5rem) 0;
+  overflow: clip;
+}
+.head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.1rem, 3vw, 2rem);
+}
+.h {
+  display: grid;
+  gap: 0.35rem;
+  font-size: clamp(1.9rem, 1.2rem + 3.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.date {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--coral-text);
+}
+.arrows {
+  display: none;
+  gap: 0.6rem;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink-field);
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(8, 28, 51, 0.25);
+  transition:
+    transform 160ms var(--ease),
+    background-color 180ms var(--ease);
+}
+.arrow:hover {
+  background: var(--field);
+  color: var(--ink-field);
+  transform: translateY(-2px);
+}
+.arrow:active {
+  transform: translateY(2px);
+}
+.line {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem var(--gutter) 1.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.line::-webkit-scrollbar {
+  display: none;
+}
+.card {
+  flex: none;
+  display: grid;
+  align-content: start;
+  width: min(17.5rem, 82vw);
+  padding: 1.1rem 1.1rem 1.2rem;
+  background: var(--c);
+  color: var(--ink-field);
+  border-radius: 1.2rem;
+  box-shadow: 0 6px 0 rgba(8, 28, 51, 0.2);
+  scroll-snap-align: start;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-field);
+  box-shadow: 0 3px 0 rgba(8, 28, 51, 0.2);
+}
+.icon svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+.dept {
+  font-weight: 700;
+  line-height: 1.2;
+}
+.name {
+  color: var(--ink-field);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.role {
+  font-weight: 600;
+}
+.bar {
+  position: relative;
+  height: 0.9rem;
+  margin-top: 1.3rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.6);
+}
+.seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 0.5rem;
+  background: var(--ink-field);
+}
+.needle {
+  position: absolute;
+  top: -0.45rem;
+  bottom: -0.45rem;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--ink-field);
+  animation: beat 1.8s ease-in-out infinite;
+}
+@keyframes beat {
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+.hours {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.when {
+  margin-top: 0.7rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.next {
+  min-height: 3.2em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.2rem;
+  margin-top: 0.6rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink-field);
+  color: #fff;
+  border-radius: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease),
+    background-color 180ms var(--ease);
+}
+.go:hover {
+  background: #fff;
+  color: var(--ink-field);
+  transform: translateY(-2px);
+}
+.go svg {
+  transition: transform 200ms var(--ease);
+}
+.go:hover svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 900px) {
+  .arrows {
+    display: flex;
+  }
+  .card {
+    width: 19.5rem;
+    padding: 1.4rem 1.4rem 1.5rem;
+  }
+  .line {
+    gap: 1.25rem;
+    padding-inline: max(var(--gutter), calc((100vw - 78rem) / 2 + var(--gutter)));
+    scroll-padding-inline: max(var(--gutter), calc((100vw - 78rem) / 2 + var(--gutter)));
+  }
+}
+/* the line glides in from the right as the section arrives */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes glide {
+      from {
+        transform: translateX(22vw);
+      }
+    }
+  }
+}

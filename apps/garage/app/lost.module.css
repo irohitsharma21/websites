@@ -3,6 +3,10 @@
   min-height: 100svh;
   padding: calc(var(--header) + 14px) var(--gutter) 3rem;
   overflow: clip;
+  background:
+    radial-gradient(80% 70% at 75% 60%, rgb(255 96 72 / 0.5), rgb(255 96 72 / 0) 60%),
+    var(--red);
+  color: #fff;
 }
 .stripe {
   position: absolute;

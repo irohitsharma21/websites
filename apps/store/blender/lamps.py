@@ -505,7 +505,7 @@ elif MODE == 'group':
         look_at(cam, (0, 0.2, tz))
         key.location = (-4.5, -6, tz + 4)
         key_data.size = 5
-        key_data.energy = 620 * AMBIENT
+        key_data.energy = 175 * AMBIENT
         look_at(key, (0, 0, tz))
         scene.render.filepath = os.path.join(OUT, f'room-{state}.png')
         bpy.ops.render.render(write_still=True)

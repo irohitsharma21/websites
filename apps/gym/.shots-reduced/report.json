@@ -1,0 +1,29 @@
+{
+  "slug": "gym",
+  "base": "http://127.0.0.1:4110",
+  "when": "2026-12-24T20:56:45.485Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [
+        "FAILED / net::ERR_CONNECTION_REFUSED"
+      ],
+      "firstScreenKB": 0,
+      "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4110/\nCall log:\n  - navigating to \"http://127.0.0.1:4110/\", waiting until \"load\"\n",
+      "frames": 0
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [
+        "FAILED / net::ERR_CONNECTION_REFUSED"
+      ],
+      "firstScreenKB": 0,
+      "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4110/\nCall log:\n  - navigating to \"http://127.0.0.1:4110/\", waiting until \"load\"\n",
+      "frames": 0
+    }
+  ]
+}

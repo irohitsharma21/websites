@@ -1,0 +1,168 @@
+/* drifting cut-outs around a giant line */
+.drift {
+  position: relative;
+  min-height: 112svh;
+  margin-top: clamp(20px, 4vw, 48px);
+  padding: 30svh var(--gutter) 15svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overflow: clip;
+}
+.driftHead {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(4rem, 21vw, 15rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+}
+.driftHead span {
+  display: block;
+}
+.driftNote {
+  position: relative;
+  z-index: 3;
+  margin: clamp(20px, 4svh, 44px) 0 0;
+  max-width: 34rem;
+  padding: 16px 20px 18px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 500;
+  rotate: -1deg;
+}
+.piece {
+  position: absolute;
+  z-index: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.piece[data-front='true'] {
+  z-index: 2;
+}
+.pieceImg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 20px rgba(42, 19, 11, 0.34));
+}
+.a {
+  left: -16%;
+  top: 4%;
+  width: 62vw;
+}
+.b {
+  left: 54%;
+  top: 1%;
+  width: 60vw;
+}
+.c {
+  left: 44%;
+  top: 71%;
+  width: 64vw;
+}
+.d {
+  left: -34%;
+  top: 22%;
+  width: 70vw;
+}
+.e {
+  left: 72%;
+  top: 27%;
+  width: 40vw;
+}
+.f {
+  left: -10%;
+  top: 80%;
+  width: 56vw;
+}
+@media (min-width: 900px) {
+  .drift {
+    min-height: 132svh;
+    padding: 16svh var(--gutter) 7svh;
+  }
+  .driftHead {
+    font-size: clamp(7rem, 15.5vw, 17rem);
+  }
+  .a {
+    left: 3%;
+    top: 9%;
+    width: 27vw;
+  }
+  .b {
+    left: 70%;
+    top: 5%;
+    width: 27vw;
+  }
+  .c {
+    left: 66%;
+    top: 47%;
+    width: 30vw;
+  }
+  .d {
+    left: 1%;
+    top: 54%;
+    width: 31vw;
+  }
+  .e {
+    left: 58%;
+    top: 80%;
+    width: 17vw;
+  }
+  .f {
+    left: 22%;
+    top: 84%;
+    width: 24vw;
+  }
+}
+
+/* filmed interlude */
+.film {
+  position: relative;
+  margin-top: clamp(56px, 9vw, 120px);
+  height: min(86svh, 62vw);
+  min-height: 420px;
+  background: #1c120d;
+  overflow: hidden;
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 10, 6, 0) 30%, rgba(20, 10, 6, 0.78) 100%);
+  pointer-events: none;
+}
+.filmText {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(22px, 5svh, 56px);
+  color: #ffe9a6;
+}
+.filmText h2 {
+  margin: 0;
+  font-size: clamp(3.2rem, 13vw, 11rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 30px rgba(20, 10, 6, 0.5);
+}
+.filmText p {
+  margin: 14px 0 0;
+  max-width: 30ch;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}

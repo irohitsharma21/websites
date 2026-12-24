@@ -1,6 +1,8 @@
 .scene {
   position: relative;
   height: 780vh;
+  background: var(--red);
+  color: #fff;
 }
 .stage {
   position: sticky;
@@ -8,50 +10,54 @@
   height: 100vh;
   height: 100svh;
   overflow: clip;
+  /* a lit wall and floor: brighter behind the subject, falling off to the corners */
+  background:
+    radial-gradient(120% 90% at 62% 38%, rgb(255 96 72 / 0.42) 0%, rgb(255 96 72 / 0) 50%),
+    radial-gradient(140% 120% at 50% 40%, rgb(0 0 0 / 0) 55%, rgb(60 0 0 / 0.42) 100%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0) 62%, rgb(70 4 0 / 0.28) 100%);
 }
-.hero {
+
+/* ---------- the name, full width, behind the corner ---------- */
+.word {
   position: absolute;
-  z-index: 3;
-  top: calc(var(--header) + 0.25rem);
+  z-index: 1;
+  top: calc(var(--header) + 4px);
   left: var(--gutter);
   right: var(--gutter);
+  margin: 0;
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  line-height: 0.8;
+  color: #fff;
   will-change: transform, opacity;
+  user-select: none;
+  transform: translate3d(calc(var(--mx, 0) * 10px), 0, 0);
 }
-.h1 {
-  font-size: clamp(4.2rem, 20.5vw, 11rem);
-  margin-left: -0.03em;
+.line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+  white-space: nowrap;
 }
-.brWide {
-  display: none;
+.fit {
+  display: inline-block;
+  font-size: 44vw;
+  letter-spacing: -0.012em;
 }
-.lede {
-  margin: 0.8rem 0 1rem;
-  max-width: 31rem;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--ink);
+.line2 .fit {
+  font-size: 38vw;
 }
-.heroRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
+.ch {
+  display: inline-block;
+  animation: rise 0.9s var(--ease) both;
 }
-.cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-.cue svg {
-  animation: nudge 1.8s var(--ease) infinite;
-}
-@keyframes nudge {
-  50% {
-    transform: translateY(5px);
+@keyframes rise {
+  from {
+    transform: translate3d(0, 104%, 0);
   }
 }
+
+/* ---------- the corner ---------- */
 .rig {
   position: absolute;
   z-index: 2;
@@ -63,14 +69,44 @@
   aspect-ratio: 1;
   transform-origin: 50% 0;
   will-change: transform;
+  animation: arrive 1.1s var(--ease) both;
 }
-.rig::before {
-  /* daylight pooling on the floor */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 5%;
+  }
+}
+.float {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -9px), 0);
+  transition: transform 0.9s var(--ease);
+  /* held up on a stand, never quite still */
+  animation: bob 5.2s ease-in-out infinite alternate;
+  transform-origin: 50% 88%;
+}
+@keyframes bob {
+  from {
+    translate: 0 0.5%;
+    rotate: -0.5deg;
+  }
+  to {
+    translate: 0 -0.9%;
+    rotate: 0.6deg;
+  }
+}
+.float::before {
+  /* soft floor shadow, the kind a big softbox leaves */
   content: '';
   position: absolute;
-  inset: -12%;
+  left: 16%;
+  right: 12%;
+  bottom: 3%;
+  height: 17%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 100%);
+  background: radial-gradient(closest-side, rgb(40 0 0 / 0.55), rgb(40 0 0 / 0));
+  opacity: var(--sh, 1);
   pointer-events: none;
 }
 .poster,
@@ -79,11 +115,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  /* the floor shadow fades out before the edge of the picture */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 .spots {
   position: absolute;
@@ -112,8 +143,8 @@
   height: 14px;
   margin: -7px;
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 2.5px #fff;
+  background: #fff;
+  box-shadow: 0 0 0 2.5px var(--ink);
   transition: transform 0.35s var(--ease), background 0.35s var(--ease);
 }
 .dot::after {
@@ -121,7 +152,7 @@
   position: absolute;
   inset: -9px;
   border-radius: 50%;
-  border: 2px solid var(--red);
+  border: 2.5px solid #fff;
   opacity: 0;
   transform: scale(0.4);
   transition: transform 0.5s var(--ease), opacity 0.3s var(--ease);
@@ -129,45 +160,145 @@
 .spot:hover .dot {
   transform: scale(1.25);
 }
+.spot[data-done='true'] .dot,
 .spot[data-on='true'] .dot {
-  background: var(--red);
+  background: var(--yellow);
 }
 .spot[data-on='true'] .dot::after {
   opacity: 1;
   transform: scale(1);
 }
+.spot[data-on='true'] {
+  z-index: 3;
+}
 .tag {
   position: absolute;
   left: calc(50% + 20px);
   top: 50%;
-  transform: translate(-6px, -50%);
-  padding: 0.1rem 0.5rem 0.15rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 0.6rem 0.35rem;
   background: var(--ink);
   color: #fff;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
+  text-align: left;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
+  transform: translate(-8px, -50%) scale(0.92);
+  transform-origin: 0 50%;
+  transition: opacity 0.3s var(--ease), transform 0.45s var(--ease);
+}
+.tagName {
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.tagPrice {
+  font-weight: 800;
+  font-size: clamp(1.9rem, 7vw, 3.4rem);
+  line-height: 0.92;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
 }
 .spot[data-flip='true'] .tag {
   left: auto;
   right: calc(50% + 20px);
-  transform: translate(6px, -50%);
+  transform: translate(8px, -50%) scale(0.92);
+  transform-origin: 100% 50%;
+  text-align: right;
 }
 .spot[data-on='true'] .tag,
 .spot:hover .tag,
 .spot:focus-visible .tag {
   opacity: 1;
-  transform: translate(0, -50%);
+  transform: translate(0, -50%) scale(1);
 }
-.spot[data-on='true'] .tag {
-  background: var(--red-deep);
+.tally {
+  position: absolute;
+  left: 4%;
+  top: 2%;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  pointer-events: none;
 }
+.tallyLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fff;
+}
+.tallyNum {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 11vw, 6.5rem);
+  line-height: 0.9;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- claim and call, first screen only ---------- */
+.intro {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: fadeUp 0.9s 0.5s var(--ease) both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.intro > * {
+  pointer-events: auto;
+}
+.claim {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(56px + 2.7rem);
+  font-size: clamp(1.7rem, 8.4vw, 3rem);
+  line-height: 0.9;
+  color: var(--yellow);
+}
+.lede {
+  display: none;
+}
+.cue {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(56px + 0.8rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: #fff;
+}
+.cue svg {
+  animation: nudge 1.8s var(--ease) infinite;
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(5px);
+  }
+}
+.cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 56px;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  box-shadow: none !important;
+}
+
+/* ---------- part panel ---------- */
 .panel {
   position: absolute;
   z-index: 4;
@@ -204,7 +335,6 @@
   cursor: pointer;
 }
 .tick::before {
-  /* 44 px tall target around a thin bar */
   content: '';
   position: absolute;
   inset: -6px 0;
@@ -217,19 +347,19 @@
   top: 50%;
   height: 4px;
   margin-top: -2px;
-  background: rgb(21 24 26 / 0.32);
+  background: rgb(60 0 0 / 0.45);
   transition: background 0.3s var(--ease), height 0.3s var(--ease), margin 0.3s var(--ease);
 }
 .tick[data-state='done']::after {
-  background: var(--ink);
+  background: #fff;
 }
 .tick[data-state='on']::after {
-  background: var(--red);
+  background: var(--yellow);
   height: 8px;
   margin-top: -4px;
 }
 .tick:hover::after {
-  background: var(--ink);
+  background: #fff;
 }
 .card {
   flex: 1;
@@ -254,18 +384,20 @@
 .name {
   font-size: clamp(2.5rem, 12vw, 4.6rem);
   white-space: nowrap;
+  color: #fff;
 }
 .size {
   display: flex;
   align-items: center;
   flex: none;
-  background: var(--paper);
+  background: var(--ink);
+  color: #fff;
   margin-bottom: 0.2rem;
 }
 .sizeLabel {
   padding: 0 0.1rem 0 0.6rem;
   font-size: 0.85rem;
-  color: var(--grey);
+  color: #d5d9da;
 }
 .size select {
   appearance: none;
@@ -273,15 +405,20 @@
   padding: 0 1.9rem 0 0.4rem;
   border: 0;
   border-radius: 0;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315181a' stroke-width='2.2'/%3E%3C/svg%3E") right 0.6rem center no-repeat;
+  color: #fff;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffd21f' stroke-width='2.2'/%3E%3C/svg%3E") right 0.6rem center no-repeat;
   font-weight: 600;
   cursor: pointer;
+}
+.size select option {
+  color: #15181a;
 }
 .symptom {
   margin: 0.35rem 0 0.6rem;
   font-size: 0.95rem;
   line-height: 1.35;
   max-width: 30rem;
+  color: #fff;
 }
 .jobs {
   display: grid;
@@ -343,6 +480,7 @@
   gap: 0.6rem;
   font-weight: 600;
   font-size: 1.1rem;
+  color: var(--yellow);
 }
 .barSum svg {
   transition: transform 0.4s var(--ease);
@@ -386,36 +524,47 @@
   .bar {
     margin-inline: 0;
   }
-  .h1 {
-    font-size: clamp(4.2rem, 17vw, 11rem);
+  .claim {
+    font-size: 3.4rem;
   }
 }
 @media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
-  .hero {
-    top: calc(var(--header) + 1svh);
-    right: auto;
-    width: 46vw;
-  }
-  .h1 {
-    font-size: min(15.6vw, 27svh);
-  }
-  .brWide {
-    display: inline;
-  }
-  .brNarrow {
+  .line2 {
     display: none;
-  }
-  .lede {
-    font-size: 1.1rem;
-    max-width: 27rem;
-    margin: 1.1rem 0 1.25rem;
   }
   .rig {
     left: auto;
     right: 1vw;
     margin: 0;
     width: min(calc(100svh - var(--header) - 0.5rem), 57vw);
-    transform-origin: 50% 50%;
+    transform-origin: 55% 60%;
+  }
+  .claim {
+    bottom: calc(4svh + 9.2rem);
+    font-size: clamp(2.6rem, 4.6vw, 5rem);
+  }
+  .lede {
+    display: block;
+    position: absolute;
+    left: var(--gutter);
+    bottom: calc(4svh + 4.4rem);
+    margin: 0;
+    max-width: 27rem;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    color: #fff;
+  }
+  .cue {
+    left: calc(var(--gutter) + 15.5rem);
+    bottom: calc(4svh + 0.9rem);
+  }
+  .cta {
+    left: var(--gutter);
+    right: auto;
+    bottom: 4svh;
+    min-height: 54px;
+    padding: 0 1.25rem;
+    gap: 0.9rem;
   }
   .panel {
     top: calc(var(--header) + 4svh);
@@ -433,6 +582,7 @@
   }
   .name {
     font-size: min(8.2vw, 15svh);
+    white-space: normal;
   }
   .symptom {
     font-size: 1.05rem;
@@ -443,13 +593,24 @@
     padding: 0 1rem 0 calc(1rem + 14px);
     min-height: 58px;
   }
-  .name {
-    white-space: normal;
+  .tagName {
+    font-size: 1.35rem;
+  }
+  .tallyLabel {
+    font-size: 0.95rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .cue svg,
-  .card {
+  .card,
+  .ch,
+  .rig,
+  .float,
+  .intro {
     animation: none;
+  }
+  .float,
+  .word {
+    transform: none;
   }
 }

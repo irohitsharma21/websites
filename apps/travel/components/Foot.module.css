@@ -1,4 +1,4 @@
-.foot { background: var(--deep); color: #eaf3f6; padding: clamp(40px, 7vw, 80px) 0 28px; margin-top: clamp(56px, 9vw, 120px); }
+.foot { background: var(--deep); color: #eaf3f6; padding: clamp(40px, 7vw, 80px) 0 28px; }
 .grid { display: grid; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.04em; }
 .mean { margin-top: 12px; max-width: 34ch; color: rgba(234, 243, 246, 0.8); }

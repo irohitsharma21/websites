@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Banner from '../../components/Banner'
 import EnquiryForm from '../../components/EnquiryForm'
 import Strip from '../../components/Strip'
 import { person } from '../../content/site'
@@ -12,8 +13,10 @@ export const metadata: Metadata = {
 
 export default function Enquire() {
   return (
+    <>
+    <Banner id="before-07" word="Ask her" size={22.4} pos="50% 40%" />
     <div className={p.page}>
-      <h1 className={p.title}>Tell her the date, the place and who will be there.</h1>
+      <p className={p.title}>Tell her the date, the place and who will be there.</p>
       <div className={e.cols}>
         <EnquiryForm />
         <aside className={e.side} aria-label="Other ways to reach her">
@@ -39,5 +42,6 @@ export default function Enquire() {
         </aside>
       </div>
     </div>
+    </>
   )
 }

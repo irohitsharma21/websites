@@ -1,19 +1,20 @@
 import Link from 'next/link'
 import { Corner } from '@/components/Corner'
+import { Menu } from '@/components/Menu'
+import { Torque } from '@/components/Torque'
+import { BeforeAfter } from '@/components/BeforeAfter'
 import { DetailingTable } from '@/components/DetailingTable'
 import { Arrow } from '@/components/icons'
-import { business, PICKUP_FEE, PICKUP_FREE_ABOVE } from '@/content/services'
+import { allJobs, business, PICKUP_FEE, PICKUP_FREE_ABOVE } from '@/content/services'
 import { formatINR } from '@rohit/kit/inr'
-import { Picture, type ImgEntry } from '@rohit/kit/picture'
-import images from '@/content/images.json'
 import s from './home.module.css'
 
 const day = [
-  ['9:00 am', 'Drop the car', `Or we collect it from anywhere within 8 km: ${formatINR(PICKUP_FEE)}, free on jobs above ${formatINR(PICKUP_FREE_ABOVE)}.`],
-  ['9:40 am', 'It goes up on the lift', 'You get photographs of every worn part on WhatsApp, each with its line in the estimate.'],
-  ['You decide', 'Nothing starts without a yes', 'Approve the whole estimate or only some lines. We do not open, order or replace anything else.'],
-  ['1:00 pm', 'Old parts go in your boot', 'Boxed and labelled. You paid for the new ones, so you see what came off.'],
-  ['5:30 pm', 'Test drive, wash, handover', 'The bill matches the estimate line by line. If something changed, you heard about it before we did it.'],
+  ['9:00', 'Drop it, or we collect it within 8 km.'],
+  ['9:40', 'On the lift. Photos of every worn part on WhatsApp.'],
+  ['Yes?', 'Nothing starts until you approve it, line by line.'],
+  ['1:00', 'Old parts boxed and put in your boot.'],
+  ['5:30', 'Test drive, wash, keys. The bill matches the estimate.'],
 ] as const
 
 export default function Home() {
@@ -21,56 +22,63 @@ export default function Home() {
     <main id="main">
       <Corner />
 
-      <section id="detailing" className={s.detail}>
-        <div className={s.detailHead}>
-          <div>
-            <h2 className={`display ${s.h2}`}>
-              The part of
-              <br />
-              the job you
-              <br />
-              can <span className={s.red}>see.</span>
-            </h2>
-            <p className={s.copy}>
-              Detailing happens in two closed bays at the back, lit like a paint booth and kept away from the grinding. A ceramic coat laid down next to an angle grinder is money wasted, so we built a wall.
-            </p>
+      <section id="menu" className={s.menu} aria-labelledby="menu-h">
+        <div className={s.menuHead}>
+          <h2 id="menu-h" className={`display ${s.h2}`}>
+            Price
+            <br />
+            list
+          </h2>
+          <p className={s.menuNote}>One card per part: its first job, priced for the car size you chose above. Parts and labour, before GST.</p>
+        </div>
+        <Menu />
+        <div className={s.menuFoot}>
+          <Link href="/estimate/" className="btn">
+            All {allJobs.length} jobs, line by line <Arrow />
+          </Link>
+        </div>
+      </section>
+
+      <Torque />
+
+      <section id="detailing" className={s.detail} aria-labelledby="detail-h">
+        <div className={s.detailTop}>
+          <h2 id="detail-h" className={`display ${s.h2}`}>
+            Drag the
+            <br />
+            dirt <span className={s.hot}>off.</span>
+          </h2>
+          <div className={s.wipe}>
+            <BeforeAfter />
+            <p className={s.cap}>An illustration: one render of one wheel, dusty and clean. Detailing happens in two closed bays, walled off from the grinding.</p>
           </div>
-          <Picture
-            img={(images as Record<string, ImgEntry>)['detail/alloy']}
-            alt="The same wheel close up after detailing: clean alloy spokes, a red caliper behind them and a dressed tyre"
-            sizes="(min-width: 860px) 42vw, 100vw"
-            className={s.shot}
-            placeholder="color"
-          />
         </div>
         <DetailingTable />
       </section>
 
       <section className={s.day} aria-labelledby="day-h">
-        <h2 id="day-h" className={`display ${s.h2}`}>
-          One day at Girari
+        <h2 id="day-h" className={`display ${s.dayH}`}>
+          One day, five moments
         </h2>
         <ol className={s.hours}>
-          {day.map(([t, h, d]) => (
-            <li key={h} className={s.hour}>
+          {day.map(([t, d]) => (
+            <li key={t} className={s.hour}>
               <span className={`display ${s.time}`}>{t}</span>
-              <div>
-                <h3 className={s.h3}>{h}</h3>
-                <p>{d}</p>
-              </div>
+              <p>{d}</p>
             </li>
           ))}
         </ol>
+        <p className={s.pick}>
+          Pick-up and drop {formatINR(PICKUP_FEE)}. Free on jobs above {formatINR(PICKUP_FREE_ABOVE)}.
+        </p>
       </section>
 
-      <section id="visit" className={s.visit}>
-        <div className={s.stripe} aria-hidden />
+      <section id="visit" className={s.visit} aria-labelledby="visit-h">
+        <img className={s.tyre} src="/parts/tyre.webp" width={560} height={560} alt="" loading="lazy" decoding="async" />
+        <h2 id="visit-h" className={`display ${s.visitH}`}>
+          Sector 63
+        </h2>
         <div className={s.visitGrid}>
-          <h2 className={`display ${s.h2} ${s.visitH}`}>
-            Sector 63,
-            <br />
-            Noida
-          </h2>
           <dl className={s.facts}>
             <div>
               <dt>Workshop</dt>
@@ -92,10 +100,10 @@ export default function Home() {
             </div>
           </dl>
           <div className={s.visitCta}>
-            <Link href="/book/" className="btn">
+            <Link href="/book/" className="btn ink">
               Book a bay slot <Arrow />
             </Link>
-            <Link href="/estimate/" className="btn ink">
+            <Link href="/estimate/" className={`btn ${s.btnRed}`}>
               Build an estimate <Arrow />
             </Link>
           </div>

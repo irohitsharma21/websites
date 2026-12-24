@@ -7,7 +7,7 @@ import s from './page.module.css'
 export const metadata: Metadata = {
   title: 'All samples',
   description:
-    'Every sample website by Rohit Sharma in one plain list. Find the one closest to your business and open it as a full website.',
+    'Every sample website by Rohit Sharma on one wall. Find the one closest to your business and open it as a full website.',
   alternates: { canonical: '/websites/' },
 }
 
@@ -16,21 +16,21 @@ export default function AllSamples() {
   return (
     <>
       <SiteHeader current="/websites/" />
-      <main id="main" className={s.main}>
-        <div className={`wrap ${s.intro}`}>
-          <h1 className={s.h1}>Every sample, in one list.</h1>
-          <div className={s.words}>
-            <p className={s.lede}>Pick the one closest to your business. Each opens as a full website in a new tab.</p>
-            <p className={s.note}>
-              {conceptCount > 0
-                ? 'The businesses are fictional: these are concepts I designed and built to show what I would make for you.'
-                : 'More samples are being added to this list as they are finished.'}
-              {hasReal && conceptCount > 0 ? ' The one marked “Real work” is my own site.' : ''}
-            </p>
-          </div>
+      <main id="main" className={s.main} data-dusk>
+        <div className={s.intro}>
+          <h1 className={s.h1}>
+            Every sample, <span>lit up.</span>
+          </h1>
+          <p className={s.note}>
+            Pick the one closest to your business and open it.{' '}
+            {conceptCount > 0
+              ? 'The businesses are fictional: these are concepts I designed and built to show what I would make for you.'
+              : 'More samples are being added as they are finished.'}
+            {hasReal && conceptCount > 0 ? ' The one marked “Real work” is my own site.' : ''}
+          </p>
         </div>
-        <div className="wrap">
-          <SampleList />
+        <div className={s.wallWrap}>
+          <SampleList wide />
         </div>
       </main>
     </>

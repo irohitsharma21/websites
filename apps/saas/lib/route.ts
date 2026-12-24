@@ -241,3 +241,34 @@ export function riderMessage(group: Stop[], m: RiderMetrics | undefined, rider: 
   const lines = group.map((s, i) => `${i + 1}. ${s.name}, ${crossing(s)} — ${s.note}`)
   return `${head}\n${m.stops} ${m.stops === 1 ? 'stop' : 'stops'} · ${fmtKm(m.km)} · about ${fmtMin(m.minutes)}\n\n${lines.join('\n')}\n\nThen back to the shop.`
 }
+
+/** The same round as corner points along the streets (drawing units), for the 3D town. */
+export function routePoints(group: Cell[], all: Cell[]): { x: number; y: number }[] {
+  if (!group.length) return []
+  const pts = [DEPOT, ...group, DEPOT]
+  const others = [DEPOT, ...all]
+  const out: { x: number; y: number }[] = [xy(DEPOT)]
+  const hits = (x1: number, y1: number, x2: number, y2: number, a: Cell, b: Cell) => {
+    let h = 0
+    for (const o of others) {
+      if (same(o, a) || same(o, b)) continue
+      const p = xy(o)
+      if (p.x >= Math.min(x1, x2) && p.x <= Math.max(x1, x2) && p.y >= Math.min(y1, y2) && p.y <= Math.max(y1, y2)) h++
+    }
+    return h
+  }
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i]
+    const b = pts[i + 1]
+    const A = xy(a)
+    const B = xy(b)
+    if (A.x !== B.x && A.y !== B.y) {
+      const hFirst = hits(A.x, A.y, B.x, A.y, a, b) + hits(B.x, A.y, B.x, B.y, a, b)
+      const vFirst = hits(A.x, A.y, A.x, B.y, a, b) + hits(A.x, B.y, B.x, B.y, a, b)
+      const horizontal = hFirst !== vFirst ? hFirst < vFirst : Math.abs(B.x - A.x) >= Math.abs(B.y - A.y)
+      out.push(horizontal ? { x: B.x, y: A.y } : { x: A.x, y: B.y })
+    }
+    out.push(B)
+  }
+  return out
+}

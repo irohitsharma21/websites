@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { frames, series } from '../../content/frames'
+import Banner from '../../components/Banner'
 import p from '../page.module.css'
 
 export const metadata: Metadata = {
@@ -9,8 +10,10 @@ export const metadata: Metadata = {
 
 export default function Credits() {
   return (
+    <>
+    <Banner id="table-05" word="Credits" size={21.6} pos="50% 62%" />
     <div className={p.page}>
-      <h1 className={p.title}>Who really took these pictures.</h1>
+      <p className={p.title}>Who really took these pictures.</p>
       <div className={p.prose} style={{ marginTop: 'clamp(20px, 3vw, 40px)' }}>
         <p className={p.lead}>Ira Dhanoa is a concept. The 32 photographs are the work of the 26 photographers below.</p>
         <p>
@@ -60,5 +63,6 @@ export default function Credits() {
         </section>
       </div>
     </div>
+    </>
   )
 }

@@ -1,4 +1,4 @@
-.footer { border-top: 1px solid var(--ink); background: var(--paper); font-size: 0.9375rem; color: var(--ink-2); }
+.footer { border-top: 1px solid var(--line); background: var(--paper); font-size: 0.9375rem; color: var(--ink-2); }
 .top { padding-block: 36px 28px; row-gap: 20px; }
 .who { grid-column: 1 / -1; display: grid; gap: 4px; }
 .name { font-family: var(--display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; color: var(--ink); }

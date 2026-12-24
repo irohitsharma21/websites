@@ -11,7 +11,7 @@ const links = [
 export default function Header() {
   const path = usePathname()
   return (
-    <header className={`${s.bar} onCobalt`}>
+    <header className={`${s.bar} onCobalt`} data-home={path === '/' || path === '/og/' ? '' : undefined}>
       <div className={`wrap ${s.in}`}>
         <Link href="/" className={s.mark} aria-label="Bhaar, home">
           <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true">

@@ -168,8 +168,16 @@
   border-top: 1px solid var(--rule);
 }
 .planLink {
-  margin-top: 12px;
+  margin-top: 4px;
+  min-height: 44px;
+  align-items: center;
   font-size: 0.9375rem;
+  background-position: 0 calc(100% - 10px);
+}
+@media (hover: hover) {
+  .planLink:hover {
+    background-position: 100% calc(100% - 10px);
+  }
 }
 .floor {
   margin-top: 24px;

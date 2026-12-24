@@ -1,7 +1,8 @@
-.og { position: fixed; inset: 0; z-index: 50; width: 1200px; height: 630px; background: #fff; display: grid; grid-template-columns: 560px 1fr; align-items: center; gap: 32px; padding: 44px 44px 44px 56px; border-top: 14px solid var(--green); }
-.left { display: grid; gap: 28px; align-content: center; }
-.brand { display: flex; align-items: center; gap: 16px; font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -0.03em; }
-.line { font-family: var(--display); font-weight: 700; font-size: 62px; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
-.sub { font-size: 22.5px; font-weight: 500; color: var(--green); white-space: nowrap; }
-.map { width: 548px; }
-.map text { font-size: 19px !important; }
+.og { position: fixed; inset: 0; z-index: 50; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(90% 80% at 70% 50%, #0b2c22 0%, #061a14 50%, #04130f 100%); }
+.word { position: absolute; left: 20px; top: 214px; width: 1160px; height: 200px; }
+.word text { font-family: var(--display); font-weight: 900; fill: #10463a; }
+.map { position: absolute; inset: 0; width: 1200px; height: 630px; font-family: var(--text); }
+.left { position: absolute; left: 48px; top: 44px; bottom: 44px; width: 470px; display: flex; flex-direction: column; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -0.03em; }
+.line { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1.04; letter-spacing: -0.03em; margin-top: auto; text-wrap: balance; }
+.sub { font-size: 20px; font-weight: 600; color: var(--amber); white-space: nowrap; margin-top: 14px; }

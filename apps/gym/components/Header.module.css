@@ -1,5 +1,6 @@
 .bar { position: relative; z-index: 5; }
-.in { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
+.bar[data-home] { background: transparent; }
+.in { display: flex; align-items: center; justify-content: space-between; height: var(--hh); gap: 12px; }
 .mark { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; font-weight: 900; font-stretch: 128%; font-size: 17px; letter-spacing: 0.02em; }
 .nav { display: flex; align-items: center; gap: clamp(2px, 1.6vw, 22px); }
 .a, .cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: none; font-weight: 650; font-size: 16px; border-radius: 2px; }
@@ -19,4 +20,4 @@
   .a { padding: 0 7px; }
   .mark { font-size: 16px; }
 }
-@media (min-width: 760px) { .in { min-height: 72px; } .mark { font-size: 19px; } }
+@media (min-width: 760px) { .mark { font-size: 19px; } }

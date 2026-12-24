@@ -1,13 +1,16 @@
 'use client'
-// The signature scene: one wheel corner, 32 rendered frames from one camera, scrubbed by scroll.
-// Hotspots ride on the parts using the per-frame screen positions exported from the same Blender scene.
+// The poster and the signature scene in one pinned stage.
+// First screen: GIRARI across the full width, the wheel corner in front of the letters, breathing: while the page
+// rests at the top the first frames of the exploded view play out and back, so the corner eases apart a few
+// centimetres and closes again. Scroll: the same camera's 32 rendered frames are scrubbed, the corner comes apart, and each part's name and price ride on it using the screen positions
+// exported from the Blender scene, while a running total counts up.
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatINR } from '@rohit/kit/inr'
 import { useLenis } from '@rohit/kit/smooth-scroll'
 import { prefersReducedMotion } from '@rohit/kit/reduced-motion'
 import corner from '@/content/corner.json'
-import { parts, sizes, totals, type SizeId } from '@/content/services'
+import { jobPrice, parts, sizes, totals, type SizeId } from '@/content/services'
 import { estimate, useEstimate } from '@/lib/estimate'
 import { JobRow } from './JobRow'
 import { Arrow, Down } from './icons'
@@ -19,7 +22,8 @@ const T = { hero: 0.045, apart: 0.36, parts: 0.86, back: 0.965 }
 const AT = parts.map((p) => (corner.parts as Record<string, { at: number[][] }>)[p.id].at)
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
-const src = (set: string, i: number) => `/seq/${set}/f_${String(i).padStart(3, '0')}.webp`
+const pad = (i: number) => String(i).padStart(3, '0')
+const lead = (k: number, size: SizeId) => jobPrice(parts[k].jobs[0], size)
 
 function frameAt(p: number) {
   if (p <= T.hero) return 0
@@ -32,28 +36,36 @@ function frameAt(p: number) {
 export function Corner() {
   const root = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
-  const hero = useRef<HTMLDivElement>(null)
+  const word = useRef<HTMLHeadingElement>(null)
+  const intro = useRef<HTMLDivElement>(null)
   const rig = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const poster = useRef<HTMLImageElement>(null)
   const spotsWrap = useRef<HTMLDivElement>(null)
+  const tally = useRef<HTMLDivElement>(null)
+  const tallyNum = useRef<HTMLSpanElement>(null)
   const spots = useRef<(HTMLButtonElement | null)[]>([])
   const [active, setActive] = useState(-1)
   const activeRef = useRef(-1)
   const lenis = useLenis()
   const est = useEstimate()
+  const sizeRef = useRef<SizeId>(est.size)
+  sizeRef.current = est.size
   const sum = totals(est.jobs, est.size, est.pickup)
 
   useEffect(() => {
-    const rootEl = root.current, stageEl = stage.current, heroEl = hero.current, rigEl = rig.current, cv = canvas.current
-    if (!rootEl || !stageEl || !heroEl || !rigEl || !cv) return
+    const rootEl = root.current, stageEl = stage.current, wordEl = word.current, introEl = intro.current, rigEl = rig.current, cv = canvas.current
+    if (!rootEl || !stageEl || !wordEl || !introEl || !rigEl || !cv) return
     const ctx = cv.getContext('2d')
     if (!ctx) return
     const reduced = prefersReducedMotion()
     const set = window.innerWidth < 760 ? 's' : 'l'
     const imgs: (HTMLImageElement | null)[] = Array.from({ length: NF }, () => null)
+    const BREATH = 4 // frames used by the idle loop
+    let breathReady = false
     let S = 0, stageH = 0, wide = false, y0 = 0, hs = 1
-    let raf = 0, visible = true, lastP = -1, dirty = true, alive = true, shown = -1
+    let raf = 0, visible = true, lastP = -1, dirty = true, alive = true, drawn = false
+    let phase = 0, amp = 0, still = 0, last = performance.now(), shownSum = 0
 
     const measure = () => {
       stageH = stageEl.clientHeight
@@ -64,15 +76,36 @@ export function Corner() {
         cv.width = px
         cv.height = px
       }
+      // the name runs the full width: size each line of letters to its box
+      const header = rigEl.offsetTop
+      wordEl.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => {
+        const box = wordEl.clientWidth
+        el.style.fontSize = '200px'
+        const w = el.getBoundingClientRect().width
+        if (w > 0) {
+          let fs = (200 * box) / w
+          if (wide) fs = Math.min(fs, (stageH - header - 250) / 0.8)
+          el.style.fontSize = `${fs.toFixed(1)}px`
+        }
+      })
       if (wide) {
-        hs = 1
+        hs = 1.07
         y0 = 0
       } else {
-        // the assembled wheel stands on the bottom of the first screen, as large as the copy allows
-        const header = rigEl.offsetTop
-        const heroBottom = heroEl.offsetTop + heroEl.offsetHeight
-        hs = clamp((stageH - heroBottom) / (0.9 * S), 0.72, (window.innerWidth / S) * 1.1)
-        y0 = stageH - header - 0.965 * S * hs
+        // The corner is drawn wider than the screen and set in front of the letters. In the frame the strut
+        // starts at 4% from the top, the tyre at 32%, and the tyre ends at 89%: pick the overlap (k) that
+        // gives the biggest corner with the strut below the header and the tyre above the claim.
+        const wordBottom = wordEl.offsetTop + wordEl.offsetHeight
+        let best = 0, bk = 0.4
+        for (let k = 0.4; k <= 0.701; k += 0.05) {
+          const size = Math.min(window.innerWidth * 1.5, (wordBottom - header - 8) / (k - 0.04), (stageH - 170 - wordBottom) / (0.89 - k))
+          if (size > best + 1) {
+            best = size
+            bk = k
+          }
+        }
+        hs = Math.max(0.8, best / S)
+        y0 = wordBottom - bk * S * hs - header
       }
       dirty = true
       lastP = -1
@@ -84,6 +117,10 @@ export function Corner() {
         if (a) return a
       }
       return null
+    }
+    const hidePoster = () => {
+      if (!drawn && poster.current) poster.current.style.visibility = 'hidden'
+      drawn = true
     }
     const draw = (f: number) => {
       const i0 = Math.floor(f)
@@ -99,29 +136,63 @@ export function Corner() {
         ctx.drawImage(b, 0, 0, cv.width, cv.height)
         ctx.globalAlpha = 1
       }
-      if (shown < 0 && poster.current) poster.current.style.visibility = 'hidden'
-      shown = f
+      hidePoster()
     }
-
-    const tick = () => {
+    const tick = (now: number) => {
       raf = requestAnimationFrame(tick)
+      const dt = Math.min(64, now - last)
+      last = now
       if (!visible) return
       const r = rootEl.getBoundingClientRect()
       const p = clamp(-r.top / Math.max(1, r.height - stageH))
-      if (p === lastP && !dirty) return
-      lastP = p
-      dirty = false
       let f = frameAt(p)
       if (reduced) f = p > 0.2 && p < T.parts + 0.03 ? LAST : 0
+
+      // the corner breathes while the page rests at the top, and settles as soon as the page moves
+      let idle = false
+      if (breathReady && !reduced) {
+        amp += ((p < 0.004 ? 1 : 0) - amp) * Math.min(1, dt * 0.008)
+        if (amp > 0.004) {
+          phase += dt * 0.00125
+          const fb = amp * 1.5 * (1 - Math.cos(phase))
+          if (fb > f) {
+            f = fb
+            idle = true
+          }
+        } else phase = 0
+      }
+
+      // running total: what this corner has cost so far, for the chosen car size
+      const upto = activeRef.current
+      let target = 0
+      for (let k = 0; k < parts.length && k <= upto; k++) target += lead(k, sizeRef.current)
+      const tweening = Math.abs(target - shownSum) > 0.5
+      if (tweening) {
+        shownSum += (target - shownSum) * (reduced ? 1 : Math.min(1, dt * 0.012))
+        if (Math.abs(target - shownSum) < 2) shownSum = target
+        if (tallyNum.current) tallyNum.current.textContent = formatINR(Math.round(shownSum))
+      }
+
+      if (p === lastP && !dirty && !idle) {
+        // at rest between two frames: settle on the nearer one, so no double edge is left standing
+        if (++still === 10 && Math.abs(f - Math.round(f)) > 0.04) draw(Math.round(f))
+        return
+      }
+      still = 0
+      lastP = p
+      dirty = false
       draw(f)
 
       const e = ease(clamp(p / 0.13))
-      const ho = 1 - clamp(p / 0.06)
-      heroEl.style.opacity = String(ho)
-      heroEl.style.transform = `translate3d(0, ${(-p * stageH * 1.6).toFixed(1)}px, 0)`
-      heroEl.style.visibility = ho <= 0 ? 'hidden' : 'visible'
+      const out = clamp((p - 0.012) / 0.06)
+      wordEl.style.transform = `translate3d(0, ${(-p * stageH * 1.25).toFixed(1)}px, 0)`
+      wordEl.style.opacity = String(1 - out)
+      wordEl.style.visibility = out >= 1 ? 'hidden' : 'visible'
+      introEl.style.transform = `translate3d(0, ${(-p * stageH * 2).toFixed(1)}px, 0)`
+      introEl.style.opacity = String(1 - clamp(p / 0.045))
+      introEl.style.visibility = p >= 0.045 ? 'hidden' : 'visible'
       rigEl.style.transform = wide
-        ? `translate3d(${((1 - e) * -S * 0.03).toFixed(1)}px, 0, 0)`
+        ? `scale(${(hs + (1 - hs) * e).toFixed(4)})`
         : `translate3d(0, ${(y0 * (1 - e)).toFixed(1)}px, 0) scale(${(hs + (1 - hs) * e).toFixed(4)})`
 
       const fi = Math.min(NF - 2, Math.floor(f))
@@ -132,43 +203,65 @@ export function Corner() {
         const a = AT[k][fi], b = AT[k][fi + 1]
         el.style.transform = `translate3d(${((a[0] + (b[0] - a[0]) * ft) * S).toFixed(1)}px, ${((a[1] + (b[1] - a[1]) * ft) * S).toFixed(1)}px, 0)`
       }
+      rigEl.style.setProperty('--sh', (1 - clamp(f / 5)).toFixed(2))
       const so = clamp((f - 9) / 6)
       if (spotsWrap.current) {
         spotsWrap.current.style.opacity = String(so)
         spotsWrap.current.style.visibility = so < 0.02 ? 'hidden' : 'visible'
       }
+      if (tally.current) {
+        tally.current.style.opacity = String(so)
+        tally.current.style.visibility = so < 0.02 ? 'hidden' : 'visible'
+      }
       const ph = p < 0.15 ? -1 : p >= T.parts ? 8 : clamp(Math.floor(((p - T.apart) / (T.parts - T.apart)) * 8), 0, 7)
       if (ph !== activeRef.current) {
         activeRef.current = ph
         setActive(ph)
+        dirty = true
       }
     }
 
-    const load = (i: number) =>
+    const loadImg = (url: string, done: (im: HTMLImageElement) => void) =>
       new Promise<void>((res) => {
         const im = new Image()
         im.decoding = 'async'
         im.onload = () => {
-          const done = () => {
-            if (!alive) return res()
-            imgs[i] = im
-            dirty = true
+          const ok = () => {
+            if (alive) done(im)
             res()
           }
-          if (im.decode) im.decode().then(done, done)
-          else done()
+          if (im.decode) im.decode().then(ok, ok)
+          else ok()
         }
         im.onerror = () => res()
-        im.src = src(set, i)
+        im.src = url
       })
+    const frame = (i: number) =>
+      loadImg(`/seq/${set}/f_${pad(i)}.webp`, (im) => {
+        imgs[i] = im
+        dirty = true
+      })
+    const pool = async (list: number[], job: (i: number) => Promise<void>, n: number) => {
+      const q = list.slice()
+      await Promise.all(Array.from({ length: n }, async () => {
+        while (q.length && alive) await job(q.shift() as number)
+      }))
+    }
     const loadAll = async () => {
-      await load(0)
-      await load(LAST)
-      const rest = Array.from({ length: NF - 2 }, (_, i) => i + 1)
-      const workers = Array.from({ length: 3 }, async () => {
-        while (rest.length && alive) await load(rest.shift() as number)
-      })
-      await Promise.all(workers)
+      await frame(0)
+      if (!reduced) {
+        await pool(Array.from({ length: BREATH }, (_, i) => i + 1), frame, 3)
+        breathReady = imgs.slice(0, BREATH + 1).every(Boolean)
+      }
+      await frame(LAST)
+      await pool(Array.from({ length: NF - 2 - BREATH }, (_, i) => i + 1 + BREATH), frame, 3)
+    }
+
+    // the corner leans a little towards the pointer
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      stageEl.style.setProperty('--mx', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3))
+      stageEl.style.setProperty('--my', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3))
     }
 
     measure()
@@ -181,11 +274,13 @@ export function Corner() {
     raf = requestAnimationFrame(tick)
     void loadAll()
     document.fonts?.ready.then(measure).catch(() => {})
+    if (!reduced) window.addEventListener('pointermove', onMove, { passive: true })
     return () => {
       alive = false
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
+      window.removeEventListener('pointermove', onMove)
     }
   }, [])
 
@@ -203,67 +298,97 @@ export function Corner() {
   )
 
   const part = active >= 0 && active < 8 ? parts[active] : null
+  const sizeName = sizes.find((z) => z.id === est.size)?.short ?? ''
 
   return (
     <section ref={root} className={s.scene} aria-label="One wheel corner, part by part">
       <div ref={stage} className={s.stage}>
-        <div ref={hero} className={s.hero}>
-          <h1 className={`display ${s.h1}`}>
-            Every
-            <br className={s.brWide} /> part
-            <br className={s.brNarrow} /> has
-            <br className={s.brWide} /> a price.
-          </h1>
-          <p className={s.lede}>
-            Girari Garage, Sector 63, Noida. Scroll, and this wheel corner comes apart on the workshop floor. Every part shows the job and what it costs for your car.
-          </p>
-          <div className={s.heroRow}>
-            <Link href="/estimate/" className="btn">
-              Build an estimate <Arrow />
-            </Link>
-            <span className={s.cue}>
-              <Down /> Scroll to take it apart
+        <h1 ref={word} className={s.word} aria-label="Girari Garage">
+          <span className={s.line} aria-hidden>
+            <span data-fit className={s.fit}>
+              {'GIRARI'.split('').map((c, i) => (
+                <span key={i} className={s.ch} style={{ animationDelay: `${80 + i * 55}ms` }}>
+                  {c}
+                </span>
+              ))}
             </span>
-          </div>
-        </div>
+          </span>
+          <span className={`${s.line} ${s.line2}`} aria-hidden>
+            <span data-fit className={s.fit}>
+              {'GARAGE'.split('').map((c, i) => (
+                <span key={i} className={s.ch} style={{ animationDelay: `${300 + i * 55}ms` }}>
+                  {c}
+                </span>
+              ))}
+            </span>
+          </span>
+        </h1>
 
         <div ref={rig} className={s.rig}>
-          <img
-            ref={poster}
-            className={s.poster}
-            src="/seq/s/f_000.webp"
-            srcSet="/seq/s/f_000.webp 640w, /seq/l/f_000.webp 1000w"
-            sizes="(min-width: 1000px) 56vw, 100vw"
-            width={1000}
-            height={1000}
-            alt="A car's front wheel corner standing on a concrete floor: tyre, alloy wheel, a red brake caliper behind the spokes and a red coil spring above"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <canvas ref={canvas} className={s.canvas} aria-hidden />
-          <div ref={spotsWrap} className={s.spots}>
-            {parts.map((p, k) => (
-              <button
-                key={p.id}
-                ref={(el) => {
-                  spots.current[k] = el
-                }}
-                type="button"
-                className={s.spot}
-                data-on={active === k}
-                data-flip={k >= 5}
-                onClick={() => go(k)}
-                aria-label={`${p.name}: ${p.service}`}
-                aria-current={active === k ? 'true' : undefined}
-              >
-                <span className={s.dot} />
-                <span className={s.tag}>{p.name}</span>
-              </button>
-            ))}
+          <div className={s.float}>
+            <img
+              ref={poster}
+              className={s.poster}
+              src="/seq/s/f_000.webp"
+              srcSet="/seq/s/f_000.webp 640w, /seq/l/f_000.webp 1000w"
+              sizes="(min-width: 1000px) 57vw, 100vw"
+              width={1000}
+              height={1000}
+              alt="A car's front wheel corner: tyre, alloy wheel, a yellow brake caliper behind the spokes and a yellow coil spring above"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <canvas ref={canvas} className={s.canvas} aria-hidden />
+            <div ref={tally} className={s.tally} aria-hidden>
+              <span className={s.tallyLabel}>This corner, so far</span>
+              <span ref={tallyNum} className={s.tallyNum}>
+                ₹0
+              </span>
+              <span className={s.tallyLabel}>first job on each part · {sizeName}</span>
+            </div>
+            <div ref={spotsWrap} className={s.spots}>
+              {parts.map((p, k) => (
+                <button
+                  key={p.id}
+                  ref={(el) => {
+                    spots.current[k] = el
+                  }}
+                  type="button"
+                  className={s.spot}
+                  data-on={active === k}
+                  data-done={active > k}
+                  data-flip={k >= 3}
+                  onClick={() => go(k)}
+                  aria-label={`${p.name}: ${p.service}, from ${formatINR(lead(k, est.size))}`}
+                  aria-current={active === k ? 'true' : undefined}
+                >
+                  <span className={s.dot} />
+                  <span className={s.tag}>
+                    <span className={s.tagName}>{p.name}</span>
+                    <span className={s.tagPrice}>{formatINR(lead(k, est.size))}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className={s.panel} data-on={active >= 0} aria-live="polite">
+        <div ref={intro} className={s.intro}>
+          <p className={`display ${s.claim}`}>
+            Every part
+            <br />
+            has a price.
+          </p>
+          <p className={s.lede}>Car garage and detailing, Sector 63, Noida. Scroll and this corner comes apart. Each part shows its job and what it costs for your car.</p>
+          <span className={s.cue}>
+            <Down /> Scroll. It comes apart.
+          </span>
+          <Link href="/estimate/" className={`btn ink ${s.cta}`}>
+            Build an estimate <Arrow />
+          </Link>
+        </div>
+
+        <div className={s.panel} data-on={active >= 0}>
           <div className={s.rail} role="group" aria-label="Parts">
             {parts.map((p, k) => (
               <button key={p.id} type="button" className={s.tick} data-state={k === active ? 'on' : k < active ? 'done' : 'todo'} onClick={() => go(k)} aria-label={p.name} aria-current={k === active ? 'true' : undefined} />
@@ -299,10 +424,10 @@ export function Corner() {
                 <h2 className={`display ${s.name}`}>Back together</h2>
               </div>
               <p className={s.symptom} data-keep>
-                Every bolt torqued to the maker&rsquo;s figure, a 3 km test drive, a wash. Then, if you want it, the part of the job you can see: detailing.
+                Torqued to the maker&rsquo;s figure, test-driven 3 km, washed.
               </p>
-              <a href="#detailing" className={s.onward}>
-                Detailing prices <Down />
+              <a href="#menu" className={s.onward}>
+                The whole price list <Down />
               </a>
             </div>
           )}

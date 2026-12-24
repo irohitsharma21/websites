@@ -1,9 +1,9 @@
 'use client'
 import { useMemo, useState } from 'react'
 import { emi } from '@/lib/calc'
-import { grp, inr, pct } from '@/lib/format'
+import { grp, pct } from '@/lib/format'
 import { num, useQuery } from '@/lib/useQuery'
-import { Assumptions, NumField, Tools } from './Field'
+import { Assumptions, Key, NumField, Tools } from './Field'
 import L from '../ledger.module.css'
 import s from './calc.module.css'
 
@@ -24,7 +24,6 @@ export function EmiCalc() {
   const months = y === null ? 0 : Math.round(y * 12)
   const ok = p !== null && p > 0 && r !== null && months >= 1
   const e = useMemo(() => (ok ? emi(p!, r!, months) : null), [ok, p, r, months])
-  const share = e ? (e.interest / e.total) * 100 : 0
 
   return (
     <div className={s.calc}>
@@ -51,11 +50,19 @@ export function EmiCalc() {
         </Assumptions>
       </div>
       <div className={s.right}>
-        <div className={s.key} aria-live="polite">
-          <p className={s.keyLabel}>Monthly instalment (EMI)</p>
-          <p className={s.keyFig}>{e ? inr(Math.round(e.emi)) : '—'}</p>
-          <p className={s.keySub}>{e ? `${grp(e.months)} instalments at ${pct(r!)}% a year` : 'Enter the amount, rate and tenure to see the working.'}</p>
-        </div>
+        <Key
+          label="Monthly instalment (EMI)"
+          value={e ? Math.round(e.emi) : null}
+          sub={e ? `${grp(e.months)} instalments at ${pct(r!)}% a year` : 'Enter the amount, rate and tenure to see the working.'}
+          parts={
+            e
+              ? [
+                  { label: 'Principal', v: e.principal },
+                  { label: 'Interest', v: e.interest },
+                ]
+              : undefined
+          }
+        />
         <section className={s.working} aria-label="Working">
           {e ? (
             <>
@@ -77,15 +84,6 @@ export function EmiCalc() {
                     </tr>
                   </tbody>
                 </table>
-                <div className={s.barWrap}>
-                  <div className={s.bar} role="img" aria-label={`Of every rupee repaid, ${pct(Math.round(100 - share))} paise is principal and ${pct(Math.round(share))} paise is interest`}>
-                    <span style={{ width: `${100 - share}%` }} />
-                  </div>
-                  <p className={s.barKey}>
-                    <span>Principal {(100 - share).toFixed(1)}%</span>
-                    <span>Interest {share.toFixed(1)}%</span>
-                  </p>
-                </div>
               </div>
               <div className={`${L.sheet} ${s.scroll}`}>
                 <table className={L.ledger}>

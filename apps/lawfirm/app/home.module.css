@@ -1,129 +1,305 @@
-.imprint.imprint {
-  font-size: var(--fs-small);
-  font-style: normal;
-  line-height: 1.45;
-  margin: 0 0 calc(var(--line) * 0.75);
+/* ── the poster */
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding: 3.6rem var(--gutter) 6.75rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.75em;
-  align-items: baseline;
+  flex-direction: column;
+  color: var(--warm);
+  background: radial-gradient(130% 78% at 70% 40%, #84182a 0%, #611019 36%, #3d0910 74%, #2c060b 100%);
 }
-.place {
-  color: var(--ink-2);
-  font-style: italic;
+/* window light lying across the desk, drifting */
+.light {
+  position: absolute;
+  z-index: 0;
+  left: 6%;
+  top: 14%;
+  width: 118vmin;
+  height: 84vmin;
+  background:
+    linear-gradient(#ffe7bd, #ffe7bd) 0 0 / 47.5% 47% no-repeat,
+    linear-gradient(#ffe7bd, #ffe7bd) 100% 0 / 47.5% 47% no-repeat,
+    linear-gradient(#ffe7bd, #ffe7bd) 0 100% / 47.5% 47% no-repeat,
+    linear-gradient(#ffe7bd, #ffe7bd) 100% 100% / 47.5% 47% no-repeat;
+  filter: blur(20px);
+  opacity: 0.12;
+  transform: skewX(-24deg) rotate(8deg);
+  animation: drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
 }
-.opening {
-  max-width: 15.5em;
+@keyframes drift {
+  from {
+    translate: -16vw 0;
+  }
+  to {
+    translate: 18vw 3vh;
+  }
 }
-.lead {
-  margin-top: calc(var(--line) * 1.25);
+.name {
+  position: relative;
+  z-index: 1;
+  margin: 0 -0.03em;
+  font-size: 24.6vw;
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'opsz' 72;
+  white-space: nowrap;
+  user-select: none;
+}
+.nameA,
+.nameB,
+.nameC {
+  display: block;
+}
+/* each letter is set like a sort dropped into the stick */
+.sort {
+  display: inline-block;
+  animation: compose 0.6s var(--ease) both;
+  animation-delay: calc(var(--i) * 44ms + 60ms);
+}
+@keyframes compose {
+  from {
+    opacity: 0;
+    transform: translateY(-0.34em) rotate(-6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0.035em) rotate(0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stageWrap {
+  position: relative;
+  z-index: 2;
+  margin: -34vw -13vw 0;
+  aspect-ratio: 1;
+  animation: lift 1.2s var(--ease) 0.1s both;
+}
+@keyframes lift {
+  from {
+    transform: translateY(2.75rem) scale(0.97);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.75rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.copy {
+  position: relative;
+  z-index: 3;
+  margin-top: -22vw;
+  animation: rise 0.9s var(--ease) 0.9s both;
+}
+.headline {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.sub {
+  margin-top: 0.6rem;
+  max-width: 31rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 230, 0.84);
+}
+.subMore {
+  display: none;
 }
 .cta {
-  margin-top: calc(var(--line) * 1.25);
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
 }
-@media (min-width: 62rem) {
-  .leadNote {
-    margin-top: calc(var(--line) * 1.25);
-    padding-top: 0.42em;
-  }
-  .cta {
-    grid-row: 3;
+.go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.2rem 1.6rem 0.15rem;
+  background: var(--warm);
+  color: #2c060b !important;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 0.5rem 0 -0.25rem rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .go:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.85rem 0 -0.3rem rgba(0, 0, 0, 0.35);
+    background: #fff;
   }
 }
-@media (min-width: 76rem) {
-  .imprint.imprint {
+.go:active {
+  transform: translateY(2px);
+  box-shadow: 0 0.2rem 0 -0.2rem rgba(0, 0, 0, 0.35);
+}
+.also {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--warm) !important;
+  text-decoration-color: rgba(245, 239, 230, 0.6);
+}
+.poster :focus-visible {
+  outline-color: var(--warm);
+}
+@media (min-width: 44rem) {
+  .poster {
     display: block;
-    /* level with the first line of the opening sentence */
-    margin-top: calc(var(--fs-display) * 0.27);
+    padding: 5rem 3.2vw 0;
+    min-height: max(100svh, 39rem);
   }
-  .imprint.imprint > span {
-    display: block;
+  .name {
+    font-size: 13.75vw;
+    line-height: 0.86;
+  }
+  .nameA,
+  .nameB {
+    display: inline;
+  }
+  .stageWrap {
+    position: absolute;
+    left: 27vw;
+    top: 4.5vw;
+    width: 68vw;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+  }
+  .copy {
+    position: absolute;
+    left: 3.2vw;
+    bottom: 6.75rem;
+    width: min(30rem, 35vw);
+    margin: 0;
+  }
+  .headline {
+    font-size: clamp(2rem, 3.3vw, 3.4rem);
+  }
+  .sub {
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+  }
+  .subMore {
+    display: inline;
+  }
+}
+@media (min-width: 44rem) and (max-aspect-ratio: 1/1) {
+  /* upright tablets: the still life takes the middle of the sheet */
+  .stageWrap {
+    left: 4vw;
+    top: 30vw;
+    width: 104vw;
+  }
+  .copy {
+    width: min(34rem, 70vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    animation: none;
   }
 }
 
-/* ── contents */
-.contentsSec {
-  margin-top: calc(var(--line) * 3) !important;
+/* ── the finder, on a whole screen of burgundy */
+.stage {
+  min-height: 92svh;
+  padding: 4.5rem var(--gutter) 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.contents {
-  border-bottom: 1px solid var(--ink);
+.stageH {
+  font-size: clamp(2.9rem, 13.6vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 72;
+  margin-bottom: 0.25em;
 }
-.contents > li {
-  position: relative;
-  border-top: 1px solid var(--rule);
-  padding-block: 0.8rem 0.85rem;
-  transition: background-color 0.3s var(--ease);
+.stage > :global(.wide) {
+  margin-top: 0.5rem;
 }
-.contents > li:first-child {
-  border-top: 1px solid var(--ink);
-}
-.cName {
-  font-size: var(--fs-lead);
-  line-height: 1.3;
-  text-decoration-color: transparent;
-}
-/* the whole row is the link */
-.cName::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.cSum {
-  color: var(--ink-2);
+.stageNote {
+  margin-top: 2.5rem;
+  max-width: 36rem;
   font-size: var(--fs-small);
-  line-height: 1.45;
-}
-.cAt {
+  line-height: 1.5;
   color: var(--ink-2);
-  font-size: var(--fs-note);
-  font-style: italic;
-  line-height: 1.45;
-  margin-top: 0.15rem;
 }
-@media (hover: hover) {
-  .contents > li:hover .cName {
-    color: var(--red);
-    text-decoration-color: var(--red);
-  }
-}
-@media (min-width: 62rem) {
-  .contents > li {
-    display: grid;
-    grid-template-columns: minmax(0, var(--col-b)) var(--col-c);
-    column-gap: var(--gap);
-    align-items: baseline;
-  }
-  .cAt {
-    margin-top: 0;
-  }
+.stageNote a {
+  white-space: nowrap;
 }
 
-/* ── what clients say, in their own words */
-.said {
-  margin-top: calc(var(--line) * 0.75);
+/* ── seven files on a dark table */
+.table {
+  padding: 4.5rem var(--gutter) 4.5rem;
+  overflow: hidden;
+}
+.tableH {
+  max-width: 11em;
+  font-size: clamp(2.2rem, 6.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  font-variation-settings: 'opsz' 72;
+}
+.tableSub {
+  margin: 0.8rem 0 1.25rem;
+  font-style: italic;
   font-size: var(--fs-lead);
-  line-height: 1.35;
-  font-style: italic;
-}
-.said li + li {
-  margin-top: 0.1rem;
-}
-.said a {
-  display: inline-block;
-  padding-block: 0.32rem;
-  text-decoration-color: transparent;
-}
-@media (hover: hover) {
-  .said a:hover {
-    text-decoration-color: var(--red);
-  }
+  color: var(--ink-2);
 }
 
+/* ── one file, four desks */
+.proceeds {
+  --paper: #2c060b;
+}
+.proceedsH {
+  padding: 4rem var(--gutter) 1.5rem;
+  font-size: clamp(2.2rem, 6.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  font-variation-settings: 'opsz' 72;
+}
+
+.chambersSec {
+  margin-top: calc(var(--line) * 3);
+  margin-bottom: calc(var(--line) * -1);
+}
 .chambers {
   display: grid;
   gap: var(--line);
 }
 @media (min-width: 44rem) {
+  .stage,
+  .table {
+    padding-inline: clamp(2.5rem, 6vw, 5rem);
+  }
+  .proceedsH {
+    padding-inline: clamp(2.5rem, 6vw, 5rem);
+  }
+  .table {
+    padding-block: 6rem 7rem;
+  }
   .chambers {
     grid-template-columns: 1fr 1.25fr;
     gap: var(--gap);

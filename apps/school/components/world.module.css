@@ -1,0 +1,59 @@
+/* Small lives inside the drawings. Every keyframe moves around the resting pose, so with motion reduced
+   (animation: none) the scene is simply still and complete. */
+.bell {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: ring 1.6s ease-in-out infinite alternate;
+}
+.flag {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: flap 1.8s ease-in-out infinite alternate;
+}
+.wheel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: roll 0.58s linear 0.5s 5;
+}
+.lit {
+  animation: lightUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 200ms);
+}
+[data-seen='no'] .lit {
+  animation: none;
+  fill: #2d4fa8;
+}
+@keyframes ring {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@keyframes flap {
+  from {
+    transform: scaleX(1) skewY(-3deg);
+  }
+  to {
+    transform: scaleX(0.82) skewY(5deg);
+  }
+}
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes lightUp {
+  from {
+    fill: #2d4fa8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bell,
+  .flag,
+  .wheel,
+  .lit {
+    animation: none !important;
+  }
+}

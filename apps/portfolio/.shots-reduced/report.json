@@ -1,45 +1,45 @@
 {
   "slug": "portfolio",
   "base": "http://127.0.0.1:4107",
-  "when": "2026-12-24T20:25:42.470Z",
+  "when": "2026-12-24T20:53:27.812Z",
   "runs": [
     {
       "width": 390,
       "path": "/",
       "consoleErrors": [],
       "failedRequests": [],
-      "firstScreenKB": 427,
+      "firstScreenKB": 710,
       "webgl": {
         "supported": true,
         "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
         "software": false
       },
       "title": "Ira Dhanoa: documentary and portrait photographer, Landour",
-      "pageHeight": 5035,
+      "pageHeight": 8452,
       "overflowX": 0,
       "cls": 0,
       "imagesWithoutAlt": 0,
       "deadLinks": 0,
-      "frames": 14
+      "frames": 5
     },
     {
       "width": 1440,
       "path": "/",
       "consoleErrors": [],
       "failedRequests": [],
-      "firstScreenKB": 524,
+      "firstScreenKB": 1108,
       "webgl": {
         "supported": true,
         "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
         "software": false
       },
       "title": "Ira Dhanoa: documentary and portrait photographer, Landour",
-      "pageHeight": 3807,
+      "pageHeight": 8828,
       "overflowX": -15,
-      "cls": 0,
+      "cls": 0.0015,
       "imagesWithoutAlt": 0,
       "deadLinks": 0,
-      "frames": 14
+      "frames": 5
     }
   ]
 }

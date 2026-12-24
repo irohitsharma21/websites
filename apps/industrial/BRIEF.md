@@ -1,45 +1,48 @@
-# BRIEF — industrial · Varpal Valves (professional)
+# BRIEF — industrial · Varpal Valves
 
-**Idea.** The site is the company's printed catalogue, working. Steel-grey desk, white ruled sheets on top of it,
-every product shown as an ink sectional drawing with dimension letters and part balloons that key into the
-materials table beside it. No photographs, no 3D, no scroll effects. An engineer should get from "I need a
-4-inch Class 300 gate valve for steam" to a line on an RFQ list in three taps.
+(Second version, after docs/RAISE.md: the catalogue stayed, the staging changed.)
 
-**Colours.** Steel ground `#DDE1E4` · paper `#FFFFFF` · light band `#EEF1F3` · ink `#14202B` · ink-2 `#33414E` ·
-ink-3 `#4F5B66` · hairline `#B4BDC5` · blue `#006D9C` (fills, state) · blue-ink `#00587F` (link text, dimension
-lines) · marker `#FFE08A` (differences in compare, demo notices). No gradients, no shadows except the sticky tray.
+**Idea.** The valve is the star. The first screen is a poster on graphite: VARPAL in signal yellow across the full
+width, and in front of it a flanged cast steel gate valve in real-time 3D, slowly turning, handwheel spinning,
+standing between the R and the P so it overlaps both. Scroll and the valve comes apart on its stem axis, part by
+part, each part named with its material. Below that the site is the company's printed catalogue, working: white
+ruled datasheets on the graphite desk, every product an ink sectional drawing.
 
-**Type.** Barlow Condensed 500/600/700 for headings, model numbers, table heads, navigation. Barlow 400/500/600
-for text and table cells, tabular figures everywhere. H1 `clamp(2.6rem, 8.6vw, 5.4rem)` / .94, weight 600.
-Section heads `clamp(1.7rem, 3.4vw, 2.5rem)`. Body 16/1.5, tables 15/1.35. Radius 2 px. Rules 1 px ink (structure)
-and 1 px hairline (rows). One curve: `cubic-bezier(.2,.7,.2,1)`, 160–240 ms, colour/border only.
+**Colours.** Graphite `#14171A` ground · signal yellow `#FFA800` (the one hot colour: the word, the handwheel,
+primary buttons, state) · light ink `#F1F3F4` / `#C2C9CF` on graphite · white sheets `#FFFFFF` with dark ink
+`#14202B` · drawing/dimension blue `#00587F` only inside sheets · marker `#FFE08A` for differences in compare.
 
-**First screen, 390 px.** Header: bow-tie valve-symbol mark + VARPAL VALVES, "RFQ list (n)" button; second row
-Products · Compare · Export. Then the H1 "Industrial valves, DN 15 to DN 600.", one line of what/where, and the
-finder sheet (type, size, pressure class → "Show n series") directly under it. The gate-valve drawing sheet
-with its title block starts at the fold.
-**First screen, 1440 px.** Two columns on one baseline grid: left H1 + line + finder sheet; right the drawing
-sheet (half-section VG-150-CS, dimensions L/H/W, balloons, title block). Below the fold: range matrix
-(type × body material, cells are size ranges and links), standards table, how each valve is tested, export terms.
+**Type.** Barlow Condensed 500/600/700 (the word, headings, model numbers, table heads), Barlow 400/500/600 (text,
+tabular figures). The word: 64vw stacked VAR / PAL on portrait, one line split round the valve on landscape.
 
-**Motion.** Almost none, on purpose: 160 ms colour/border eases on controls, the compare tray slides up 200 ms,
-"Added" confirmation swaps in place. Reduced motion: transitions off.
+**First screen, 390 px.** Header (mark, VARPAL VALVES, RFQ list; Products · Compare · Export). Poster: VAR / PAL
+stacked in yellow from the top, the valve in front filling the height (handwheel and yoke over VAR, bonnet where the
+A of PAL would be), then "Industrial valves, DN 15 to DN 600." and one yellow button.
+**First screen, 1440 px.** VAR [valve] PAL on one line; headline bottom left, button and scroll cue bottom right.
 
-**Signature.** The drawings: seven parametric SVG half-section drawings (gate, globe, swing check, lift check,
-ball, butterfly, Y-strainer) with end-connection variants, generated in code, used at three scales (hero
-sheet, product page, 56 px thumbnail in the table).
+**Motion.** Poster: the word rises out of a mask, the valve arrives; it then turns for ever and leans to the
+pointer. Pinned scene (560svh): scroll position drives everything and reverses exactly — handwheel, yoke bush,
+gland and packing, bonnet, stem, wedge, seat rings slide out in that order, the camera pulls back with the
+handwheel, leader-line labels fade in as each part clears, then it all goes back together. Sections below:
+drawings plot themselves left to right as their sheet enters (scroll-driven clip), the test gauge needle swings
+with a little overshoot. Reduced motion / weak device / no WebGL: the still poster and a one-screen stage.
+
+**Signature.** The procedural valve (`lib/valveScene.ts`): three.js, lathe and box primitives from the DN 150
+dimensions, cast / machined / bronze / painted PBR materials, a code-built photo studio for reflections, transparent
+canvas. A still of the same scene is the poster and the share image.
 
 **Working feature and pages.**
-- `/products/` catalogue: six filters (type, body, size DN/inch, pressure class, ends, service), live count,
-  filter state in the URL, sortable table on desktop, cards on phones, compare ticks (max four), add to RFQ.
-- `/products/<model>/` datasheet: drawing, key data, materials of construction keyed to balloons, dimensions
-  by size, test pressures, add-to-list with size/ends/quantity/notes, print style.
-- `/compare/`: up to four side by side, differing rows marked, "differences only" switch.
-- `/quote/`: the RFQ list (kept on the device) + company details form — a labelled demo, sends nothing.
-- `/export/`: Incoterms, packing, inspection and documents in plain words. Custom 404. `/og/`.
+- `/` poster, take-apart scene, finder, range matrix, test-bay gauge (pick a rating), standards, export summary.
+- `/products/` catalogue: six filters with live counts, state in the URL, sortable table / phone cards, compare
+  ticks (max four), add to RFQ carrying the chosen size.
+- `/products/<model>/` datasheet (22): drawing with balloons, materials keyed to them, specification, test
+  pressures, dimensions by size, add-to-list form, print style.
+- `/compare/` up to four side by side, differing rows marked, differences-only switch.
+- `/quote/` the RFQ list (kept on the device) + company details form: a labelled demo, sends nothing.
+- `/export/` Incoterms, packing, inspection, documents, lead times. Custom 404. `/og/`.
 
-**Pictures.** All drawings are generated SVG in `components/ValveDrawing.tsx`. No photographs, no third-party assets.
+**Pictures.** The 3D valve and its still are made in code. All drawings are generated SVG
+(`components/ValveDrawing.tsx`). No photographs, no downloaded models, textures or HDRIs.
 
-**Different from its neighbours.** `company` is white/green corporate with a map; `accountants` is ledger green
-with calculators; `saas` is grey/lime with a product demo. This one is the only steel-grey, condensed-type,
-drawing-led catalogue: its pictures are engineering drawings and its home page is mostly tables.
+**Different from its neighbours.** The only graphite-and-yellow site, the only one whose subject is a machine part
+that comes apart, and the only one whose inner pages are engineering datasheets.

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { Leaflet, Sprig } from '@/components/Sprig'
+import { Hills, School } from '@/components/World'
 import { coaching, coachingOutside, coachingPlans, school } from '@/content/school'
 import s from './coaching.module.css'
 
@@ -17,6 +18,9 @@ export default function Coaching() {
   return (
     <>
       <div className={s.head}>
+        <div className={s.stars} aria-hidden="true" />
+        <Hills night className={s.hills} />
+        <School night className={s.school} />
         <Sprig night className={s.sprig} />
         <div className={`wrap ${s.headIn}`}>
           <p className={s.name}>

@@ -89,3 +89,6 @@
 .lostLamp { max-width: 420px; width: 100%; position: relative; }
 .lostLamp > button { position: absolute; right: 14px; bottom: 14px; z-index: 2; }
 @media (min-width: 800px) { .lost { grid-template-columns: 1fr minmax(0, 420px); } }
+
+.page .emptyLamp { top: calc(var(--bar-h) * -1 - clamp(14px, 3vw, 40px)); --x: 86%; --d: 40svh; --w: 30vw; }
+@media (min-width: 900px) { .page .emptyLamp { --x: 70%; --d: 24svh; --w: 20vw; } }

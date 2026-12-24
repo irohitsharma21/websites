@@ -27,7 +27,10 @@ export const STILLS = [
   { id: 'smallhours', zen: '#050914', mid: '#0C1730', hor: '#1B2B50', glowCol: '#6B7FB0', sun: [-0.46, 0.105], glow: 0.2, disc: 0, lx: -0.6, light: '#7C90C4', haze: '#15213F', ridge: '#050810', snowLit: '#8597C6', snowSh: '#2B365A', mistCol: '#2B3C68', mist: 1.0, cloud: '#1A2646', cloudA: 0.35, stars: 0.8, milky: 0.35, lights: 0.2, moon: [-0.46, 0.105], moonPy: 1.1, moonOn: 1, fg: '#030509', lantern: 0.6 },
 ]
 
-const SHAPES = test
+const layersOnly = process.argv.includes('--layers')
+const SHAPES = layersOnly
+  ? [ { key: 'l', w: 1920, h: 1200, ss: 2, widths: [1920, 1280] }, { key: 'p', w: 1080, h: 1920, ss: 2, widths: [1080, 720] } ]
+  : test
   ? [ { key: 'l', w: 640, h: 400, ss: 1, widths: [640] }, { key: 'p', w: 360, h: 640, ss: 1, widths: [360] } ]
   : [ { key: 'l', w: 1920, h: 1200, ss: 2, widths: [1920, 1280, 640] }, { key: 'p', w: 1080, h: 1920, ss: 2, widths: [1080, 720] } ]
 
@@ -76,13 +79,16 @@ for (const shape of SHAPES) {
       uCloudA: s.cloudA, uMoonOn: s.moonOn, uLantern: s.lantern, uMilky: s.milky,
     }
     if (portrait && s.moonOn) u.uSun = u.uMoon
-    const data = await page.evaluate(([f, W, H, uu]) => window.render(f, W, H, uu), [frag, shape.w * shape.ss, shape.h * shape.ss, u])
-    if (!data.startsWith('data:')) throw new Error(data)
-    const png = Buffer.from(data.split(',')[1], 'base64')
-    if (!test) await sharp(png).resize(shape.w).png().toFile(path.join(app, `assets-src/valley/${shape.key}-${n}.png`))
-    for (const w of shape.widths) {
-      const file = path.join(outDir, `${shape.key}-${n}-${w}.webp`)
-      await sharp(png).resize(w, Math.round((w * shape.h) / shape.w), { kernel: 'lanczos3' }).webp({ quality: 80, smartSubsample: true, effort: 5 }).toFile(file)
+    for (const [layer, prefix] of layersOnly ? [[1, 's'], [2, 'g']] : [[0, '']]) {
+      u.uLayer = layer
+      const data = await page.evaluate(([f, W, H, uu]) => window.render(f, W, H, uu), [frag, shape.w * shape.ss, shape.h * shape.ss, u])
+      if (!data.startsWith('data:')) throw new Error(data)
+      const png = Buffer.from(data.split(',')[1], 'base64')
+      if (!test && !layersOnly) await sharp(png).resize(shape.w).png().toFile(path.join(app, `assets-src/valley/${shape.key}-${n}.png`))
+      for (const w of shape.widths) {
+        const file = path.join(outDir, `${prefix}${shape.key}-${n}-${w}.webp`)
+        await sharp(png).resize(w, Math.round((w * shape.h) / shape.w), { kernel: 'lanczos3' }).webp({ quality: 80, alphaQuality: 92, smartSubsample: true, effort: 5 }).toFile(file)
+      }
     }
     process.stdout.write(`${shape.key}-${n} `)
   }

@@ -306,7 +306,6 @@ export default function DateRange({ room, today, checkIn, checkOut, onChange, no
                               data-today={d === today ? '' : undefined}
                               tabIndex={d === tabDate ? 0 : -1}
                               aria-disabled={blocked || undefined}
-                              aria-label={bits.join(', ')}
                               onClick={() => {
                                 setFocusDate(d)
                                 pick(d)
@@ -315,11 +314,12 @@ export default function DateRange({ room, today, checkIn, checkOut, onChange, no
                               onMouseEnter={() => setHover(d)}
                               onKeyDown={(e) => onKeyDown(e, d)}
                             >
+                              <span className="vh">{bits.join(', ')}</span>
                               <span className={styles.marks} aria-hidden="true">
                                 {!outside && !sold && weekend ? <i className={styles.wk} /> : null}
                                 {!outside && !sold && season.id === 'peak' ? <i className={styles.pk} /> : null}
                               </span>
-                              <span className={`${styles.n} num`}>{Number(d.slice(8))}</span>
+                              <span className={`${styles.n} num`} aria-hidden="true">{Number(d.slice(8))}</span>
                               <span className={`${styles.r} num`} aria-hidden="true">{outside ? '' : sold ? 'full' : compactRate(rate)}</span>
                             </button>
                           </td>

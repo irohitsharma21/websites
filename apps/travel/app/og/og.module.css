@@ -1,7 +1,6 @@
-.og { position: fixed; inset: 0; z-index: 1000; width: 1200px; height: 630px; background: var(--snow); display: grid; grid-template-columns: 470px 1fr; overflow: hidden; }
-.txt { grid-column: 1; grid-row: 1; padding: 56px 20px 56px 56px; display: flex; flex-direction: column; justify-content: space-between; }
-.brand { display: flex; align-items: center; gap: 16px; font-size: 64px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
-.txt h1 { font-size: 66px; line-height: 0.96; letter-spacing: -0.04em; }
-.sub { font-size: 30px; font-weight: 600; line-height: 1.15; padding-left: 16px; border-left: 6px solid var(--tent); }
-.map { grid-column: 2; grid-row: 1; position: relative; overflow: hidden; }
-.map img, .map svg { position: absolute; left: -150px; top: -110px; width: 1340px; height: 837px; max-width: none; }
+.og { position: fixed; inset: 0; z-index: 1000; width: 1200px; height: 630px; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0f5fa8 0%, #2f86cc 30%, #86bde3 58%, #d3e4ee 78%); }
+.giant { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 292px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.8; color: var(--tent); white-space: nowrap; }
+.land { position: absolute; left: 0; top: -40px; width: 1200px; height: 750px; max-width: none; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4, 20, 30, 0.88) 0%, rgba(4, 20, 30, 0.5) 30%, rgba(4, 20, 30, 0) 56%); }
+.brand { position: absolute; left: 48px; bottom: 132px; display: flex; align-items: center; gap: 12px; font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.line { position: absolute; left: 48px; bottom: 40px; font-size: 72px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #fff; }

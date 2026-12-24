@@ -8,15 +8,15 @@ const xe = [-30, ...XS, W + 30]
 const ye = [-30, ...YS, H + 30]
 const SPECIAL: Record<string, 'park' | 'talab' | 'mandi' | 'school'> = { '4-5': 'park', '1-6': 'talab', '3-2': 'mandi', '5-1': 'school' }
 
-interface Rect {
+export interface Rect {
   x: number
   y: number
   w: number
   h: number
   k: string
 }
-const blocks: (Rect & { kind?: string })[] = []
-const plots: Rect[] = []
+export const blocks: (Rect & { kind?: string })[] = []
+export const plots: Rect[] = []
 for (let c = 0; c < xe.length - 1; c++) {
   for (let r = 0; r < ye.length - 1; r++) {
     const x = xe[c] + HW
@@ -41,42 +41,41 @@ for (let c = 0; c < xe.length - 1; c++) {
     }
   }
 }
-const trees = [
+export const trees = [
   [338, 402], [352, 418], [336, 436], [356, 448], [376, 400], [396, 412], [388, 440], [372, 452], [400, 446], [344, 452],
 ]
 
 export default function MapArt({ children, className, title }: { children?: ReactNode; className?: string; title?: string }) {
   return (
     <svg className={className} viewBox={`0 0 ${W} ${H}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true} focusable="false" preserveAspectRatio="xMidYMid slice">
-      <rect width={W} height={H} fill="#fff" />
+      <rect width={W} height={H} fill="#161c24" />
       {blocks.map((b) => (
-        <rect key={b.k} x={b.x} y={b.y} width={b.w} height={b.h} rx="5" fill={b.kind === 'park' ? '#dde9d2' : b.kind === 'mandi' ? '#eef0e6' : '#e9edf2'} />
+        <rect key={b.k} x={b.x} y={b.y} width={b.w} height={b.h} rx="5" fill={b.kind === 'park' ? '#8fc46a' : b.kind === 'mandi' ? '#e9e3c8' : '#c5ccd6'} />
       ))}
       {plots.map((p) => (
-        <rect key={p.k} x={p.x} y={p.y} width={p.w} height={p.h} rx="2" fill="#dde2ea" />
+        <rect key={p.k} x={p.x} y={p.y} width={p.w} height={p.h} rx="2" fill="#f6f8fb" />
       ))}
       {/* park trees */}
       {trees.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 6 : 4.5} fill="#c4d9ae" />
+        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 6 : 4.5} fill="#3f8f4f" />
       ))}
       {/* talab */}
-      <path d="M72 505c0-14 12-22 26-21 13 1 24 9 24 22 0 14-12 22-26 22-13 0-24-9-24-23Z" fill="#d3e2f0" stroke="#b9cee3" strokeWidth="1.2" />
+      <path d="M72 505c0-14 12-22 26-21 13 1 24 9 24 22 0 14-12 22-26 22-13 0-24-9-24-23Z" fill="#5bb5f0" />
       {/* mandi sheds */}
-      <g stroke="#c9cfb6" strokeWidth="1.2">
-        {[150, 160, 170, 180, 190, 200].map((y) => (
+      <g stroke="#f6f8fb" strokeWidth="5">
+        {[158, 175, 192].map((y) => (
           <line key={y} x1="250" x2="305" y1={y} y2={y} />
         ))}
       </g>
       {/* school */}
-      <path d="M436 108V72h52v36h-14V88h-24v20Z" fill="#dde2ea" />
+      <path d="M436 108V72h52v36h-14V88h-24v20Z" fill="#f6f8fb" />
       {/* railway */}
-      <g stroke="#9aa4b2">
+      <g stroke="#5d6877">
         <line x1="-10" x2={W + 10} y1="22" y2="22" strokeWidth="1.2" />
         <line x1="-10" x2={W + 10} y1="22" y2="22" strokeWidth="7" strokeDasharray="1.4 6.6" />
       </g>
       {/* scale: 125 units = 500 m */}
-      <path d="M60 581v5h125v-5" fill="none" stroke="#0d1117" strokeWidth="1.2" />
-      {children}
+            {children}
     </svg>
   )
 }

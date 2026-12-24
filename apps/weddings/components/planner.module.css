@@ -8,9 +8,12 @@
 .notice { padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--paper); color: var(--ink) !important; font-size: 15.5px !important; }
 
 .grid { display: grid; gap: clamp(28px, 4vw, 56px); margin-top: clamp(28px, 4vw, 56px); }
-.controls { display: grid; gap: clamp(26px, 3vw, 38px); align-content: start; min-width: 0; }
-.set { margin: 0; padding: 0; border: 0; min-width: 0; }
-.set legend { padding: 0; margin-bottom: 12px; font-family: var(--font-display), Georgia, serif; font-size: 24px; line-height: 1.1; }
+.controls { display: grid; gap: clamp(22px, 2.4vw, 30px); align-content: start; min-width: 0; padding-right: 8px; }
+.set { margin: 0; min-width: 0; padding: clamp(16px, 2vw, 26px); background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 7px 7px 0 var(--ink); }
+.set legend { float: left; width: 100%; padding: 0; margin-bottom: 14px; font-family: var(--font-display), Georgia, serif; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
+.set legend + * { clear: both; }
+.fn:active, .opt:active, .chip:active { transform: translate(2px, 2px); }
+@media (hover: hover) { .fn, .opt { transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .25s var(--ease); } .fn:hover, .opt:hover { transform: translate(-2px, -2px); } }
 .note { margin-top: 10px; font-size: 15px; color: var(--ink-2); min-height: 2.9em; }
 
 .fns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -49,7 +52,7 @@
 @media (min-width: 560px) { .cities { grid-template-columns: repeat(3, 1fr); } .fns { grid-template-columns: repeat(2, 1fr); } }
 
 /* the estimate, set like a card with its own trim */
-.bill { background: var(--paper); border: 2px solid var(--ink); border-radius: 3px; box-shadow: 8px 8px 0 var(--ink); margin-right: 8px; min-width: 0; scroll-margin-top: 16px; overflow: hidden; }
+.bill { container-type: inline-size; background: var(--paper); border: 2px solid var(--ink); border-radius: 3px; box-shadow: 8px 8px 0 var(--ink); margin-right: 8px; min-width: 0; scroll-margin-top: 16px; overflow: hidden; }
 .billIn { padding: clamp(18px, 2.6vw, 34px); }
 .sentence { margin-top: 8px; color: var(--ink-2); }
 .empty { margin: 28px 0; padding: 22px; border: 1.5px dashed var(--line-2); text-align: center; color: var(--ink-2); }
@@ -77,7 +80,7 @@
 .switch input:checked + .track::after { transform: translateX(18px); background: var(--paper); }
 .total { display: grid; gap: 4px; margin-top: 22px; }
 .total span { font-weight: 600; }
-.total strong { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(38px, 5vw, 62px); line-height: 1; letter-spacing: -.02em; color: var(--accent); }
+.total strong { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(46px, 14.5cqw, 132px); line-height: .95; letter-spacing: -.02em; color: var(--accent); }
 .total small { font-size: 15px; color: var(--ink-2); }
 .small { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
 .reset { margin-top: 6px; background: none; border: 0; padding: 0; cursor: pointer; font-size: 15px; }

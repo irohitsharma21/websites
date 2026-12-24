@@ -1,4 +1,35 @@
 :root {
+  /* graphite desk, one hot colour; white ruled sheets sit on top and switch the ink back to dark */
+  --steel: #14171a;
+  --steel-deep: #1f2428;
+  --band: #1c2024;
+  --paper: #1a1e22;
+  --ink: #f1f3f4;
+  --ink-2: #c2c9cf;
+  --ink-3: #9aa4ad;
+  --hair: #3a424a;
+  --hot: #ffa800;
+  --blue: #ffa800;
+  --blue-ink: #ffb629;
+  --on-blue: #14171a;
+  --blue-wash: #2a2618;
+  --marker: #ffe08a;
+  --marker-wash: #fff6d6;
+  --bad: #ff8a7a;
+  --header-h: 102px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1320px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cond: var(--font-cond), 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --text: var(--font-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (min-width: 760px) {
+  :root {
+    --header-h: 65px;
+  }
+}
+.sheet,
+.light {
   --steel: #dde1e4;
   --steel-deep: #cfd5da;
   --band: #eef1f3;
@@ -9,15 +40,10 @@
   --hair: #b4bdc5;
   --blue: #006d9c;
   --blue-ink: #00587f;
+  --on-blue: #ffffff;
   --blue-wash: #e3f0f6;
-  --marker: #ffe08a;
-  --marker-wash: #fff6d6;
   --bad: #a4261b;
-  --gutter: clamp(16px, 4vw, 48px);
-  --max: 1320px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --cond: var(--font-cond), 'Arial Narrow', 'Roboto Condensed', sans-serif;
-  --text: var(--font-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
 }
 
 *,
@@ -56,8 +82,8 @@ svg {
   max-width: 100%;
 }
 ::selection {
-  background: var(--blue);
-  color: #fff;
+  background: var(--hot);
+  color: #14171a;
 }
 h1,
 h2,
@@ -116,8 +142,8 @@ table {
   left: var(--gutter);
   top: -80px;
   z-index: 50;
-  background: var(--ink);
-  color: #fff;
+  background: var(--hot);
+  color: #14171a;
   padding: 12px 16px;
   font-family: var(--cond);
   font-weight: 600;
@@ -125,12 +151,13 @@ table {
 }
 .skip:focus {
   top: 8px;
-  color: #fff;
+  color: #14171a;
 }
 .sheet {
   background: var(--paper);
   border: 1px solid var(--ink);
   border-radius: 2px;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
 }
 .vh {
   position: absolute;
@@ -164,7 +191,7 @@ table {
 }
 .btn:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .btn:active {
   transform: translateY(1px);
@@ -177,14 +204,14 @@ table {
   cursor: not-allowed;
 }
 .btn-primary {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #14171a;
 }
 .btn-primary:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .btn-quiet {
   border-color: transparent;
@@ -258,6 +285,7 @@ table {
 .textarea[aria-invalid='true'] {
   border-color: var(--bad);
   background-color: #fff4f2;
+  color: #14202b;
 }
 .error {
   color: var(--bad);
@@ -270,10 +298,10 @@ table {
 }
 .demo {
   background: var(--marker-wash);
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid #14202b;
   padding: 10px 12px;
   font-size: 0.95rem;
-  color: var(--ink);
+  color: #14202b;
 }
 
 /* ---------- data tables ---------- */
@@ -364,8 +392,19 @@ mark {
   .no-print {
     display: none !important;
   }
+  :root {
+    --steel: #fff;
+    --band: #eef1f3;
+    --paper: #fff;
+    --ink: #000;
+    --ink-2: #222;
+    --ink-3: #444;
+    --hair: #999;
+    --blue-ink: #000;
+  }
   .sheet {
     border-color: #000;
+    box-shadow: none;
   }
   a {
     color: inherit;
@@ -373,5 +412,24 @@ mark {
   }
   @page {
     margin: 14mm;
+  }
+}
+
+/* drawings plot themselves when their sheet scrolls into view */
+@keyframes plot {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plot {
+      animation: plot linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 42%;
+    }
   }
 }

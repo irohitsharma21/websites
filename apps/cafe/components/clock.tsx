@@ -1,6 +1,6 @@
 'use client'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { isLit } from '@/content/bakes'
+import { applyPalette } from '@/lib/palette'
 import { clampDay, fmtClock, istNow } from '@/lib/time'
 
 interface Clock {
@@ -44,7 +44,7 @@ export function ClockProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (liveMin == null) return
-    document.documentElement.dataset.lit = isLit(t) ? '1' : '0'
+    applyPalette(t)
   }, [t, liveMin])
 
   const stopGlide = useCallback(() => cancelAnimationFrame(raf.current), [])

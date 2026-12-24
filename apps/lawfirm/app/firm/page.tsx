@@ -35,7 +35,7 @@ const structures = [
 export default function FirmPage() {
   return (
     <Page current="firm">
-      <header className="spread">
+      <header className="spread dark masthead">
         <p className={`side ${c.crumb}`}>The firm</p>
         <div className="body">
           <h1 className="title wide">Three partners, five associates and a clerk who knows where your file is.</h1>

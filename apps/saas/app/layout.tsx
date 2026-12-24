@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   url: SITE_URL,
   ogImageAlt: 'Pheri: a delivery round drawn on a street map',
 })
-export const viewport = buildViewport('#f3f5f8')
+export const viewport = buildViewport('#0d1117')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

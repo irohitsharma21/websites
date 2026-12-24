@@ -24,7 +24,7 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-      <img className={s.img} src="/seq/s/f_000.webp" width={640} height={640} alt="" loading="lazy" />
+      <img className={s.img} src="/seq/s/f_031.webp" width={640} height={640} alt="" loading="lazy" />
     </main>
   )
 }

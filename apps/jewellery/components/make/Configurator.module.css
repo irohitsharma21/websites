@@ -1,9 +1,10 @@
 .wrap { position: relative; }
-.stageCol { position: sticky; top: 0; z-index: 3; height: min(92vw, 44svh); background: var(--oxblood); }
+.stageCol { position: sticky; top: 0; z-index: 3; height: min(92vw, 44svh); background: var(--oxblood); transition: background-color 0.4s linear; }
 .stageCol::after { content: ''; position: absolute; left: 0; right: 0; bottom: -24px; height: 24px; pointer-events: none; background: linear-gradient(var(--oxblood), rgba(42, 10, 16, 0)); }
 .stage { width: 100%; height: 100%; }
 .panel { padding: 30px var(--gutter) 72px; display: grid; gap: 40px; max-width: 720px; }
-.panel h1 { font-size: clamp(40px, 10vw, 76px); line-height: 0.96; letter-spacing: -0.025em; }
+
+.title { font-size: clamp(40px, 10vw, 76px); line-height: 0.96; letter-spacing: -0.025em; }
 .lede { color: var(--ivory-2); max-width: 46ch; margin-top: -22px; }
 .group { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; scroll-margin-top: 48svh; }
 .group legend, .legend { font-family: var(--display); font-size: 28px; line-height: 1; padding: 0; margin-bottom: 14px; display: block; }

@@ -11,10 +11,10 @@ const NAV = [
   { href: '/#about', label: 'About' },
 ]
 
-/** Header for the inner pages (on paper). The home page has its own bar on the sky. */
+/** Header for the inner pages (on the night ground). The home page has its own bar on the sky. */
 export function SiteHeader({ current }: { current?: string }) {
   return (
-    <header className={s.header}>
+    <header className={s.header} data-dusk>
       <div className={`wrap ${s.row}`}>
         <Link href="/" className={s.brand} aria-label="Rohit Sharma, home">
           <span className={s.name}>Rohit Sharma</span>

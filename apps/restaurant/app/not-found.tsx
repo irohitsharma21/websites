@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { conceptLink } from '@rohit/kit/concept'
 import imagesJson from '@/content/images.json'
-import { Wordmark } from '@/components/Chrome'
+import { Wordmark } from '@/components/Wordmark'
 import { SLUG } from '@/site'
 import s from './not-found.module.css'
 
@@ -13,7 +13,7 @@ export default function NotFound() {
   const c = conceptLink(SLUG)
   return (
     <main className={s.page}>
-      <Link href="/" className={s.home} aria-label="Saleeqa, home"><Wordmark /></Link>
+      <Link href="/" className={s.home}><Wordmark /></Link>
       <div className={s.body}>
         <div className={s.text}>
           <h1>Nothing under this cover.</h1>

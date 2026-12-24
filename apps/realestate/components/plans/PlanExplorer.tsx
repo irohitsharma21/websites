@@ -51,7 +51,7 @@ export function PlanExplorer({ type }: { type: HomeType }) {
             {rows.map((r) => (
               <tr key={r.id} data-active={active === r.id} onMouseEnter={() => setActive(r.id)} onMouseLeave={() => setActive((a) => (a === r.id ? null : a))}>
                 <th scope="row">
-                  <button type="button" className={s.rowBtn} aria-pressed={active === r.id} onClick={() => setActive(active === r.id ? null : r.id)} onFocus={() => setActive(r.id)}>
+                  <button type="button" className={s.rowBtn} aria-pressed={active === r.id} onClick={() => setActive(r.id)} onFocus={() => setActive(r.id)}>
                     {r.name}
                   </button>
                 </th>

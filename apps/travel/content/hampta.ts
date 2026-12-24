@@ -1,5 +1,5 @@
-// The Hampta crossing as the flight sees it. Positions and the live altitude come from content/route.json
-// (computed on the elevation model by scripts/terrain.mjs); camp altitudes shown in text are the published ones.
+// The Hampta crossing as the flight sees it. Positions and the terrain come from content/route.json
+// (computed on the elevation model by scripts/terrain.mjs); camp altitudes shown are the published ones.
 import route from './route.json'
 
 export interface RouteData {
@@ -15,14 +15,14 @@ export interface RouteData {
 }
 export const R = route as unknown as RouteData
 
-export interface Stop { name: string; alt: number; meta: string; text: string }
+export interface Stop { name: string; alt: number; day: string; text: string; photo?: string; photoAlt?: string }
 export const STOPS: Stop[] = [
-  { name: 'Jobra', alt: 2860, meta: 'Road head · an hour from Manali', text: '' },
-  { name: 'Chika', alt: 3100, meta: 'Day 1 · 3 km · about 2 hours', text: 'A short first day on purpose. Maple and birch, then a wide meadow with the stream braided through it. Your first night above 3,000 m: tea at four, dinner by seven.' },
-  { name: 'Balu ka Ghera', alt: 3780, meta: 'Day 2 · 8 km · about 5 hours', text: 'Along the Hamta nala all day, with one cold crossing at Jwara, boots off. Camp is the sandy flat right under the pass. The name means a heap of sand.' },
-  { name: 'Hampta Pass', alt: 4270, meta: 'Day 3 · the top, 490 m above camp', text: 'We leave by six to be up before the wind. Snow on the climb till mid-July. Behind you everything is green. In front, Lahaul is brown and bare. This is us paar: the other side.' },
-  { name: 'Shea Goru', alt: 3900, meta: 'Day 3 · 7 km · about 9 hours in all', text: 'A steep, knee-testing descent to the coldest camp of the trek. The river you will wade tomorrow morning is the one you hear all night.' },
-  { name: 'Chhatru', alt: 3360, meta: 'Day 4 · 6 km · about 4 hours', text: 'A barefoot crossing first thing, then a dry, stony walk down to the Chandra river. Jeeps wait at the bridge. If the road is open, Chandratal by evening.' },
+  { name: 'Jobra', alt: 2860, day: 'The road ends here', text: 'An hour from Manali. Rucksacks on. The Hamta nala is loud on your right and stays there for two days.' },
+  { name: 'Chika', alt: 3100, day: 'Day 1 · 3 km · 2 hours', text: 'A short first day on purpose. Birch, then a wide meadow with the stream braided through it.', photo: 'photos/valley', photoAlt: 'Trekkers seen from behind, walking up a green Himachal valley beside a white stream' },
+  { name: 'Balu ka Ghera', alt: 3780, day: 'Day 2 · 8 km · 5 hours', text: 'One cold crossing at Jwara, boots off. Camp is the sandy flat right under the pass.', photo: 'photos/night', photoAlt: 'A lit tent under the Milky Way at a high camp' },
+  { name: 'Hampta Pass', alt: 4270, day: 'Day 3 · on top by 9 am', text: 'Green behind you, brown and bare in front. This is us paar: the other side.', photo: 'photos/pass', photoAlt: 'Small figures crossing a snowfield below a rock tower and a glacier' },
+  { name: 'Shea Goru', alt: 3900, day: 'Day 3 · 7 km · 9 hours', text: 'A steep, knee-testing descent to the coldest camp of the trek.', photo: 'photos/cold', photoAlt: 'A yellow tent half buried in fresh snow in a high valley' },
+  { name: 'Chhatru', alt: 3360, day: 'Day 4 · 6 km · 4 hours', text: 'A barefoot river crossing, then a dry, stony walk down to the Chandra.', photo: 'photos/river', photoAlt: 'A wide river between bare brown mountains under a blue sky, the cold desert of Himachal' },
 ]
 
 export const E0 = 2740
@@ -43,16 +43,20 @@ export function routeAt(u: number, col: 0 | 1 | 2 | 3): number {
   const c = clampU(u), i = Math.floor(c)
   return R.route[i][col] + (R.route[i + 1][col] - R.route[i][col]) * (c - i)
 }
-export function uvAt(u: number): [number, number] {
-  const c = clampU(u), i = Math.floor(c), f = c - i
-  return [R.reliefUV[i][0] + (R.reliefUV[i + 1][0] - R.reliefUV[i][0]) * f, R.reliefUV[i][1] + (R.reliefUV[i + 1][1] - R.reliefUV[i][1]) * f]
+/** Altitude to show while flying: follows the terrain, lands exactly on each camp's published figure. */
+export function altAt(u: number): number {
+  let leg = 0
+  while (leg < CAMP_I.length - 2 && u > CAMP_I[leg + 1]) leg++
+  const a = R.camps[leg].alt, b = R.camps[leg + 1].alt, dem = routeAt(u, 1) * 1000
+  const r = Math.abs(b - a) < 1 ? 0 : Math.min(1.15, Math.max(-0.15, (dem - a) / (b - a)))
+  return STOPS[leg].alt + (STOPS[leg + 1].alt - STOPS[leg].alt) * r
 }
-/** Scroll progress 0–1 → where we are on the route. Rests at every camp, eases between them. */
+/** Leg progress 0–1 over all legs → where we are on the route. Rests at every camp, eases between them. */
 export function plan(p: number) {
   const L = STOPS.length - 1
   const x = Math.min(L - 1e-6, Math.max(0, p * L))
   const leg = Math.floor(x), f = x - leg, D = 0.2
   const k = Math.min(1, Math.max(0, (f - D) / (1 - 2 * D)))
   const t = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2
-  return { u: CAMP_I[leg] + (CAMP_I[leg + 1] - CAMP_I[leg]) * t, stop: f < 0.5 ? leg : leg + 1, close: 1 - Math.sin(Math.PI * t) }
+  return { u: CAMP_I[leg] + (CAMP_I[leg + 1] - CAMP_I[leg]) * t, stop: f < 0.5 ? leg : leg + 1, close: 1 - Math.sin(Math.PI * t), x }
 }

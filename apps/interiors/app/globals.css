@@ -11,7 +11,7 @@
   --gut: clamp(18px, 3.4vw, 48px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--sage); scroll-behavior: smooth; scroll-padding-top: 16px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--sage); scroll-behavior: smooth; }
 body { margin: 0; background: var(--sage); color: var(--ink); font-family: var(--font), 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
 img, picture, video, canvas, svg { display: block; max-width: 100%; }
 ::selection { background: var(--neel); color: var(--lime); }
@@ -24,6 +24,15 @@ p { text-wrap: pretty; }
 .skip:focus { top: 10px; }
 
 .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; padding: 0 var(--gut); }
+/* on the home page the room runs to the top edge and the header sits on its ceiling */
+body:has(#room) .head { position: absolute; left: 0; right: 0; top: 0; z-index: 5; }
+body:has(#room) .mark { height: 44px; padding: 0 14px 0 10px; background: var(--lime); border-radius: 3px; box-shadow: 0 12px 26px -14px rgba(10, 14, 11, 0.7); }
+body:has(#room) .nav { height: 44px; padding: 0 0 0 16px; background: var(--lime); border-radius: 3px; box-shadow: 0 12px 26px -14px rgba(10, 14, 11, 0.7); overflow: hidden; }
+body:has(#room) .nav .cta { align-self: stretch; padding: 0 18px; border: 0; border-radius: 0; background: var(--ink); color: var(--lime); }
+@media (hover: hover) { body:has(#room) .nav .cta:hover { background: #1d3a2c; } }
+@media (max-width: 559px) { body:has(#room) .nav { padding: 0; } }
+body:has(#room) .nav a:focus-visible { outline-offset: -4px; }
+body:has(#room) .nav .cta:focus-visible { outline-color: var(--lime); }
 .mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
 .mark svg { flex: none; transition: transform 0.6s var(--ease); }
 @media (hover: hover) { .mark:hover svg { transform: scale(1.12); } }
@@ -37,6 +46,7 @@ p { text-wrap: pretty; }
 @media (hover: hover) { .nav .cta:hover { background: var(--ink); color: var(--lime); } }
 @media (max-width: 559px) { .nav .wide { display: none; } }
 
+body:has(#room) .foot { margin-top: 0; }
 .foot { margin-top: clamp(56px, 8vw, 120px); padding: clamp(28px, 4vw, 48px) var(--gut) 28px; background: var(--ink); color: var(--lime); }
 .footGrid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
 .footName { margin: 0; font-size: clamp(28px, 4vw, 52px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }

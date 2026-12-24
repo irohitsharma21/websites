@@ -1,17 +1,22 @@
 :root {
-  --paper: #f4f7fa;
+  interpolate-size: allow-keywords;
+  --paper: #fff6e9;
+  --field: #f95d3b;
+  --ink-field: #0b2440;
+  --sun: #ffc93c;
+  --teal: #0e6b62;
   --white: #ffffff;
   --navy: #12355b;
   --navy-deep: #0b2440;
   --ink: #10294a;
   --ink-2: #3d5673;
-  --line: #d5dee8;
-  --line-strong: #a9b8c9;
+  --line: #ecdcc4;
+  --line-strong: #c4b193;
   --coral: #ff8669;
   --coral-press: #ff7250;
   --coral-text: #b5371f;
   --coral-tint: #ffede7;
-  --sky: #e6eef6;
+  --sky: #ffe9c2;
   --ok: #1b6e48;
   --ok-tint: #e3f3ea;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

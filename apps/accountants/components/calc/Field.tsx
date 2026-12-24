@@ -1,6 +1,7 @@
 'use client'
-import { useId, useState, type ReactNode } from 'react'
-import { grp } from '@/lib/format'
+import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { grp, inr } from '@/lib/format'
+import { Odometer, odoUnits } from '../Odometer'
 import s from './calc.module.css'
 
 interface NumProps {
@@ -166,5 +167,50 @@ export function Assumptions({ children, title = 'What this assumes' }: { childre
       <h2 className={s.assumeTitle}>{title}</h2>
       <ul>{children}</ul>
     </section>
+  )
+}
+
+/** The answer: one big figure that rolls to each new value, and a bar that re-divides itself. */
+export function Key({ label, value, paise, sub, parts }: { label: string; value: number | null; paise?: boolean; sub: string; parts?: { label: string; v: number }[] }) {
+  const cents = value === null ? 0 : Math.round(value * 100)
+  const whole = paise ? Math.floor(cents / 100) : Math.round(value ?? 0)
+  return (
+    <div className={s.key} style={{ '--u': odoUnits(whole, '₹') + (paise ? 0.85 : 0) } as CSSProperties}>
+      <p className={s.keyLabel}>{label}</p>
+      <p className={s.keyFig}>
+        <span className="sr" aria-live="polite">
+          {value === null ? 'No figure yet' : inr(value, paise ? 2 : 0)}
+        </span>
+        {value === null ? (
+          <span aria-hidden="true">₹ —</span>
+        ) : (
+          <>
+            <Odometer value={whole} prefix="₹" />
+            {paise && (
+              <span className={s.keyPaise} aria-hidden="true">
+                .{String(cents % 100).padStart(2, '0')}
+              </span>
+            )}
+          </>
+        )}
+      </p>
+      {parts && value !== null && (
+        <>
+          <div className={s.split} aria-hidden="true">
+            {parts.map((x, i) => (
+              <i key={i} style={{ flexGrow: Math.max(x.v, 0.0001) }} />
+            ))}
+          </div>
+          <p className={s.splitKey}>
+            {parts.map((x) => (
+              <span key={x.label}>
+                {x.label} {inr(x.v)}
+              </span>
+            ))}
+          </p>
+        </>
+      )}
+      <p className={s.keySub}>{sub}</p>
+    </div>
   )
 }

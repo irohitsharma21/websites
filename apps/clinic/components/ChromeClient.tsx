@@ -71,6 +71,11 @@ export function TopNav() {
             </Link>
           </li>
         ))}
+        <li>
+          <button type="button" className={s.navAsk} onClick={askAssistant} aria-haspopup="dialog">
+            <T en="Ask a question" hi="सवाल पूछें" />
+          </button>
+        </li>
       </ul>
     </nav>
   )

@@ -1,95 +1,97 @@
-# Saleeqa — design brief
+# Saleeqa — design brief (as built, after the "raise the bar" pass)
 
 North Indian fine dining, Sunder Nagar Market, New Delhi. Crafted tier. Fictional business.
 "Saleeqa" (सलीक़ा): doing a thing with grace and good order. "Saleeqe se parosna" is to serve a meal properly.
 
 ## The idea
 
-The page is the tablecloth. The whole site sits on one flat peacock-green cloth; the menu is printed on the
-calm part of it, and beside it a pool of light falls on the table itself, seen from directly above, the way a
-guest looks down at their place. Move through the menu and the table is re-laid for the dish you are on:
-beaten-copper platter and a charcoal sigri for kebabs, a tin-lined handi for nihari, a cloth-lined basket for
-bread, a clay shikora for phirni. Because every picture is the same table, same camera, same evening, only the
-things that differ change, so it looks as if a waiter you cannot see is doing the work.
+The screen is the table, seen from directly above, the way a guest looks down at their place. The first screen is a
+poster: a dark peacock-green cloth in candle light, SALEEQA in monumental letters lying across it, and the place
+setting on top of the letters: the diya sits on the S, the tumbler on the last A, the covered thali cuts into the
+two Es, the spoon crosses the Q. Everything on the table is a cut-out with its own shadow, so the shadows fall on
+the letters. On a phone the whole table is turned a quarter: the name runs down the right edge and the plate
+bleeds off the left.
 
-The first picture is the table before service: a hammered brass cover over the centre dish. The cover lifts
-towards you a moment after the page loads, and comes down and lifts again each time a new course arrives. When
-the filters leave nothing to serve, the covered plate comes back.
+Scroll and the table is served. The cover lifts towards you, the name sinks into the cloth, and six courses arrive
+one after another: each setting turns a few degrees and settles while a dark menu card lying on the table gives the
+dish, one line and the price in large type. Then the full menu, where the table beside the list is re-laid for
+whichever of the 28 dishes you are on.
 
 ## Colours
 
 | Role | Hex |
 |---|---|
 | Cloth (page) | `#0F4C45` peacock green |
-| Deep cloth (bars, panels, footer) | `#0A3833` |
-| Shadow (deepest) | `#06211F` |
-| Ivory (text) | `#F4EDE0` at 100 / 82 / 70 % |
-| Brass (accent, state, prices) | `#E3C272` text, `#C9A24B` lines, `#F3DC9A` highlight |
-| Veg mark / non-veg mark | `#2F9E4F` / `#A4472A` on an ivory tile (the standard Indian marks) |
+| Deep cloth (bands) | `#0A3833` |
+| Shadow (poster vignette, cards, booking panel, footer) | `#06211F` |
+| Ivory (type) | `#F4EDE0` at 100 / 82 / 70 % |
+| Brass (accent, state, prices) | `#E3C272`, highlight `#F3DC9A`, lines at 34 % |
+| Candle | `rgba(255,176,92)` glow, screen-blended, flickering |
+| Veg / non-veg marks | `#2F9E4F` / `#A4472A` on an ivory tile (the standard Indian marks) |
 | Ember (errors, heat marks) | `#FF9A70` |
-| Booking slip | ivory card `#F4EDE0` with peacock ink, the one light surface on the site |
+| Booking slip | ivory card with peacock ink, the one light surface |
 
-No cream page, no terracotta, no gradients, no glass.
+Deep colour across whole screens. No cream page, no terracotta, no gradients as decoration, no glass.
 
 ## Type
 
-- **Rozha One 400** (Latin + Devanagari): wordmark, headline `clamp(46px, 4.7vw, 84px)`/0.98 on desktop and
-  `clamp(29px, 8.3vw, 46px)` on phones, course titles `clamp(27px, 3.3vw, 44px)`, dish names
-  `clamp(20px, 1.75vw, 26px)`. Course titles carry their Hindi form (सिगड़ी, हांडी, दाल, तंदूर, दम, मीठा) in brass.
+- **Rozha One 400** (Latin + Devanagari): the name at 17.4vw across the cloth (14.6svh, vertical, on phones), dish
+  names on the menu card `clamp(38px, 4.3vw, 72px)`, section titles `clamp(34px, 4.6vw, 72px)`, the Hindi line
+  of the interlude up to 190 px. Course titles carry their Hindi form in brass.
 - **Mukta 400 / 600**: descriptions 16.5–17 px/1.5, small print 14.5 px, prices 600 with tabular figures.
-- No uppercase micro-labels, no italic accent word.
+- No uppercase micro-labels, no italic accent word, no numbered labels.
 
 ## First screen
 
-- **390 px**: slim bar (wordmark, Menu, Find us, "Book" button). The headline in two lines and one line saying
-  when the kitchen next opens. Under it the table picture, full width (about 37 % of the screen), sticky. Then
-  the course tabs and the Filter button (sticky under the picture) and the first dishes with prices. Scrolling
-  the list moves a reading line through the dishes; the table follows. Tap also selects.
-- **1440 px**: two columns on the cloth. Left 46 %: headline, one sentence, opening line, course tabs and
-  Filter, then the menu (course by course, long). Right 54 %: the table, sticky for the whole menu, not a
-  framed photo but a lit area whose edges melt into the page, with a caption of what has been laid. Hover,
-  focus or arrow keys move through dishes; with the mouse elsewhere the reading line does it while you scroll.
+- **1440 px**: full-bleed table. SALEEQA spans the width at the top third; diya, tumbler, covered thali and cutlery
+  overlap it. Bottom left: one line of what it is and where, with tonight's opening time. Bottom right: "Book a
+  table" and the scroll cue. The header is clear over the poster and turns solid after it.
+- **390 px**: the same table turned 90°. The covered thali fills four fifths of the width and bleeds off the left
+  edge, the name runs top to bottom down the right, the candle is in the top corner. Line, opening time and the
+  button sit on the dark lower edge.
+- Moving from the first second: letters rise one by one out of a blur, the setting eases into place, the candle
+  glow flickers for as long as the poster is on screen; on a mouse the layers shift by depth.
 
-Not a centred hero, no two buttons, no text on the picture.
+## Scroll, section by section (each has its own idea)
+
+1. **Poster → service** (pinned, about five screens): cover lifts and fades; name dims to a watermark; six settings
+   arrive in turn (rotate from −11° and settle, the one before turns away), steam drifts over the dish, the menu
+   card swaps dish, line and price; six brass ticks keep count.
+2. **Menu**: sticky table picture cross-fades between 28 registered frames as the reading line (or the mouse, or
+   ↑ ↓) moves through the list; the cover drops and lifts between courses; every row has its own round picture.
+   Filters: diet, heat, leave-out; count; designed empty state (the covered plate returns).
+3. **Interlude**: the biryani opens through a round window that grows as you scroll, turning as it grows, with
+   "सलीक़े से परोसना" in brass.
+4. **Practical bands** (long menu, hours, find us, private dining, how to book): each with a round plate that turns
+   as it passes, as if being set down.
+5. **/book/**: the reservation on a near-black green panel with candle warmth in one corner; the ivory slip fills in
+   as you choose.
 
 ## Motion
 
-One curve everywhere: `cubic-bezier(.2, .8, .2, 1)`. Table cross-fade 460 ms between pixel-registered frames.
-Cover lift 950 ms (scale up towards the camera, drift, fade) with its shadow spreading and fading; the drop
-before a new course takes 380 ms. Active dish: a brass hairline draws down its left edge in 450 ms and its
-name turns brass. Course tab underline slides in 550 ms. Reduced motion: frames swap with a 160 ms fade, no
-cover lift, no smooth scrolling. No scroll library: native scrolling only.
-
-## Signature moment
-
-The changing table (above). 30 frames rendered from one Blender scene (1 covered, 1 empty, 28 dishes) and the
-cover alone as a transparent sprite.
-Hover on desktop, scroll focus-line / tap on phone, ↑ ↓ on keyboard (roving focus inside the menu).
+One curve: `cubic-bezier(.2, .8, .2, 1)`. Scroll scenes are scrubbed by hand (requestAnimationFrame, no library).
+Reduced motion: the still poster only (no pinned scene, no flicker, no steam), frames swap with a 160 ms fade.
 
 ## Working features and pages
 
-- `/` — menu with filters that really filter: diet (all / vegetarian / Jain / non-veg), spice (any / mild /
-  up to medium), leave out (dairy, nuts, gluten, fish, mustard). Count of matches, designed empty state
-  (the covered plate returns). Then hours, where it is in words, private dining, how to book.
-- `/book/` — table booking demo: date (30 days, Mondays closed), lunch only Sat–Sun, time slots that respect
-  opening hours and the clock (45-minute lead today), party size, occasion, seating, name, mobile, notes.
-  Validation, closed/sold-out empty states, error state, success slip that can be shared (WhatsApp, copy,
-  calendar file). Clearly a demo; sends nothing.
-- `/menu/` — the full menu on one printable page (adds drinks and the tasting menu).
+- `/` — poster, course scene, menu with real filters, interlude, practical bands.
+- `/book/` — table booking demo: 30 days, Mondays closed, lunch Sat–Sun, slots that respect opening hours and
+  India time (45-minute lead today), party size (7–8 only at the edges of service, 9–14 in the Baithak), occasion,
+  seating, name, mobile, note. Validation, closed / sold-out / gone-for-today states, error state, success slip to
+  share (WhatsApp, copy, calendar file). Clearly a demo; sends nothing.
+- `/menu/` — the full menu on one printable page (adds drinks and the long menu).
 - `/og/` (share image source, noindex), custom 404 (the cover lifted on an empty plate).
 
-Left out on purpose: a map (the location is given in words: landmarks, Metro, parking), photographs of people,
-reviews, awards, ratings.
+Left out on purpose: a map (the location is in words), people, reviews, awards, ratings.
 
 ## Pictures
 
-All from `blender/table.py` (Cycles): procedural linen, lathe-turned brass, copper and kansa, a diya flame as
-the key light, food built from simple generators (sauces, grains, patties, breads) seen from above in low warm
-light. Poly Haven studio HDRI for reflections only. No photographs, no people, no logos. `blender/grade.mjs`
-then nudges each frame's border to the exact page colour so the picture has no visible edge.
+All from `blender/table.py` (Cycles): procedural linen, lathe-turned brass, copper and kansa, a diya flame as the
+key light, food built from simple generators. 30 registered frames for the menu; 9 cut-outs (transparent film,
+cloth as shadow catcher) and the cover sprite for the first screen. Poly Haven studio HDRI for reflections only.
+No photographs, no film, no people, no logos.
 
 ## Different from its neighbours
 
-Only site that is dark green and brass; only one with a top-down fixed-camera table; Rozha One appears nowhere
-else. `cafe` is butter-yellow and clock-driven, `hotel` is a scroll-through sky, `store` lights the page with
-lamps, `weddings` redecorates by function. Here nothing moves but the things on the table.
+The only site that is a table seen from above; the only one in dark green and brass; Rozha One appears nowhere
+else. Nothing moves but light, steam and the things on the table.

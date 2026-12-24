@@ -24,7 +24,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 | lawfirm | professional | building | | | |
 | garage | cinematic | building | | | |
 | hotel | cinematic | building | | | |
-| jewellery | cinematic | building | | | |
+| jewellery | cinematic | upgraded, live 02:23 IST; checked by eye against the new bar: pass; independent review running | https://rohit-jewellery.vercel.app | perf 99 / a11y 100 (local build), 60 fps | reduced-motion/no-WebGL get stacked stills; 768 and 1920 not re-shot |
 | travel | cinematic | building | | | |
 | interiors | cinematic | building | | | |
 | portfolio | crafted | building | | | |

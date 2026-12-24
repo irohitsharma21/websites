@@ -55,7 +55,9 @@ export default function Booking() {
   const [why, setWhy] = useState<string | null>(null)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [engineNo, setEngineNo] = useState(0)
+  const [barOn, setBarOn] = useState(false)
 
+  const wrapRef = useRef<HTMLDivElement>(null)
   const boardRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const band1Ref = useRef<HTMLDivElement>(null)
@@ -171,17 +173,17 @@ export default function Booking() {
       const r = el.getBoundingClientRect()
       return { x: r.left - br.left + r.width * fx, y: r.top - br.top + r.height * fy }
     }
-    const unit = quality === 'high' ? 4 : quality === 'mid' ? 6 : 9
-    const cap = quality === 'high' ? 120 : quality === 'mid' ? 76 : 44
+    const unit = quality === 'high' ? 2.2 : quality === 'mid' ? 3.2 : 5.5
+    const cap = quality === 'high' ? 260 : quality === 'mid' ? 170 : 90
     const sources: RibbonLayout['sources'] = []
     for (const id of picked) {
       const el = nodeRefs.current[id]
       if (!el) continue
       const p = at(el, 0.5, 0.5)
-      sources.push({ id, x: p.x, y: p.y, n: Math.max(3, Math.round(serviceById(id).min / unit)) })
+      sources.push({ id, x: p.x, y: p.y, n: Math.max(5, Math.round(serviceById(id).min / unit)) })
     }
     const sum = sources.reduce((a, x) => a + x.n, 0)
-    if (sum > cap) for (const x of sources) x.n = Math.max(3, Math.round((x.n * cap) / sum))
+    if (sum > cap) for (const x of sources) x.n = Math.max(5, Math.round((x.n * cap) / sum))
     const tile = stylistId ? tileRefs.current[stylistId] : null
     const slotEl = slot != null ? slotRefs.current[slot] : null
     const b1 = band1Ref.current.getBoundingClientRect()
@@ -190,7 +192,7 @@ export default function Booking() {
     const sr = slotsRef.current.getBoundingClientRect()
     let layout: RibbonLayout
     if (vertical) {
-      const nodeX = sources[0]?.x ?? br.width - 13
+      const nodeX = br.width * 0.8
       const a = tile ? at(tile, 0.5, 0) : null
       const b = tile ? at(tile, 0.5, 1) : null
       const z = slotEl ? at(slotEl, 0.5, 0) : null
@@ -199,7 +201,7 @@ export default function Booking() {
         sources,
         trunk: { x: nodeX, y: b1.top - br.top + 4 },
         stylist: a && b ? { a: { x: a.x, y: a.y + 4 }, b: { x: b.x, y: b.y - 4 } } : null,
-        tail1: { x: br.width * 0.5, y: b1.bottom - br.top - 4 },
+        tail1: { x: br.width * 0.42, y: b1.bottom - br.top - 6 },
         slot: z ? { x: z.x, y: z.y + 4 } : null,
         tail2: { x: b ? b.x + (br.width * 0.5 - b.x) * 0.4 : br.width * 0.5, y: b2.bottom - br.top - 2 },
         slotSpread: slotEl ? slotEl.getBoundingClientRect().width * 0.5 : 20,
@@ -241,6 +243,17 @@ export default function Booking() {
     return () => ro.disconnect()
   }, [])
 
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => setBarOn(e.isIntersecting),
+      { rootMargin: '0px 0px -35% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   /* ───────── words ───────── */
   let whoLine: string
   if (why) whoLine = why
@@ -278,22 +291,27 @@ export default function Booking() {
     .join(' · ')
 
   return (
-    <div className={s.wrap}>
+    <>
+    <div className={s.wrap} ref={wrapRef}>
+      <header className={s.lead}>
+        <h2>Build your sitting.</h2>
+        <p>Tap what you want done. The ribbon gathers it into one appointment, with one person, and keeps count.</p>
+      </header>
       <div className={s.board} ref={boardRef}>
         <canvas className={s.canvas} ref={canvasRef} aria-hidden="true" />
 
         <section className={s.col} id="what" aria-labelledby="what-h">
           <div className={s.head}>
-            <h2 id="what-h">What would you like?</h2>
+            <h3 id="what-h">What</h3>
             <p>
-              <span>Add as many as you like. The ribbon keeps count.</span>
+              <span>Add as many as you like.</span>
             </p>
           </div>
           {groups.map((g) => (
             <div key={g.id} className={s.group} role="group" aria-labelledby={`g-${g.id}`}>
-              <h3 id={`g-${g.id}`} className={s.groupName}>
+              <h4 id={`g-${g.id}`} className={s.groupName}>
                 <span>{g.name}</span>
-              </h3>
+              </h4>
               {services
                 .filter((x) => x.group === g.id)
                 .map((sv) => {
@@ -323,7 +341,7 @@ export default function Booking() {
 
         <section className={s.col} id="who" aria-labelledby="who-h">
           <div className={s.head}>
-            <h2 id="who-h">Who with?</h2>
+            <h3 id="who-h">Who</h3>
             <p aria-live="polite" data-tone={why || eligible.length === 0 ? 'warn' : undefined}>
               <span>{whoLine}</span>
             </p>
@@ -359,7 +377,7 @@ export default function Booking() {
         <section className={s.col} id="when" aria-labelledby="when-h">
           <div className={s.band2} ref={band2Ref} aria-hidden="true" />
           <div className={s.head}>
-            <h2 id="when-h">When?</h2>
+            <h3 id="when-h">When</h3>
             <p aria-live="polite">
               <span>{whenLine}</span>
             </p>
@@ -420,7 +438,33 @@ export default function Booking() {
         </section>
       </div>
 
-      <div className={s.bar} role="region" aria-label="Your booking so far">
+      </div>
+
+      <section className={s.sitting} aria-labelledby="sit-h">
+        <div className={s.sitIn}>
+          <h2 id="sit-h" className={s.sitLabel}>
+            Your sitting
+          </h2>
+          <p className={s.bigRow}>
+            <span className={s.big}>{picked.length ? fmtDuration(shownMin) : '0 min'}</span>
+            <span className={`${s.big} ${s.bigPrice}`}>{formatINR(picked.length ? shownPrice : 0)}</span>
+          </p>
+          <p className={s.sitLine}>
+            {picked.length ? picked.map((id) => serviceById(id).name).join(' + ') : 'Nothing added yet.'}
+            {stylist ? `, with ${stylist.name}` : ''}
+            {slot != null && day ? `, ${day.label} at ${fmtTime(slot)}` : ''}
+            {picked.length ? '.' : ''}
+          </p>
+          <button type="button" className={s.sitCta} data-review={complete || undefined} onClick={cta.run}>
+            {cta.label}
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d={complete ? 'M3 8h10M9 4l4 4-4 4' : 'M8 13V3M4 7l4-4 4 4'} />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <div className={s.bar} role="region" aria-label="Your booking so far" data-on={barOn || undefined} inert={!barOn}>
         <div className={s.barIn}>
           <div className={s.sum}>
             {picked.length ? (
@@ -459,6 +503,6 @@ export default function Booking() {
         totalMin={totalMin}
         totalPrice={totalPrice}
       />
-    </div>
+    </>
   )
 }

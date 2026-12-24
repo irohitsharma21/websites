@@ -1,0 +1,45 @@
+{
+  "slug": "interiors",
+  "base": "http://127.0.0.1:4106",
+  "when": "2026-12-24T20:48:40.972Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 548,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Studio Kamra · Interior design in Gomti Nagar, Lucknow",
+      "pageHeight": 6976,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 6
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 592,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Studio Kamra · Interior design in Gomti Nagar, Lucknow",
+      "pageHeight": 9372,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 6
+    }
+  ]
+}

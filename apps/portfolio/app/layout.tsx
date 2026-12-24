@@ -19,11 +19,11 @@ export const metadata = buildMetadata({
   siteName: person.name,
   title: 'Ira Dhanoa: documentary and portrait photographer, Landour',
   description:
-    'One contact sheet, 32 frames, four series: hill towns out of season, hands at work, the hours before a wedding, and still lifes. A concept portfolio; the pictures are credited stock.',
+    'Four series and one contact sheet of 32 frames: hill towns out of season, hands at work, the hours before a wedding, and still lifes. A concept portfolio; the pictures are credited stock.',
   url: SITE_URL,
-  ogImageAlt: 'Ira Dhanoa, photographer: a strip of colour frames on 18% grey',
+  ogImageAlt: 'Ira Dhanoa, photographer: a strip of colour frames on black',
 })
-export const viewport = buildViewport('#777777')
+export const viewport = buildViewport('#0a0a0a')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

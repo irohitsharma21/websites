@@ -1,48 +1,34 @@
-# Sheesham Grove School — design brief
+# Sheesham Grove School — brief (second version, after docs/RAISE.md)
 
-**Idea.** A school notice board that answers before it greets. The first screen is the five things a parent in
-Meerut asks at the gate — is admission open, what are the fees, what are the timings, is there a bus, how do we
-apply — each with the real answer and a link to the tool behind it. Warmth comes from a sky-blue field, a drawn
-sheesham sprig hanging over the notice sheet, and plain, kind language. No photographs at all.
+**Who it is for.** A parent in Meerut choosing a school for April 2027, on a phone, with five questions: timings, fees, how to
+apply, the bus, and coaching. They should be charmed in the first second and answered within one scroll.
 
-**Colours.** Sky `#BFE3FF` (hero field), soft sky `#EAF5FF` (bands), paper `#FFFFFF`, school navy `#14235A`
-(text, coaching band), red `#D7263D` (the one action colour and "closes on" dates; `#B81D32` when it is text on a
-tint), leaf greens `#3C9A6B` / `#1F6B4A` and a sun yellow `#FFC83D` used only inside drawings.
+**The one idea.** A drawn world that moves: the campus under sheesham trees as a paper-cut poster, and one school day that
+passes as you scroll.
 
-**Type.** Parkinsans only (variable, 400–700). H1 `clamp(30px, 5vw, 66px)`/1.03, −0.025em, 700. H2
-`clamp(24px, 3vw, 40px)`, 650. Body 17px/1.55, 400. Figures tabular everywhere money or time is set.
+**First screen (the poster).** Full screen, saturated sky. SHEESHAM GROVE in huge rounded capitals, fitted to the width of
+the screen, standing in the scene: the school, the trees, a kite and a sheesham branch are in front of the letters. Many
+separate hand-drawn SVG layers with depth: they shift against each other with the pointer and peel apart on scroll.
+Alive from the first second: the title rises, the school pops up, trees grow, the bus pulls in and idles, the bell swings,
+the flag flaps, canopies sway, clouds drift, leaves fall. One white notice on the lawn carries the only text: admissions
+are open, the form deadline, one red button.
 
-**First screen, 390 px.** Two-row header (name + Enquire button; four section links in a row, no hamburger).
-Sky field: status line with the form deadline, the sprig floated top-right, H1 "Admissions are open for April
-2027, Nursery to Class 9." Then the white answer sheet: question in small navy, answer in larger text, one link
-each. Three answers are visible before scrolling.
+**Scroll (the school day).** A pinned sky changes with scroll: morning blue, noon, a warm afternoon, sunset, night with moon
+and stars, while the sun crosses in an arc. Five stops, each a giant time and one large illustrated card answering one
+question, each arriving its own way:
+7:40 am the bell (timings) · 9:20 am coins stacking into three terms (fees) · 11:00 am a form being ticked (how to apply) ·
+1:50 pm the bus over distance rings (bus zones) · 4:30 pm a desk lamp switching on (coaching). Then the campus at night
+with its windows lighting one by one, and the invitation to visit.
 
-**First screen, 1440 px.** 12-column grid. Left five columns: status line, H1, two sentences, one red button and
-one text link. Right seven: the answer sheet as five ruled rows, with the sprig hanging from the top-right corner
-over its edge.
+**The tools.** Fee estimator: every choice re-stacks real coins into Term 1, 2 and 3 (one coin is ₹2,000, coloured by what
+it pays for), above the exact figures and the breakdown table. Timetable: the chosen day is dealt as coloured period
+cards that slide in again whenever the class or day changes; the whole week stays as a table on wide screens. Admission
+steps, document checklist and the demo visit form are kept as they were.
 
-**Motion.** Almost none, on purpose: 180–260 ms colour/underline/press transitions on one curve
-`cubic-bezier(.2,.8,.2,1)`; estimator totals cross-fade when they change. No scroll effects, no loader. Reduced
-motion removes the transitions.
+**Colour and type.** Sky blue `#2496F0`/`#58B8FF`, navy `#14235A`, school red `#D7263D`, leaf green `#3C9A6B`, sun yellow
+`#FFC83D`, on whole screens, not as accents. Parkinsans 800 for the poster and the times, 400–650 for reading.
 
-**What makes it excellent.** The answers are the hero; every number on the first screen is the same number the
-estimator, the timetable and the admissions page use (one content file).
+**Kept honest.** The school is fictional: no affiliation numbers, results, toppers, reviews or photographs of children or
+staff. Every drawing is our own. Every form is a labelled demo and sends nothing. Phone numbers are not links.
 
-**Working features and pages.**
-- `/admissions/` — six dated steps, seats by class, age rule, a documents checklist that adapts to the class and
-  remembers ticks, and the visit/enquiry form (demo).
-- `/fees/` — estimator: class, new/continuing, transport zone, sibling concession, coaching add-on → term 1,
-  later terms, year total, monthly equivalent, line-by-line breakdown, what is and is not included; copy button.
-- `/timetable/` — timetable by class and day (week grid on desktop, one day on phones, today preselected,
-  optional evening coaching rows for Classes 6–10) and the 2027–28 calendar with filters.
-- `/coaching/` — Sheesham Grove Coaching Centre: who, when, batches, fees, how an evening runs.
-- `/` home, custom 404, `/og/` share image.
-
-**Pictures.** All drawn by hand as inline SVG in this repo: the sheesham sprig (compound leaf, alternate
-leaflets with drip tips, one leaflet turned yellow), six "school day" icons, the leaf mark. The same branch
-comes in from the right on every inner page head, and after sunset on the coaching page (navy leaves in front
-of a yellow moon). No photos, no stock children, no staff.
-
-**Different from neighbours.** Clinic is cool white + navy + coral in Figtree with a doctor finder; accountants
-is ledger green with calculators; this one is a sky-blue notice board in Parkinsans with botanical drawing, a
-question-and-answer hero and dates as the organising device (no numbered labels, no icon cards).
+**Reduced motion.** The still poster with everything in place, no parallax, no scroll-driven sky, cards simply present.

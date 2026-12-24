@@ -97,7 +97,7 @@ vec3 env(vec3 dl) {
   c *= 1.0 - 0.9 * head * uHead;
   // looking down through the pavilion you see the setting, not the room
   float down = smoothstep(0.15, -0.55, dl.y);
-  c = mix(c, uMetal * uBelow * (0.35 + 0.65 * c), down);
+  c = mix(c, uMetal * uBelow * (0.35 + 0.65 * c), down * (0.12 + 0.88 * uHead));
   return c;
 }
 
@@ -139,9 +139,10 @@ void main() {
     float fi = 1.0;
     if (k > 0.0) fi = f0 + (1.0 - f0) * pow(1.0 - sqrt(k), 5.0);
     if (fi < 1.0) {
-      vec3 oR = refract(dir, -hn, uIor - uDisp);
+      float dsp = uDisp * (1.0 + 2.6 * (1.0 - uHead));
+      vec3 oR = refract(dir, -hn, uIor - dsp);
       vec3 oG = refract(dir, -hn, uIor);
-      vec3 oB = refract(dir, -hn, uIor + uDisp);
+      vec3 oB = refract(dir, -hn, uIor + dsp);
       vec3 tr = vec3(0.0);
       tr.g = env(oG).g;
       tr.r = dot(oR, oR) > 0.0 ? env(oR).r : tr.g;

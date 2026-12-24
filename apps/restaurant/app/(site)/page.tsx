@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { MenuExperience } from '@/components/MenuExperience'
+import { Service } from '@/components/Service'
+import { Interlude } from '@/components/Interlude'
+import { Plate } from '@/components/Plate'
 import { brand, hoursRows } from '@/content/site'
 import { tasting } from '@/content/menu'
 import s from './page.module.css'
@@ -8,11 +11,16 @@ import s from './page.module.css'
 export default function Home() {
   return (
     <>
+      <Service />
       <MenuExperience />
+      <Interlude />
 
       <div className={s.rest}>
         <section className={s.band} aria-labelledby="h-long">
-          <h2 id="h-long">{tasting.name}, the long menu</h2>
+          <div className={s.lead}>
+            <h2 id="h-long">{tasting.name}, the long menu</h2>
+            <Plate frame="korma" alt="Purani Dilli korma in a copper handi, from above" />
+          </div>
           <div className={s.col}>
             <p className={s.big}>{tasting.line}</p>
             <dl className={s.figs}>
@@ -25,7 +33,10 @@ export default function Home() {
         </section>
 
         <section className={s.band} id="hours" aria-labelledby="h-hours">
-          <h2 id="h-hours">Hours</h2>
+          <div className={s.lead}>
+            <h2 id="h-hours">Hours</h2>
+            <Plate frame="arrival" alt="A brass cover waiting on a thali before service" />
+          </div>
           <div className={s.col}>
             <table className={s.hours}>
               <tbody>
@@ -43,7 +54,10 @@ export default function Home() {
         </section>
 
         <section className={s.band} id="visit" aria-labelledby="h-visit">
-          <h2 id="h-visit">Find us</h2>
+          <div className={s.lead}>
+            <h2 id="h-visit">Find us</h2>
+            <Plate frame="khameeri" alt="Khameeri roti in a cloth-lined basket" />
+          </div>
           <div className={s.col}>
             <p className={s.big}>
               {brand.address}. We are on the inner side of the market square, between the tea merchants and the antique dealers. Look for the brass lamp by the door.
@@ -57,7 +71,10 @@ export default function Home() {
         </section>
 
         <section className={s.band} id="private" aria-labelledby="h-private">
-          <h2 id="h-private">The Baithak, for private dinners</h2>
+          <div className={s.lead}>
+            <h2 id="h-private">The Baithak, for private dinners</h2>
+            <Plate frame="tehri" alt="A lagan of tehri with raita beside it" />
+          </div>
           <div className={s.col}>
             <p className={s.big}>One long table for nine to fourteen, behind a carved jaali screen off the main room. Your own captain, your own pace, and the kitchen sends the dishes whole to be served at the table.</p>
             <dl className={s.figs}>
@@ -71,7 +88,10 @@ export default function Home() {
         </section>
 
         <section className={`${s.band} ${s.last}`} id="book" aria-labelledby="h-book">
-          <h2 id="h-book">How to book</h2>
+          <div className={s.lead}>
+            <h2 id="h-book">How to book</h2>
+            <Plate frame="phirni" alt="Two clay shikoras of kesar phirni" />
+          </div>
           <div className={s.col}>
             <ol className={s.rules}>
               <li>Book online up to thirty days ahead. It takes a minute and you choose where you sit.</li>

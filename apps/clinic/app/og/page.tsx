@@ -1,5 +1,4 @@
-import { clinic, problems } from '@/content/data'
-import { Mark, ProblemIcon } from '@/components/Icons'
+import { clinic } from '@/content/data'
 import s from './og.module.css'
 
 export const metadata = { title: 'Share image', robots: { index: false, follow: false } }
@@ -8,34 +7,19 @@ export const metadata = { title: 'Share image', robots: { index: false, follow: 
 export default function Og() {
   return (
     <div className={s.card}>
-      <div className={s.left}>
-        <p className={s.brand}>
-          <Mark size={64} />
-          <span>
-            {clinic.name.en}
-            <span lang="hi">{clinic.name.hi}</span>
-          </span>
-        </p>
-        <p className={s.q}>What is the trouble today?</p>
-        <p className={s.qHi} lang="hi">
-          आज क्या तकलीफ़ है?
-        </p>
-        <p className={s.where}>
-          Multi-speciality clinic
-          <br />
-          Indirapuram, Ghaziabad
-        </p>
-      </div>
-      <ul className={s.tiles}>
-        {problems.filter((p) => ['fever', 'sugar', 'knee', 'child', 'tooth'].includes(p.id)).map((p, i) => (
-          <li key={p.id}>
-            <span>
-              <ProblemIcon id={p.id} />
-            </span>
-            {i % 2 ? <span lang="hi">{p.label.hi}</span> : p.label.en}
-          </li>
-        ))}
-      </ul>
+      <p className={s.word}>Tasalli</p>
+      <p className={s.wordHi} lang="hi">
+        तसल्ली
+      </p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={s.still} src="/still.webp" alt="" width={677} height={547} />
+      <p className={s.q}>
+        What is troubling you today?
+        <span lang="hi">आज क्या तकलीफ़ है?</span>
+      </p>
+      <p className={s.where}>
+        {clinic.kind.en} · {clinic.locality.en}
+      </p>
     </div>
   )
 }

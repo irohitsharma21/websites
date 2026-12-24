@@ -20,7 +20,14 @@
     box-shadow: 0 6px 20px rgba(11, 36, 64, 0.22);
     transition:
       background-color 180ms var(--ease),
-      transform 120ms var(--ease);
+      transform 220ms var(--ease),
+      opacity 220ms var(--ease),
+      visibility 220ms;
+  }
+  .launchOff {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
   }
   .launch:hover {
     background: var(--navy-deep);

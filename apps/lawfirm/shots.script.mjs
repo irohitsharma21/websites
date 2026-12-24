@@ -2,9 +2,33 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const log = (...a) => console.log('   [feature]', ...a)
 
+import fs from 'node:fs'
 export default async function ({ page, shot, width, path }) {
+  if (path === '/') {
+    await page.waitForFunction(() => typeof window.__deskPNG === 'function', null, { timeout: 15000 }).catch(() => log('scene did not start'))
+    await sleep(1200)
+    await shot('poster-live')
+    const png = await page.evaluate(() => (window.__deskPNG ? window.__deskPNG() : null))
+    if (png) {
+      fs.mkdirSync('apps/lawfirm/assets-src', { recursive: true })
+      fs.writeFileSync(`apps/lawfirm/assets-src/desk-${width}.png`, Buffer.from(png.split(',')[1], 'base64'))
+      log('poster png saved', width)
+    }
+    const ack = page.getByRole('button', { name: 'I understand' })
+    if (await ack.isVisible()) await ack.click()
+    const cover = page.getByRole('button', { name: /Property & tenancy, open the file/ })
+    await cover.scrollIntoViewIfNeeded()
+    await page.evaluate(() => window.scrollBy(0, 220))
+    await sleep(500)
+    await shot('files')
+    await cover.click()
+    await sleep(1100)
+    log('file open:', await page.getByRole('button', { name: /Property & tenancy, close the file/ }).getAttribute('aria-expanded'))
+    await shot('file-open')
+    return
+  }
   if (path === '/find/') {
-    await page.getByRole('button', { name: 'I understand' }).click()
+    if (await page.getByRole('button', { name: 'I understand' }).isVisible()) await page.getByRole('button', { name: 'I understand' }).click()
     log('slip hidden after acknowledging:', await page.evaluate(() => getComputedStyle(document.querySelector('aside[aria-label="Notice to the reader"]')).display))
     const q = page.locator('#finder-q')
     for (const text of ['cheque bounce ho gaya', 'landlord is asking me to vacate', 'builder has not given possession of my flat', 'salary not paid for three months']) {

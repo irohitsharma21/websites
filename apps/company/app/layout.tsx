@@ -30,7 +30,7 @@ export const metadata = buildMetadata({
   url: SITE_URL,
   ogImageAlt: 'Uttarpath Group network map from Amritsar to Varanasi',
 })
-export const viewport = { ...buildViewport('#ffffff'), colorScheme: 'light' as const }
+export const viewport = { ...buildViewport('#04130f'), colorScheme: 'dark' as const }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

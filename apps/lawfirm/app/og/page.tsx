@@ -13,9 +13,11 @@ export default function Og() {
         <br />
         <span className={o.amp}>&amp;</span> Bhalla
       </p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={o.still} src="/img/desk-wide.webp" alt="" />
       <div className={o.foot}>
         <p>Nizamuddin East, New Delhi</p>
-        <p className={o.it}>Disputes, property, family, recovery, company</p>
+        <p className={o.it}>Most legal trouble is ordinary.</p>
       </div>
     </div>
   )

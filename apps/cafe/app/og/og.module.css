@@ -4,33 +4,50 @@
   z-index: 100;
   width: 1200px;
   height: 630px;
-  display: grid;
-  grid-template-columns: 1fr 470px;
-  gap: 40px;
-  align-items: center;
-  padding: 56px 64px;
   background: #ffd65c;
   color: #3a1d12;
   overflow: hidden;
 }
-.name {
+.clock {
+  position: absolute;
+  left: 30px;
+  top: -34px;
   margin: 0;
   font-family: var(--font-display), sans-serif;
-  font-size: 132px;
-  line-height: 0.9;
-  letter-spacing: -0.01em;
+  font-size: 470px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.what {
-  margin: 22px 0 0;
-  font-size: 31px;
-  font-weight: 700;
+.clock span {
+  display: inline-block;
+  margin-left: 14px;
+  font-size: 96px;
+  letter-spacing: 0;
+  vertical-align: top;
+  translate: 0 92px;
+}
+.pic {
+  position: absolute;
+  right: 40px;
+  top: 96px;
+  width: 640px;
+  rotate: 4deg;
+}
+.img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 26px rgba(42, 19, 11, 0.4));
+}
+.text {
+  position: absolute;
+  left: 56px;
+  bottom: 44px;
 }
 .line {
-  margin: 44px 0 0;
-  padding-top: 26px;
-  border-top: 5px solid #3a1d12;
+  margin: 0;
   font-family: var(--font-display), sans-serif;
-  font-size: 50px;
+  font-size: 54px;
   line-height: 1.05;
 }
 .line span {
@@ -39,19 +56,8 @@
   border-radius: 14px;
   background: #ff7a1a;
 }
-.pic {
-  position: relative;
-  aspect-ratio: 1 / 1.08;
-  border: 6px solid #3a1d12;
-  border-radius: 40px;
-  box-shadow: 14px 14px 0 #3a1d12;
-  overflow: hidden;
-  rotate: 3deg;
-}
-.img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.what {
+  margin: 12px 0 0;
+  font-size: 27px;
+  font-weight: 700;
 }

@@ -8,6 +8,7 @@ import { LampView } from './Lamp'
 import { Arrow, Close } from './icons'
 import ui from './ui.module.css'
 import s from './buy.module.css'
+import { HangLamp } from './Poster'
 
 export function Lines({ lines, editable = false }: { lines: Line[]; editable?: boolean }) {
   const { setQty, remove } = useShop()
@@ -69,8 +70,9 @@ export function Cart() {
   if (!cart.length)
     return (
       <div className={s.page}>
+        <HangLamp slug="ghanti" className={s.emptyLamp} sizes="(min-width: 900px) 20vw, 36vw" />
         <h1>Your cart is empty.</h1>
-        <p className={s.muted}>Nothing in here yet. Switch a few lamps on in the shop and bring home the one whose light you like.</p>
+        <p className={s.muted} style={{ maxWidth: 'min(72%, 34ch)' }}>Nothing in here yet. Switch a few lamps on in the shop and bring home the one whose light you like.</p>
         <p><Link href="/shop/" className={ui.btn}>See all lamps <Arrow /></Link></p>
       </div>
     )

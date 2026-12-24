@@ -1,50 +1,45 @@
-# Ira Dhanoa — design brief (portfolio, crafted tier)
+# Ira Dhanoa — brief (raised 25 Dec, after docs/RAISE.md)
 
-**Idea.** The site is one contact sheet on photographer's 18% grey. Grey paper, black type, black film, white
-grease pencil: nothing in the interface has a hue, so the only colour on any page is inside the pictures.
-A visitor edits the way a photographer does: scan the strips, pick a frame, bring it up full size, put it back.
+**Idea.** A darkroom: black everywhere, so the only colour on the site is in the pictures. The first screen is a
+poster. One photograph fills it edge to edge and IRA DHANOA runs the full width *behind the subject of the
+picture* (the hands at a lathe, a hill house, cupped hands, a copper pot), because each picture has a cut-out
+layer in front of the letters.
 
-**Colours.** Paper `#777777` (everything). Ink `#000000` (all text; 4.69:1 on the grey, so body is 17 px / 500 and
-never lighter). Film `#0B0B0B` (strips, buttons). Wax `#FFFFFF` (grease-pencil marks, focus ring, form fields,
-small type only where it sits on film). No greys in between, no tints, no shadows.
+**Who it is for.** Someone choosing a photographer for a wedding, a portrait or an assignment: they need to see
+the eye in two seconds, look at pictures large, and ask about a date.
 
-**Type.** Schibsted Grotesk, variable, self-hosted. Display 800 at `clamp(2.05rem, 6.1vw, 5.6rem)`, tracking
-−0.048em, line-height 0.98. Body 17 px / 1.5 / 500. Labels 650–750. Frame numbers 12 px / 650 tabular on film.
-Hierarchy comes from size and weight because there is only one text colour.
+**Colours.** Ground `#0a0a0a`. Type `#f4f2ec` (16.9:1). Film `#1c1c1b`. Wax `#ffffff` for the grease-pencil
+boxes round her selects, the focus ring and the pointer disc. No accent colour: the pictures are the colour.
 
-**First screen, 390 px.** Wordmark left, three text links right. A three-line statement of what she photographs
-(34 px). Two lines about who she is and one underlined link to enquire. The series filter (plain words, a white
-wax ring around the chosen one). The first two strips of film are already on screen, in colour.
+**Type.** Schibsted Grotesk, one family. Names and section titles are set at 800, uppercase, tracked -0.06em and
+fitted to the width of the screen by measuring them (the name is 16vw on a desktop, 22vw in two lines on a phone).
+Body 17 px / 500.
 
-**First screen, 1440 px.** Statement at 88 px on the left two-thirds, the introduction and enquiry link in the right
-third on the same baseline. Filter and blurb on one line each, then full-width strips 208 px tall, five to six
-frames a row, justified with no cropping (flex-basis = ratio × height, flex-grow = ratio).
+**First screen.** Poster 1 is there with the first paint (AVIF, no loader). The letters rise in over 1 s and the
+picture eases back from 1.1 scale. Every 5 s, or on a click or tap, the next poster opens like a lens aperture
+from the pointer. On a mouse the name and the picture drift apart with the pointer, so the cut-out reads as
+depth. Arrows and a counter for keyboards; once you steer, it stops changing by itself. Reduced motion: the
+still poster.
 
-**Motion.** One curve, `cubic-bezier(.22,1,.36,1)`. Wax boxes draw themselves round the selects after load
-(0.95 s, staggered). The filter ring travels and resizes to the chosen series (0.62 s). Filtering is a FLIP:
-frames that leave fade (0.16 s), the rest travel to their new places (0.64 s), new ones print in. Hover underlines
-the frame number in wax. No scroll effects, no fade-ups.
+**Scroll.** Four pinned runs, one per series. Five big pictures travel left as you scroll; the series title, in
+type as wide as the screen, sits behind them and leaves to the right. Then "The whole sheet": the 32 frames as
+film strips with a filter; on a mouse, frames near the pointer keep their colour and come forward while the rest
+go to black and white. Then "Book her" (four pictures unveiled from below, with fees) and a two-line giant link
+to the enquiry form whose lines close on each other.
 
-**Signature moment.** Open a frame and the picture itself leaves the strip and grows to full screen: one element,
-transform only, 0.64 s, the grey paper closing over the sheet behind it. The full-size file starts loading and
-decoding on hover, touch or focus, and the travelling box carries the small picture underneath, so nothing pops.
-The frame on the sheet stays empty while the picture is out. Close and it shrinks back into that frame; if you
-moved to another picture, the sheet has already scrolled so it lands in its own frame. Mouse: click, arrows on
-screen, click the grey to close. Keyboard: arrows move across the sheet (roving focus, up and down by row),
-Enter opens, ←/→, Home/End, Esc, focus returns to the frame. Touch: swipe sideways for the next frame, pull down
-to put it back. Every picture has a link (`/?f=hands-03`); Back closes the viewer. Reduced motion: cross-fades.
+**Signature.** Any picture (a run tile, a frame on the sheet, the poster) opens to full screen as one move: the
+same picture travels and grows from where it was, no cut, and goes back there on close. Arrow keys, swipe,
+pull down to close, Esc, Back. Deep links `/?f=hands-03`.
 
-**Working feature and pages.** `/` sheet with series filter (`/?series=hands`), keyboard gallery and viewer;
-`/about/` how she works and 2027 rates; `/enquire/` enquiry form (validation, error, sending, success, demo
-notice; `?about=<series>` pre-fills the message); `/credits/` every picture with its real photographer; custom 404;
-`/og/` share image.
+**Pointer.** Over anything that opens, the cursor grows a white disc that says Open.
 
-**Pictures.** 32 Unsplash-licence photographs by 26 photographers, chosen as four series (misty hill towns,
-craft hands, wedding preparations without faces, brass still lifes) and graded per series with sharp: white
-balance pulled 40% toward the set mean, one contrast line, saturation 0.72–0.82, lifted blacks, the same grain.
-No Blender. Every picture is credited in the viewer and on the credits page; the site says plainly that Ira is a
-concept and the pictures are stock.
+**Inner pages.** About, Enquire and Credits each open on one picture edge to edge with the page's name in giant
+type across its lower edge.
 
-**Different from its neighbours.** The only sample with no brand colour at all and no hero image; the only one whose
-home page is its whole content; restaurant has peacock green and a menu, store has plum and lamps, gym has
-cobalt and bending type, weddings has marigold. This one is grey, black, wax and film strips.
+**Honesty.** Ira Dhanoa does not exist. Every picture is licensed stock, credited to its photographer in the
+full-screen caption, under each banner and on the Credits page. The form is a labelled demo. "Concept by Rohit
+Sharma" is in every footer.
+
+**Not doing.** No loader, no video, no 3D, no accent colour, no cards with icons, no fade-up on every section.
+The custom FLIP uses the Web Animations API rather than the View Transitions API, so there is one code path in
+every browser.

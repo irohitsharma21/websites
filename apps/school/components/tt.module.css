@@ -391,3 +391,22 @@ input:checked + .box::after {
     font-size: 16px;
   }
 }
+
+/* The day is dealt as cards at every width; the whole-week table stays for wide screens. */
+.weekTitle {
+  display: none;
+}
+@media (max-width: 979px) {
+  .tableWrap {
+    display: none;
+  }
+}
+@media (min-width: 980px) {
+  .weekTitle {
+    display: block;
+    margin-top: 40px;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+}

@@ -123,7 +123,7 @@ export function Catalogue() {
           <label htmlFor="sortby">Sort by</label>
           <select
             id="sortby"
-            className="select"
+            className="select light"
             value={`${sort.key}:${sort.dir}`}
             onChange={(e) => {
               const [key, dir] = e.target.value.split(':')

@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { frames as ALL, series as SERIES, srcSet, type Frame, type SeriesId } from '../content/frames'
 import { EASE, fitBox, reducedMotion } from '../lib/fit'
@@ -56,7 +56,15 @@ export default function Sheet() {
   const openId = viewer ? visible[viewer.index]?.id ?? null : null
   const blurb = active === 'all' ? null : SERIES.find((x) => x.id === active)!
 
-  const thumbOf = useCallback((id: string) => els.current.get(id)?.querySelector('img') ?? null, [])
+  /** Where a picture was opened from when that was not the wall: a tile in a series run. It goes back there. */
+  const origin = useRef<{ id: string; el: HTMLImageElement } | null>(null)
+  const sheetEl = useRef<HTMLDivElement>(null)
+  const prox = useRef({ raf: 0, x: 0, y: 0 })
+  const thumbOf = useCallback((id: string) => {
+    const o = origin.current
+    if (o && o.id === id && o.el.isConnected) return o.el
+    return els.current.get(id)?.querySelector('img') ?? null
+  }, [])
   const ext = useCallback((): 'avif' | 'webp' => {
     if (extRef.current) return extRef.current
     for (const el of els.current.values()) {
@@ -91,12 +99,23 @@ export default function Sheet() {
   }
 
   const open = useCallback(
-    (id: string) => {
-      const list = listFor(activeRef.current)
-      const index = list.findIndex((f) => f.id === id)
-      if (index < 0 || viewerRef.current) return
+    (id: string, from?: HTMLImageElement | null) => {
+      if (viewerRef.current) return
+      let list = listFor(activeRef.current)
+      let index = list.findIndex((f) => f.id === id)
+      if (index < 0) {
+        flushSync(() => setActive('all'))
+        activeRef.current = 'all'
+        list = ALL
+        index = list.findIndex((f) => f.id === id)
+      }
+      if (index < 0) return
+      origin.current = from ? { id, el: from } : null
       warm(list[index])
-      setViewer({ index, animate: true })
+      const rect = thumbOf(id)?.getBoundingClientRect()
+      // the picture travels from where it is; if that is out of sight, the viewer fades in instead
+      setViewer({ index, animate: !!rect && rect.bottom > 0 && rect.top < window.innerHeight })
+      setRove(index)
       // Back closes the viewer; the page must not jump back to where it was scrolled when the picture was opened.
       try {
         window.history.scrollRestoration = 'manual'
@@ -104,7 +123,7 @@ export default function Sheet() {
       window.history.pushState(null, '', urlFor(activeRef.current, id))
       pushed.current = true
     },
-    [warm],
+    [warm, thumbOf],
   )
 
   const onIndex = useCallback((index: number) => {
@@ -117,8 +136,14 @@ export default function Sheet() {
   const onClosed = useCallback(() => {
     const list = listFor(activeRef.current)
     const id = viewerRef.current ? list[viewerRef.current.index]?.id : null
+    const o = origin.current
+    origin.current = null
     setViewer(null)
-    if (id) requestAnimationFrame(() => els.current.get(id)?.focus({ preventScroll: true }))
+    if (id)
+      requestAnimationFrame(() => {
+        const back = o && o.id === id ? o.el.closest<HTMLElement>('a, button') : els.current.get(id)
+        back?.focus({ preventScroll: true })
+      })
     window.setTimeout(() => {
       try {
         window.history.scrollRestoration = 'auto'
@@ -131,6 +156,50 @@ export default function Sheet() {
       window.history.replaceState(null, '', urlFor(activeRef.current))
     }
   }, [])
+
+  // Pictures elsewhere on the page (the first screen, the series runs) open in the same viewer.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ id?: string; el?: HTMLImageElement | null }>).detail
+      if (d?.id) open(d.id, d.el ?? null)
+    }
+    window.addEventListener('ira:open', on)
+    return () => window.removeEventListener('ira:open', on)
+  }, [open])
+
+  // While a picture from a run is full screen, its tile is empty.
+  useEffect(() => {
+    const o = origin.current
+    if (!o) return
+    o.el.toggleAttribute('data-away', openId === o.id)
+    return () => o.el.removeAttribute('data-away')
+  }, [openId])
+
+  // The wall answers the pointer: what is near it keeps its colour and comes forward, the rest steps back.
+  const onProx = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || reducedMotion()) return
+    const p = prox.current
+    p.x = e.clientX
+    p.y = e.clientY
+    if (p.raf) return
+    p.raf = requestAnimationFrame(() => {
+      p.raf = 0
+      const box = sheetEl.current
+      if (!box) return
+      box.dataset.live = ''
+      els.current.forEach((el) => {
+        const r = el.getBoundingClientRect()
+        const dx = Math.max(r.left - p.x, 0, p.x - r.right)
+        const dy = Math.max(r.top - p.y, 0, p.y - r.bottom)
+        el.style.setProperty('--p', Math.max(0, 1 - Math.hypot(dx, dy) / 240).toFixed(3))
+      })
+    })
+  }
+  const offProx = () => {
+    cancelAnimationFrame(prox.current.raf)
+    prox.current.raf = 0
+    if (sheetEl.current) delete sheetEl.current.dataset.live
+  }
 
   // Deep links: ?series=hands and ?f=hands-03, and the browser's Back button.
   useEffect(() => {
@@ -281,7 +350,10 @@ export default function Sheet() {
 
   let picks = 0
   return (
-    <section className={s.wrap} aria-label="The contact sheet">
+    <section className={s.wrap} aria-labelledby="wall-h" id="sheet">
+      <h2 className={s.h2} id="wall-h">
+        The whole sheet
+      </h2>
       <div className={s.controls}>
         <div className={s.filters} role="group" aria-label="Show a series" ref={bar} data-ringed={ring ? '' : undefined}>
           {options.map((o) => (
@@ -322,14 +394,21 @@ export default function Sheet() {
             </>
           ) : (
             <>
-              <strong>One sheet, {ALL.length} frames, four series.</strong> Nothing is cropped. The white boxes are her selects. Open any frame to
-              see it full screen, then use the arrow keys or swipe.
+              <strong>{ALL.length} frames, nothing cropped.</strong> The white boxes are her selects. Open one, then use the arrow keys or swipe.
             </>
           )}
         </p>
       </div>
 
-      <div className={s.sheet} role="group" aria-label={`${visible.length} frames. Arrow keys move between frames, Enter opens one.`} onKeyDown={onKey}>
+      <div
+        className={s.sheet}
+        ref={sheetEl}
+        role="group"
+        aria-label={`${visible.length} frames. Arrow keys move between frames, Enter opens one.`}
+        onKeyDown={onKey}
+        onPointerMove={onProx}
+        onPointerLeave={offProx}
+      >
         {visible.map((f, i) => {
           const ar = f.w / f.h
           const sizes = ar > 1 ? '(max-width: 759px) 48vw, (max-width: 1199px) 27vw, (max-width: 1799px) 318px, 380px' : '(max-width: 759px) 22vw, (max-width: 1199px) 12vw, (max-width: 1799px) 142px, 170px'
@@ -344,6 +423,7 @@ export default function Sheet() {
               className={s.frame}
               style={{ '--ar': ar.toFixed(4) } as CSSProperties}
               data-id={f.id}
+              data-cursor="Open"
               data-away={openId === f.id ? '' : undefined}
               tabIndex={i === rove ? 0 : -1}
               aria-label={`Frame ${f.n}, ${f.title}. Open full screen.`}

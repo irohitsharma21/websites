@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function PracticeIndex() {
   return (
     <Page current="practice">
-      <header className="spread">
+      <header className="spread dark masthead">
         <div className="body" style={{ gridColumn: undefined }}>
           <h1 className="title wide">Practice areas</h1>
           <p className={`lead ${p.lead}`}>

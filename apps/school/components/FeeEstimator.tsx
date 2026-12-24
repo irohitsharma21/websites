@@ -4,6 +4,7 @@ import { formatINR } from '@rohit/kit/inr'
 import { useLocalState } from '@rohit/kit/storage'
 import { classNames, coachingPlans, included, notIncluded, oneTime, siblings, zones } from '@/content/school'
 import { defaultFee, estimate, type FeeInput } from '@/lib/fees'
+import { CoinStacks, type TermStack } from './CoinStacks'
 import s from './fee.module.css'
 
 function Choice({
@@ -60,6 +61,17 @@ export function FeeEstimator() {
     lines.push({ label: 'Admission fee, once', term: null, year: oneTime.admission })
     lines.push({ label: 'Deposit, returned when the child leaves', term: null, year: oneTime.deposit })
   }
+
+  const termParts: TermStack['parts'] = [
+    { kind: 'tuition', amount: e.tuition - e.concession },
+    { kind: 'bus', amount: e.bus },
+    { kind: 'coaching', amount: e.coach },
+  ]
+  const terms: TermStack[] = [
+    { label: 'Term 1', when: 'April', total: e.term1, parts: [...termParts, { kind: 'annual', amount: e.annual }, { kind: 'once', amount: e.once }] },
+    { label: 'Term 2', when: 'August', total: e.perTerm, parts: termParts },
+    { label: 'Term 3', when: 'December', total: e.perTerm, parts: termParts },
+  ]
 
   const copy = async () => {
     const text = [
@@ -184,6 +196,7 @@ export function FeeEstimator() {
         <h2 id="estimate-h" className={s.resultTitle}>
           {cls}, {e.isNew ? 'first year' : 'continuing'}
         </h2>
+        <CoinStacks terms={terms} />
         <div className={s.totals} aria-live="polite">
           <p className={s.total}>
             <span className={s.totalLabel}>Term 1, due by 10 April</span>

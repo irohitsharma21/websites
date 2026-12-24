@@ -56,7 +56,7 @@ export function ConsultForm({ matters, about }: { matters: { slug: string; name:
 
   const form = useDemoForm<Values>({
     initial: INITIAL,
-    delay: 1100,
+    delay: 450,
     validators: {
       matter: rules.required('Choose the nearest matter, or “Not sure”'),
       about: all(

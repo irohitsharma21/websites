@@ -23,6 +23,15 @@ export function AssistantHost() {
     opener.current?.focus?.()
   }, [])
 
+  // the header has its own "Ask a question"; the floating one appears once the header has scrolled away
+  const [far, setFar] = useState(false)
+  useEffect(() => {
+    const on = () => setFar(window.scrollY > 320)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+
   useEffect(() => {
     window.addEventListener('tasalli-ask', show)
     return () => window.removeEventListener('tasalli-ask', show)
@@ -30,7 +39,7 @@ export function AssistantHost() {
 
   return (
     <>
-      <button type="button" className={s.launch} onClick={show} aria-haspopup="dialog">
+      <button type="button" className={`${s.launch} ${far ? '' : s.launchOff}`} onClick={show} aria-haspopup="dialog">
         <IconAsk />
         <T en="Ask a question" hi="सवाल पूछें" />
       </button>

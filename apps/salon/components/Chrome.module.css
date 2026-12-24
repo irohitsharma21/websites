@@ -7,6 +7,18 @@
   margin: 0 auto;
   padding: 14px var(--gutter) 6px;
 }
+.header[data-over] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  max-width: none;
+  color: #f4ecf8;
+}
+.header[data-over] .tag {
+  color: rgba(244, 236, 248, 0.82);
+}
 .brand {
   display: grid;
   gap: 0;
@@ -84,9 +96,8 @@
 }
 
 .footer {
-  margin-top: clamp(56px, 8vw, 112px);
-  padding: 34px var(--gutter) 28px;
-  border-top: 1px solid var(--line-strong);
+  padding: 40px var(--gutter) 28px;
+  background: #110716;
   color: var(--ink-2);
   font-size: 0.9375rem;
 }

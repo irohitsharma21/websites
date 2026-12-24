@@ -22,7 +22,7 @@ export function Header() {
           Visit
         </Link>
         <Link href="/book/" className={`${s.link} ${s.always}`}>
-          Book<span className={s.more}> a slot</span>
+          Book<span className={s.more}>&nbsp;a slot</span>
         </Link>
         <Link href="/estimate/" className={s.cta}>
           Estimate

@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
 import { DAYS, HEADS, MONTHS, WHO, daysBetween, fromIso, inDays, isoOf, longDate, monShort, shortDate, startOfDay, toIcs, upcoming, type Due, type Head, type Who } from '@/lib/calendar'
+import { Odometer } from './Odometer'
 import s from './CalendarView.module.css'
 
 type WhoFilter = Who | 'all'
@@ -65,9 +66,22 @@ export function CalendarView({ asOn }: { asOn: string }) {
         <p className={s.nextLabel}>Next due for {whoLabel}</p>
         {next ? (
           <>
-            <p className={s.nextDate}>
-              {longDate(next.date)} <span className={s.nextIn}>· {inDays(nextIn)}</span>
+            <p className={s.nextBig}>
+              <span className="sr">{inDays(nextIn)}</span>
+              {nextIn === 0 ? (
+                <span aria-hidden="true" className={s.nextToday}>
+                  Today
+                </span>
+              ) : (
+                <>
+                  <Odometer value={nextIn} pad={2} />
+                  <span className={s.nextUnit} aria-hidden="true">
+                    {nextIn === 1 ? 'day left' : 'days left'}
+                  </span>
+                </>
+              )}
             </p>
+            <p className={s.nextDate}>{longDate(next.date)}</p>
             <p className={s.nextWhat}>{nextSame.map((d) => `${d.rule.title} (${d.period})`).join(' · ')}</p>
           </>
         ) : (

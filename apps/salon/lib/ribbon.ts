@@ -33,7 +33,8 @@ export interface RibbonOptions {
   swayEvery: number
 }
 
-const COLORS = ['#E8432E', '#E8432E', '#E8432E', '#EC4C36', '#F0573F', '#F0573F', '#D23A26', '#C93522', '#B02D1D', '#F47C63', '#7A2A33', '#E8432E']
+// dark edge → bright middle: the gathered ribbon reads as a glossy lock of hair
+const COLORS = ['#7E1B14', '#A52516', '#C7321C', '#E03D24', '#F04A32', '#FF6344', '#FF8562', '#FFB08F', '#FFD9C4']
 
 interface Strand {
   sid: string
@@ -158,9 +159,9 @@ export class Ribbon {
           f: 0,
           fm: 0,
           alive: true,
-          color: COLORS[Math.floor(r() * COLORS.length)],
-          w: 0.75 + r() * 0.75,
-          alpha: 0.62 + r() * 0.36,
+          color: COLORS[4],
+          w: 0.9 + r() * 1.0,
+          alpha: 0.7 + r() * 0.3,
           phase: r() * Math.PI * 2,
           freq: 0.45 + r() * 0.7,
         }
@@ -171,10 +172,12 @@ export class Ribbon {
     const alive = this.strands.filter((s) => s.alive)
     alive.sort((p, q) => (want.get(p.sid)!.i - want.get(q.sid)!.i) || p.k - q.k)
     const N = alive.length
-    const Wg = L.vertical ? Math.min(20, Math.max(6, N * 0.34)) : Math.min(34, Math.max(8, N * 0.46))
+    const Wg = L.vertical ? Math.min(40, Math.max(10, N * 0.24)) : Math.min(54, Math.max(12, N * 0.28))
     alive.forEach((st, idx) => {
       const g = N > 1 ? (idx + 0.5) / N - 0.5 : 0
       st.tau = 90 + 230 * (0.3 * st.u + 0.7 * (g + 0.5))
+      const sheen = Math.max(0, 1 - Math.abs(g + 0.14) * 2.7)
+      st.color = COLORS[Math.max(0, Math.min(COLORS.length - 1, Math.round(sheen * sheen * 6.2 + st.u * 2.2)))]
       this.target(st, L, want.get(st.sid)!.s, g, Wg)
     })
     for (const st of fresh) {
@@ -214,7 +217,7 @@ export class Ribbon {
       P(t, short - c * 0.5, fan * 0.5 + st.v * 8, i + 4)
       P(t, short, fan, i + 6)
     }
-    const o0 = (src.n > 1 ? st.k / (src.n - 1) - 0.5 : 0) * Math.min(9, src.n * 1.1)
+    const o0 = (src.n > 1 ? st.k / (src.n - 1) - 0.5 : 0) * Math.min(18, src.n * 0.9)
     const og = g * Wg
     const S: Pt = { x: src.x, y: src.y }
     let j: Pt = S

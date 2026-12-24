@@ -1,5 +1,5 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { lamps, bySlug, defaultChoice, priceOf, availability, TYPES, MATERIALS, ROOMS, type Choice } from '@/content/lamps'
@@ -28,10 +28,13 @@ export function Product({ slug }: { slug: string }) {
 
   return (
     <>
-      <div className={s.product}>
+      <div className={s.product} style={{ '--n': lamp.name.length } as CSSProperties}>
         <p className={s.crumb}>
           <Link href="/shop/">All lamps</Link> / <Link href={`/shop/?type=${lamp.type}`}>{type.plural}</Link>
         </p>
+        <h1 className={s.bigName} aria-label={lamp.name}>
+          {lamp.name.split('').map((c, i) => <i key={i} aria-hidden="true" style={{ animationDelay: `${i * 50}ms` }}>{c}</i>)}
+        </h1>
         <div className={s.stage}>
           <LampView lamp={lamp} priority sizes="(min-width: 900px) 52vw, 100vw" />
           <div className={s.stageSwitch}>
@@ -40,10 +43,7 @@ export function Product({ slug }: { slug: string }) {
           </div>
         </div>
         <div className={s.info}>
-          <div>
-            <h1>{lamp.name}</h1>
-            <p className={s.kind}>{lamp.kind}</p>
-          </div>
+          <p className={s.kind}>{lamp.kind}</p>
           <p className={s.line}>{lamp.line}</p>
           <p className={s.priceRow}>
             <span className={`${s.price} num`} aria-live="polite">{formatINR(price * qty)}</span>

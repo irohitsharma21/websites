@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Footer, Header } from '@/components/Chrome'
+import { Footer } from '@/components/Chrome'
+import { Header } from '@/components/Header'
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (

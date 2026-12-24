@@ -8,7 +8,7 @@ export default function Header() {
   const path = usePathname()
   const at = (p: string) => (path?.startsWith(p) ? ('page' as const) : undefined)
   return (
-    <header className={s.header}>
+    <header className={`${s.header} ${path === '/' ? s.onLime : ''}`}>
       <div className={`wrap ${s.bar}`}>
         <Link href="/" className={s.brand} aria-label="Pheri, home">
           <Mark />

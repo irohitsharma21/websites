@@ -10,7 +10,7 @@
 .wide { display: none !important; }
 @media (min-width: 860px) { .wide { display: inline-flex !important; } }
 
-.foot { background: var(--ground-2); }
+.foot { position: relative; z-index: 6; background: var(--ground-2); }
 .footIn { display: grid; gap: 28px; padding: clamp(36px, 5vw, 64px) var(--gutter) clamp(36px, 5vw, 56px); font-size: 15px; color: var(--ink-2); }
 .footIn p + p { margin-top: 4px; }
 .footName { font-family: var(--font-display), Georgia, serif; font-size: 30px; color: var(--ink); line-height: 1.1; margin-bottom: 8px; }

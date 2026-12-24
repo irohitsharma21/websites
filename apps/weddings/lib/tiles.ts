@@ -111,26 +111,54 @@ const leafShape = (x: number, y: number, deg: number, c: string, s = 1) =>
 const sprig = svg(
   84,
   52,
-  `<path d="M4 44C26 40 52 30 80 8" fill="none" stroke="#3F5E44" stroke-width="1.4" stroke-linecap="round"/>` +
-    leafShape(14, 42, -70, '#4F6F52') +
-    leafShape(22, 40, 20, '#5E8061', 0.9) +
-    leafShape(36, 34, -80, '#5E8061') +
-    leafShape(44, 31, 12, '#4F6F52', 0.9) +
-    leafShape(58, 23, -85, '#4F6F52', 0.85) +
-    leafShape(64, 19, 5, '#6B8E6C', 0.8),
+  `<path d="M4 44C26 40 52 30 80 8" fill="none" stroke="#8CC79A" stroke-width="1.4" stroke-linecap="round"/>` +
+    leafShape(14, 42, -70, '#5FA06F') +
+    leafShape(22, 40, 20, '#7DBB8A', 0.9) +
+    leafShape(36, 34, -80, '#7DBB8A') +
+    leafShape(44, 31, 12, '#5FA06F', 0.9) +
+    leafShape(58, 23, -85, '#5FA06F', 0.85) +
+    leafShape(64, 19, 5, '#93CFA0', 0.8),
 )
 const orb = svg(
   48,
   60,
-  `<path d="M24 0V10" stroke="#40101E" stroke-opacity=".55" stroke-width="1"/><path d="M17 12h14" stroke="#40101E" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>` +
-    `<path d="M17 12C6 18 3 30 6 40C9 52 17 58 24 58C31 58 39 52 42 40C45 30 42 18 31 12Z" fill="#FFF6EA" fill-opacity=".42" stroke="#40101E" stroke-opacity=".55" stroke-width="1.1"/>` +
-    `<path d="M10 24C8 31 9 39 13 46" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round"/>` +
-    `<rect x="17" y="42" width="14" height="11" rx="2" fill="#FFF6EA" stroke="#C99A8E" stroke-width=".8"/><path d="M24 42v-4" stroke="#40101E" stroke-width="1"/>`,
+  `<path d="M24 0V10" stroke="#F0C35A" stroke-opacity=".8" stroke-width="1"/><path d="M17 12h14" stroke="#F0C35A" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<path d="M17 12C6 18 3 30 6 40C9 52 17 58 24 58C31 58 39 52 42 40C45 30 42 18 31 12Z" fill="#FFF6EA" fill-opacity=".16" stroke="#F0C35A" stroke-opacity=".85" stroke-width="1.2"/>` +
+    `<path d="M10 24C8 31 9 39 13 46" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>` +
+    `<rect x="17" y="42" width="14" height="11" rx="2" fill="#FFF6EA"/><path d="M24 42v-4" stroke="#3A2A10" stroke-width="1"/>`,
 )
 const flame = svg(
   16,
   24,
   `<path d="M8 0C12 7 15 11 15 16A7 7 0 0 1 1 16C1 11 5 8 8 0Z" fill="#F59E0B"/><path d="M8 9C10 13 11.5 15 11.5 18A3.5 3.5 0 0 1 4.5 18C4.5 15 6.5 13 8 9Z" fill="#FFE9A8"/>`,
+)
+
+
+// ---- haldi: turmeric thrown at the wall, and clay diyas ----
+const splash = (c: string) =>
+  svg(
+    300,
+    260,
+    `<path d="M150 22C204 8 262 40 272 100C286 152 250 212 190 236C140 256 70 250 40 200C8 150 22 78 62 46C92 20 122 28 150 22Z" fill="${c}"/>` +
+      [
+        [26, 38, 11],
+        [284, 58, 7],
+        [16, 232, 8],
+        [268, 238, 13],
+        [150, 5, 5],
+        [292, 150, 5],
+        [8, 120, 6],
+        [222, 252, 6],
+        [96, 252, 4],
+        [246, 22, 4],
+      ]
+        .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`)
+        .join(''),
+  )
+const diya = svg(
+  52,
+  30,
+  `<path d="M2 6C6 22 16 28 26 28C36 28 46 22 50 6C42 11 34 13 26 13C18 13 10 11 2 6Z" fill="#A8440F"/><path d="M2 6C10 12 18 14 26 14C34 14 42 12 50 6" fill="none" stroke="#E98A3A" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="20" r="1.5" fill="#FFE2A6"/><circle cx="26" cy="23" r="1.5" fill="#FFE2A6"/><circle cx="38" cy="20" r="1.5" fill="#FFE2A6"/>`,
 )
 
 // ---- trims: the border that runs under the bar and between sections ----
@@ -152,7 +180,7 @@ const trimSangeet = svg(
 const trimReception = svg(
   44,
   22,
-  `<path d="M0 9q11-9 22 0t22 0" fill="none" stroke="#4F6F52" stroke-width="1.4"/><path d="M8 6q5-7 10-1q-5 6-10 1z" fill="#4F6F52"/><path d="M26 12q5 7 10 1q-5-6-10-1z" fill="#5E8061"/><circle cx="22" cy="9" r="3.4" fill="#FFF6EA" stroke="#9E1045" stroke-width=".9"/><circle cx="0" cy="9" r="3.4" fill="#FFF6EA" stroke="#9E1045" stroke-width=".9"/><circle cx="44" cy="9" r="3.4" fill="#FFF6EA" stroke="#9E1045" stroke-width=".9"/><circle cx="22" cy="9" r="1.1" fill="#9E1045"/><circle cx="0" cy="9" r="1.1" fill="#9E1045"/><circle cx="44" cy="9" r="1.1" fill="#9E1045"/>`,
+  `<path d="M0 1.5h44" stroke="#F0C35A" stroke-width="1.4"/><path d="M0 10q11-9 22 0t22 0" fill="none" stroke="#F0C35A" stroke-width="1.3"/><path d="M8 7q5-7 10-1q-5 6-10 1z" fill="#7DBB8A"/><path d="M26 13q5 7 10 1q-5-6-10-1z" fill="#5FA06F"/><circle cx="22" cy="10" r="3.4" fill="#FFF6EA"/><circle cx="0" cy="10" r="3.4" fill="#FFF6EA"/><circle cx="44" cy="10" r="3.4" fill="#FFF6EA"/><circle cx="22" cy="10" r="1.2" fill="#C2185B"/><circle cx="0" cy="10" r="1.2" fill="#C2185B"/><circle cx="44" cy="10" r="1.2" fill="#C2185B"/>`,
 )
 const bulletMehndi = svg(
   34,
@@ -171,5 +199,6 @@ export const TILE_CSS = `:root{
 --t-mirror:${uri(mirror(false))};--t-mirror-lit:${uri(mirror(true))};--t-tassel:${uri(tasselGold)};
 --t-rose:${uri(rose)};--t-blossom:${uri(blossom)};--t-dahlia:${uri(dahlia)};--t-sprig:${uri(sprig)};--t-orb:${uri(orb)};--t-flame:${uri(flame)};
 --trim-haldi:${uri(trimHaldi)};--trim-mehndi:${uri(trimMehndi)};--trim-sangeet:${uri(trimSangeet)};--trim-reception:${uri(trimReception)};
+--t-splash-a:${uri(splash('#FFB000'))};--t-splash-b:${uri(splash('#FFDB52'))};--t-diya:${uri(diya)};
 --b-mehndi:${uri(bulletMehndi)};--b-sangeet:${uri(bulletSangeet)};
 }`

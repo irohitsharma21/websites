@@ -7,8 +7,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--gutter);
-  background: var(--concrete);
-  border-bottom: 1px solid var(--line);
+  background: var(--ink);
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
 }
 .mark {
   display: flex;
@@ -21,14 +21,15 @@
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
 }
 .thin {
   font-weight: 600;
 }
 .cog {
-  color: var(--red);
+  color: var(--yellow);
+  --cog-hole: #15181a;
   transition: transform 0.7s var(--ease);
 }
 .mark:hover .cog {
@@ -46,9 +47,9 @@
   padding: 0 0.25rem;
   font-weight: 500;
   font-size: 0.95rem;
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
-  background: linear-gradient(var(--red), var(--red)) left calc(100% - 9px) / 0 2px no-repeat;
+  background: linear-gradient(var(--yellow), var(--yellow)) left calc(100% - 9px) / 0 2px no-repeat;
   transition: background-size 0.35s var(--ease);
 }
 .link:hover {
@@ -62,13 +63,13 @@
   padding: 0 0.5rem 0 0.9rem;
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--yellow);
   text-decoration: none;
   transition: background 0.25s var(--ease), transform 0.15s var(--ease);
 }
 .cta:hover {
-  background: #000;
+  background: #fff;
 }
 .cta:active {
   transform: translateY(1px);
@@ -80,12 +81,12 @@
   height: 1.75rem;
   padding: 0 0.3rem;
   font-variant-numeric: tabular-nums;
-  background: #3a4043;
-  color: var(--paper);
+  background: var(--ink);
+  color: #fff;
   transition: background 0.3s var(--ease);
 }
 .count[data-on='true'] {
-  background: var(--red);
+  background: var(--red-deep);
 }
 .always {
   display: flex;

@@ -171,3 +171,46 @@
     opacity: 1;
   }
 }
+
+/* ── the big setting: one line across a whole screen of colour */
+.big {
+  max-width: none;
+}
+.big .input {
+  min-height: 0;
+  padding: 0.3em 0 0.24em;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: transparent;
+  font-size: clamp(1.7rem, 5.2vw, 4.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  caret-color: var(--ink);
+}
+.big .input[data-filled] {
+  padding-right: 4.6rem;
+}
+.big .input::placeholder {
+  color: var(--ink-3);
+}
+.big .input:focus-visible {
+  outline: none;
+  border-bottom-width: 4px;
+  padding-bottom: calc(0.24em - 2px);
+}
+.big .clear {
+  right: 0;
+}
+.big .hint {
+  margin-top: 0.7rem;
+  font-size: var(--fs-small);
+}
+.big .results {
+  max-width: 46rem;
+}
+.big .rSaid {
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+}
+.big .empty {
+  max-width: 40rem;
+}

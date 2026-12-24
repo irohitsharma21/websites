@@ -1,9 +1,9 @@
-.main { padding-bottom: clamp(3rem, 8vw, 6rem); }
-.intro { display: grid; gap: 1.25rem; padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.75rem, 4vw, 3rem); }
-.h1 { max-width: 12ch; }
-.words { display: grid; gap: 0.75rem; align-content: end; }
-.lede { font-size: clamp(1.15rem, 0.8vw + 1rem, 1.4rem); line-height: 1.4; max-width: 34ch; }
-.note { color: var(--muted); max-width: 52ch; }
+.main { background: var(--night); color: var(--on-dusk); min-height: 80svh; overflow-x: clip; }
+.intro, .wallWrap { width: 100%; max-width: 116rem; margin-inline: auto; padding-inline: var(--gutter); }
+.intro { display: grid; gap: 1rem; padding-block: clamp(1.5rem, 4.5vw, 3.75rem) clamp(1rem, 2.5vw, 2rem); }
+.h1 { font-size: clamp(2.6rem, 9.4vw, 8.5rem); line-height: 0.9; letter-spacing: -0.045em; }
+.h1 span { color: var(--lamp); white-space: nowrap; }
+.note { color: var(--on-dusk-muted); max-width: 54ch; }
 @media (min-width: 900px) {
-  .intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end; }
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; column-gap: 3rem; }
 }

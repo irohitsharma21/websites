@@ -10,6 +10,7 @@ export const metadata = {
   description: 'Road freight, warehousing, cold chain and last-mile delivery from Uttarpath Group: what is included, who it is for and how it is charged.',
 }
 
+const film: Record<string, string> = { 'road-freight': 'road', warehousing: 'warehouse', 'cold-chain': 'cold', 'last-mile': 'lastmile' }
 const key: Record<string, Service> = { 'road-freight': 'freight', warehousing: 'warehouse', 'cold-chain': 'cold', 'last-mile': 'lastmile' }
 function where(id: string) {
   const list = cities.filter((c) => c.services.includes(key[id]))
@@ -42,6 +43,7 @@ export default function Services() {
                 {v.name}
               </h2>
               <p>{v.line}</p>
+              <img className={s.pic} src={`/media/${film[v.id]}.jpg`} alt="" width={1280} height={720} loading="lazy" decoding="async" />
             </div>
             <div className={`${ui.body} ${s.detail}`}>
               <p className={s.intro}>{v.body}</p>

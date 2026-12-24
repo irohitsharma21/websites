@@ -33,8 +33,10 @@ export default async function ({ page, shot, path }) {
     await wait(500)
     await shot('linked-top')
   }
-  const cta = await page.$('button[data-ready]')
+  const cta = await page.$('button[data-review]')
   if (cta) {
+    await into('button[data-review]')
+    await shot('sitting')
     await cta.click()
     await wait(700)
     await shot('review')

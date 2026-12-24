@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Bagel_Fat_One, Hanken_Grotesk } from 'next/font/google'
 import { buildMetadata, buildViewport, jsonLd } from '@rohit/kit/seo'
 import { SITE_URL } from '@/site'
+import { applyPalette } from '@/lib/palette'
 import { ClockProvider } from '@/components/clock'
 import { Footer, Header } from '@/components/Chrome'
 import './globals.css'
@@ -17,10 +18,10 @@ export const metadata = buildMetadata({
   url: SITE_URL,
   ogImageAlt: 'Pehli Khep, a bakery and café on Rajpur Road, Dehradun',
 })
-export const viewport = buildViewport('#3a1d12')
+export const viewport = buildViewport('#ffd65c')
 
 // Sets day or night colours before the first paint, from the time in India, so the page never flashes.
-const lit = `(function(){try{var d=new Date(Date.now()+19800000),m=d.getUTCHours()*60+d.getUTCMinutes();document.documentElement.setAttribute('data-lit',m>=360&&m<1260?'1':'0')}catch(e){}})()`
+const lit = `(function(){try{var d=new Date(Date.now()+19800000);(${applyPalette.toString()})(d.getUTCHours()*60+d.getUTCMinutes())}catch(e){}})()`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

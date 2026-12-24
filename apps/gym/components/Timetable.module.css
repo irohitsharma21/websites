@@ -61,3 +61,12 @@
   .cell:hover { background: var(--cobalt); color: var(--chalk); }
   .cell:hover .time, .cell:hover .meta { color: var(--chalk-2); }
 }
+
+/* Classes arrive like plates being put down: a short fall, one squash, then still. */
+@keyframes slam {
+  0% { opacity: 0; transform: translateY(-44px); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6); }
+  52% { opacity: 1; transform: translateY(0) scale(1.03, 0.88); animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1); }
+  76% { transform: scale(0.995, 1.03); }
+  100% { opacity: 1; transform: none; }
+}
+.row, .cell { transform-origin: 50% 100%; animation: slam 0.56s both; animation-delay: calc(var(--i, 0) * 26ms + 80ms); }

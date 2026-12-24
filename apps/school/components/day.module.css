@@ -1,0 +1,335 @@
+/* One school day: a pinned sky whose colour, sun and moon follow the scroll, and five big answer cards. */
+.day {
+  position: relative;
+  overflow-x: clip;
+  --sky-top: rgb(88, 184, 255);
+  --sky-bot: rgb(191, 227, 255);
+  --sun-x: 8vw;
+  --sun-y: 70vh;
+  --night: 0;
+  background: linear-gradient(var(--sky-top), var(--sky-bot));
+}
+.sky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-bot));
+}
+.sunOrb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(70px, 9vw, 130px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd75e;
+  box-shadow:
+    0 0 0 clamp(12px, 1.8vw, 26px) rgba(255, 215, 94, 0.32),
+    0 0 0 clamp(26px, 4vw, 58px) rgba(255, 215, 94, 0.15);
+  transform: translate3d(var(--sun-x), var(--sun-y), 0);
+}
+.moon {
+  position: absolute;
+  right: 10vw;
+  top: 13vh;
+  width: clamp(54px, 6vw, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1cf;
+  box-shadow: inset -12px -6px 0 #f0d999;
+  opacity: var(--night);
+  transform: translateY(calc((1 - var(--night)) * 60px));
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--night);
+  background-image:
+    radial-gradient(circle, #fff 1.4px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.6px),
+    radial-gradient(circle, #ffe9a8 1.6px, transparent 2.2px);
+  background-size:
+    173px 149px,
+    97px 131px,
+    251px 211px;
+  background-position:
+    20px 30px,
+    61px 83px,
+    140px 20px;
+}
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 20vh;
+}
+.dusk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20vh;
+  background: #0e1942;
+  opacity: calc(var(--night) * 0.72);
+}
+.flow {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 16vh;
+}
+.head {
+  padding-block: clamp(56px, 10vh, 120px) clamp(10px, 4vh, 40px);
+}
+.head h2 {
+  font-size: clamp(40px, 8.4vw, 124px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+}
+.head p {
+  margin-top: 16px;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 550;
+}
+
+.stop {
+  position: relative;
+  padding-block: clamp(34px, 9vh, 96px);
+}
+.big {
+  font-size: clamp(84px, 17vw, 250px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  color: #fff;
+  margin-bottom: -0.1em;
+  position: relative;
+  transition: transform 1s var(--ease);
+}
+.big small {
+  font-size: 0.26em;
+  letter-spacing: 0;
+  margin-left: 0.18em;
+  vertical-align: 1.35em;
+}
+.stop:nth-of-type(even) .big {
+  text-align: right;
+}
+.card {
+  position: relative;
+  display: grid;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 0 rgba(14, 25, 66, 0.2);
+  transition:
+    transform 0.95s var(--ease),
+    opacity 0.5s var(--ease);
+}
+.art {
+  position: relative;
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.art > svg:first-child {
+  width: 100%;
+  height: 100%;
+  max-height: 340px;
+}
+.stop[data-art='bell'] .art {
+  background: #ffc83d;
+}
+.stop[data-art='coins'] .art {
+  background: #3c9a6b;
+}
+.stop[data-art='form'] .art {
+  background: #d7263d;
+}
+.stop[data-art='bus'] .art {
+  background: #58b8ff;
+}
+.stop[data-art='lamp'] .art {
+  background: #14235a;
+}
+.text {
+  padding: clamp(20px, 3.4vw, 44px);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+.when {
+  font-weight: 650;
+  color: var(--red-ink);
+  font-size: 16px;
+}
+.text h3 {
+  margin-top: 8px;
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.answer {
+  margin-top: 14px;
+  font-size: clamp(21px, 2.1vw, 28px);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.more {
+  margin-top: 10px;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+.cta {
+  margin-top: 20px;
+}
+.cta::after {
+  content: '→';
+  transition: transform 0.26s var(--ease);
+}
+.cta:hover::after {
+  transform: translateX(4px);
+}
+
+/* Drawings with a little life */
+.bell {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: swing 1.3s ease-in-out infinite alternate;
+}
+.ringA,
+.ringB {
+  animation: pulse 1.3s ease-in-out infinite alternate;
+}
+.ringB {
+  animation-delay: 0.3s;
+}
+.pencil {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: write 1.1s ease-in-out infinite alternate;
+}
+.artBus {
+  position: absolute;
+  left: 34%;
+  bottom: 9%;
+  width: 52%;
+  height: auto;
+}
+.tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@keyframes swing {
+  from {
+    transform: rotate(-11deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes write {
+  from {
+    transform: rotate(-3deg) translate(-4px, 2px);
+  }
+  to {
+    transform: rotate(3deg) translate(6px, -2px);
+  }
+}
+
+/* Each stop arrives its own way. Only when the script is running; without it everything is simply there. */
+.day[data-js] .stop:not([data-in]) .card {
+  opacity: 0;
+}
+.day[data-js] .stop:nth-of-type(1):not([data-in]) .card {
+  transform: translateX(-9%) rotate(-5deg);
+}
+.day[data-js] .stop:nth-of-type(2):not([data-in]) .card {
+  transform: scale(0.84) translateY(60px);
+}
+.day[data-js] .stop:nth-of-type(3):not([data-in]) .card {
+  transform: translateY(-70px) rotate(4deg);
+}
+.day[data-js] .stop:nth-of-type(4):not([data-in]) .card {
+  transform: translateX(12%);
+}
+.day[data-js] .stop:nth-of-type(5):not([data-in]) .card {
+  transform: translateY(80px);
+}
+.day[data-js] .stop:not([data-in]) .big {
+  transform: translateY(0.3em);
+}
+.day[data-js] .stop[data-in] .coin {
+  animation: drop 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+.day[data-js] .stop:not([data-in]) .coin {
+  opacity: 0;
+}
+.day[data-js] .stop[data-in] .tick {
+  animation: draw 0.45s var(--ease) both;
+}
+.day[data-js] .stop:not([data-in]) .tick {
+  stroke-dashoffset: 1;
+}
+.day[data-js] .stop[data-in] .artBus {
+  animation: pullIn 1.5s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s both;
+}
+.day[data-js] .stop[data-in] .glow {
+  animation: lampOn 0.9s steps(3, end) 0.5s both;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pullIn {
+  from {
+    transform: translateX(-190%);
+  }
+}
+@keyframes lampOn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 860px) {
+  .card {
+    grid-template-columns: 1fr 1.1fr;
+    min-height: 400px;
+  }
+  .stop:nth-of-type(even) .card {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .stop:nth-of-type(even) .art {
+    order: 2;
+  }
+  .art > svg:first-child {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bell,
+  .ringA,
+  .ringB,
+  .pencil {
+    animation: none !important;
+  }
+}

@@ -1,10 +1,12 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import Arrow from '@/components/Arrow'
+import Land from '@/components/Land'
 import { DAY_NAMES, classes, clock, coachName, nowNext, nowParts, sessions, type Session } from '@/content/gym'
 import s from './Today.module.css'
 
-/** Today's classes from the visitor's own clock, with what is on now and what is next. */
+/** Today's classes from the visitor's own clock, as heavy blocks, with what is on now and what is next. */
 export default function Today() {
   const [now, setNow] = useState<Date | null>(null)
   useEffect(() => {
@@ -20,26 +22,30 @@ export default function Today() {
   return (
     <div className={s.box}>
       <p className={s.day} aria-live="polite">
-        {now ? `${DAY_NAMES[day]}, ${now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : 'This week starts with Monday'}
+        {now ? `${DAY_NAMES[day]}, ${now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : 'Monday'}
       </p>
-      <ol className={s.list}>
-        {list.map((x) => {
+      <ol className={s.grid}>
+        {list.map((x, i) => {
           const st = state(x)
           return (
-            <li key={x.id} className={s.row} data-state={st}>
-              <span className={`${s.time} num`}>{clock(x.start)}</span>
-              <span className={s.what}>
-                <strong>{classes[x.cls].name}</strong>
-                <span>
-                  {coachName(x.coach).split(' ')[0]} · {classes[x.cls].level} · {x.mins} min
-                </span>
-              </span>
-              <span className={s.tag}>{st === 'now' ? 'On now' : st === 'next' ? 'Next' : st === 'done' ? 'Done' : ''}</span>
+            <li key={x.id}>
+              <Land kind="slam" delay={i * 70} className={s.block}>
+                <Link href={`/trial/?s=${x.id}`} className={s.a} data-state={st}>
+                  <span className={`${s.time} num`}>{clock(x.start)}</span>
+                  <strong className={s.name}>{classes[x.cls].name}</strong>
+                  <span className={s.meta}>
+                    {coachName(x.coach).split(' ')[0]} · {classes[x.cls].level} · {x.mins} min
+                  </span>
+                  {st && <span className={s.tag}>{st === 'now' ? 'On now' : st === 'next' ? 'Next' : 'Done'}</span>}
+                </Link>
+              </Land>
             </li>
           )
         })}
       </ol>
-      <Link href="/timetable/" className="link tap">See the whole week</Link>
+      <Link href="/timetable/" className={`btn chalk ${s.more}`}>
+        The whole week <Arrow />
+      </Link>
     </div>
   )
 }

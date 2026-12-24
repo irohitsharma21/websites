@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Page not found' }
 export default function NotFound() {
   return (
     <Page>
-      <section className="spread">
+      <section className="spread dark masthead">
         <p className={`side ${c.crumb}`}>Error 404</p>
         <div className="body">
           <h1 className="title wide">This page is not in the book.</h1>

@@ -9,14 +9,14 @@ export default function NotFound() {
     <div className={`${p.page} ${p.lost}`}>
       <h1 className={p.title}>This frame was never exposed.</h1>
       <svg className={p.blank} viewBox="0 0 420 300" role="img" aria-label="An empty frame of film">
-        <rect width="420" height="300" fill="#0b0b0b" />
+        <rect width="420" height="300" fill="#1c1c1b" />
         {Array.from({ length: 21 }, (_, i) => (
-          <g key={i} fill="#777">
+          <g key={i} fill="#0a0a0a">
             <rect x={8 + i * 20} y="8" width="10" height="9" />
             <rect x={8 + i * 20} y="283" width="10" height="9" />
           </g>
         ))}
-        <rect x="30" y="32" width="360" height="220" fill="#161616" />
+        <rect x="30" y="32" width="360" height="220" fill="#2a2a28" />
         <text x="32" y="274" fill="#fff" fontSize="15" fontWeight="700" fontFamily="inherit">
           404
         </text>

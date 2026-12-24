@@ -153,7 +153,7 @@ export function batchOutBy(b: Bake, t: number): number | null {
 export const NOTES = [
   { t: 60, label: 'Dough proving', row: 0 },
   { t: 180, label: 'Dough proving', row: 0 },
-  { t: OVEN_ON, label: 'Oven lit', row: 0 },
+  { t: OVEN_ON, label: 'Oven stoked', row: 0 },
   { t: 5 * 60 + 42, label: 'Pav goes in', row: 1 },
   { t: 19 * 60, label: 'Last chai orders 8:30', row: 0 },
   { t: 21 * 60 + 25, label: 'Bread sliced for rusk', row: 0 },

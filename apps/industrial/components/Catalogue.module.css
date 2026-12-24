@@ -54,18 +54,17 @@
   gap: 8px;
   min-height: 36px;
   padding: 0 10px;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--hot);
   border-radius: 2px;
-  background: var(--blue-wash);
+  background: transparent;
   color: var(--ink);
   font-size: 0.93rem;
   font-weight: 500;
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 .chip:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--hot);
+  color: #14171a;
 }
 .sortSel {
   grid-template-columns: auto auto;
@@ -116,6 +115,7 @@
 }
 .sort:hover {
   background: var(--steel);
+  color: var(--ink);
 }
 .sort[data-on='true'] {
   color: var(--blue-ink);

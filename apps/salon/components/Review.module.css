@@ -1,4 +1,13 @@
 .sheet {
+  --lilac-hi: #e2dce9;
+  --paper: #f3f0f6;
+  --ink: #1b1124;
+  --ink-2: #3f3449;
+  --ink-3: #54495e;
+  --tomato: #e8432e;
+  --line: rgba(27, 17, 36, 0.16);
+  --line-strong: rgba(27, 17, 36, 0.42);
+  color-scheme: light;
   width: min(100%, 520px);
   max-width: 100%;
   max-height: min(92dvh, 780px);

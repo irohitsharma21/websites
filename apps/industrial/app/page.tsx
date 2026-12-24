@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { ValveDrawing } from '@/components/ValveDrawing'
+import { Stage, type StagePart } from '@/components/Stage'
+import { TestGauge } from '@/components/TestGauge'
 import { Arrow, HomeFinder } from '@/components/HomeFinder'
-import { MATERIALS, products, RATINGS, sizeRange, testPressures, TYPES, type MaterialKey, type TypeKey } from '@/content/products'
+import { MATERIALS, products, sizeRange, TYPES, type MaterialKey, type TypeKey } from '@/content/products'
 import s from './home.module.css'
 
 const STANDARDS: { code: string; verb: 'Made to' | 'Tested to'; covers: string; models: string[] }[] = [
@@ -21,17 +23,24 @@ export default function Home() {
   const types = Object.keys(TYPES) as TypeKey[]
   const mats = Object.keys(MATERIALS) as MaterialKey[]
   const hero = products.find((p) => p.model === 'VG-150-CS')!
+  const keys = ['body', 'bonnet', 'wedge', 'stem', 'seat', 'packing', 'bush', 'wheel'] as const
+  const sides = ['l', 'l', 'l', 'r', 'r', 'r', 'l', 'r'] as const
+  const stageParts: StagePart[] = hero.parts.map((x, i) => ({ key: keys[i], no: i + 1, name: x.part, material: x.material.replace('Cast steel ASTM', 'ASTM').replace('Stainless steel ASTM', 'Stainless ASTM'), side: sides[i] }))
   return (
     <>
+      <Stage
+        parts={stageParts}
+        model={hero.model}
+        slug={hero.slug}
+        caption={`${hero.model} · ${hero.name} · ${hero.rating}`}
+        facts={`${products.length} series · ${types.length} valve types · DN 15 to DN 600`}
+      />
+
       <section className={`wrap ${s.hero}`}>
         <div className={s.lead}>
-          <h1 className={s.h1}>
-            Industrial valves, <span>DN 15 to DN 600.</span>
-          </h1>
-          <p className={s.sub}>
-            Gate, globe, check, ball and butterfly valves and Y-strainers in bronze, cast iron, ductile iron, cast steel
-            and forged steel. Cast, machined, assembled and pressure tested at Focal Point, Jalandhar.
-          </p>
+          <h2 className={s.h1}>
+            {products.length} series. <span>Three questions find yours.</span>
+          </h2>
           <HomeFinder />
           <p className={s.alt}>
             Know the model already? <Link href="/products/">Open the full catalogue</Link> or{' '}
@@ -39,12 +48,12 @@ export default function Home() {
           </p>
         </div>
         <figure className={`sheet ${s.plate}`}>
-          <div className={s.plateDraw}>
+          <div className={`${s.plateDraw} plot`}>
             <ValveDrawing kind={hero.drawing} ends={hero.drawEnds} label="Half-section drawing of the VG-150-CS cast steel gate valve with dimension letters L, H and W and numbered parts" />
           </div>
           <figcaption className={s.block}>
             <span className="model">{hero.model}</span>
-            <span>Cast steel gate valve, Class 150, {sizeRange(hero)}</span>
+            <span>The same valve, cut open. Class 150, {sizeRange(hero)}</span>
             <Link href={`/products/${hero.slug}/`}>
               Datasheet <Arrow />
             </Link>
@@ -106,96 +115,46 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`wrap ${s.section} ${s.two}`}>
-        <div aria-labelledby="std">
-          <div className="head">
-            <h2 id="std">Standards we work to</h2>
-          </div>
-          <div className="sheet scroll" tabIndex={0} role="region" aria-label="Standards table">
-            <table className={`data ${s.std}`}>
-              <thead>
-                <tr>
-                  <th scope="col">Standard</th>
-                  <th scope="col">What it covers</th>
-                  <th scope="col">Series</th>
-                </tr>
-              </thead>
-              <tbody>
-                {STANDARDS.map((x) => (
-                  <tr key={x.code}>
-                    <th scope="row">
-                      <span className={s.verb}>{x.verb}</span> <span className="model">{x.code}</span>
-                    </th>
-                    <td>{x.covers}</td>
-                    <td className={s.models}>
-                      {x.models.map((m) => (
-                        <Link key={m} href={`/products/${m.toLowerCase()}/`} className="model">
-                          {m}
-                        </Link>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className={s.foot}>
-            We write “made to” and “tested to” on purpose. This site shows no certification marks; the test certificate
-            and material certificates for your order travel with the consignment.
-          </p>
+      <section className={`wrap ${s.section}`} aria-labelledby="test">
+        <div className="head">
+          <h2 id="test">Every valve meets the gauge before it meets a crate</h2>
+          <p>Pick a rating. The needle shows the shell test.</p>
         </div>
+        <TestGauge />
+      </section>
 
-        <div aria-labelledby="test">
-          <div className="head">
-            <h2 id="test">Every valve is pressure tested</h2>
-          </div>
-          <div className="sheet">
-            <table className="data">
-              <thead>
-                <tr>
-                  <th scope="col">Rating</th>
-                  <th scope="col" className="num">
-                    Working, bar
+      <section className={`wrap ${s.section}`} aria-labelledby="std">
+        <div className="head">
+          <h2 id="std">Standards we work to</h2>
+          <p>“Made to” and “tested to”, on purpose: no certification marks on this site.</p>
+        </div>
+        <div className="sheet scroll" tabIndex={0} role="region" aria-label="Standards table">
+          <table className={`data ${s.std}`}>
+            <thead>
+              <tr>
+                <th scope="col">Standard</th>
+                <th scope="col">What it covers</th>
+                <th scope="col">Series</th>
+              </tr>
+            </thead>
+            <tbody>
+              {STANDARDS.map((x) => (
+                <tr key={x.code}>
+                  <th scope="row">
+                    <span className={s.verb}>{x.verb}</span> <span className="model">{x.code}</span>
                   </th>
-                  <th scope="col" className="num">
-                    Shell test, bar
-                  </th>
-                  <th scope="col" className="num">
-                    Seat test, bar
-                  </th>
+                  <td>{x.covers}</td>
+                  <td className={s.models}>
+                    {x.models.map((m) => (
+                      <Link key={m} href={`/products/${m.toLowerCase()}/`} className="model">
+                        {m}
+                      </Link>
+                    ))}
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {RATINGS.map((r) => {
-                  const t = testPressures(r)
-                  return (
-                    <tr key={r}>
-                      <th scope="row">
-                        <Link href={`/products/?pn=${encodeURIComponent(r)}`}>{r}</Link>
-                      </th>
-                      <td className="num">{t.cwp}</td>
-                      <td className="num">{t.shell}</td>
-                      <td className="num">{t.seat}</td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-          <dl className={s.facts}>
-            <div>
-              <dt>Shell</dt>
-              <dd>Water at 1.5 times the working pressure, valve half open. No leak or sweat through the casting or the bonnet joint.</dd>
-            </div>
-            <div>
-              <dt>Seat</dt>
-              <dd>Water at 1.1 times the working pressure, each side in turn. Ball and butterfly valves also get air at 6 bar.</dd>
-            </div>
-            <div>
-              <dt>Record</dt>
-              <dd>Test certificate with valve serial numbers and heat numbers, signed by the test-bay in-charge.</dd>
-            </div>
-          </dl>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

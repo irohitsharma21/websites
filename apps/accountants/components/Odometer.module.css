@@ -1,0 +1,8 @@
+.odo { display: inline-flex; align-items: flex-start; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; line-height: 0.8; }
+.col { display: block; width: 0.56em; height: 0.8em; overflow: hidden; text-align: center; }
+.strip { display: block; transform: translateY(calc((10 + var(--d)) * -0.8em)); transition: transform 0.9s var(--roll); animation: roll 1.7s var(--roll) backwards; animation-delay: calc(var(--i) * 80ms + 120ms); will-change: transform; }
+.strip > span { display: block; height: 0.8em; line-height: 0.8; }
+.sep { display: block; width: 0.24em; height: 0.8em; line-height: 0.8; text-align: center; }
+.sym { display: block; width: 0.6em; height: 0.8em; line-height: 0.8; text-align: left; opacity: 0.62; }
+@keyframes roll { from { transform: translateY(0); } }
+@media print { .strip { animation: none; transition: none; } }

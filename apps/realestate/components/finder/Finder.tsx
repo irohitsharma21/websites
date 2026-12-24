@@ -73,6 +73,8 @@ function Cell({ home, match, selected, onPick, wide }: { home: Home; match: bool
       style={{ ['--r' as string]: home.level - 2 }}
     >
       {wide && <span className={s.cellId}>{home.id}</span>}
+      {/* a real space, so the printed words and the spoken name read the same */}
+      {wide && ' '}
       <span className={`fig ${s.cellText}`}>{home.status === 'available' ? formatCr(home.price) : statusLabel(home.status)}</span>
     </button>
   )
@@ -278,7 +280,7 @@ export function Finder() {
             <div className={s.empty}>
               <p className={s.emptyTitle}>Nothing in the tower fits all of these at once.</p>
               <p>
-                The least expensive home is {formatCr(totals.from)}; 4 BHK homes start at {formatCr(summaryOf('B').from)}. Try a higher budget or another floor band.
+                The least expensive home on sale is {formatCr(totals.availableFrom)}; 4 BHK homes start at {formatCr(summaryOf('B').from)}. Try a higher budget or another floor band.
               </p>
               <button type="button" className="btn btn--ink" onClick={clear}>
                 Clear filters

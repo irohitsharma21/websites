@@ -2,16 +2,16 @@
 
 export type Surface = 'wall' | 'floor' | 'sofa' | 'time'
 
-export interface WallOption { id: string; name: string; short: string; note: string; hex: string; rate: [number, number] }
+export interface WallOption { id: string; name: string; short: string; ink: string; note: string; hex: string; rate: [number, number] }
 export interface FloorOption { id: string; name: string; short: string; note: string; file: string; swatch: string; tint: [number, number, number]; rate: [number, number] }
 export interface SofaOption { id: string; name: string; short: string; note: string; hex: string; cost: [number, number] }
-export interface TimeOption { id: string; name: string; note: string; atlas: string }
+export interface TimeOption { id: string; name: string; short: string; note: string; atlas: string }
 
 export const walls: WallOption[] = [
-  { id: 'sage', name: 'Plaster sage', short: 'Sage', note: 'Lime plaster, trowelled', hex: '#D0D5C6', rate: [85, 110] },
-  { id: 'chuna', name: 'Chuna white', short: 'Chuna', note: 'Slaked-lime wash, two coats', hex: '#EDE8DC', rate: [38, 55] },
-  { id: 'clay', name: 'Multani clay', short: 'Clay', note: 'Clay paint, matt', hex: '#D2A98A', rate: [60, 80] },
-  { id: 'bottle', name: 'Bottle green', short: 'Bottle green', note: 'Mineral paint, dead flat', hex: '#34503F', rate: [55, 75] },
+  { id: 'sage', name: 'Plaster sage', short: 'Sage', note: 'Lime plaster, trowelled', hex: '#D0D5C6', ink: '#2E4A3A', rate: [85, 110] },
+  { id: 'chuna', name: 'Chuna white', short: 'Chuna', note: 'Slaked-lime wash, two coats', hex: '#EDE8DC', ink: '#BF8C6B', rate: [38, 55] },
+  { id: 'clay', name: 'Multani clay', short: 'Clay', note: 'Clay paint, matt', hex: '#D2A98A', ink: '#F1ECE0', rate: [60, 80] },
+  { id: 'bottle', name: 'Bottle green', short: 'Bottle green', note: 'Mineral paint, dead flat', hex: '#34503F', ink: '#CBD2BF', rate: [55, 75] },
 ]
 
 export const floors: FloorOption[] = [
@@ -28,9 +28,9 @@ export const sofas: SofaOption[] = [
 ]
 
 export const times: TimeOption[] = [
-  { id: 'morning', name: '8 am', note: 'Low sun on the back wall', atlas: 'morning' },
-  { id: 'noon', name: '1 pm', note: 'High sun, bright floor', atlas: 'noon' },
-  { id: 'evening', name: '8 pm', note: 'Lamps on, sky gone blue', atlas: 'evening' },
+  { id: 'morning', name: '8 am', short: 'Low sun', note: 'Low sun on the back wall', atlas: 'morning' },
+  { id: 'noon', name: '1 pm', short: 'High sun', note: 'High sun, bright floor', atlas: 'noon' },
+  { id: 'evening', name: '8 pm', short: 'Lamps on', note: 'Lamps on, sky gone blue', atlas: 'evening' },
 ]
 
 export interface Look { wall: string; floor: string; sofa: string; time: string }

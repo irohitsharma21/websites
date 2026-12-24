@@ -486,18 +486,35 @@ if MODE == 'spin':
         bpy.ops.render.render(write_still=True)
         print('spin', k, 'done')
 
-# each part alone, for the service menu
+# each part alone, for the service menu (small and quick: the render queue is shared)
 if MODE == 'parts':
     place(0.0)
-    scene.render.resolution_x = 640; scene.render.resolution_y = 640
+    PX = int(arg('--px', '480'))
+    scene.render.resolution_x = PX; scene.render.resolution_y = PX
+    only = arg('--only', '')
     os.makedirs(os.path.join(APP, 'assets-src', 'parts'), exist_ok=True)
     for pid, off, dl, an in PARTS:
+        if only and pid not in only.split(','): continue
         for q in PARTS:
             for o in MEMB[q[0]]: o.hide_render = (q[0] != pid)
         fit(0.0, 0.08, ids=[pid], yaw_el=(40, 16))
         scene.render.filepath = os.path.join(APP, 'assets-src', 'parts', pid + '.png')
         bpy.ops.render.render(write_still=True)
         print('part', pid, 'done')
+
+# the wheel square on, with nothing that stays still: it is turned in the browser for the torque interlude
+if MODE == 'face':
+    place(0.0)
+    turning = ('tyre', 'alloy', 'disc', 'hub')
+    for q in PARTS:
+        for o in MEMB[q[0]]: o.hide_render = (q[0] not in turning)
+    floor.hide_render = True
+    PX = int(arg('--px', '720'))
+    scene.render.resolution_x = PX; scene.render.resolution_y = PX
+    fit(0.0, 0.03, ids=['tyre'], yaw_el=(0.01, 0.01))
+    scene.render.filepath = os.path.join(APP, 'assets-src', 'parts', 'face.png')
+    bpy.ops.render.render(write_still=True)
+    print('face done')
 
 # one close view of the wheel, twice from the same camera: after a year of brake dust, and after detailing
 if MODE == 'detail':

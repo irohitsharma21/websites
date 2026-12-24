@@ -1,7 +1,7 @@
 # Peeli Batti — design brief (store, crafted)
 
 **Idea.** "Peeli batti" is the warm yellow bulb people ask for at the electrical shop. The site opens at dusk:
-a plum room, twelve unlit lamps. Every lamp has a real wall switch. Flick one and that lamp comes on (a
+a plum room, unlit lamps hanging in front of the shop's name. Every lamp is a real switch. Flick one and that lamp comes on (a
 pixel-aligned second render), warm light spills on the page around it, and as more lamps go on the whole page
 moves from dusk plum to lamp light. Three lamps on and the room is properly lit: the page turns to warm paper
 with dark text. The shop remembers which lamps you left on.
@@ -11,25 +11,35 @@ Ink: cream `#F6ECDD` on the dark levels, plum-black `#2B2136` on the light ones 
 level; the flip happens between two levels, never on a mid-tone). One accent, the yellow light `#FFC64A`,
 used only for state (on, selected, cart count). Switch plates are ivory bakelite `#EFE6D6`.
 
-**Type.** Outfit only (variable). Display 300–400 at `clamp(40px, 9vw, 112px)`, tracking −0.035em, line-height
-0.95; body 400 at 16–17px/1.55; prices 500 with tabular figures. No uppercase micro-labels, no numbered labels.
+**Type.** Outfit only (variable, 300 to 700). The name is the poster: PEELI BATTI at weight 700, 34.5vw on a
+phone (two stacked lines) and 16.6vw on a desk (one line), tracking -0.035em, painted on the wall a shade
+lighter than the room. Section headings 300 at `clamp(44px, 8.6vw, 132px)`, line-height 0.9; body 400 at
+16 to 17 px; prices 500 with tabular figures. No uppercase micro-labels, no numbered labels.
 
-**First screen, 390 px.** Bar (wordmark left, shop + cart right). Left-aligned headline "Switch on the yellow
-light." over two short lines of copy, then one large square niche with the cane pendant and its switch plate
-overlapping the bottom-right corner; a line under it counts lamps on. No buttons other than the switch.
+**First screen, 390 px.** One dim plum room, full height. Four pendants hang from the top edge on their cords
+(brass bell top-left, the big cane dome right of centre at 66vw, the three opal globes lower left, the cane
+lantern lower right), swaying, in front of PEELI / BATTI stacked edge to edge so the shades cut into the
+letters. One line of copy bottom-left, a four-dot meter ("Dusk. Tap a lamp."), one button "Shop the twelve".
 
-**First screen, 1440 px.** Asymmetric 5/7 grid: headline and copy on the left, sitting low; the pendant niche
-on the right at ~600 px with a second small niche (the opal globe lamp) stepping down beside it, each with its
-own switch.
+**First screen, 1440 px.** The same room. PEELI BATTI runs in one line across the full width; the dome (30vw)
+hangs over EEL, the globes over BA, the bell over P and the lantern over the last T, each on a different
+cord length. Copy and meter bottom-left, the one button bottom-right.
 
-**Motion.** One curve `cubic-bezier(.22,1,.36,1)`. The switch rocks in 140 ms with a small overshoot; the lamp
-"catches" like a filament (two quick flickers over 420 ms) and the glow blooms outward 700 ms; the page level
-eases over 900 ms. Lamps left on from the last visit come back on when the page loads, and the page level is restored before first paint. Reduced motion: plain
-200 ms cross-fades. Nothing else scroll-animates.
+**Motion.** The pendants lower into frame on their cords in the first second while the letters rise one by
+one; after that each pendant is a damped pendulum (requestAnimationFrame, paused off screen) that drifts, takes
+a push from a passing pointer and kicks when it is switched. Switching one on: the bulb catches like a filament
+(two flickers over 500 ms), a pool of warm light spreads on the wall and the letters inside the pool turn gold,
+and the page palette eases one level warmer over 900 ms. Below: a line of huge type travels sideways with
+the scroll, the room picture opens from a clipped inset, headings slide and straighten as they enter, the
+"where is it going" rows come in from alternate sides, the middle column of the shelf lags behind the others.
+All of it is CSS scroll-driven animation where supported, static otherwise. Reduced motion: still poster, no
+sway, plain cross-fades.
 
-**Signature moment.** Twelve invented lamps rendered in Blender (Cycles) from one camera each, off and on.
-The switch is a real `role="switch"` button. Lit lamps pour a radial warm wash over nearby page surfaces, and
-`html[data-lit]` steps the page palette.
+**Signature moment.** The hanging lamps are the switches. Every lamp picture on the site is a Blender (Cycles)
+render made off and on from one camera, so "on" is a second pixel-aligned picture, not a filter. `html[data-lit]`
+steps the page palette; three lamps on and the page turns from dusk plum to lamp-light amber with dark ink.
+A second picture, all twelve lamps in one rendered room, brightens in step with how many lamps are on anywhere
+on the site and has one master switch.
 
 **Working feature.** A whole shop: `/shop/` (search, filters by type, material, room and price, sort),
 `/lamp/<slug>/` (finish, shade, cord and bulb variants change price and stock), `/cart/` kept on the device,
@@ -37,7 +47,9 @@ The switch is a real `role="switch"` button. Lit lamps pour a radial warm wash o
 (delivery, returns, bulb fitting, care). A lazy-loaded automated assistant answers from the same content
 files and can open a lamp or add it to the cart.
 
-**Pictures.** All twelve lamps: `blender/lamps.py` (one parametric script), Poly Haven HDRI for reflections.
+**Pictures.** `blender/lamps.py` (one parametric script): twelve lamps in their niches, four pendants as
+transparent cut-outs for the poster, and all twelve together in one room; each off and on. Poly Haven HDRI
+for reflections.
 No photographs.
 
 **Different from its neighbours.** The only sample whose page colour is controlled by the visitor; a single

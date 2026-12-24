@@ -1,4 +1,6 @@
 import { owner } from '@rohit/kit/owner'
+import { Picture } from '@rohit/kit/picture'
+import { img } from '@/content/catalog'
 import { about } from '@/content/site'
 import { IconOut } from '@/lib/icons'
 import s from './About.module.css'
@@ -10,38 +12,42 @@ const links = [
 ]
 
 export function About() {
+  const on = img('street/on/rohit')
+  const off = img('street/off/rohit')
   return (
     <section id="about" data-dusk aria-labelledby="about-h" className={s.section}>
       <div className={`wrap ${s.grid}`}>
+        {on ? (
+          <div className={s.shop} aria-hidden="true">
+            {off ? <Picture img={off} alt="" sizes="(min-width: 900px) 420px, 80vw" placeholder="none" imgClassName={s.shopImg} /> : null}
+            <Picture img={on} alt="" sizes="(min-width: 900px) 420px, 80vw" placeholder="none" className={s.lit} imgClassName={s.shopImg} />
+          </div>
+        ) : null}
         <div className={s.main}>
-          <h2 id="about-h">Who you will be working with</h2>
+          <h2 id="about-h" className={s.name}>
+            {owner.name}
+          </h2>
           <p className={s.intro}>
-            I am {owner.name}, an AI engineer in {owner.city}. Since {owner.since} I have been a founding AI engineer at a
-            voice AI company, where I build voice agents that run in production.
+            AI engineer in {owner.city}. Since {owner.since}, a founding AI engineer at a voice AI company, where I build voice
+            agents that run in production.
           </p>
           <ul className={s.work}>
             {about.work.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <p className={s.edu}>{owner.education.replace(' — ', ', ')}.</p>
           <p className={s.honest}>{about.honest}</p>
-        </div>
-
-        <aside className={s.side} aria-labelledby="record-h">
-          <h3 id="record-h" className={s.sideTitle}>
-            From my own record
-          </h3>
           <ul className={s.record}>
             {owner.achievements.map((a) => (
               <li key={a.title} className={s.item}>
-                <span className={s.year}>{a.year}</span>
-                <span className={s.what}>
-                  <strong>{a.title}</strong>
-                  <span>{a.detail}</span>
-                </span>
+                <strong>{a.title}</strong>
+                <span>{a.detail}</span>
               </li>
             ))}
+            <li className={s.item}>
+              <strong>B.Tech</strong>
+              <span>{owner.education.replace(/^B\.Tech,\s*/, '').replace(' — ', ', ')}</span>
+            </li>
           </ul>
           <ul className={s.links}>
             {links.map((l) => (
@@ -55,7 +61,7 @@ export function About() {
               </li>
             ))}
           </ul>
-        </aside>
+        </div>
       </div>
     </section>
   )

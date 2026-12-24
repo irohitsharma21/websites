@@ -1,0 +1,216 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1200px;
+  overflow: hidden;
+  background: #170a1d;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  opacity: 0.5;
+  filter: saturate(1.15);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(23, 10, 29, 0.86) 0%, rgba(23, 10, 29, 0.25) 30%, rgba(23, 10, 29, 0.2) 55%, rgba(23, 10, 29, 0.95) 84%, #170a1d 100%);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.hero[data-live] .layer {
+  opacity: 1;
+}
+.front {
+  z-index: 4;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  height: 132px;
+  background: linear-gradient(180deg, #170a1d 0%, rgba(23, 10, 29, 0.82) 42%, rgba(23, 10, 29, 0) 100%);
+  pointer-events: none;
+}
+.floor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  height: 20%;
+  background: linear-gradient(180deg, rgba(23, 10, 29, 0) 0%, rgba(23, 10, 29, 0.86) 62%, #170a1d 100%);
+  pointer-events: none;
+}
+.name {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: 3;
+  margin: 0;
+  color: #f4ecf8;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: min(21vw, 58svh);
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  translate: -50% -50%;
+  animation: nameIn 1.3s var(--ease) both;
+}
+.word {
+  display: block;
+}
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.copy {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(22px, 5svh, 56px);
+  left: var(--gutter);
+  z-index: 5;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  animation: copyIn 1s var(--ease) 0.5s both;
+}
+@keyframes copyIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.line {
+  max-width: 17em;
+  margin: 0;
+  color: #f4ecf8;
+  font-size: clamp(1.25rem, 1rem + 1.3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 22px 0 26px;
+  border-radius: 6px;
+  background: var(--tomato);
+  color: var(--on-tomato);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 0 #7d1c10;
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
+    background-color 0.3s var(--ease);
+}
+.cta svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease);
+}
+.cta:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #7d1c10;
+}
+.cta:focus-visible {
+  outline: 2px solid #f4ecf8;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .cta:hover {
+    background: #ff6447;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #7d1c10;
+  }
+  .cta:hover svg {
+    transform: translateY(3px);
+  }
+}
+.hint {
+  margin: 0;
+  color: rgba(244, 236, 248, 0.8);
+  font-size: 0.875rem;
+  font-weight: 600;
+  visibility: hidden;
+}
+.hero[data-live] .hint {
+  visibility: visible;
+}
+.hintMouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hintMouse {
+    display: inline;
+  }
+  .hintTouch {
+    display: none;
+  }
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .name {
+    top: 41%;
+    font-size: min(43vw, 25svh);
+    line-height: 0.8;
+  }
+  .word span {
+    display: block;
+  }
+}
+@media (min-width: 900px) {
+  .copy {
+    right: var(--gutter);
+    left: auto;
+    width: min(30rem, 38vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name,
+  .copy {
+    animation: none;
+  }
+}

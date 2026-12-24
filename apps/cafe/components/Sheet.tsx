@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { formatINR } from '@rohit/kit/inr'
 import images from '@/content/images.json'
@@ -113,44 +113,91 @@ function cardStatus(b: Bake, t: number): { state: 'warm' | 'out' | 'later' | 'or
   return { state: 'out', text: `Out since ${fmtClock(out)}` }
 }
 
-const Card = memo(function Card({ b, state, text }: { b: Bake; state: string; text: string }) {
+const Card = memo(function Card({ b, state, text, tone }: { b: Bake; state: string; text: string; tone: number }) {
   return (
-    <li className={s.card} data-state={state}>
-      <Picture img={IMG[b.img]} alt={`${b.name}`} sizes="(min-width: 900px) 30vw, (min-width: 600px) 46vw, 38vw" className={s.cardPic} imgClassName={s.cardImg} />
-      <div className={s.cardText}>
-        <p className={s.chip} data-state={state}>
-          {text}
-        </p>
-        <h3 className="display">{b.name}</h3>
-        <p className={s.price}>
-          <strong>{formatINR(b.price)}</strong> {b.unit}
-        </p>
-        <p className={s.desc}>{b.line}</p>
-        <p className={s.batches}>{b.cake ? 'Ready from 12 noon the next day' : `Out at ${b.outs.map(fmtClock).join(' and ')}`}</p>
+    <li className={s.card} data-tone={tone}>
+      <div className={s.cardCut}>
+        <Picture img={IMG[`cut/${b.id}`]} alt={b.name} sizes="(min-width: 900px) 30vw, 76vw" placeholder="none" imgClassName={s.cardImg} draggable={false} />
       </div>
+      <p className={s.chip} data-state={state}>
+        {text}
+      </p>
+      <h3 className="display">{b.name}</h3>
+      <p className={s.price}>
+        <strong>{formatINR(b.price)}</strong> {b.unit}
+      </p>
+      <p className={s.desc}>{b.line}</p>
+      <p className={s.batches}>{b.cake ? 'Ready from 12 noon the next day' : `Out at ${b.outs.map(fmtClock).join(' and ')}`}</p>
     </li>
   )
 })
 
 export function Counter() {
   const { t, ready } = useClock()
+  const rail = useRef<HTMLUListElement>(null)
+
+  // Each cut-out leans with its distance from the middle of the rail, so the run has depth as it moves.
+  useEffect(() => {
+    const el = rail.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cards = Array.from(el.children) as HTMLElement[]
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const mid = el.scrollLeft + el.clientWidth / 2
+      for (const c of cards) {
+        const o = (c.offsetLeft + c.offsetWidth / 2 - mid) / el.clientWidth
+        c.style.setProperty('--o', Math.max(-1.2, Math.min(1.2, o)).toFixed(3))
+      }
+    }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    el.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => {
+      el.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  const nudge = (dir: number) => {
+    const el = rail.current
+    if (!el) return
+    const card = el.firstElementChild as HTMLElement | null
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 20), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+
   return (
     <section id="counter" className={s.counter} aria-labelledby="counter-h">
-      <header className={s.sheetHead}>
+      <header className={s.counterHead}>
         <h2 id="counter-h" className="display">
           On the counter
         </h2>
-        <p>Nine things, made every day. Nothing sits under a heat lamp: when a batch is gone, it is gone till the next one.</p>
+        <div className={s.arrows}>
+          <button type="button" onClick={() => nudge(-1)} aria-label="Earlier bakes">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M14 5l-7 7 7 7M7 12h13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => nudge(1)} aria-label="More bakes">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M10 5l7 7-7 7M17 12H4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
       </header>
-      <ul className={s.grid} data-ready={ready}>
-        {BAKES.map((b) => {
+      <ul className={s.rail} ref={rail} data-ready={ready} tabIndex={0} aria-label="Nine bakes, in the order they come out. Scroll sideways.">
+        {BAKES.map((b, i) => {
           const st = cardStatus(b, t)
-          return <Card key={b.id} b={b} state={st.state} text={st.text} />
+          return <Card key={b.id} b={b} state={st.state} text={st.text} tone={i % 3} />
         })}
       </ul>
       <p className={s.cta}>
         <Link className="btn" href="/pre-order/">
-          Pre-order for pickup
+          Fill a tray for pickup
         </Link>
       </p>
     </section>

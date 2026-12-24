@@ -8,6 +8,9 @@
   --ink-3: #6f6f6f;
   --rule: #d4d4d4;
   --red: #6b0f1a;
+  --ox: #4a0a13;
+  --ox-deep: #2c060b;
+  --warm: #f5efe6;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -137,7 +140,7 @@ textarea {
 
 /* room for the notice slip at the foot of a phone screen, until it has been read */
 html:not([data-notice='read']) body {
-  padding-bottom: 12.5rem;
+  padding-bottom: 6.5rem;
 }
 @media (min-width: 44rem) {
   html:not([data-notice='read']) body {
@@ -257,6 +260,58 @@ a:active {
 @supports not (hanging-punctuation: first) {
   .hang {
     text-indent: -0.43em;
+  }
+}
+
+/* ───────────────────────── Whole screens of colour: oxblood, burgundy, ink */
+
+.dark {
+  --paper: var(--ox);
+  --ink: var(--warm);
+  --ink-2: rgba(245, 239, 230, 0.82);
+  --ink-3: rgba(245, 239, 230, 0.64);
+  --rule: rgba(245, 239, 230, 0.3);
+  --red: var(--warm);
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark.burg {
+  --paper: #6b0f1a;
+}
+.dark.night {
+  --paper: #151011;
+}
+.dark ::selection {
+  background: var(--warm);
+  color: var(--ox);
+}
+.dark .btn:not(.quiet) {
+  color: var(--ox-deep);
+}
+@media (hover: hover) {
+  .dark .btn:not(.quiet):hover {
+    background: transparent;
+    border-color: var(--warm);
+    color: var(--warm);
+  }
+  .dark .btn.quiet:hover {
+    color: var(--ox-deep);
+  }
+}
+/* the head of every reading page: a full-bleed band of oxblood under the running head */
+.masthead {
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  margin-top: calc(var(--line) * -2);
+  padding-block: calc(var(--line) * 2) calc(var(--line) * 2.25);
+}
+.masthead .title {
+  font-size: var(--fs-display);
+}
+@media (min-width: 62rem) {
+  .masthead {
+    margin-top: calc(var(--line) * -3);
+    padding-block: calc(var(--line) * 2.5) calc(var(--line) * 3);
   }
 }
 
@@ -650,6 +705,22 @@ a:active {
   .noprint,
   .skip {
     display: none !important;
+  }
+  .dark {
+    --paper: #fff;
+    --ink: #111;
+    --ink-2: #333;
+    --ink-3: #555;
+    --rule: #999;
+    --red: #6b0f1a;
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    color: #111;
+  }
+  .masthead {
+    margin-top: 0;
+    padding-block: 0 4mm;
   }
   html {
     hanging-punctuation: none;

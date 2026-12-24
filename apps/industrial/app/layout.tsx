@@ -32,7 +32,7 @@ export const metadata = buildMetadata({
   url: SITE_URL,
   ogImageAlt: 'Varpal Valves: sectional drawing of a cast steel gate valve',
 })
-export const viewport = buildViewport('#dde1e4')
+export const viewport = buildViewport('#14171a')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -36,8 +36,9 @@
   color: rgb(232 242 250 / 0.86);
 }
 .name {
-  margin-top: 6px;
-  font-size: 176px;
+  margin-top: 10px;
+  /* the widest size at which the whole word clears the picture slot on the right */
+  font-size: 142px;
   font-stretch: 125%;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -45,7 +46,7 @@
   margin-left: -8px;
 }
 .line {
-  margin-top: 30px;
+  margin-top: 34px;
   font-size: 34px;
   font-stretch: 100%;
   font-weight: 500;

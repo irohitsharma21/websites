@@ -6,6 +6,7 @@ uniform float uS;        // scene scale (1 landscape, >1 portrait shows more)
 uniform float uHorizon;  // horizon height in uv
 uniform vec3 uZen, uMid, uHor, uGlowCol, uLight, uHaze, uRidge, uSnowLit, uSnowSh, uMistCol, uCloud, uFg;
 uniform vec2 uSun, uMoon;
+uniform float uLayer;
 uniform float uGlow, uDisc, uLx, uStars, uLights, uMist, uCloudA, uMoonOn, uLantern, uMilky, uPortrait;
 
 float h1(float n){ return fract(sin(n*127.1)*43758.5453123); }
@@ -119,6 +120,15 @@ void main(){
   float sd = smoothstep(0.024, 0.021, length(P-uSun));
   col = mix(col, vec3(1.0,0.95,0.82), sd*uDisc);
 
+  if (uLayer > 0.5 && uLayer < 1.5) {
+    vec2 vq0 = uv-0.5;
+    col *= 1.0 - 0.20*dot(vq0, vq0)*1.6;
+    col += (h2(gl_FragCoord.xy)-0.5)/255.0;
+    outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    return;
+  }
+  float cov = 0.0;
+  if (uLayer > 1.5) col = vec3(0.0);
   // ---------- snow range
   float e = 0.0045;
   float sh = snowH(X);
@@ -134,7 +144,7 @@ void main(){
     vec3 sc = mix(snow, rockc, rock*0.85);
     sc = mix(sc, uHor, 0.16 + 0.62*pow(1.0-rel, 1.6));  // peaks float on the haze
     float a = smoothstep(sh+0.0012, sh-0.0006, Y);
-    col = mix(col, sc, a);
+    col = mix(col, sc, a); cov = mix(cov, 1.0, a);
   }
 
   // ---------- ridges, far to near
@@ -158,7 +168,7 @@ void main(){
       float wisp = smoothstep(0.50, 0.74, fbm2(vec2(X*2.6 + i*9.1, Y*22.0 + i*4.0))) * smoothstep(0.0, 0.05, q) * uMist * (1.0-d)*0.55;
       c = mix(c, uMistCol, clamp(m + wisp, 0.0, 0.93));
       float a = smoothstep(h+0.0010, h-0.0006, Y);
-      col = mix(col, c, a);
+      col = mix(col, c, a); cov = mix(cov, 1.0, a);
       lightsCol *= (1.0-a);
       if (uLights > 0.001 && li >= 1 && li <= 4) {
         float cs = mix(0.0075, 0.0125, d);
@@ -194,8 +204,8 @@ void main(){
   float fh = fgH(uv.x, uv.y);
   float tr = smoothstep(fh+0.004, fh-0.004, uv.y);
   vec3 trc = uFg * (0.80 + 0.45*n2(F*vec2(150.0, 70.0))) + uLight*0.03*n2(F*50.0)*smoothstep(0.08, 0.0, fh-uv.y);
-  col = mix(col, trc, tr);
-  col = mix(col, fgc, fg);
+  col = mix(col, trc, tr); cov = mix(cov, 1.0, tr);
+  col = mix(col, fgc, fg); cov = mix(cov, 1.0, fg);
   // lantern on the wall
   vec2 lpos = vec2(uPortrait < 0.5 ? aspect*0.705 : aspect*0.640, 0.0);
   lpos.y = 0.070 + 0.014*(lpos.x/aspect) + 0.004;
@@ -206,8 +216,8 @@ void main(){
   float ring = smoothstep(0.0016, 0.0, abs(length(lq-vec2(0.0,0.046))-0.0065)-0.0009);
   vec3 glass = mix(uFg*1.6 + uHor*0.10, vec3(1.0,0.80,0.46), uLantern);
   glass = mix(glass, vec3(1.0,0.96,0.80), uLantern*smoothstep(0.008, 0.0, length(lq-vec2(0.0,0.013))));
-  col = mix(col, glass, body);
-  col = mix(col, uFg*0.7, max(capb, max(capt, ring)));
+  col = mix(col, glass, body); cov = mix(cov, 1.0, body);
+  col = mix(col, uFg*0.7, max(capb, max(capt, ring))); cov = mix(cov, 1.0, max(capb, max(capt, ring)));
   float ld = length(lq-vec2(0.0,0.016));
   col += vec3(1.0,0.62,0.26) * (exp(-ld*26.0)*0.55 + exp(-ld*7.0)*0.10) * uLantern * (1.0-body);
   col += vec3(1.0,0.60,0.25) * exp(-abs(lq.x)*16.0) * cop * fg * 0.55 * uLantern;
@@ -216,5 +226,6 @@ void main(){
   vec2 vq = uv-0.5;
   col *= 1.0 - 0.20*dot(vq, vq)*1.6;
   col += (h2(gl_FragCoord.xy)-0.5)/255.0;
+  if (uLayer > 1.5) { outColor = vec4(min(clamp(col, 0.0, 1.0), vec3(cov)), cov); return; }
   outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

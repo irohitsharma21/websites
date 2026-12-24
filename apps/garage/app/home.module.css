@@ -1,101 +1,150 @@
 .h2 {
-  font-size: clamp(3.4rem, 13vw, 9.5rem);
+  font-size: clamp(4.4rem, 19vw, 13rem);
   margin-left: -0.03em;
 }
-.red {
-  color: var(--red-deep);
+.hot {
+  color: var(--yellow);
 }
-.detail {
+
+/* ---------- price list: ink floor, block-colour cards, a part on each ---------- */
+.menu {
   position: relative;
-  z-index: 5;
-  padding: clamp(3.5rem, 9vw, 8rem) var(--gutter) clamp(3.5rem, 8vw, 7rem);
-  background: var(--slab);
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+  background: var(--ink);
+  color: #fff;
+  scroll-margin-top: var(--header);
 }
-.detailHead {
+.menuHead {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
+  padding: 0 var(--gutter);
+}
+.menuNote {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 1.02rem;
+  color: #d5d9da;
+}
+.menuFoot {
+  padding: 1.25rem var(--gutter) 0;
+}
+
+/* ---------- detailing ---------- */
+.detail {
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(3rem, 7vw, 6rem);
+  background: var(--ink);
+  color: #fff;
+  scroll-margin-top: var(--header);
+}
+.detailTop {
+  display: grid;
+  gap: 1.5rem;
   margin-bottom: clamp(2rem, 5vw, 4rem);
-  max-width: 76rem;
 }
-.copy {
-  margin: 1.25rem 0 0;
-  max-width: 31rem;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  line-height: 1.5;
+.wipe {
+  margin-inline: calc(var(--gutter) * -1);
 }
-.shot {
-  display: block;
-  box-shadow: 10px 10px 0 var(--ink);
-  margin-right: 10px;
+.cap {
+  margin: 0.75rem var(--gutter) 0;
+  max-width: 30rem;
+  font-size: 0.95rem;
+  color: #d5d9da;
 }
-.shot img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
-}
+
+/* ---------- the day ---------- */
 .day {
-  padding: clamp(3.5rem, 9vw, 8rem) var(--gutter);
+  position: relative;
+  overflow: clip;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  background:
+    radial-gradient(130% 100% at 15% 0%, rgb(60 0 0 / 0) 45%, rgb(60 0 0 / 0.38) 100%),
+    var(--red);
+  color: #fff;
+}
+.dayH {
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .hours {
-  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  display: grid;
+  gap: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  max-width: 76rem;
-  border-top: 2px solid var(--ink);
+  border-top: 3px solid #fff;
 }
 .hour {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
-  padding: 1.1rem 0 1.2rem;
-  border-bottom: 1px solid var(--line-strong);
+  grid-template-columns: minmax(8.6rem, 34%) 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.45);
 }
 .hour p {
-  margin: 0.3rem 0 0;
-  max-width: 34rem;
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 .time {
-  font-size: clamp(2.4rem, 8vw, 4.4rem);
-  color: var(--red-deep);
-  white-space: nowrap;
+  font-size: clamp(4rem, 17vw, 9rem);
+  line-height: 0.82;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
 }
-.h3 {
-  margin: 0;
-  font-size: 1.2rem;
+.pick {
+  margin: 1.25rem 0 0;
   font-weight: 600;
-  line-height: 1.25;
 }
+
+/* ---------- visit ---------- */
 .visit {
   position: relative;
-  background: var(--paper);
-  padding: 0 var(--gutter) clamp(3.5rem, 8vw, 7rem);
+  overflow: clip;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+  background: var(--yellow);
+  color: var(--ink);
+  scroll-margin-top: var(--header);
 }
-.stripe {
-  height: 14px;
-  margin: 0 calc(var(--gutter) * -1) clamp(3rem, 7vw, 6rem);
-  background: var(--hazard);
+.visitH {
+  position: relative;
+  font-size: clamp(5rem, 23.5vw, 24rem);
+  line-height: 0.8;
+  margin-left: -0.03em;
+  white-space: nowrap;
+}
+.tyre {
+  position: absolute;
+  right: -20vw;
+  top: -9vw;
+  width: min(58vw, 36rem);
+  height: auto;
+  rotate: 14deg;
+  filter: drop-shadow(0 24px 20px rgb(60 40 0 / 0.4));
+  pointer-events: none;
 }
 .visitGrid {
+  position: relative;
   display: grid;
   gap: 2rem;
-  max-width: 76rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
 }
 .facts {
-  margin: 0;
   display: grid;
   gap: 0;
-  border-top: 2px solid var(--ink);
+  margin: 0;
+  border-top: 3px solid var(--ink);
 }
 .facts div {
   display: grid;
-  grid-template-columns: minmax(8.5rem, 0.8fr) 2fr;
+  grid-template-columns: 7.5rem 1fr;
   gap: 1rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--line-strong);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgb(21 24 26 / 0.45);
 }
 .facts dt {
-  color: var(--grey);
+  font-weight: 600;
 }
 .facts dd {
   margin: 0;
@@ -104,24 +153,99 @@
 .visitCta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 1rem;
+  align-items: flex-start;
 }
-@media (min-width: 860px) {
-  .detailHead {
-    grid-template-columns: 1.15fr 1fr;
+.btnRed {
+  background: var(--red-deep);
+  color: #fff;
+}
+.btnRed:hover {
+  background: #8f110b;
+}
+
+@media (min-width: 1000px) {
+  .menuHead {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .detailTop {
+    grid-template-columns: 0.8fr 1fr;
     align-items: end;
     gap: 3rem;
   }
+  .wipe {
+    margin-inline: 0;
+  }
+  .cap {
+    margin-inline: 0;
+  }
+  .hours {
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 0;
+    gap: 14px;
+  }
   .hour {
-    grid-template-columns: 34% 1fr;
-    align-items: baseline;
-    padding: 1.4rem 0 1.5rem;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1rem 0 0;
+    border-bottom: 0;
+    border-top: 3px solid #fff;
+  }
+  .time {
+    font-size: clamp(5rem, 9vw, 11rem);
   }
   .visitGrid {
-    grid-template-columns: 1fr 1.2fr;
-    align-items: start;
+    grid-template-columns: minmax(0, 34rem) 1fr;
+    align-items: end;
+    gap: 4rem;
   }
-  .visitCta {
-    grid-column: 2;
+  .tyre {
+    right: -4vw;
+    top: -5vw;
+    width: min(40vw, 40rem);
+  }
+}
+
+/* scroll-directed entrances, one idea per section; browsers without scroll timelines show the resting state */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .h2,
+    .dayH {
+      animation: headIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .hour {
+      animation: slideIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .tyre {
+      animation: rollIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes headIn {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.3em);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18vw);
+  }
+}
+@keyframes rollIn {
+  from {
+    transform: translateX(60vw) rotate(150deg);
   }
 }

@@ -1,0 +1,39 @@
+.wrap { position: relative; background: var(--red); color: var(--cream); }
+.pin { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 5rem) var(--gutter) clamp(3rem, 8vw, 5rem); }
+.h2 { font-size: clamp(1.8rem, 1.1rem + 3.2vw, 3.5rem); letter-spacing: -0.03em; line-height: 1.02; max-width: 12em; }
+.sub { margin-top: 0.7rem; font-weight: 500; max-width: 34ch; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); }
+.now, .dialBox { display: none; }
+.list { margin-top: 1.75rem; border-top: 2px solid var(--cream); max-width: 40rem; }
+.list li { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(242, 234, 215, 0.4); }
+.liDay { font-size: 2.6rem; font-weight: 600; font-stretch: 75%; line-height: 0.9; text-align: right; }
+.liText { font-weight: 500; }
+
+/* live: pinned, the dial turns with the scroll */
+.wrap[data-live] .pin { position: sticky; top: 0; height: 100svh; padding-top: clamp(1.4rem, 4vh, 3rem); padding-bottom: 0; --D: min(152vw, 150svh); }
+.wrap[data-live] .now { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; margin-top: clamp(0.75rem, 3vh, 1.75rem); }
+.wrap[data-live] .list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; border: 0; }
+.wrap[data-live] .dialBox { display: block; position: absolute; left: 50%; top: max(64svh, 30rem); width: var(--D); height: var(--D); transform: translateX(-50%); }
+.day { font-size: min(62vw, 30svh); font-weight: 600; font-stretch: 75%; line-height: 0.8; }
+.what { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; min-width: 0; }
+.whatText { font-size: clamp(1.15rem, 0.8rem + 1.7vw, 2.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; max-width: 12em; animation: rise 0.45s var(--ease) backwards; }
+.stamp { display: inline-block; padding: 0.2em 0.55em 0.16em; border: 0.12em double var(--cream); border-radius: 0.1em; font-size: clamp(1.3rem, 0.9rem + 2vw, 2.6rem); font-weight: 700; font-stretch: 75%; letter-spacing: 0.1em; line-height: 1; transform: rotate(-7deg); animation: thud 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) 0.18s backwards; }
+.stamp:not([data-ours]) { border-style: dashed; border-width: 0.07em; }
+.dial { display: block; width: 100%; height: 100%; overflow: visible; }
+.turn { will-change: transform; }
+.rim { fill: var(--cream); stroke: none; }
+.rimIn { fill: none; stroke: rgba(16, 36, 27, 0.25); stroke-width: 1.5; }
+.tick { stroke: rgba(16, 36, 27, 0.5); stroke-width: 2.5; }
+.tickOn { stroke: var(--red); stroke-width: 7; }
+.num, .numOn { text-anchor: middle; font-size: 40px; font-weight: 500; fill: var(--ink-3); font-variant-numeric: tabular-nums lining-nums; }
+.numOn { font-size: 62px; font-weight: 700; fill: var(--ink); font-stretch: 75%; }
+.dot { fill: var(--green); }
+.needle { position: absolute; left: 50%; top: -22px; width: 0; height: 0; margin-left: -13px; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 30px solid var(--green-2); filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.2)); }
+@keyframes rise { from { opacity: 0; transform: translateY(0.6em); } }
+@keyframes thud { from { opacity: 0; transform: rotate(-7deg) scale(2.4); } }
+@media (min-width: 900px) {
+  .wrap[data-live] .pin { --D: min(108vw, 170svh); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-content: start; }
+  .wrap[data-live] .now { margin-top: 0; flex-direction: row; align-items: flex-end; gap: 2rem; }
+  .wrap[data-live] .dialBox { top: max(51svh, 25rem); }
+  .day { font-size: min(25vw, 40svh); }
+  .what { flex-direction: column; align-items: flex-start; padding-bottom: 0.5rem; }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "travel",
+  "base": "http://127.0.0.1:4105",
+  "when": "2026-12-24T20:53:57.733Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 958,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Us Paar — small-group Himalayan treks from Manali",
+      "pageHeight": 11999,
+      "overflowX": 0,
+      "cls": 0.049,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 13
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 1256,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Us Paar — small-group Himalayan treks from Manali",
+      "pageHeight": 13450,
+      "overflowX": 0,
+      "cls": 0.0256,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 13
+    }
+  ]
+}

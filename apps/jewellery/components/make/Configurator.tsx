@@ -19,6 +19,33 @@ interface Saved {
 }
 
 export function Configurator() {
+  return (
+    <div className={css.wrap}>
+      <div className={css.stageCol}>
+        <Stage className={css.stage} sizes="(min-width: 900px) 55vw, 100vw" priority hint initialPose={{ yaw: -0.55, pitch: 0.7, zoom: 1.12, focus: 0.14, free: 1, drift: 1 }} />
+      </div>
+      <Panel />
+      <PriceBar />
+    </div>
+  )
+}
+
+export function PriceBar() {
+  const design = useDesign()
+  const slip = priceOf(design)
+  return (
+    <a href="#slip" className={css.bar}>
+      <span>
+        {cutById(design.cut).name}, {design.carat.toFixed(2)} ct
+        <small>See the slip</small>
+      </span>
+      <strong className="num">{formatINR(slip.total)}</strong>
+    </a>
+  )
+}
+
+export function Panel({ as = 'h1' }: { as?: 'h1' | 'h2' }) {
+  const Heading = as
   const design = useDesign()
   const slip = priceOf(design)
   const [saved, setSaved, savedReady] = useLocalState<Saved[]>('ratti-tola:saved:v1', [])
@@ -49,13 +76,8 @@ export function Configurator() {
   }
 
   return (
-    <div className={css.wrap}>
-      <div className={css.stageCol}>
-        <Stage className={css.stage} sizes="(min-width: 900px) 55vw, 100vw" priority hint initialPose={{ yaw: -0.55, pitch: 0.7, zoom: 1.12, focus: 0.14, free: 1, drift: 1 }} />
-      </div>
-
       <div className={css.panel}>
-        <h1>Make the ring yours.</h1>
+        <Heading className={css.title}>Make the ring yours.</Heading>
         <p className={css.lede}>Six choices. The ring and the slip follow each one. Nothing here is an order: it is the estimate you would get at our counter.</p>
 
         <fieldset className={css.group}>
@@ -185,15 +207,6 @@ export function Configurator() {
 
         <Enquiry design={design} total={slip.total} />
       </div>
-
-      <a href="#slip" className={css.bar}>
-        <span>
-          {cutById(design.cut).name}, {design.carat.toFixed(2)} ct
-          <small>See the slip</small>
-        </span>
-        <strong className="num">{formatINR(slip.total)}</strong>
-      </a>
-    </div>
   )
 }
 

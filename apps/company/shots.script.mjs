@@ -41,10 +41,11 @@ export default async function ({ page, shot, width, path }) {
     await shot('success')
   }
   if (path === '/') {
-    await page.selectOption('#compact-to', 'lucknow')
-    await wait(400)
+    await page.selectOption('#hero-to', 'varanasi')
+    await page.selectOption('#hero-from', 'amritsar')
+    await wait(1500)
     await page.evaluate(() => window.scrollTo(0, 0))
     await wait(200)
-    await shot('lane-lucknow')
+    await shot('lane-amritsar-varanasi')
   }
 }

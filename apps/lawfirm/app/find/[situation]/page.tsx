@@ -33,7 +33,7 @@ export default async function NotePage({ params }: { params: Promise<{ situation
   return (
     <Page current="find">
       <article>
-        <header className="spread">
+        <header className="spread dark masthead">
           <p className={`side ${f.crumb} noprint`}>
             <Link href="/find/">Practice finder</Link>
           </p>

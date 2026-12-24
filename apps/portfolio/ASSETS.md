@@ -42,3 +42,11 @@ saturation, lifted blacks, grain) and resized by `scripts/img.mjs` into `public/
 | (font) Schibsted Grotesk | Site typeface, self-hosted by next/font | https://fonts.google.com/specimen/Schibsted+Grotesk | Bakken & Bæck for Schibsted | SIL Open Font Licence 1.1 |
 | app/icon.svg, grease-pencil marks, film strips, icons | Drawn in code for this site | — | Rohit Sharma (concept) | Own work |
 | public/og.jpg | Share image, screenshot of `/og/` (uses offseason/05, hands/06, table/01, before/06) | this site | as above | as above |
+| hero/hands-01-fg-{900,1600}.webp | Cut-out of the hands and lathe from img/hands/01, so the name sits behind them on the first screen | same photograph as img/hands/01 | Rebekah Blocker (@rebekahblocker) | Unsplash Licence |
+| hero/offseason-05-fg-{900,1600}.webp | Cut-out of the house and dark slopes from img/offseason/05 | same photograph as img/offseason/05 | Harsh Mangalam (@harshmangalam) | Unsplash Licence |
+| hero/before-01-fg-{900,1600}.webp | Cut-out of the hennaed hands from img/before/01 | same photograph as img/before/01 | Graphe Tween (@graphetween) | Unsplash Licence |
+| hero/table-01-fg-{900,1600}.webp | Cut-out of the copper pot and pears from img/table/01 | same photograph as img/table/01 | Angelo Casto (@jddartphotographer) | Unsplash Licence |
+
+Cut-outs: subject masks were made on this Mac with the Vision framework that ships with macOS
+(`assets-src/tools/cutout.swift`, no download), joined to the graded photograph as an alpha channel by
+`assets-src/tools/hero.mjs`. For offseason/05 the mask also takes in everything darker than the sky.

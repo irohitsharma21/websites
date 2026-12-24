@@ -1,9 +1,13 @@
-.wrap { padding-top: clamp(20px, 3vw, 36px); }
+.wrap { padding-top: clamp(72px, 12vw, 170px); }
+.h2 {
+  margin: 0 var(--gutter) clamp(10px, 2vw, 24px); font-size: clamp(2.4rem, 10.6vw, 13rem); font-weight: 800;
+  line-height: 0.8; letter-spacing: -0.06em; text-transform: uppercase; text-wrap: nowrap; white-space: nowrap;
+}
 .controls { padding: 0 var(--gutter); display: grid; gap: 10px; }
 .filters { position: relative; display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0 -10px; }
 .filter {
   position: relative; z-index: 1; min-height: 46px; padding: 0 10px; border: 0; background: none;
-  font-weight: 650; font-size: 1rem; letter-spacing: -0.015em; white-space: nowrap; color: #000;
+  font-weight: 650; font-size: 1rem; letter-spacing: -0.015em; white-space: nowrap; color: var(--ink);
   -webkit-tap-highlight-color: transparent; transition: transform 0.15s var(--ease);
 }
 .filter sup { margin-left: 3px; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; vertical-align: 0.5em; line-height: 0; }
@@ -20,7 +24,7 @@
 }
 .ring[data-moves] { transition: left 0.62s var(--ease), top 0.62s var(--ease), width 0.62s var(--ease), height 0.62s var(--ease), opacity 0.4s var(--ease); }
 .ring path { fill: none; stroke: var(--wax); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; }
-.blurb { max-width: 44rem; min-height: 4.5em; font-size: 1.0625rem; line-height: 1.45; animation: blurb 0.5s var(--ease) backwards; }
+.blurb { max-width: 44rem; min-height: 3em; font-size: 1.0625rem; line-height: 1.45; animation: blurb 0.5s var(--ease) backwards; }
 .blurb strong { font-weight: 750; }
 @keyframes blurb { from { opacity: 0; transform: translateY(4px); } }
 
@@ -33,7 +37,7 @@
   position: relative; box-sizing: content-box;
   flex: var(--ar) 1 calc(var(--ar) * var(--h));
   padding: var(--rt) 3px var(--rb);
-  background: var(--film); color: #fff; text-decoration: none; cursor: zoom-in;
+  background: var(--film); color: var(--ink); text-decoration: none; cursor: zoom-in;
   -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
 .frame::before, .frame::after, .tail::before, .tail::after {
@@ -43,7 +47,13 @@
 .frame::before, .tail::before { top: 4px; }
 .frame::after, .tail::after { bottom: 4px; }
 .frame:focus-visible { outline: 3px solid var(--wax); outline-offset: -1px; z-index: 3; }
-.pic { display: block; transition: transform 0.2s var(--ease); }
+.pic { position: relative; display: block; transition: transform 0.5s var(--ease), filter 0.5s linear; }
+.sheet[data-live] .pic {
+  transform: scale(calc(1 + var(--p, 0) * 0.075));
+  filter: grayscale(calc(1 - var(--p, 0))) brightness(calc(0.5 + var(--p, 0) * 0.5));
+  transition: transform 0.3s var(--ease), filter 0.3s linear;
+}
+.sheet[data-live] .frame { z-index: calc(var(--p, 0) * 10); }
 .pic img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); }
 .frame:active .pic { transform: scale(0.985); }
 .frame[data-away] .pic { visibility: hidden; }

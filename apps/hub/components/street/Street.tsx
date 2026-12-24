@@ -1,6 +1,7 @@
 'use client'
-// The street: a pinned stage whose strip of shopfronts moves with the page scroll.
-// Without JavaScript, with reduced motion, or on a weak device it is a still band you can swipe, all shops lit.
+// The street at dusk: a poster you can walk. The strip of shopfronts is pinned and moves with the page scroll;
+// the big line sits behind the rooftops. Without JavaScript, with reduced motion, or on a weak device it is a
+// still band you can swipe sideways, every shop lit.
 import Link from 'next/link'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react'
 import type { ImgEntry } from '@rohit/kit/picture'
@@ -27,10 +28,12 @@ export interface StreetProps {
   capRight?: ImgEntry
   capW: number
   H: number
+  base: number
   ground: number
   spillW: number
   sprites: { name: string; img: ImgEntry; w: number; x: number }[]
-  headline: string
+  /** the line, cut into four pieces: two rows on wide screens, four on a phone */
+  line: [string, string, string, string]
   lede: string
   contact: { wa: string; tel: string; mail: string }
   groups: { title: string; items: { slug: string; label: string }[] }[]
@@ -60,24 +63,68 @@ function Layer({ img, className, eager, sizes }: { img: ImgEntry; className?: st
   )
 }
 
+function Scooter() {
+  return (
+    <svg viewBox="-260 0 470 190" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="st-beam" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0" stopColor="#ffe9b0" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#ffe9b0" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id="st-head">
+          <stop offset="0" stopColor="#fff7dc" />
+          <stop offset="0.35" stopColor="#ffd98a" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#ffb52e" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="st-tail">
+          <stop offset="0" stopColor="#ff5a3c" />
+          <stop offset="1" stopColor="#ff2a1a" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="st-pool">
+          <stop offset="0" stopColor="#ffd98a" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="-70" cy="176" rx="170" ry="11" fill="url(#st-pool)" />
+      <path d="M30 86 L-250 112 L-250 180 L30 100 Z" fill="url(#st-beam)" />
+      <g fill="#050a14">
+        <circle cx="40" cy="152" r="22" />
+        <circle cx="152" cy="152" r="22" />
+        <path d="M36 150 L46 92 L40 74 L56 68 L60 86 L72 132 L112 132 L118 104 L176 100 L186 116 L176 150 L128 150 L122 138 L70 140 L62 150 Z" />
+        <path d="M112 98 L170 94 L172 104 L112 106 Z" />
+        <circle cx="112" cy="26" r="15" />
+        <path d="M100 42 L126 40 L146 96 L118 100 Z" />
+        <path d="M104 50 L58 72 L62 80 L112 64 Z" />
+        <path d="M118 92 L84 100 L74 132 L86 134 L96 108 L128 104 Z" />
+      </g>
+      <circle cx="34" cy="88" r="26" fill="url(#st-head)" />
+      <circle cx="186" cy="108" r="12" fill="url(#st-tail)" />
+    </svg>
+  )
+}
+
 export function Street(p: StreetProps) {
   const { shops } = p
   const hasStreet = shops.length > 0
   const walk = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
   const street = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const fg = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLSpanElement>(null)
-  const geo = useRef({ top: 0, L: 0, travel: 0, start: 0, viewW: 0, line: 0, ratio: 1.2, edges: [] as number[], widths: [] as number[] })
+  const geo = useRef({ top: 0, L: 0, travel: 0, start: 0, viewW: 0, line: 0, mid: 0, ratio: 1.2, edges: [] as number[], widths: [] as number[] })
   const litRef = useRef(-1)
+  const actRef = useRef(-1)
   const movedRef = useRef(false)
   const raf = useRef(0)
   const drag = useRef<{ x: number; y: number; last: number; active: boolean; id: number } | null>(null)
   const swallow = useRef(false)
   const [mode, setMode] = useState<'static' | 'walk'>('static')
   const [lit, setLit] = useState(0)
+  const [act, setAct] = useState(0)
   const [moved, setMoved] = useState(false)
-  const [ready, setReady] = useState(false)
+  const [intro, setIntro] = useState(true)
+  const [live, setLive] = useState(true)
   const [type, setType] = useState('')
 
   const apply = useCallback(() => {
@@ -88,14 +135,23 @@ export function Street(p: StreetProps) {
     const prog = g.L > 0 ? clamp(y / g.L, 0, 1) : 0
     const x = g.start + prog * g.travel
     strip.current.style.transform = `translate3d(${-x}px,0,0)`
-    if (fg.current) fg.current.style.transform = `translate3d(${-x * 1.16}px,0,0)`
+    if (fg.current) fg.current.style.transform = `translate3d(${-x * 1.14}px,0,0)`
     if (rail.current) rail.current.style.transform = `scaleX(${prog})`
     let n = 0
+    let a = 0
     if (g.travel === 0) n = g.edges.length
-    else for (const e of g.edges) if (e - x < g.line) n++
+    else
+      for (let i = 0; i < g.edges.length; i++) {
+        if (g.edges[i] - x < g.line) n++
+        if (g.edges[i] - x < g.mid) a = i
+      }
     if (n !== litRef.current) {
       litRef.current = n
       setLit(n)
+    }
+    if (a !== actRef.current) {
+      actRef.current = a
+      setAct(a)
     }
     const m = y > 14
     if (m !== movedRef.current) {
@@ -114,13 +170,13 @@ export function Street(p: StreetProps) {
     const edges = els.map((e) => e.offsetLeft)
     const widths = els.map((e) => e.offsetWidth)
     const narrow = viewW < 700
-    const start = narrow && edges.length ? Math.max(0, edges[0] - viewW * 0.12) : 0
+    const start = narrow && edges.length ? Math.max(0, edges[0] - viewW * 0.16) : edges.length ? Math.max(0, edges[0] - viewW * 0.1) : 0
     const travel = Math.max(0, sp.scrollWidth - viewW - start)
     const ratio = narrow ? 1.45 : 1.2
     const L = Math.round(travel / ratio)
     w.style.setProperty('--travel', `${L}px`)
     st.toggleAttribute('data-short', travel === 0)
-    geo.current = { top: w.offsetTop, L, travel, start, viewW, line: viewW * (narrow ? 0.52 : 0.62), ratio, edges, widths }
+    geo.current = { top: w.offsetTop, L, travel, start, viewW, line: viewW * (narrow ? 0.86 : 0.9), mid: viewW * 0.46, ratio, edges, widths }
     apply()
   }, [apply])
 
@@ -136,6 +192,20 @@ export function Street(p: StreetProps) {
   }, [hasStreet])
 
   useEffect(() => {
+    const t = window.setTimeout(() => setIntro(false), 3200)
+    return () => window.clearTimeout(t)
+  }, [])
+
+  // nothing on the poster animates while it is off screen
+  useEffect(() => {
+    const el = stage.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: 0.05 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
     if (mode !== 'walk') {
       if (strip.current) strip.current.style.transform = ''
       if (fg.current) fg.current.style.transform = ''
@@ -143,7 +213,6 @@ export function Street(p: StreetProps) {
       return
     }
     measure()
-    const t = window.setTimeout(() => setReady(true), 420)
     const onScroll = () => {
       if (!raf.current) raf.current = requestAnimationFrame(apply)
     }
@@ -151,7 +220,6 @@ export function Street(p: StreetProps) {
     if (street.current) ro.observe(street.current)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      window.clearTimeout(t)
       ro.disconnect()
       window.removeEventListener('scroll', onScroll)
       if (raf.current) cancelAnimationFrame(raf.current)
@@ -163,12 +231,12 @@ export function Street(p: StreetProps) {
     const g = geo.current
     if (!g.edges.length) return
     const k = clamp(i, 0, g.edges.length - 1)
-    const target = g.edges[k] + g.widths[k] / 2 - g.viewW * 0.45
+    const target = g.edges[k] + g.widths[k] / 2 - g.viewW * 0.5
     const prog = g.travel > 0 ? clamp((target - g.start) / g.travel, 0, 1) : 0
     window.scrollTo({ top: g.top + Math.max(prog * g.L, 18), behavior: smooth ? 'smooth' : 'auto' })
   }, [])
 
-  const active = mode === 'walk' ? Math.max(0, lit - 1) : 0
+  const active = mode === 'walk' ? act : 0
   const shop = shops[active]
   const showCaption = mode === 'walk' && moved && !!shop
 
@@ -183,7 +251,7 @@ export function Street(p: StreetProps) {
       const y = window.scrollY
       if (y < g.top - 80 || y > g.top + g.L + 80) return
       e.preventDefault()
-      goTo(Math.max(0, litRef.current - 1) + (e.key === 'ArrowRight' ? 1 : -1))
+      goTo(Math.max(0, actRef.current) + (e.key === 'ArrowRight' ? 1 : -1))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -194,7 +262,13 @@ export function Street(p: StreetProps) {
       window.localStorage.setItem('hub:view', 'list')
     } catch {}
     setMode('static')
-    requestAnimationFrame(() => document.getElementById('samples')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    // the pinned street gives its scroll length back, so jump (not glide) to the list once the page has settled
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = document.getElementById('samples')
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'auto' })
+      }),
+    )
   }
   const toStreet = () => {
     try {
@@ -244,13 +318,13 @@ export function Street(p: StreetProps) {
     }
   }
 
-  const vars = { '--H': p.H } as CSSProperties
-  const sz = (w: number) => `(min-width: 900px) ${Math.round(w * 0.46)}px, ${Math.round(w * 0.32)}px`
-  const tileSizes = sz(p.capW)
+  const vars = { '--H': p.H, '--base': p.base, '--capw': p.capLeft ? p.capW : 0 } as CSSProperties
+  const sz = (w: number) => `(min-width: 900px) ${Math.round(w * 0.42)}px, ${Math.round(w * 0.3)}px`
 
   return (
-    <div className={s.walk} ref={walk} data-mode={mode} data-empty={!hasStreet || undefined} data-dusk>
-      <div className={s.stage}>
+    <div className={s.walk} ref={walk} data-mode={mode} data-empty={!hasStreet || undefined} data-live={live} data-dusk>
+      <div className={s.stage} ref={stage}>
+        <div className={s.stars} aria-hidden="true" />
         <header className={s.bar}>
           <Link href="/" className={s.brand}>
             <span className={s.brandName}>Rohit Sharma</span>
@@ -278,39 +352,122 @@ export function Street(p: StreetProps) {
           </div>
         </header>
 
-        <div className={s.intro}>
-          <div className={s.sky}>
-            <div className={s.head} data-hidden={showCaption || undefined}>
-              <h1>{p.headline}</h1>
-              <p className={s.lede}>{p.lede}</p>
+        <div className={s.poster} data-away={showCaption || undefined}>
+          <h1 className={s.line}>
+            <span className={s.row}>
+              <span className={s.seg}>{p.line[0]} </span>
+              <span className={s.seg}>{p.line[1]} </span>
+            </span>
+            <span className={s.row}>
+              <span className={s.seg}>{p.line[2]} </span>
+              <span className={s.seg}>{p.line[3]}</span>
+            </span>
+          </h1>
+        </div>
+
+        <div className={s.caption} data-hidden={!showCaption || undefined} inert={!showCaption} aria-live="polite">
+          {shop && (
+            <div key={shop.slug} className={s.capIn}>
+              <p className={s.capType}>
+                {shop.type}
+                <span className={shop.real ? s.tagReal : s.tag}>{shop.real ? 'Real work' : 'Concept'}</span>
+              </p>
+              <p className={s.capName}>{shop.name}</p>
+              <p className={s.capPitch}>{shop.pitch}</p>
+              <div className={s.capActions}>
+                <Link className="btn" href={`/websites/${shop.slug}/`}>
+                  See this sample
+                  <IconArrow />
+                </Link>
+                <a className="btn btn--line" href={shop.url} target="_blank" rel="noopener" aria-label={`View the ${shop.name} website (opens in a new tab)`}>
+                  View website
+                  <IconOut />
+                </a>
+              </div>
             </div>
-            <div className={s.caption} data-hidden={!showCaption || undefined} inert={!showCaption} aria-live="polite">
-              {shop && (
-                <div key={shop.slug} className={s.capIn}>
-                  <p className={s.capType}>
-                    {shop.type}
-                    <span className={shop.real ? s.tagReal : s.tag}>{shop.real ? 'Real work' : 'Concept'}</span>
-                  </p>
-                  <p className={s.capName}>{shop.name}</p>
-                  <p className={s.capPitch}>{shop.pitch}</p>
-                  <div className={s.capActions}>
-                    <Link className="btn" href={`/websites/${shop.slug}/`}>
-                      See this sample
+          )}
+        </div>
+
+        {hasStreet && (
+          <div
+            className={s.street}
+            ref={street}
+            style={vars}
+            data-intro={intro || undefined}
+            data-nocap={p.capLeft ? undefined : ''}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            onClickCapture={(e) => {
+              if (swallow.current) {
+                e.preventDefault()
+                e.stopPropagation()
+              }
+            }}
+          >
+            <div className={s.strip} ref={strip}>
+              {p.capLeft && (
+                <div className={s.cap} style={{ '--w': p.capW } as CSSProperties} aria-hidden="true">
+                  <Layer img={p.capLeft} className={s.off} eager sizes={sz(p.capW)} />
+                </div>
+              )}
+              {shops.map((x, i) => {
+                const isLit = mode !== 'walk' || i < lit
+                return (
+                  <Link
+                    key={x.slug}
+                    href={`/websites/${x.slug}/`}
+                    className={s.shop}
+                    data-shop
+                    data-lit={isLit || undefined}
+                    data-ignite={i % 3}
+                    style={{ '--w': x.w, '--i': Math.min(i, 9) } as CSSProperties}
+                    aria-label={`${x.name}: ${x.type} sample`}
+                    onFocus={(e) => {
+                      if (mode === 'walk' && e.currentTarget.matches(':focus-visible')) goTo(i)
+                    }}
+                    draggable={false}
+                  >
+                    <Layer img={x.off} className={s.off} eager={i < 3} sizes={sz(x.w)} />
+                    <Layer img={x.on} className={s.on} eager={i < 3} sizes={sz(x.w)} />
+                    {x.spill && (
+                      <span className={s.spill} style={{ '--sw': x.w + 2 * p.spillW, '--sm': p.spillW, '--g': p.ground } as CSSProperties}>
+                        <Layer img={x.spill} sizes={sz(x.w + 2 * p.spillW)} />
+                      </span>
+                    )}
+                    <span className={s.open} aria-hidden="true">
+                      {x.type}
                       <IconArrow />
-                    </Link>
-                    <a className="btn btn--line" href={shop.url} target="_blank" rel="noopener" aria-label={`View the ${shop.name} website (opens in a new tab)`}>
-                      View website
-                      <IconOut />
-                    </a>
-                  </div>
+                    </span>
+                  </Link>
+                )
+              })}
+              {p.capRight && (
+                <div className={s.cap} style={{ '--w': p.capW } as CSSProperties} aria-hidden="true">
+                  <Layer img={p.capRight} className={s.off} sizes={sz(p.capW)} />
                 </div>
               )}
             </div>
+            <div className={s.haze} aria-hidden="true" />
+            <div className={s.scooter} aria-hidden="true">
+              <Scooter />
+            </div>
+            <div className={s.fg} ref={fg} aria-hidden="true">
+              {p.sprites.map((sp, i) => (
+                <span key={i} className={s.sprite} data-name={sp.name} style={{ '--w': sp.w, '--x': sp.x } as CSSProperties}>
+                  <Layer img={sp.img} sizes={sz(sp.w)} />
+                </span>
+              ))}
+            </div>
           </div>
+        )}
 
+        <div className={s.console}>
+          <p className={s.lede}>{p.lede}</p>
           <div className={s.controls}>
             {hasStreet ? (
-              <div className={s.seg} role="group" aria-label="How to browse the samples">
+              <div className={s.switch} role="group" aria-label="How to browse the samples">
                 <button type="button" aria-pressed={mode === 'walk'} onClick={toStreet}>
                   Street
                 </button>
@@ -351,79 +508,16 @@ export function Street(p: StreetProps) {
               </div>
             )}
           </div>
-        </div>
-
-        {hasStreet && (
-          <div
-            className={s.street}
-            ref={street}
-            style={vars}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-            onClickCapture={(e) => {
-              if (swallow.current) {
-                e.preventDefault()
-                e.stopPropagation()
-              }
-            }}
-          >
-            <div className={s.strip} ref={strip}>
-              {p.capLeft && (
-                <div className={s.cap} style={{ '--w': p.capW } as CSSProperties} aria-hidden="true">
-                  <Layer img={p.capLeft} className={s.off} eager sizes={tileSizes} />
-                </div>
-              )}
-              {shops.map((x, i) => {
-                const isLit = mode !== 'walk' || (ready && i < lit)
-                return (
-                  <Link
-                    key={x.slug}
-                    href={`/websites/${x.slug}/`}
-                    className={s.shop}
-                    data-shop
-                    data-lit={isLit || undefined}
-                    data-ignite={i % 3}
-                    style={{ '--w': x.w } as CSSProperties}
-                    aria-label={`${x.name}: ${x.type} sample`}
-                    onFocus={(e) => {
-                      if (mode === 'walk' && e.currentTarget.matches(':focus-visible')) goTo(i)
-                    }}
-                    draggable={false}
-                  >
-                    <Layer img={x.off} className={s.off} eager={i < 2} sizes={sz(x.w)} />
-                    <Layer img={x.on} className={s.on} eager={i < 2} sizes={sz(x.w)} />
-                    {x.spill && (
-                      <span className={s.spill} style={{ '--sw': x.w + 2 * p.spillW, '--sm': p.spillW, '--g': p.ground } as CSSProperties}>
-                        <Layer img={x.spill} sizes={sz(x.w + 2 * p.spillW)} />
-                      </span>
-                    )}
-                  </Link>
-                )
-              })}
-              {p.capRight && (
-                <div className={s.cap} style={{ '--w': p.capW } as CSSProperties} aria-hidden="true">
-                  <Layer img={p.capRight} className={s.off} sizes={tileSizes} />
-                </div>
-              )}
-            </div>
-            <div className={s.fg} ref={fg} aria-hidden="true">
-              {p.sprites.map((sp, i) => (
-                <span key={i} className={s.sprite} style={{ '--w': sp.w, '--x': sp.x } as CSSProperties}>
-                  <Layer img={sp.img} sizes={sz(sp.w)} />
-                </span>
-              ))}
-            </div>
+          {hasStreet && (
             <p className={s.hint} data-hidden={moved || mode !== 'walk' || undefined} aria-hidden="true">
               Scroll to walk the street
               <IconDown />
             </p>
-            <span className={s.rail} aria-hidden="true">
-              <span ref={rail} />
-            </span>
-          </div>
-        )}
+          )}
+        </div>
+        <span className={s.rail} aria-hidden="true">
+          <span ref={rail} />
+        </span>
       </div>
     </div>
   )

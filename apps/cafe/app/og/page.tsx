@@ -10,15 +10,17 @@ export const metadata: Metadata = { title: 'Share image', robots: { index: false
 export default function Og() {
   return (
     <main className={s.og}>
-      <div className={s.text}>
-        <p className={s.name}>Pehli Khep</p>
-        <p className={s.what}>Bakery and café, Dehradun</p>
-        <p className={s.line}>
-          Butter buns came out <span>4 min ago.</span>
-        </p>
-      </div>
+      <p className={s.clock}>
+        4:06<span>pm</span>
+      </p>
       <div className={s.pic}>
-        <Picture img={IMG['bakes/bun']} alt="" sizes="520px" priority imgClassName={s.img} />
+        <Picture img={IMG['cut/puff']} alt="" sizes="700px" priority placeholder="none" imgClassName={s.img} />
+      </div>
+      <div className={s.text}>
+        <p className={s.line}>
+          Veg puffs came out <span>6 min ago.</span>
+        </p>
+        <p className={s.what}>Pehli Khep · bakery and café, Rajpur Road, Dehradun</p>
       </div>
     </main>
   )

@@ -16,9 +16,9 @@ const NAV: { key: NavKey; href: string; long: string; short: string }[] = [
   { key: 'consult', href: '/consult/', long: 'Consultation', short: 'Consult' },
 ]
 
-function Header({ current }: { current?: NavKey }) {
+function Header({ current, poster }: { current?: NavKey; poster?: boolean }) {
   return (
-    <header className={`${s.head} noprint`}>
+    <header className={`${s.head} ${poster ? s.onPoster : ''} noprint`}>
       <div className={s.headIn}>
         <Link href="/" className={s.name}>
           Raizada Kidwai <span className={s.amp}>&amp;</span> Bhalla
@@ -106,8 +106,8 @@ function Footer() {
           </p>
           <h2 className={`${s.fHead} ${s.fHead2}`}>Colophon</h2>
           <p>
-            Set in Newsreader, in one weight, roman and italic, with small capitals taken from its six-point master. No
-            photographs, no tracking, nothing loaded from elsewhere.
+            Set in Newsreader, in one weight, roman and italic, with small capitals taken from its six-point master. The
+            still life on the title page is modelled and lit in the browser. No tracking, nothing loaded from elsewhere.
           </p>
         </div>
       </div>
@@ -122,17 +122,17 @@ function Footer() {
   )
 }
 
-export function Page({ current, children }: { current?: NavKey; children: ReactNode }) {
+export function Page({ current, poster, children }: { current?: NavKey; poster?: boolean; children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">
         Skip to the text
       </a>
-      <Header current={current} />
+      <Header current={current} poster={poster} />
       <p className={`printonly ${s.printHead}`}>
         {firm.name}, {firm.style} · {firm.locality}, {firm.city} {firm.pin}
       </p>
-      <main id="main" tabIndex={-1} className={s.main}>
+      <main id="main" tabIndex={-1} className={`${s.main} ${poster ? s.mainPoster : ''}`}>
         {children}
       </main>
       <Footer />

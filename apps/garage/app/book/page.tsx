@@ -10,10 +10,16 @@ export default function BookPage() {
   return (
     <main id="main" className={s.page}>
       <header className={s.top}>
-        <h1 className={`display ${s.h1}`}>Book a bay</h1>
+        <img className={s.art} src="/parts/strut.webp" width={560} height={560} alt="" />
+        <h1 className={`display ${s.h1}`}>
+          Book
+          <br />a bay
+        </h1>
         <p className={s.intro}>Pick a day and an hour when a bay is free. Drive in, or we collect the car from you.</p>
       </header>
-      <Booking />
+      <div className={s.body}>
+        <Booking />
+      </div>
     </main>
   )
 }

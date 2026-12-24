@@ -288,6 +288,8 @@ export const totals = {
   sold: homes.filter((h) => h.status === 'sold').length,
   from: Math.min(...homes.map((h) => h.price)),
   to: Math.max(...homes.map((h) => h.price)),
+  /** Lowest price among homes that can be bought today. */
+  availableFrom: Math.min(...homes.filter((h) => h.status === 'available').map((h) => h.price)),
 }
 
 /** The closest available home to a sold or held one: same type first, then nearest level, then price. */

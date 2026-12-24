@@ -34,7 +34,7 @@ export function Switch({ lamp, big = false }: { lamp: Lamp; big?: boolean }) {
   )
 }
 
-export function LampTile({ lamp, sizes = '(min-width: 1100px) 300px, (min-width: 700px) 31vw, 46vw' }: { lamp: Lamp; sizes?: string }) {
+export function LampTile({ lamp, sizes = '(min-width: 1000px) 30vw, (min-width: 520px) 46vw, 92vw' }: { lamp: Lamp; sizes?: string }) {
   return (
     <article className={s.tile}>
       <Link href={`/lamp/${lamp.slug}/`} className={s.tileImg} aria-label={`${lamp.name}, ${lamp.kind}`} tabIndex={-1}>

@@ -79,6 +79,7 @@ export function Footer() {
         <a href={c.href} title={c.title} target="_blank" rel="noopener">{c.label} ↗</a>
         <span>{c.disclosure}</span>
       </p>
+      <div className={s.footWord} aria-hidden="true" data-t="PEELI BATTI" />
     </footer>
   )
 }

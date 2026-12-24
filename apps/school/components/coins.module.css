@@ -1,0 +1,138 @@
+.wrap {
+  margin: 18px 0 0;
+  background: #14235a;
+  border-radius: 16px;
+  padding: 18px 14px 14px;
+  color: #fff;
+}
+.stacks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: end;
+  min-height: 190px;
+}
+.col {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  text-align: center;
+}
+.stack {
+  position: relative;
+  width: clamp(60px, 9vw, 84px);
+  transition: height 0.4s var(--ease);
+}
+.coin {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffc83d;
+  box-shadow:
+    0 5px 0 #d9981a,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.28);
+  animation: drop 0.5s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+  transition:
+    background-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.coin[data-kind='bus'] {
+  background: #7cc6ff;
+  box-shadow:
+    0 5px 0 #3b8fd0,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+.coin[data-kind='coaching'] {
+  background: #ff8a94;
+  box-shadow:
+    0 5px 0 #d7263d,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+.coin[data-kind='annual'] {
+  background: #7fd0a3;
+  box-shadow:
+    0 5px 0 #3c9a6b,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+.coin[data-kind='once'] {
+  background: #fff;
+  box-shadow:
+    0 5px 0 #b9c2ec,
+    inset 0 0 0 3px rgba(20, 35, 90, 0.12);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+.sum {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: clamp(19px, 2vw, 24px);
+  letter-spacing: -0.02em;
+  animation: settle 0.3s var(--ease);
+}
+@keyframes settle {
+  from {
+    opacity: 0.2;
+    transform: translateY(4px);
+  }
+}
+.label {
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.8);
+}
+.label strong {
+  display: block;
+  color: #fff;
+  font-size: 14.5px;
+}
+.legend {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+}
+.unit {
+  flex-basis: 100%;
+  font-weight: 600;
+  color: #fff;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.key::before {
+  content: '';
+  width: 14px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffc83d;
+}
+.key[data-kind='bus']::before {
+  background: #7cc6ff;
+}
+.key[data-kind='coaching']::before {
+  background: #ff8a94;
+}
+.key[data-kind='annual']::before {
+  background: #7fd0a3;
+}
+.key[data-kind='once']::before {
+  background: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .coin,
+  .sum {
+    animation: none !important;
+  }
+}

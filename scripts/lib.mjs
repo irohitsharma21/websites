@@ -43,6 +43,9 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
  * fifo: waiters take a numbered ticket and are served oldest first, so nobody starves in a busy queue.
  */
 export async function acquireLock(name, { quiet = false, slots = 1, fifo = false } = {}) {
+  // A parent process that already holds a slot of this lock for a whole batch (apps/hub/capture-all.sh holds
+  // one "chrome" slot while it runs capture.mjs and record.mjs one after another) says so with LOCK_HELD_<NAME>=1.
+  if (process.env[`LOCK_HELD_${String(name).toUpperCase()}`] === '1') return () => {}
   const dir = path.join(ROOT, '.locks')
   fs.mkdirSync(dir, { recursive: true })
   const alive = (pid) => {

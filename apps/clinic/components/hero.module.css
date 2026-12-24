@@ -1,0 +1,322 @@
+/* The first screen is a poster: one colour, one giant word, one still life in front of it. */
+.poster {
+  --g: 28vw;
+  --sy-hi: -0.44em;
+  --sy-en: -0.38em;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--field);
+  color: var(--ink-field);
+  padding-bottom: 2rem;
+}
+/* slow sunlight across the field */
+.poster::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -30vw;
+  right: -25vw;
+  width: 110vw;
+  height: 110vw;
+  max-width: 70rem;
+  max-height: 70rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ff9a78 0%, rgba(255, 154, 120, 0.55) 45%, rgba(255, 154, 120, 0) 100%);
+  animation: sun 16s ease-in-out infinite alternate;
+}
+@keyframes sun {
+  to {
+    transform: translate(-14%, 10%) scale(1.12);
+  }
+}
+.inner {
+  display: flow-root;
+  position: relative;
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* the giant word, in both scripts: the chosen language is monumental, the other rides under it */
+.words {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  top: calc(var(--g) * 0.5);
+  pointer-events: none;
+  user-select: none;
+}
+.words p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 900;
+  transform-origin: 0 0;
+  transition:
+    transform 850ms cubic-bezier(0.7, 0, 0.2, 1),
+    color 500ms var(--ease);
+  will-change: transform;
+}
+.words .wordEn {
+  font-family: var(--font-latin), sans-serif;
+  font-size: var(--g);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--ink-field);
+}
+.words .wordHi {
+  font-family: var(--font-hi);
+  font-size: calc(var(--g) * 0.9);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #fff;
+  transform: translate(0.03em, var(--sy-hi)) scale(0.33);
+}
+:global(html[data-lang='hi']) .words .wordHi {
+  color: var(--ink-field);
+  transform: translateY(-0.1em);
+}
+:global(html[data-lang='hi']) .words .wordEn {
+  color: #fff;
+  transform: translate(0.02em, var(--sy-en)) scale(0.33);
+}
+.words span {
+  display: inline-block;
+  animation: rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms + 60ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em) rotate(3deg);
+  }
+}
+
+/* the still life */
+.stage {
+  position: relative;
+  z-index: 2;
+  width: 94vw;
+  height: 76vw;
+  margin: 3.5vw -6vw 0 auto;
+  pointer-events: none;
+}
+.canvas,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas {
+  opacity: 0;
+  transition: opacity 800ms var(--ease);
+}
+.canvasOn {
+  opacity: 1;
+}
+.still {
+  transition: opacity 600ms var(--ease) 300ms;
+}
+.still img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stillOff {
+  opacity: 0;
+}
+
+/* waiting-room display */
+.board {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.9rem;
+  background: var(--ink-field);
+  color: #fff;
+  border-radius: 0.7rem;
+  box-shadow: 0 5px 0 rgba(8, 28, 51, 0.28);
+  transform: rotate(-2.5deg);
+  transition: background-color 400ms var(--ease);
+}
+.boardLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sun);
+  line-height: 1.2;
+}
+.boardLabel [lang='hi'] {
+  line-height: 1.4;
+}
+.boardNum {
+  min-width: 1.4em;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  animation: flip 420ms var(--ease);
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+.boardYours {
+  background: #0d5c3a;
+}
+
+/* the first action */
+.ask {
+  position: relative;
+  z-index: 3;
+  margin-top: -0.5rem;
+}
+.ask h1 {
+  color: var(--ink-field);
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 14em;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 100%;
+  min-height: 4.4rem;
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 0 rgba(8, 28, 51, 0.22);
+  color: var(--ink-field);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.22;
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease),
+    box-shadow 160ms var(--ease),
+    background-color 180ms var(--ease);
+}
+.tile [lang='hi'] {
+  line-height: 1.42;
+}
+.tileIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background: var(--sun);
+  color: var(--ink-field);
+  transition: transform 260ms var(--ease);
+}
+@media (hover: hover) {
+  .tile:hover {
+    color: var(--ink-field);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 rgba(8, 28, 51, 0.22);
+  }
+  .tile:hover .tileIcon {
+    transform: rotate(-8deg) scale(1.08);
+  }
+}
+.tile:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(8, 28, 51, 0.22);
+}
+.tile:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.under {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+.under a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-field);
+  font-weight: 800;
+}
+.under a:hover {
+  color: var(--ink-field);
+  text-decoration-thickness: 0.16em;
+}
+.under a:focus-visible {
+  outline-color: #fff;
+}
+.meaning {
+  max-width: 30rem;
+}
+
+@media (min-width: 900px) {
+  .poster {
+    --g: min(20.5vw, 21.5rem);
+    --sy-hi: 1.04em;
+    --sy-en: 1.02em;
+    padding-bottom: 2.75rem;
+  }
+  .words {
+    top: calc(var(--g) * 0.34);
+  }
+  .stage {
+    position: absolute;
+    right: -4vw;
+    top: -3.75rem;
+    width: min(56vw, 52rem);
+    height: auto;
+    aspect-ratio: 94 / 76;
+    margin: 0;
+  }
+  .board {
+    left: auto;
+    right: 9%;
+    bottom: auto;
+    top: 5rem;
+  }
+  .ask {
+    margin-top: 0;
+    padding-top: calc(var(--g) * 1.74);
+  }
+  .ask h1 {
+    max-width: none;
+  }
+  .tiles {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.7rem;
+  }
+  .tile {
+    min-height: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster::before,
+  .words span,
+  .boardNum {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Look at any page: N scroll frames at one width, joined into a single image, plus the page's text outline.
-//   OUT=/dir node scripts/look.mjs name=url [--w 1440] [--frames 6] [--wait 2500]
+//   OUT=/dir node scripts/look.mjs name=url [--w 1440] [--frames 6] [--wait 2500] [--wheel]
 import path from 'node:path'
 import fs from 'node:fs'
 import sharp from 'sharp'
@@ -25,9 +25,21 @@ for (const arg of items) {
     const shots = []
     for (let k = 0; k < N; k++) {
       const y = Math.round(((total - H) * k) / Math.max(1, N - 1))
-      await page.mouse.wheel(0, 1)
-      await page.evaluate((yy) => window.scrollTo({ top: yy, behavior: 'instant' }), y)
-      await sleep(1100)
+      if (o.wheel) {
+        // scroll like a person: wheel ticks until the page reaches y (smooth-scroll libraries only follow real input)
+        await page.mouse.move(W / 2, H / 2)
+        for (let n = 0; n < 400; n++) {
+          const at = await page.evaluate(() => window.scrollY)
+          if (at >= y - 4) break
+          await page.mouse.wheel(0, Math.min(240, y - at))
+          await sleep(40)
+        }
+        await sleep(1400)
+      } else {
+        await page.mouse.wheel(0, 1)
+        await page.evaluate((yy) => window.scrollTo({ top: yy, behavior: 'instant' }), y)
+        await sleep(1100)
+      }
       shots.push(await sharp(await page.screenshot({ type: 'png' })).resize({ width: W < 600 ? 300 : 820 }).png().toBuffer())
     }
     const metas = await Promise.all(shots.map((b) => sharp(b).metadata()))

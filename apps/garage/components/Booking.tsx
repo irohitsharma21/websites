@@ -53,7 +53,8 @@ export function Booking() {
     }),
     [est.pickup],
   )
-  const form = useDemoForm<V>({ initial, validators })
+  // a short pretend-send: the confirmation replaces the form while the tap is still fresh
+  const form = useDemoForm<V>({ initial, validators, delay: 380 })
   const { values, errors, status } = form
 
   useEffect(() => {

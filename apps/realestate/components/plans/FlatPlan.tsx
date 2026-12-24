@@ -253,7 +253,7 @@ function Sheet({ layout, bounds, orient, ls, title, shortTitle, lobbyLabel, stac
             onPointerEnter={(e) => {
               if (e.pointerType === 'mouse') onRoom?.(r.id)
             }}
-            onClick={() => onRoom?.(activeRoom === r.id ? null : r.id)}
+            onClick={(e) => onRoom?.((e.nativeEvent as PointerEvent).pointerType === 'mouse' || activeRoom !== r.id ? r.id : null)}
           />
         ))}
     </svg>

@@ -33,7 +33,7 @@ export const metadata = buildMetadata({
   url: SITE_URL,
   ogImageAlt: 'A wheel corner taken apart on a workshop floor: tyre, alloy, brake disc, red caliper, hub, knuckle, strut and lower arm',
 })
-export const viewport = buildViewport('#c9cccb')
+export const viewport = buildViewport('#15181a')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

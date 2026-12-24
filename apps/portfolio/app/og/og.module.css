@@ -1,10 +1,10 @@
-.card { width: 1200px; height: 630px; background: #777; color: #000; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.card { width: 1200px; height: 630px; background: #0a0a0a; color: #f4f2ec; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 :global(html):has(.card) { scrollbar-gutter: auto; overflow: hidden; }
 .text { padding: 36px 52px 0; }
 .name { font-size: 150px; font-weight: 800; letter-spacing: -0.058em; line-height: 0.9; margin-left: -6px; }
 .role { margin-top: 12px; font-size: 44px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
-.strip { display: flex; background: #0b0b0b; margin-bottom: 40px; padding: 0 6px; position: relative; }
-.strip::before, .strip::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: linear-gradient(90deg, transparent 0 27%, #777 27% 73%, transparent 73% 100%) 0 0 / 26px 100% round; }
+.strip { display: flex; background: #1c1c1b; margin-bottom: 40px; padding: 0 6px; position: relative; }
+.strip::before, .strip::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: linear-gradient(90deg, transparent 0 27%, #0a0a0a 27% 73%, transparent 73% 100%) 0 0 / 26px 100% round; }
 .strip::before { top: 9px; }
 .strip::after { bottom: 9px; }
 .frame { position: relative; flex: var(--ar) 1 0px; padding: 30px 6px 50px; min-width: 0; }

@@ -20,7 +20,7 @@ export default function ConsultPage() {
   const about = Object.fromEntries(situations.map((s) => [s.id, [s.practice, s.said] as [string, string]]))
   return (
     <Page current="consult">
-      <header className="spread">
+      <header className="spread dark masthead">
         <p className={`side ${c.crumb}`}>First consultation</p>
         <div className="body">
           <h1 className="title wide">Request a consultation</h1>

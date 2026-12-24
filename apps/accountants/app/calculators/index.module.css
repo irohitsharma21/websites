@@ -1,17 +1,19 @@
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.head { padding: clamp(1.75rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 0.9rem; max-width: 52rem; }
-.head p { color: var(--ink-2); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); max-width: 58ch; }
-.list { border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+.head { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.5rem, 3.5vw, 2.75rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 0.9rem; background: var(--green); color: var(--cream); box-shadow: 0 0 0 100vmax var(--green); clip-path: inset(0 -100vmax); }
+.head h1 { font-size: clamp(3rem, 1.6rem + 7.5vw, 8rem); font-weight: 600; font-stretch: 75%; line-height: 0.88; letter-spacing: -0.01em; max-width: 9em; }
+.head p { color: var(--on-ink-2); font-weight: 500; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); max-width: 58ch; }
+.list { border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); margin-bottom: clamp(3rem, 7vw, 5rem); }
 .list li + li { border-top: 1px solid var(--rule-2); }
 .item { display: grid; gap: 1.25rem; padding: 1.6rem 0 1.8rem; text-decoration: none; }
 .text { display: grid; gap: 0.5rem; align-content: start; }
-.text h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
+.text h2 { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 600; font-stretch: 75%; line-height: 0.9; color: var(--green); }
 .text p { color: var(--ink-2); max-width: 46ch; }
 .go { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 0.25em; }
 .item:hover .go { text-decoration-color: currentColor; }
 .item:hover .go svg { transform: translateX(4px); }
-.sheet { transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); }
-.item:hover .sheet { border-color: var(--ink); background: #f8fcf7; }
+.sheet { transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+.sheet { box-shadow: 6px 8px 0 var(--green); }
+.item:hover .sheet { border-color: var(--ink); background: #fffdf6; transform: translate(-2px, -3px) rotate(-0.4deg); box-shadow: 9px 12px 0 var(--red); }
 @media (min-width: 900px) {
   .item { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); padding: 2.5rem 0 2.75rem; align-items: center; }
 }

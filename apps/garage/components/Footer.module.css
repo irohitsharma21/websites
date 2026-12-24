@@ -12,7 +12,7 @@
   line-height: 0.8;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #24292c;
+  color: var(--red);
   letter-spacing: -0.005em;
   margin-left: -0.04em;
 }
@@ -50,7 +50,7 @@
   min-height: 44px;
   color: #fff;
   text-decoration: none;
-  background: linear-gradient(var(--red), var(--red)) left calc(100% - 9px) / 0 2px no-repeat;
+  background: linear-gradient(var(--yellow), var(--yellow)) left calc(100% - 9px) / 0 2px no-repeat;
   transition: background-size 0.35s var(--ease);
 }
 .list a:hover {
@@ -79,11 +79,11 @@
   color: #fff;
   font-weight: 600;
   text-underline-offset: 4px;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--yellow);
   text-decoration-thickness: 2px;
 }
 .concept:hover {
-  color: #ff8a82;
+  color: var(--yellow);
 }
 .disc {
   color: #aab0b2;

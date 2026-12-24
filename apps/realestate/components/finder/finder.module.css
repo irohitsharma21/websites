@@ -573,7 +573,7 @@
   white-space: nowrap;
 }
 .list thead th {
-  height: 40px;
+  height: 44px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--fg-3);
@@ -614,7 +614,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -650,7 +650,7 @@
     line-height: 1.25;
   }
   .list thead th {
-    height: 40px;
+    height: 44px;
   }
   .subFacing {
     display: block;
@@ -663,6 +663,19 @@
   }
 }
 @media (max-width: 380px) {
+  /* four facings do not fit on one line of a small phone: two rows of two */
+  .moreBody .group {
+    flex-wrap: wrap;
+  }
+  .moreBody .seg {
+    flex: 1 1 40%;
+    margin-top: -1px;
+    border-radius: 0;
+  }
+  .barInner > .group:first-child .seg,
+  .view .seg {
+    padding: 0 10px;
+  }
   .list {
     font-size: 0.875rem;
   }

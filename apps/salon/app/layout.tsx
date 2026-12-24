@@ -13,9 +13,9 @@ export const metadata = buildMetadata({
   description:
     'Hair, skin, nails and spa in Sarabha Nagar, Ludhiana. Add your services, see who does them all and when they are free, with the time and the bill worked out as you go.',
   url: SITE_URL,
-  ogImageAlt: 'Gesu Salon & Spa, Ludhiana: a ribbon of fine tomato-red strands on lilac grey',
+  ogImageAlt: 'Gesu Salon & Spa, Ludhiana: the name woven into flowing copper-red hair',
 })
-export const viewport = buildViewport('#CFC7D9')
+export const viewport = buildViewport('#170A1D')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

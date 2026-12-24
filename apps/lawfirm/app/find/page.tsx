@@ -26,7 +26,7 @@ export default function FindPage() {
   const areas = Object.fromEntries(practices.map((p) => [p.slug, p.name]))
   return (
     <Page current="find">
-      <section className="spread">
+      <section className="spread dark burg masthead">
         <p className={`side ${f.crumb}`}>Practice finder</p>
         <div className="body">
           <h1 className="title wide">What has happened?</h1>
@@ -38,7 +38,7 @@ export default function FindPage() {
             This is what a clerk would tell you at the door. It is not legal advice, and it does not replace advice on
             your own dates and documents.
           </Note>
-          <Finder entries={entries} areas={areas} />
+          <Finder entries={entries} areas={areas} big />
         </div>
       </section>
 

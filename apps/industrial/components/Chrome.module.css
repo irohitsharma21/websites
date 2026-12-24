@@ -30,7 +30,7 @@
   font-weight: 700;
 }
 .brand svg {
-  color: var(--blue);
+  color: var(--hot);
   flex: none;
 }
 .nav {
@@ -63,7 +63,7 @@
   color: var(--ink);
 }
 .navLink[aria-current='page'] {
-  border-bottom-color: var(--blue);
+  border-bottom-color: var(--hot);
 }
 .rfq {
   grid-area: rfq;
@@ -86,7 +86,7 @@
 }
 .rfq:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .count {
   min-width: 28px;
@@ -100,8 +100,8 @@
   font-weight: 700;
 }
 .count[data-on='true'] {
-  background: var(--blue);
-  color: #fff;
+  background: var(--hot);
+  color: #14171a;
 }
 
 @media (min-width: 760px) {
@@ -133,7 +133,8 @@
 /* ---------- footer ---------- */
 .footer {
   margin-top: clamp(48px, 8vw, 96px);
-  background: var(--ink);
+  background: #0c0e10;
+  border-top: 1px solid var(--hair);
   color: #e8ecef;
   font-size: 0.95rem;
 }
@@ -145,7 +146,6 @@
 }
 .footer :focus-visible {
   outline-color: #fff;
-  box-shadow: 0 0 0 4px var(--blue);
 }
 .footGrid {
   display: grid;
@@ -291,7 +291,7 @@
 }
 .chip button:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .trayClear {
   display: none;
@@ -317,7 +317,7 @@
 .add[data-done='true'] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .cmp {
   display: inline-flex;
@@ -355,8 +355,8 @@
   content: '';
   width: 11px;
   height: 6px;
-  border-left: 2.5px solid #fff;
-  border-bottom: 2.5px solid #fff;
+  border-left: 2.5px solid var(--on-blue);
+  border-bottom: 2.5px solid var(--on-blue);
   transform: rotate(-45deg) translate(1px, -1px);
 }
 .cmp input:disabled {

@@ -5,42 +5,50 @@
   width: 1200px;
   height: 630px;
   overflow: hidden;
-  background: var(--concrete);
+  background:
+    radial-gradient(70% 90% at 70% 45%, rgb(255 96 72 / 0.6), rgb(255 96 72 / 0) 60%),
+    var(--red);
+  color: #fff;
+}
+.word {
+  position: absolute;
+  left: 30px;
+  top: -34px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 470px;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  color: #fff;
 }
 .text {
   position: absolute;
-  left: 56px;
-  top: 44px;
+  left: 44px;
+  bottom: 52px;
   z-index: 2;
-}
-.name {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 46px;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--red-deep);
 }
 .h {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 176px;
-  line-height: 0.84;
+  font-size: 92px;
+  line-height: 0.86;
   text-transform: uppercase;
+  color: var(--yellow);
 }
 .sub {
-  margin: 22px 0 0;
-  font-size: 30px;
+  margin: 12px 0 0;
+  font-size: 27px;
   font-weight: 500;
 }
 .img {
   position: absolute;
-  right: -40px;
-  top: -70px;
-  width: 760px;
-  height: 760px;
+  right: 10px;
+  top: -64px;
+  width: 720px;
+  height: 720px;
 }
 .stripe {
   position: absolute;

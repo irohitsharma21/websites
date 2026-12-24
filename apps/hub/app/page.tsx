@@ -13,6 +13,7 @@ import s from './page.module.css'
 interface StreetData {
   px: number
   height: number
+  base?: number
   ground: number
   spill: number
   cap: number
@@ -42,7 +43,8 @@ export default function Home() {
   const groups = sectors
     .map((sec) => ({ title: sec.title, items: listed.filter((x) => x.sector === sec.id).map((x) => ({ slug: x.slug, label: x.status === 'real' ? `${x.businessType} (real work)` : x.businessType })) }))
     .filter((g) => g.items.length)
-  const many = conceptCount >= 6
+  const many = conceptCount >= 6 && shops.length >= 4
+  const hasReal = samples.some((x) => x.status === 'real')
   return (
     <>
       <Street
@@ -51,28 +53,30 @@ export default function Home() {
         capRight={img('street/off/cap-right')}
         capW={street.cap}
         H={street.height}
+        base={street.base ?? street.height}
         ground={street.ground}
         spillW={street.spill}
         sprites={sprites}
-        headline={many && shops.length ? 'Every shop on this street is a website I built.' : 'Websites that bring your business bookings, orders and calls.'}
-        lede={
-          many && shops.length
-            ? 'I’m Rohit, an AI engineer in Noida. Find the shop closest to your business and open it.'
-            : shops.length
-              ? 'I’m Rohit, an AI engineer in Noida. Each shop below is a finished sample website: open the one closest to your business.'
-              : 'I’m Rohit, an AI engineer in Noida. Every sample below is a finished website: open the one closest to your business.'
-        }
+        line={many ? ['Every shop', 'on this street', 'is a website', 'I built.'] : ['Websites that', 'bring you', 'bookings, orders', 'and calls.']}
+        lede="I’m Rohit, an AI engineer in Noida. Find the shop closest to your business and open it."
         contact={{ wa: waLink(), tel: owner.phoneHref, mail: owner.emailHref }}
         groups={groups}
       />
       <main id="main">
-        <section id="samples" className={s.samples} aria-labelledby="samples-h">
+        <section id="samples" className={s.samples} aria-labelledby="samples-h" data-dusk>
           <div className="wrap">
             <div className={s.samplesHead}>
-              <h2 id="samples-h">{samples.length > 1 ? `All ${samples.length} samples, in one list` : 'The samples'}</h2>
+              <h2 id="samples-h">
+                {samples.length > 1 ? (
+                  <>
+                    <span className={s.count}>{samples.length}</span> websites. Pick the one closest to yours.
+                  </>
+                ) : (
+                  'The samples'
+                )}
+              </h2>
               <p>
-                Pick the one closest to your business. Each opens as a full website in a new tab. The businesses are fictional: these are concepts I designed and built to show my work
-                {samples.some((x) => x.status === 'real') ? ', except my own portfolio, which is real.' : '.'}
+                Each one opens as a full website. The businesses are fictional: these are concepts I designed and built to show my work{hasReal ? ', except my own portfolio, which is real.' : '.'}
               </p>
             </div>
             <SampleList />

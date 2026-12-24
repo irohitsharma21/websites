@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { gst, type GstMode, type GstSupply } from '@/lib/calc'
 import { inr, pct, rupeesInWords, split } from '@/lib/format'
 import { num, useQuery } from '@/lib/useQuery'
-import { Assumptions, NumField, Seg, Tools } from './Field'
+import { Assumptions, Key, NumField, Seg, Tools } from './Field'
 import L from '../ledger.module.css'
 import s from './calc.module.css'
 
@@ -102,11 +102,26 @@ export function GstCalc() {
         </Assumptions>
       </div>
       <div className={s.right}>
-        <div className={s.key} aria-live="polite">
-          <p className={s.keyLabel}>{mode === 'add' ? 'Invoice total' : 'Taxable value'}</p>
-          <p className={s.keyFig}>{g ? inr(mode === 'add' ? g.total : g.taxable, 2) : '—'}</p>
-          <p className={s.keySub}>{g ? `GST in it: ${inr(g.tax, 2)} at ${pct(rate!)}%` : 'Enter an amount to see the working.'}</p>
-        </div>
+        <Key
+          label={mode === 'add' ? 'Invoice total' : 'Taxable value'}
+          value={g ? (mode === 'add' ? g.total : g.taxable) : null}
+          paise
+          sub={g ? `GST in it: ${inr(g.tax, 2)} at ${pct(rate!)}%` : 'Enter an amount to see the working.'}
+          parts={
+            g
+              ? supply === 'intra'
+                ? [
+                    { label: 'Taxable', v: g.taxable },
+                    { label: 'CGST', v: g.cgst },
+                    { label: 'SGST/UTGST', v: g.sgst },
+                  ]
+                : [
+                    { label: 'Taxable', v: g.taxable },
+                    { label: 'IGST', v: g.igst },
+                  ]
+              : undefined
+          }
+        />
         <section className={s.working} aria-label="Working">
           {g ? (
             <>

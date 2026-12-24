@@ -1,20 +1,27 @@
 import { owner } from '@rohit/kit/owner'
-import { waLink } from '@/content/catalog'
+import { Picture } from '@rohit/kit/picture'
+import { img, waLink } from '@/content/catalog'
 import { about } from '@/content/site'
 import { IconChat, IconMail, IconPhone } from '@/lib/icons'
 import s from './Contact.module.css'
 
 export function Contact() {
+  const lamp = img('street/fg/lamp')
   return (
-    <section id="contact" aria-labelledby="contact-h" className={s.section}>
-      <div className="wrap">
-        <header className={s.head}>
-          <h2 id="contact-h">Tell me about your business</h2>
-          <p className={s.lede}>
-            Send a WhatsApp message with what you do and where you are. That is the quickest way to reach me.
-          </p>
-        </header>
-
+    <section id="contact" data-dusk aria-labelledby="contact-h" className={s.section}>
+      {lamp ? (
+        <div className={s.lamp} aria-hidden="true">
+          <span className={s.glow} />
+          <Picture img={lamp} alt="" sizes="200px" placeholder="none" imgClassName={s.lampImg} />
+        </div>
+      ) : null}
+      <div className={`wrap ${s.inner}`}>
+        <h2 id="contact-h" className={s.line}>
+          Tell me about your business.
+        </h2>
+        <p className={s.lede}>
+          Send a WhatsApp message with what you do and where you are. That is the quickest way to reach me. {about.based}
+        </p>
         <ul className={s.ways}>
           <li>
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className={`${s.way} ${s.primary}`}>
@@ -45,8 +52,6 @@ export function Contact() {
             </a>
           </li>
         </ul>
-
-        <p className={s.based}>{about.based}</p>
       </div>
     </section>
   )

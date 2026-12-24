@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { sip, type SipYear } from '@/lib/calc'
 import { grp, inr, pct } from '@/lib/format'
 import { num, useQuery } from '@/lib/useQuery'
-import { Assumptions, NumField, Tools } from './Field'
+import { Assumptions, Key, NumField, Tools } from './Field'
 import L from '../ledger.module.css'
 import s from './calc.module.css'
 
@@ -65,11 +65,19 @@ export function SipCalc() {
         </Assumptions>
       </div>
       <div className={s.right}>
-        <div className={s.key} aria-live="polite">
-          <p className={s.keyLabel}>{res ? `Estimated value after ${years} ${years === 1 ? 'year' : 'years'}` : 'Estimated value'}</p>
-          <p className={s.keyFig}>{res ? inr(res.value) : '—'}</p>
-          <p className={s.keySub}>{res ? `About ${short(res.value)}, if the return holds at ${pct(r!)}%. Not guaranteed.` : 'Enter the amount, return and years to see the working.'}</p>
-        </div>
+        <Key
+          label={res ? `Estimated value after ${years} ${years === 1 ? 'year' : 'years'}` : 'Estimated value'}
+          value={res ? res.value : null}
+          sub={res ? `About ${short(res.value)}, if the return holds at ${pct(r!)}%. Not guaranteed.` : 'Enter the amount, return and years to see the working.'}
+          parts={
+            res
+              ? [
+                  { label: 'You put in', v: res.invested },
+                  { label: 'Estimated growth', v: res.gain },
+                ]
+              : undefined
+          }
+        />
         <section className={s.working} aria-label="Working">
           {res && chart ? (
             <>
@@ -94,7 +102,7 @@ export function SipCalc() {
                 <figure className={s.chart}>
                   <div className={s.plot}>
                     <span className={s.axisTop}>{short(chart.top)}</span>
-                    <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <svg key={`${m}-${r}-${years}-${up}`} className={s.drawn} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                       <path d="M0 2H100M0 14.67H100M0 27.33H100" className={s.grid} />
                       <path d={chart.area} className={s.area} />
                       <path d={chart.invested} className={s.lineInv} />

@@ -4,6 +4,8 @@ import { buildMetadata, buildViewport, jsonLd } from '@rohit/kit/seo'
 import { SITE_URL } from '@/site'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
+import 'lenis/dist/lenis.css'
+import { SmoothScroll } from '@rohit/kit/smooth-scroll'
 import './globals.css'
 
 const display = Bodoni_Moda({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-display', adjustFontFallback: true, fallback: ['Didot', 'Georgia', 'serif'] })
@@ -35,9 +37,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <SmoothScroll lerp={0.1}>
+          <Header />
+          {children}
+          <Footer />
+        </SmoothScroll>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
       </body>
     </html>

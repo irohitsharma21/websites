@@ -6,7 +6,7 @@ import s from './page.module.css'
 
 export const metadata: Metadata = {
   title: 'Find a home: all 89, with prices and availability',
-  description: `Every home in Surmai on one chart: ${totals.available} available today, from ${formatCr(totals.from)}. Filter by size, facing, floor and budget, open any plan, and share the exact home.`,
+  description: `Every home in Surmai on one chart: ${totals.available} available today, from ${formatCr(totals.availableFrom)}. Filter by size, facing, floor and budget, open any plan, and share the exact home.`,
   alternates: { canonical: '/residences/' },
 }
 

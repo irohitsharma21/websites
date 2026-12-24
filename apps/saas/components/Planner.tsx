@@ -2,14 +2,25 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent } from 'react'
 import MapArt from './MapArt'
 import s from './Planner.module.css'
-import { DEPOT, H, MAX_STOPS, W, XS, YS, crossing, fmtKm, fmtMin, fmtRs, measure, riderMessage, routePath, same, splitSolve, splitWritten, xy, type Cell, type Stop } from '@/lib/route'
+import type { Town, TownRoute, TownStop } from './town'
+import { DEPOT, H, MAX_STOPS, W, XS, YS, crossing, fmtKm, fmtMin, fmtRs, measure, riderMessage, routePath, routePoints, same, splitSolve, splitWritten, xy, type Cell, type Stop } from '@/lib/route'
 import { ADD_ORDER, INITIAL_STOPS, NEW_STOPS } from '@/content/stops'
 
 const RIDER = [s.r1, s.r2, s.r3]
-const COLOUR = ['#0d1117', '#2b59ff', '#d63e17']
-const HINT = 'Tap any crossing to add a stop. Drag a stop to move it, and watch the round change.'
+const ROAD = ['#b6f000', '#6ea0ff', '#ff7a4d'] // route colours on the dark streets
+const SWATCH = ['#b6f000', '#2b59ff', '#d63e17']
+const GREY = '#aab3c0'
+const PIN_H = 34
+const HINT = 'Tap a crossing to drop a stop. Drag a stop and the round rewrites itself.'
+const RACE = 'A race from the shop: grey rides the list as it was written, colour rides Pheri’s order.'
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
 const nearestIndex = (list: number[], v: number) => list.reduce((b, x, i) => (Math.abs(x - v) < Math.abs(list[b] - v) ? i : b), 0)
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+const smooth = (a: number, b: number, v: number) => {
+  const t = clamp01((v - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
+const escapeHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export default function Planner() {
   const [stops, setStops] = useState<Stop[]>(INITIAL_STOPS)
@@ -18,18 +29,32 @@ export default function Planner() {
   const [sel, setSel] = useState<number | null>(null)
   const [tab, setTab] = useState(0)
   const [dragging, setDragging] = useState<number | null>(null)
-  const [ghost, setGhost] = useState<Cell | null>(null)
   const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('')
   const [say, setSay] = useState('')
   const [note, setNote] = useState('')
   const [focusId, setFocusId] = useState<number | null>(null)
+  const [mode3d, setMode3d] = useState(false)
+  const argsRef = useRef<{ routes: TownRoute[]; stops: TownStop[] } | undefined>(undefined)
   const nextId = useRef(INITIAL_STOPS.length + 1)
   const added = useRef(0)
-  const mapRef = useRef<HTMLDivElement>(null)
+  const wrapRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const uiRef = useRef<HTMLDivElement>(null)
+  const wordRef = useRef<HTMLDivElement>(null)
+  const depotRef = useRef<HTMLDivElement>(null)
+  const caps = useRef<(HTMLDivElement | null)[]>([])
+  const typedRef = useRef<HTMLParagraphElement>(null)
+  const kmRef = useRef<HTMLSpanElement>(null)
+  const townRef = useRef<Town | null>(null)
+  const stopsRef = useRef(stops)
+  const pRef = useRef(0)
   const btns = useRef(new Map<number, HTMLButtonElement>())
   const addBtn = useRef<HTMLButtonElement>(null)
   const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
   const swallow = useRef(false)
+  stopsRef.current = stops
 
   const solved = useMemo(() => splitSolve(stops, riders), [stops, riders])
   const written = useMemo(() => splitWritten(stops, riders), [stops, riders])
@@ -44,6 +69,125 @@ export default function Planner() {
   }, [groups])
   const lines = useMemo(() => groups.map((g) => routePath(g, stops)), [groups, stops])
 
+  const t = Math.min(tab, groups.length - 1)
+  const text = riderMessage(groups[t] ?? [], m.per[t], t + 1, groups.length)
+  const shownText = text.replace(/\*/g, '')
+
+  // ── the 3D town: loaded after first paint; the flat plan below is the still and the fallback ──
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let dead = false
+    let town: Town | null = null
+    const start = () =>
+      import('./town')
+        .then(async ({ createTown }) => {
+          await new Promise((r) => setTimeout(r, 0))
+          if (dead || !canvasRef.current || !stageRef.current || !boxRef.current) return
+          let made: Town
+          try {
+            made = await createTown(canvasRef.current, stageRef.current, boxRef.current, window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760, argsRef.current)
+          } catch {
+            return
+          }
+          if (dead) {
+            made.dispose()
+            return
+          }
+          town = made
+          townRef.current = town
+          town.onFrame = (f) => {
+            const box = boxRef.current
+            if (!box) return
+            const ox = box.offsetLeft
+            const oy = box.offsetTop
+            const list = stopsRef.current
+            const total = Math.max(1, list.length)
+            const story = f.p > 0.06
+            list.forEach((st, i) => {
+              const el = btns.current.get(st.id)
+              if (!el) return
+              const q = f.project(XS[st.ix], YS[st.iy], PIN_H * f.intro)
+              el.style.transform = `translate3d(${(q.x - ox).toFixed(1)}px,${(q.y - oy).toFixed(1)}px,0)`
+              const on = !story || i / total < f.shown - 0.001
+              el.style.opacity = on ? '1' : '0'
+              el.style.visibility = on ? 'visible' : 'hidden'
+            })
+            const d = depotRef.current
+            if (d) {
+              const q = f.project(XS[DEPOT.ix], YS[DEPOT.iy], 0)
+              d.style.transform = `translate3d(${(q.x - ox).toFixed(1)}px,${(q.y - oy).toFixed(1)}px,0)`
+            }
+          }
+          setMode3d(true)
+        })
+        .catch(() => {})
+    const id = window.setTimeout(start, 250)
+    return () => {
+      dead = true
+      window.clearTimeout(id)
+      town?.dispose()
+      townRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    // "As written" plays as a race: grey scooters ride the list as it was written, the coloured ones ride Pheri's order
+    const ridden = solved.map((g, r) => ({ pts: routePoints(g, stops), colour: ROAD[r] }))
+    const args = {
+      routes: view === 'written' ? [...written.map((g) => ({ pts: routePoints(g, stops), colour: GREY })), ...ridden] : ridden,
+      stops: stops.map((st) => ({ id: st.id, x: XS[st.ix], y: YS[st.iy], colour: view === 'written' ? GREY : ROAD[where.get(st.id)?.rider ?? 0] })),
+    }
+    argsRef.current = args
+    const town = townRef.current
+    if (town && mode3d) town.setState(args.routes, args.stops)
+  }, [solved, written, stops, view, mode3d, where])
+
+  // ── scroll directs the camera and the three scenes ──
+  useEffect(() => {
+    if (!mode3d) return
+    let lastN = -1
+    const onScroll = () => {
+      const w = wrapRef.current
+      if (!w) return
+      const r = w.getBoundingClientRect()
+      const p = clamp01(-r.top / Math.max(1, r.height - window.innerHeight))
+      pRef.current = p
+      townRef.current?.setScroll(p)
+      const ui = uiRef.current
+      if (ui) {
+        const o = 1 - smooth(0.012, 0.06, p)
+        ui.style.opacity = String(o)
+        ui.style.visibility = o < 0.02 ? 'hidden' : 'visible'
+      }
+      if (wordRef.current) wordRef.current.style.opacity = String(1 - smooth(0.02, 0.1, p))
+      const ranges = [
+        [0.07, 0.29],
+        [0.33, 0.6],
+        [0.64, 2],
+      ]
+      caps.current.forEach((el, i) => {
+        if (!el) return
+        const o = smooth(ranges[i][0], ranges[i][0] + 0.05, p) * (1 - smooth(ranges[i][1], ranges[i][1] + 0.035, p))
+        el.style.opacity = String(o)
+        el.style.visibility = o < 0.02 ? 'hidden' : 'visible'
+        el.style.transform = `translate3d(0,${((1 - o) * 28).toFixed(1)}px,0)`
+      })
+      if (kmRef.current) kmRef.current.textContent = fmtKm(mW.km + (mS.km - mW.km) * smooth(0.33, 0.6, p))
+      const n = Math.floor(shownText.length * smooth(0.67, 0.88, p))
+      if (typedRef.current && n !== lastN) {
+        lastN = n
+        typedRef.current.textContent = shownText.slice(0, n) + (n < shownText.length ? '▍' : '')
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    onScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [mode3d, shownText, mS.km, mW.km])
+
   useEffect(() => {
     if (focusId == null) return
     btns.current.get(focusId)?.focus()
@@ -51,13 +195,14 @@ export default function Planner() {
   }, [focusId])
   useEffect(() => {
     if (!copied) return
-    const t = window.setTimeout(() => setCopied(''), 2200)
-    return () => window.clearTimeout(t)
+    const id = window.setTimeout(() => setCopied(''), 2200)
+    return () => window.clearTimeout(id)
   }, [copied])
 
   const free = (c: Cell, exceptId?: number) => !same(c, DEPOT) && !stops.some((st) => st.id !== exceptId && same(st, c))
-  const cellAt = (cx: number, cy: number): Cell => {
-    const r = mapRef.current!.getBoundingClientRect()
+  const cellAt = (cx: number, cy: number): Cell | null => {
+    if (mode3d && townRef.current) return townRef.current.cellAt(cx, cy)
+    const r = boxRef.current!.getBoundingClientRect()
     return { ix: nearestIndex(XS, ((cx - r.left) / r.width) * W), iy: nearestIndex(YS, ((cy - r.top) / r.height) * H) }
   }
   const addAt = (c: Cell, focus: boolean) => {
@@ -72,7 +217,6 @@ export default function Planner() {
     setStops((prev) => [...prev, { id, ...c, ...pick }])
     setSel(id)
     setNote('')
-    setGhost(null)
     if (focus) setFocusId(id)
     setSay(`Added ${pick.name} at ${crossing(c)}.`)
   }
@@ -92,9 +236,8 @@ export default function Planner() {
     setStops(INITIAL_STOPS)
     setSel(null)
     setNote('')
-    setSay('The map is back to the ten stops it started with.')
+    setSay('The town is back to the ten stops it started with.')
   }
-
   const onKey = (e: RKeyboardEvent, st: Stop) => {
     const dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key]
     if (dir) {
@@ -121,10 +264,10 @@ export default function Planner() {
       dr.moved = true
       setDragging(st.id)
       setSel(st.id)
-      setGhost(null)
     }
-    const c = cellAt(e.clientX, e.clientY)
-    if (!same(c, st)) moveTo(st.id, c)
+    // the dot floats above its crossing in 3D, so aim at the street under it
+    const c = cellAt(e.clientX, e.clientY + (mode3d ? 14 : 0))
+    if (c && !same(c, st)) moveTo(st.id, c)
   }
   const onUp = (st: Stop) => {
     const dr = drag.current
@@ -137,21 +280,14 @@ export default function Planner() {
     }
   }
   const onMapClick = (e: RMouseEvent) => {
-    if (swallow.current) return
+    if (swallow.current || pRef.current > 0.06) return
     const c = cellAt(e.clientX, e.clientY)
+    if (!c) return
     const hit = stops.find((st) => same(st, c))
     if (hit) setSel(hit.id)
     else if (!same(c, DEPOT)) addAt(c, false)
   }
-  const onMapHover = (e: RPointerEvent) => {
-    if (e.pointerType !== 'mouse' || drag.current) return
-    const c = cellAt(e.clientX, e.clientY)
-    const next = free(c) && stops.length < MAX_STOPS ? c : null
-    setGhost((g) => (g && next && same(g, next) ? g : next))
-  }
 
-  const t = Math.min(tab, groups.length - 1)
-  const text = riderMessage(groups[t] ?? [], m.per[t], t + 1, groups.length)
   const selected = stops.find((st) => st.id === sel)
   const dKm = mW.km - mS.km
   const dMin = mW.minutes - mS.minutes
@@ -167,256 +303,238 @@ export default function Planner() {
   }
 
   return (
-    <section id="planner" className={`wrap ${s.hero}`} aria-labelledby="h-planner">
-      <div className={s.grid}>
-        <div className={s.copy}>
-          <h1 id="h-planner" className={s.h1}>
-            Today’s delivery round, in the shortest order.
-          </h1>
-          <p className={s.lede}>
-            Pheri orders the day’s stops, splits them between your riders and gives each rider a list on WhatsApp. The map here is the planner itself, on an invented neighbourhood.
-          </p>
+    <section id="planner" ref={wrapRef} className={`${s.scroll} ${mode3d ? s.d3 : ''}`} aria-labelledby="h-planner">
+      <div ref={stageRef} className={s.stage}>
+        <div ref={wordRef} className={s.word} aria-hidden="true">
+          pheri
+        </div>
+        <canvas ref={canvasRef} className={s.gl} onClick={onMapClick} aria-hidden="true" />
+        <div ref={boxRef} className={`${s.town} ${view === 'written' ? s.written : ''}`} onClick={mode3d ? undefined : onMapClick}>
+          <MapArt className={s.svg}>
+            {lines.map((l, r) =>
+              l.d ? <path key={r} className={s.route} d={l.d} style={{ color: view === 'written' ? GREY : ROAD[r] }} /> : null,
+            )}
+          </MapArt>
+          <div ref={depotRef} className={s.depot} style={mode3d ? undefined : { left: pct(XS[DEPOT.ix], W), top: pct(YS[DEPOT.iy], H) }}>
+            <span>Shop</span>
+          </div>
+          {stops.map((st) => {
+            const w = where.get(st.id) ?? { rider: 0, seq: 0 }
+            const p = xy(st)
+            const cls = [s.stop, view === 'written' ? s.rw : RIDER[w.rider], sel === st.id ? s.sel : '', dragging === st.id ? s.drag : '']
+            return (
+              <button
+                key={st.id}
+                ref={(el) => {
+                  if (el) btns.current.set(st.id, el)
+                  else btns.current.delete(st.id)
+                }}
+                type="button"
+                className={cls.join(' ')}
+                style={mode3d ? undefined : { left: pct(p.x, W), top: pct(p.y, H) }}
+                aria-label={`Stop ${w.seq}${groups.length > 1 ? `, rider ${w.rider + 1}` : ''}: ${st.name}, ${crossing(st)}`}
+                aria-describedby="planner-keys"
+                aria-pressed={sel === st.id}
+                onPointerDown={(e) => onDown(e, st)}
+                onPointerMove={(e) => onMove(e, st)}
+                onPointerUp={() => onUp(st)}
+                onPointerCancel={() => onUp(st)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  if (!swallow.current) setSel(st.id)
+                }}
+                onFocus={() => setSel(st.id)}
+                onKeyDown={(e) => onKey(e, st)}
+              >
+                <span className={s.dot}>{w.seq}</span>
+                <span className={s.tag}>{st.name}</span>
+              </button>
+            )
+          })}
         </div>
 
-        <div className={s.mapCol}>
-          <div ref={mapRef} className={`${s.map} ${view === 'written' ? s.written : ''}`} onClick={onMapClick} onPointerMove={onMapHover} onPointerLeave={() => setGhost(null)}>
-            <MapArt className={s.svg}>
-              {lines.map((l, r) =>
-                l.d ? (
-                  <g key={r} style={{ color: view === 'written' ? '#6b7584' : COLOUR[r] }}>
-                    <path className={s.route} d={l.d} />
-                    {l.arrows.map((a, i) => (
-                      <path key={i} d="M-4.5-5.5 5.5 0-4.5 5.5Z" fill="currentColor" transform={`translate(${a.x} ${a.y}) rotate(${a.rot})`} />
-                    ))}
-                  </g>
-                ) : null,
-              )}
-            </MapArt>
-            <div aria-hidden="true">
-              <span className={s.lbl} style={{ left: pct(367, W), top: pct(135, H) }}>Mandi Road</span>
-              <span className={s.lbl} style={{ left: pct(95, W), top: pct(300, H) }}>Halwai Gali</span>
-              <span className={s.lbl} style={{ left: pct(277, W), top: pct(465, H) }}>Talab Road</span>
-              <span className={`${s.lbl} ${s.lblV}`} style={{ left: pct(235, W), top: pct(508, H) }}>Tanki Road</span>
-              <span className={`${s.lbl} ${s.lblV}`} style={{ left: pct(510, W), top: pct(258, H) }}>Bagh Road</span>
-              <span className={`${s.lbl} ${s.place}`} style={{ left: pct(367, W), top: pct(425, H) }}>Gulmohar Park</span>
-              <span className={`${s.lbl} ${s.place}`} style={{ left: pct(95, W), top: pct(540, H) }}>Talab</span>
-              <span className={`${s.lbl} ${s.place}`} style={{ left: pct(277, W), top: pct(175, H) }}>Sabzi Mandi</span>
-              <span className={`${s.lbl} ${s.place}`} style={{ left: pct(462, W), top: pct(120, H) }}>School</span>
-              <span className={`${s.lbl} ${s.place}`} style={{ left: pct(122, W), top: pct(572, H) }}>500&nbsp;m</span>
-            </div>
-            <div className={s.depot} style={{ left: pct(XS[DEPOT.ix], W), top: pct(YS[DEPOT.iy], H) }}>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2 7.2 8 2.5l6 4.7V14H9.8v-3.6H6.2V14H2Z" fill="#fff" />
-              </svg>
-              <span className={s.depotTag}>Shop</span>
-            </div>
-            {ghost && (
-              <span className={s.ghost} style={{ left: pct(XS[ghost.ix], W), top: pct(YS[ghost.iy], H) }} aria-hidden="true">
-                +
-              </span>
-            )}
-            {stops.map((st) => {
-              const w = where.get(st.id) ?? { rider: 0, seq: 0 }
-              const p = xy(st)
-              const cls = [s.stop, view === 'written' ? s.rw : RIDER[w.rider], sel === st.id ? s.sel : '', dragging === st.id ? s.drag : '', st.ix === 0 ? s.left : st.ix === XS.length - 1 ? s.right : '', st.iy === 0 ? s.top : '']
-              return (
-                <button
-                  key={st.id}
-                  ref={(el) => {
-                    if (el) btns.current.set(st.id, el)
-                    else btns.current.delete(st.id)
-                  }}
-                  type="button"
-                  className={cls.join(' ')}
-                  style={{ left: pct(p.x, W), top: pct(p.y, H) }}
-                  aria-label={`Stop ${w.seq}${groups.length > 1 ? `, rider ${w.rider + 1}` : ''}: ${st.name}, ${crossing(st)}`}
-                  aria-describedby="planner-keys"
-                  aria-pressed={sel === st.id}
-                  onPointerDown={(e) => onDown(e, st)}
-                  onPointerMove={(e) => onMove(e, st)}
-                  onPointerUp={() => onUp(st)}
-                  onPointerCancel={() => onUp(st)}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    if (!swallow.current) setSel(st.id)
-                  }}
-                  onFocus={() => setSel(st.id)}
-                  onKeyDown={(e) => onKey(e, st)}
-                >
-                  <span className={s.dot}>{w.seq}</span>
-                  <span className={s.tag}>{st.name}</span>
-                </button>
-              )
-            })}
+        <div ref={uiRef} className={s.ui}>
+          <div className={s.copy}>
+            <h1 id="h-planner" className={s.h1}>
+              Today’s delivery round, in the shortest order.
+            </h1>
+            <p className={s.lede}>This little town is the real planner. Drop a stop, drag one, send out more riders.</p>
           </div>
-          <div className={s.bar}>
+
+          <div className={s.chip}>
             {selected ? (
               <>
                 <p>
                   <strong>
                     Stop {where.get(selected.id)?.seq} · {selected.name}
                   </strong>
-                  <br />
-                  {crossing(selected)} · {selected.note}
+                  <span>
+                    {crossing(selected)} · {selected.note}
+                  </span>
                 </p>
-                <button type="button" className={`btn btnQuiet ${s.small}`} onClick={() => remove(selected, false)}>
+                <button type="button" className={s.chipBtn} onClick={() => remove(selected, false)}>
                   Remove
                 </button>
               </>
             ) : (
-              <p>{note || (stops.length ? HINT : 'No stops yet. Tap any crossing to add the first one.')}</p>
+              <p>
+                <span>{note || (!stops.length ? 'No stops yet. Tap any crossing to drop the first one.' : view === 'written' && mode3d ? RACE : HINT)}</span>
+              </p>
             )}
           </div>
           <p id="planner-keys" className="vh">
             Arrow keys move this stop along the streets. Delete removes it.
           </p>
-        </div>
 
-        <div className={s.ctl}>
-          <div className={s.switches}>
-            <fieldset className={s.field}>
-              <legend>Riders</legend>
-              <div className={s.seg}>
-                {[1, 2, 3].map((n) => (
-                  <label key={n}>
-                    <input
-                      type="radio"
-                      name="riders"
-                      value={n}
-                      checked={riders === n}
-                      onChange={() => {
-                        setRiders(n)
-                        setTab(0)
-                      }}
-                    />
-                    <span>{n}</span>
+          <div className={s.dock}>
+            <div className={s.switches}>
+              <fieldset className={s.field}>
+                <legend>Riders</legend>
+                <div className={s.seg}>
+                  {[1, 2, 3].map((n) => (
+                    <label key={n}>
+                      <input
+                        type="radio"
+                        name="riders"
+                        value={n}
+                        checked={riders === n}
+                        onChange={() => {
+                          setRiders(n)
+                          setTab(0)
+                        }}
+                      />
+                      <span>{n}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className={s.field}>
+                <legend>The round</legend>
+                <div className={s.seg}>
+                  <label>
+                    <input type="radio" name="view" checked={view === 'written'} onChange={() => setView('written')} />
+                    <span>As written</span>
                   </label>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset className={s.field}>
-              <legend>Show the round</legend>
-              <div className={`${s.seg} ${s.segView}`}>
-                <label>
-                  <input type="radio" name="view" checked={view === 'written'} onChange={() => setView('written')} />
-                  <span>As written</span>
-                </label>
-                <label className={s.limeOn}>
-                  <input type="radio" name="view" checked={view === 'solved'} onChange={() => setView('solved')} />
-                  <span>Pheri’s order</span>
-                </label>
-              </div>
-            </fieldset>
-          </div>
-
-          <dl className={s.stats}>
-            <div className={s.stat}>
-              <dt>Distance</dt>
-              <dd>
-                <span className={`${s.big} num`}>{fmtKm(mS.km)}</span>
-                <span className={`${s.was} num`}>was {fmtKm(mW.km)}</span>
-              </dd>
+                  <label>
+                    <input type="radio" name="view" checked={view === 'solved'} onChange={() => setView('solved')} />
+                    <span>Pheri’s order</span>
+                  </label>
+                </div>
+              </fieldset>
             </div>
-            <div className={s.stat}>
-              <dt>{groups.length > 1 ? 'Last rider back' : 'Round time'}</dt>
-              <dd>
-                <span className={`${s.big} num`}>{fmtMin(mS.minutes)}</span>
-                <span className={`${s.was} num`}>was {fmtMin(mW.minutes)}</span>
-              </dd>
-            </div>
-            <div className={s.stat}>
-              <dt>Fuel</dt>
-              <dd>
-                <span className={`${s.big} num`}>{fmtRs(mS.rupees)}</span>
-                <span className={`${s.was} num`}>was {fmtRs(mW.rupees)}</span>
-              </dd>
-            </div>
-          </dl>
-          <p className={s.saved}>
-            {dKm > 0.05 ? (
-              <>
-                <span className={`${s.chip} num`}>
-                  {fmtKm(dKm)} shorter
-                </span>
-                <span className="num">
-                  {dMin >= 1 ? `${fmtMin(dMin)} and ` : ''}
-                  {fmtRs(dRs)} saved on this round. Over 26 working days that is about ₹{Math.round((dRs * 26) / 10) * 10} of petrol.
-                </span>
-              </>
-            ) : (
-              <span>{stops.length ? 'The list as written is already as short as Pheri can make it.' : 'Add a stop to see a round.'}</span>
-            )}
-          </p>
-          <div className={s.tools}>
-            <button ref={addBtn} type="button" className="btn" onClick={() => {
-              const c = ADD_ORDER.find((k) => free(k))
-              if (c) addAt(c, true)
-            }}>
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-              Add a stop
-            </button>
-            <button type="button" className="btn btnQuiet" onClick={reset}>
-              Reset
-            </button>
-          </div>
-          <p className={s.assume}>Worked out in your browser: 18 km/h in town, 4 minutes a stop, ₹2.10 a km for a scooter.</p>
-        </div>
-
-        <section className={s.list} aria-labelledby="h-list">
-          <div className={s.listHead}>
-            <h2 id="h-list">What the rider gets</h2>
-            {groups.length > 1 && (
-              <div className={s.tabs} role="group" aria-label="Choose a rider">
-                {groups.map((g, r) => (
-                  <button key={r} type="button" className={`${s.tabBtn} ${t === r ? s.tabOn : ''}`} aria-pressed={t === r} onClick={() => setTab(r)}>
-                    <i className={s.swatch} style={{ background: r === 0 ? '#b6f000' : COLOUR[r], borderColor: COLOUR[r] }} />
-                    Rider {r + 1}
-                  </button>
-                ))}
+            <dl className={s.stats}>
+              <div>
+                <dt>Distance</dt>
+                <dd>
+                  <b className="num">{fmtKm(mS.km)}</b>
+                  <i>was {fmtKm(mW.km)}</i>
+                </dd>
               </div>
-            )}
-          </div>
-          <div className={s.chat}>
-            <div className={s.bubble}>
-              <p className={s.bTitle}>Pheri · today’s round{groups.length > 1 ? ` · Rider ${t + 1} of ${groups.length}` : ''}</p>
-              {groups[t]?.length ? (
-                <>
-                  <p className={s.bSum}>
-                    {m.per[t].stops} {m.per[t].stops === 1 ? 'stop' : 'stops'} · {fmtKm(m.per[t].km)} · about {fmtMin(m.per[t].minutes)}
-                  </p>
-                  <ol className={s.bList}>
-                    {groups[t].map((st, i) => (
-                      <li key={st.id} className={sel === st.id ? s.bSel : undefined}>
-                        <span>{i + 1}.</span>
-                        <span>
-                          {st.name}, {crossing(st)} — {st.note}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                  <p>Then back to the shop.</p>
-                </>
-              ) : (
-                <p>No stops yet.</p>
-              )}
-              <p className={s.bMeta}>
-                7:42 am
-                <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
-                  <path d="m1 5.5 3 3 5.5-7M6.5 8.5l.6.4L13 1.5" fill="none" stroke="#2b59ff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              <div>
+                <dt>{groups.length > 1 ? 'Last rider back' : 'Round time'}</dt>
+                <dd>
+                  <b className="num">{fmtMin(mS.minutes)}</b>
+                  <i>was {fmtMin(mW.minutes)}</i>
+                </dd>
+              </div>
+              <div>
+                <dt>Fuel</dt>
+                <dd>
+                  <b className="num">{fmtRs(mS.rupees)}</b>
+                  <i>was {fmtRs(mW.rupees)}</i>
+                </dd>
+              </div>
+            </dl>
+            <div className={s.tools}>
+              <button
+                ref={addBtn}
+                type="button"
+                className={s.tool}
+                aria-label="Add a stop"
+                onClick={() => {
+                  const c = ADD_ORDER.find((k) => free(k))
+                  if (c) addAt(c, true)
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                 </svg>
-              </p>
+                <span>Add a stop</span>
+              </button>
+              <button type="button" className={`${s.tool} ${s.toolQuiet}`} aria-label="Reset the town" onClick={reset}>
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Reset</span>
+              </button>
             </div>
           </div>
-          <div className={s.actions}>
-            <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
-              Open in WhatsApp
-            </a>
-            <button type="button" className="btn btnQuiet" onClick={copy}>
-              {copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Could not copy' : 'Copy the list'}
-            </button>
-            <p>WhatsApp opens with this list typed in; you choose who gets it. This site sends nothing itself.</p>
+        </div>
+      </div>
+
+      <div className={s.story}>
+        <div className={s.cap} ref={(el) => void (caps.current[0] = el)}>
+          <p className={`${s.clock} num`}>7:30</p>
+          <h2>The orders are in three places.</h2>
+          <p>Your notebook, last night’s WhatsApp and your own head.</p>
+        </div>
+        <div className={s.cap} ref={(el) => void (caps.current[1] = el)}>
+          <p className={`${s.clock} num`}>7:32</p>
+          <h2>Pheri puts them in order.</h2>
+          <p className={s.count}>
+            <span ref={kmRef} className="num">
+              {fmtKm(mS.km)}
+            </span>
+            <i>
+              {dKm > 0.05 ? `was ${fmtKm(mW.km)} as written. ${dMin >= 1 ? `${fmtMin(dMin)} and ` : ''}${fmtRs(dRs)} of petrol saved today.` : 'The list as written was already the shortest.'}
+            </i>
+          </p>
+        </div>
+        <div className={`${s.cap} ${s.capPhone}`} ref={(el) => void (caps.current[2] = el)}>
+          <div className={s.capText}>
+            <p className={`${s.clock} num`}>7:33</p>
+            <h2>Each rider gets a list on WhatsApp.</h2>
+            <p>No app for the rider. You pick the chat; this site sends nothing itself.</p>
           </div>
-        </section>
+          <div className={s.phone}>
+            <div className={s.phoneTop}>
+              <i className={s.avatar} style={{ background: SWATCH[t] }} />
+              <p>
+                <strong>{groups.length > 1 ? `Rider ${t + 1}` : 'Rider'}</strong>
+                <span>What the rider gets</span>
+              </p>
+              {groups.length > 1 && (
+                <div className={s.tabs} role="group" aria-label="Choose a rider">
+                  {groups.map((g, r) => (
+                    <button key={r} type="button" className={t === r ? s.tabOn : undefined} aria-pressed={t === r} aria-label={`Rider ${r + 1}`} onClick={() => setTab(r)}>
+                      <i style={{ background: SWATCH[r] }} />
+                      {r + 1}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className={s.chat}>
+              <div className={s.bubble}>
+                <p ref={typedRef} className={s.typed} dangerouslySetInnerHTML={{ __html: escapeHtml(shownText) }} />
+                <p className={s.bMeta}>
+                  7:33 am
+                  <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
+                    <path d="m1 5.5 3 3 5.5-7M6.5 8.5l.6.4L13 1.5" fill="none" stroke="#2b59ff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </p>
+              </div>
+            </div>
+            <div className={s.actions}>
+              <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
+                Open in WhatsApp
+              </a>
+              <button type="button" onClick={copy}>
+                {copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Could not copy' : 'Copy the list'}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
       <p className="vh" role="status" aria-live="polite">
         {dragging == null ? `${say} ${summary}` : ''}

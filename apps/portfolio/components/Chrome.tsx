@@ -4,10 +4,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { conceptLink } from '@rohit/kit/concept'
 import { person } from '../content/site'
+import Cursor from './Cursor'
 import c from './Chrome.module.css'
 
 const nav = [
-  { href: '/', label: 'Sheet' },
+  { href: '/', label: 'Work' },
   { href: '/about/', label: 'About' },
   { href: '/enquire/', label: 'Enquire' },
 ]
@@ -36,6 +37,7 @@ export default function Chrome({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main id="main">{children}</main>
+      <Cursor />
       <footer className={c.foot}>
         <div className={c.footTop}>
           <p className={c.footName}>
@@ -50,7 +52,7 @@ export default function Chrome({ children }: { children: ReactNode }) {
             <span className={c.tel}>{person.phone}</span>
           </address>
           <ul className={c.footNav}>
-            <li><Link href="/">The sheet</Link></li>
+            <li><Link href="/#sheet">The whole sheet</Link></li>
             <li><Link href="/about/">About and rates</Link></li>
             <li><Link href="/enquire/">Enquire</Link></li>
             <li><Link href="/credits/">Picture credits</Link></li>

@@ -5,7 +5,7 @@ import { SITE_URL } from '@/site'
 import { firm } from '@/content/firm'
 import './globals.css'
 
-const plex = IBM_Plex_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-plex', adjustFontFallback: true })
+const plex = IBM_Plex_Sans({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap', variable: '--font-plex', adjustFontFallback: true })
 
 export const metadata = buildMetadata({
   siteName: firm.name,
@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
   url: SITE_URL,
   ogImageAlt: `${firm.name}, Chartered Accountants, Chandigarh`,
 })
-export const viewport = buildViewport('#DCEBDD')
+export const viewport = buildViewport('#0D3B2E')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

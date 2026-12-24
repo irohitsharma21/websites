@@ -17,12 +17,6 @@
   color-scheme: light;
 }
 html[data-lit='0'] {
-  --bg: var(--night);
-  --ink: var(--butter);
-  --ink-2: rgba(255, 214, 92, 0.8);
-  --surface: #3d2014;
-  --tape: #351a10;
-  --line: rgba(255, 214, 92, 0.24);
   color-scheme: dark;
 }
 html {
@@ -41,7 +35,6 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.7s var(--ease), color 0.7s var(--ease);
   overflow-x: clip;
 }
 img, picture, video, canvas, svg { display: block; max-width: 100%; }

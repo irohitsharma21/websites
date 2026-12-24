@@ -211,6 +211,9 @@
   line-height: 1.2;
   background: var(--paper-bright);
 }
+.action svg {
+  flex: none;
+}
 .writing {
   align-self: flex-start;
   display: inline-flex;

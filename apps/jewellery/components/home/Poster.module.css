@@ -1,0 +1,131 @@
+.root { position: relative; --fit: calc(100vw - 2 * var(--gutter)); }
+
+/* the ring: one fixed, transparent layer above the words, never in the way of a tap */
+.stage {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100svh; z-index: 5;
+  pointer-events: none; transition: opacity 0.5s var(--ease);
+}
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s var(--ease); }
+.root[data-live] .canvas { opacity: 1; }
+.poster {
+  position: absolute; left: 50%; top: 50%;
+  width: min(100vw, 100svh); height: min(100vw, 100svh);
+  transform: translate(-50%, calc(-50% - 0.09 * min(100vw, 100svh)));
+  transition: opacity 0.7s var(--ease);
+  animation: arrive 1.5s var(--ease) both;
+}
+.posterImg { width: 100%; height: 100%; object-fit: contain; }
+.root[data-live] .poster { opacity: 0; animation: none; }
+@keyframes arrive { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
+
+.story { height: 1100svh; position: relative; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.glow {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100svh; pointer-events: none;
+  background: radial-gradient(ellipse 62vmax 52vmax at 50% 50%, var(--glow, rgba(123, 37, 55, 0.6)), transparent 72%);
+}
+
+/* monumental name, full width, behind the ring */
+.name {
+  position: absolute; left: var(--gutter); right: var(--gutter); top: 45%; transform: translateY(-50%);
+  margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 0.8;
+  color: var(--ivory); white-space: nowrap; z-index: 1;
+}
+.name > span { display: block; will-change: transform; }
+.name i { font-style: normal; display: inline-block; animation: rise 1.3s var(--ease) both; }
+.l1 { font-size: calc(var(--fit) / 3.07); }
+.row2 { font-size: calc(var(--fit) / 2.75); text-align: right; }
+.row2 i { display: block; }
+.row2 i:last-child { animation-delay: 0.24s; }
+.amp { color: var(--metal); animation-delay: 0.12s !important; }
+@keyframes rise { from { opacity: 0; transform: translateY(0.24em); } to { opacity: 1; transform: none; } }
+
+.word, .strip span {
+  font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; white-space: nowrap; text-align: center;
+  color: var(--ivory); font-size: min(calc(var(--fit) / var(--w)), var(--cap));
+}
+.root, .still { --slot: 38vw; --cap: 34vw; }
+.word { position: absolute; left: 0; right: 0; top: 21%; margin: calc(var(--slot) / -2) 0 0; height: var(--slot); line-height: var(--slot); z-index: 1; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.fire {
+  position: fixed; left: 0; right: 0; top: 50svh; margin: 0; transform: translateY(-54%); z-index: 6; pointer-events: none;
+  font-family: var(--display); font-weight: 400; font-size: min(calc(var(--fit) / 2.3), 64svh); line-height: 1; letter-spacing: -0.02em;
+  text-align: center; white-space: nowrap; color: #fff; mix-blend-mode: difference; opacity: 0; visibility: hidden;
+}
+.caps { position: fixed; top: 0; left: 0; width: 100%; height: 100svh; z-index: 6; pointer-events: none; }
+.reel { position: absolute; left: 0; right: 0; top: 21%; height: var(--slot); margin-top: calc(var(--slot) / -2); overflow: hidden; z-index: 1; opacity: 0; visibility: hidden; }
+.strip { will-change: transform; }
+.strip span { display: block; height: var(--slot); line-height: var(--slot); }
+
+.drag { position: absolute; inset: 0; z-index: 2; touch-action: pan-y; cursor: grab; outline: none; user-select: none; -webkit-user-select: none; }
+.drag:active { cursor: grabbing; }
+.drag:focus-visible { box-shadow: inset 0 0 0 1px var(--metal); }
+
+.cap {
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: max(26px, 5svh); z-index: 3;
+  display: grid; gap: 8px; justify-items: start; opacity: 0; pointer-events: none;
+}
+.cap a { pointer-events: auto; }
+.cap0 { opacity: 1; gap: 10px; animation: rise 1.2s 0.5s var(--ease) backwards; }
+.lede { font-size: 16.5px; line-height: 1.45; color: var(--ivory-2); max-width: 34ch; }
+.hint { font-size: 13px; color: var(--ivory-3); letter-spacing: 0.03em; transition: opacity 0.5s var(--ease); }
+.hint[data-gone] { opacity: 0; }
+.n { font-family: var(--display); font-size: clamp(54px, 15vw, 132px); line-height: 0.86; letter-spacing: -0.03em; display: flex; align-items: baseline; gap: 12px; }
+.n :global(.num) { display: inline-block; animation: roll 0.6s var(--ease) both; }
+.n small { font-family: var(--text); font-size: 16px; letter-spacing: 0; color: var(--ivory-2); }
+@keyframes roll { from { opacity: 0; transform: translateY(0.3em); } to { opacity: 1; transform: none; } }
+.cap h2 { font-family: var(--text); font-weight: 500; font-size: 19px; letter-spacing: 0; line-height: 1.25; }
+.cap p:not(.n):not(.lede):not(.hint) { font-size: 15.5px; line-height: 1.45; color: var(--ivory-2); max-width: 36ch; }
+.cap4 { padding: 18px var(--gutter) 22px; left: 0; right: 0; bottom: 0; background: linear-gradient(rgba(6, 3, 10, 0), rgba(6, 3, 10, 0.82) 38%); }
+.cap4 h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 64px); line-height: 1; letter-spacing: -0.02em; }
+
+/* the last scene: the ring stays on stage, the choices arrive beside it */
+.make { position: relative; }
+.makeStage {
+  position: sticky; top: 0; height: 44svh; z-index: 3; touch-action: pan-y; cursor: grab;
+  background: var(--oxblood);
+}
+.makeStage::after { content: ''; position: absolute; left: 0; right: 0; bottom: -24px; height: 24px; pointer-events: none; background: linear-gradient(var(--oxblood), rgba(42, 10, 16, 0)); }
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .root, .still { --slot: min(33vw, 46svh); --cap: min(30vw, 41svh); }
+  .name { top: 46.5%; line-height: 0.78; }
+  .l1 { font-size: min(calc(var(--fit) / 3.07), 47svh); }
+  .row2 { font-size: min(calc(var(--fit) / 3.76), 38.4svh); }
+  .row2 i { display: inline-block; }
+  .poster { transform: translate(-50%, -50%); }
+  .word, .reel { top: 47%; }
+  .cap { right: auto; max-width: min(24vw, 340px); bottom: max(36px, 6svh); gap: 10px; }
+  .cap0 { max-width: none; right: var(--gutter); grid-template-columns: 1fr auto; align-items: end; }
+  .cap0 .hint { grid-column: 1 / -1; }
+  .lede { font-size: 18px; max-width: 46ch; }
+  .n { font-size: clamp(64px, 6.2vw, 124px); white-space: nowrap; }
+  .cap h2 { font-size: 22px; }
+  .cap p:not(.n):not(.lede):not(.hint) { font-size: 17px; }
+  .cap4 { max-width: none; right: 0; bottom: 0; padding-bottom: 6svh; }
+  .make { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
+  .makeStage { height: 100svh; background: none; }
+  .makeStage::after { display: none; }
+}
+
+/* stills version */
+.still { --fit: calc(100vw - 2 * var(--gutter)); }
+.sHero { position: relative; height: 100svh; overflow: hidden; }
+.sPoster { position: absolute; left: 50%; top: 50%; width: min(100vw, 100svh); height: min(100vw, 100svh); transform: translate(-50%, calc(-50% - 0.09 * min(100vw, 100svh))); z-index: 2; pointer-events: none; }
+.sScene { position: relative; padding: 12svh var(--gutter); display: grid; gap: 20px; justify-items: start; overflow: hidden; }
+.sWord { position: absolute; left: 0; right: 0; top: 8svh; font-family: var(--display); font-size: min(calc(var(--fit) / var(--w)), var(--cap)); line-height: 1; text-align: center; letter-spacing: -0.02em; }
+.sScene figure { position: relative; width: min(100%, 70svh); margin: 0 auto; }
+.sGrid { display: grid; grid-template-columns: 1fr 1fr; }
+.sGrid[data-three] { grid-template-columns: 1fr; }
+.sGrid figure { margin: 0; padding: 18px var(--gutter) 26px; display: grid; gap: 6px; }
+.sGrid img { width: 100%; height: auto; }
+.sGrid figcaption { display: grid; gap: 2px; }
+.sGrid strong { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3.4vw, 48px); line-height: 1; }
+.sGrid span { color: var(--ivory-2); font-size: 18px; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .sPoster { transform: translate(-50%, -50%); }
+  .sGrid { grid-template-columns: repeat(4, 1fr); }
+  .sGrid[data-three] { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name i, .cap0, .poster { animation: none; }
+}

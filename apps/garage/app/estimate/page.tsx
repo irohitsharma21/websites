@@ -10,10 +10,17 @@ export default function EstimatePage() {
   return (
     <main id="main" className={s.page}>
       <header className={s.top}>
-        <h1 className={`display ${s.h1}`}>Your estimate</h1>
+        <img className={s.art} src="/parts/caliper.webp" width={560} height={560} alt="" />
+        <h1 className={`display ${s.h1}`}>
+          Your
+          <br />
+          estimate
+        </h1>
         <p className={s.intro}>Choose the car, tick the jobs. Parts, labour and GST are listed separately, the way they will be on the bill.</p>
       </header>
-      <EstimateBuilder />
+      <div className={s.body}>
+        <EstimateBuilder />
+      </div>
     </main>
   )
 }

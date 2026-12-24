@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { formatINR } from '@rohit/kit/inr'
+import { groupIN } from '@rohit/kit/inr'
 import Arrow from '@/components/Arrow'
 import Land from '@/components/Land'
 import LoadStage from '@/components/LoadStage'
+import Marquee from '@/components/Marquee'
 import Today from '@/components/Today'
 import { coaches, gym, kit, plans, rules, terms } from '@/content/gym'
 import s from './page.module.css'
@@ -10,67 +11,48 @@ import s from './page.module.css'
 export default function Home() {
   return (
     <>
-      <section className={`${s.hero} onCobalt`}>
-        <LoadStage
-          intro={
-            <>
-              <h1 className={s.h1}>Bhaar means load.</h1>
-              <p className={s.sub}>A strength gym in Phase 7, Mohali. Eight racks, twenty barbells, and a coach watching every working set.</p>
-            </>
-          }
-          outro={
-            <>
-              <p>Add plates and the word carries them. Press on the bar and let go.</p>
-              <Link href="/trial/" className="btn chalk">
-                Book a free trial <Arrow />
-              </Link>
-            </>
-          }
-        />
-      </section>
+      <LoadStage
+        intro={
+          <>
+            <h1 className={s.h1}>Bhaar means load.</h1>
+            <p className={s.sub}>Strength gym · Phase 7, Mohali</p>
+          </>
+        }
+        outro={
+          <Link href="/trial/" className="btn signal">
+            Book a free trial <Arrow />
+          </Link>
+        }
+      />
 
-      <section className={s.sec}>
+      <Marquee />
+
+      <section className={`${s.sec} ${s.dark}`}>
         <div className="wrap">
           <div className={s.head}>
-            <Land as="h2" className="display">What is on the floor</Land>
-            <p className="lede">No treadmills facing a television, no machines with a queue. This is everything we own, and it is enough to get anybody strong.</p>
-          </div>
-          <ul className={s.kit}>
-            {kit.map((k) => (
-              <li key={k.what} className={s.kitRow}>
-                <Land kind="stretch" className={`${s.kitN} num`}>{k.n}</Land>
-                <p className={s.kitWhat}>{k.what}</p>
-                <p className={s.kitNote}>{k.note}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={`${s.sec} onCobalt`}>
-        <div className={`wrap ${s.two}`}>
-          <div className={s.head}>
-            <Land as="h2" className="display">Today</Land>
-            <p className="lede">Classes are small, six to ten people, and coached from the first warm-up set. Members can use any free rack while a class runs.</p>
+            <Land as="h2" className="display">On the floor today</Land>
+            <p className="lede">Six to ten people a class, coached from the first warm-up set. Pick one to try it free.</p>
           </div>
           <Today />
         </div>
       </section>
 
-      <section className={s.sec}>
+      <section className={`${s.sec} ${s.blue}`}>
         <div className="wrap">
-          <div className={s.head}>
-            <Land as="h2" className="display">What it costs</Land>
-            <p className="lede">Four monthly plans and one beginner course. The price on the wall is the price you pay.</p>
-          </div>
+          <Land as="h2" className={`display ${s.priceH}`}>What it costs</Land>
           <ul className={s.plans}>
             {plans.map((p) => (
               <li key={p.id} className={s.plan}>
-                <h3 className="display2">{p.name}</h3>
-                <p className={s.planLine}>{p.line}</p>
                 <p className={s.price}>
-                  <span className="num">{formatINR(p.price)}</span> <small>{p.per}</small>
+                  <span className={s.rs}>₹</span>
+                  <Land kind="stretch" as="span" className={`${s.fig} num`}>{groupIN(p.price)}</Land>
                 </p>
+                <div className={s.planText}>
+                  <h3 className="display2">{p.name}</h3>
+                  <p>
+                    <strong>{p.per}.</strong> {p.line}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
@@ -80,11 +62,29 @@ export default function Home() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <Link href="/plans/" className="btn">
+            <Link href="/plans/" className="btn ink">
               Find my plan in four questions <Arrow />
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className={`${s.sec} ${s.dark}`}>
+        <div className="wrap">
+          <div className={s.head}>
+            <Land as="h2" className="display">What is on the floor</Land>
+            <p className="lede">No treadmills facing a television, no machines with a queue. This is everything we own.</p>
+          </div>
+        </div>
+        <ul className={s.kit}>
+          {kit.map((k) => (
+            <li key={k.what} className={s.kitItem}>
+              <Land kind="stretch" className={`${s.kitN} num`}>{k.n}</Land>
+              <p className={s.kitWhat}>{k.what}</p>
+              <p className={s.kitNote}>{k.note}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={`${s.sec} ${s.rulesSec}`}>
@@ -93,18 +93,18 @@ export default function Home() {
           <ol className={s.rules}>
             {rules.map((r, i) => (
               <li key={r}>
-                <Land className="display" delay={i * 40}>{r}</Land>
+                <Land className={`display ${s.rule}`} delay={i * 40}>{r}</Land>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className={s.sec}>
+      <section className={`${s.sec} ${s.dark}`}>
         <div className={`wrap ${s.two}`}>
           <div className={s.head}>
             <Land as="h2" className="display">Who coaches</Land>
-            <p className="lede">Four coaches, all of whom still train here. One of them is on the floor every hour a class runs.</p>
+            <p className="lede">Four coaches, all of whom still train here. One is on the floor every hour a class runs.</p>
           </div>
           <ul className={s.coaches}>
             {coaches.map((c) => (
@@ -119,14 +119,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`${s.sec} ${s.last} onCobalt`}>
+      <section className={`${s.sec} ${s.blue} ${s.last}`}>
         <div className={`wrap ${s.lastIn}`}>
-          <Land as="h2" className="display">Your first session is free.</Land>
+          <Land as="h2" className={`display ${s.lastH}`}>Your first session is free.</Land>
           <div className={s.lastSide}>
             <p className="lede">
               Come to any class, or ask for a walk round and a go under an empty bar. {gym.locality}, open from <span className="num">5:30 am</span>.
             </p>
-            <Link href="/trial/" className="btn chalk">
+            <Link href="/trial/" className="btn signal">
               Book a free trial <Arrow />
             </Link>
           </div>

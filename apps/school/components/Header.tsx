@@ -5,7 +5,7 @@ import s from './chrome.module.css'
 
 export function Header() {
   return (
-    <header className={s.header}>
+    <header className={s.header} data-site-header>
       <a className="skip" href="#main">
         Skip to content
       </a>

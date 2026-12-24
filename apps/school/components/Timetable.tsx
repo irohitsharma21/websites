@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useLocalState } from '@rohit/kit/storage'
 import { classNames, days, eveningFor, weekFor, type Row } from '@/content/school'
+import { PeriodCards } from './PeriodCards'
 import s from './tt.module.css'
 
 function Rows({ rows, cols, day }: { rows: Row[]; cols: number; day: number }) {
@@ -102,6 +103,11 @@ export function Timetable() {
               : 'Gate opens at 7:45 am. Pick-up is from the classroom door at 12:10 pm.'}
       </p>
 
+      {noSaturday ? null : (
+        <PeriodCards rows={week.rows} evening={eve && evening ? eve : null} day={day} dealKey={`${cls}-${day}-${evening ? 1 : 0}`} />
+      )}
+
+      <h3 className={s.weekTitle}>The whole week, {classNames[cls]}</h3>
       <div className={s.tableWrap} data-empty={noSaturday || undefined}>
         <table className={s.table} role="table" data-cols={cols}>
           <caption className="vh">

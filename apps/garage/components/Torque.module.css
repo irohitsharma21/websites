@@ -1,0 +1,111 @@
+.torque {
+  position: relative;
+  overflow: clip;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  background: var(--yellow);
+  color: var(--ink);
+}
+.words {
+  position: absolute;
+  left: 0;
+  top: clamp(1.5rem, 5vw, 4rem);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(8rem, 34vw, 30rem);
+  line-height: 0.8;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  will-change: transform;
+  user-select: none;
+}
+.lane {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(3.5rem, 12vw, 9rem);
+}
+.lane::after {
+  /* where the tyre meets the floor */
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -1.5%;
+  width: min(70vw, 34rem);
+  height: 9%;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(60 40 0 / 0.55), rgb(60 40 0 / 0));
+}
+.wheel {
+  position: relative;
+  z-index: 1;
+  width: min(86vw, 62svh, 44rem);
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.wheel img {
+  width: 100%;
+  height: 100%;
+}
+.nuts {
+  position: absolute;
+  inset: 0;
+  /* one nut sits straight down in the render */
+  rotate: 180deg;
+}
+.nut {
+  position: absolute;
+  inset: 0;
+}
+.nut b {
+  position: absolute;
+  left: 50%;
+  top: 41.8%;
+  width: clamp(0.8rem, 3vw, 1.5rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px #fff;
+  font-size: 0;
+  scale: 0;
+  transition: scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.nut[data-on='true'] b {
+  scale: 1;
+}
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem) var(--gutter) 0;
+}
+.h {
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+}
+.count {
+  display: inline-block;
+  min-width: 1.5em;
+  color: var(--red-deep);
+  font-variant-numeric: tabular-nums;
+}
+.line {
+  margin: 0;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+}
+@media (min-width: 1000px) {
+  .copy {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nut b {
+    transition: none;
+  }
+}

@@ -286,7 +286,7 @@
 }
 .switch input:checked::after {
   transform: translateX(20px);
-  background: #fff;
+  background: var(--on-blue);
 }
 .cmpTable {
   table-layout: fixed;
@@ -473,7 +473,7 @@
 .remove:hover {
   background: var(--bad);
   border-color: var(--bad);
-  color: #fff;
+  color: var(--paper);
 }
 .listFoot {
   display: flex;

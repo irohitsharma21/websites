@@ -7,6 +7,11 @@ export interface Fn {
   when: string
   change: string
   ground: string
+  /** width of the name in vw units of font-size, so it spans the screen */
+  fs: number
+  /** on a phone the name is set in two lines: where it breaks, and its size in vw */
+  split: number
+  fsm: number
   swatch: [string, string, string, string]
   headline: string
   lede: string
@@ -21,6 +26,9 @@ export const FUNCTIONS: Fn[] = [
     id: 'haldi',
     code: 'h',
     name: 'Haldi',
+    fs: 39,
+    split: 3,
+    fsm: 55,
     when: 'Morning',
     change: 'Marigolds are hung',
     ground: '#FFC72C',
@@ -47,6 +55,9 @@ export const FUNCTIONS: Fn[] = [
     id: 'mehndi',
     code: 'm',
     name: 'Mehndi',
+    fs: 27,
+    split: 3,
+    fsm: 42,
     when: 'Afternoon',
     change: 'Henna is drawn',
     ground: '#D3E29A',
@@ -73,6 +84,9 @@ export const FUNCTIONS: Fn[] = [
     id: 'sangeet',
     code: 's',
     name: 'Sangeet',
+    fs: 26.4,
+    split: 3,
+    fsm: 45,
     when: 'Evening',
     change: 'Lights come on',
     ground: '#5A0A31',
@@ -99,10 +113,13 @@ export const FUNCTIONS: Fn[] = [
     id: 'reception',
     code: 'r',
     name: 'Reception',
+    fs: 20.5,
+    split: 5,
+    fsm: 30.5,
     when: 'Night',
     change: 'Candles are lit',
-    ground: '#F2C6BF',
-    swatch: ['#F2C6BF', '#FFF6EA', '#9E1045', '#4F6F52'],
+    ground: '#0B3A2E',
+    swatch: ['#0B3A2E', '#F0C35A', '#FFF6EA', '#C2185B'],
     headline: 'A reception lit mostly by candles.',
     lede: 'Tuberose and blush roses overhead, long tables, hundreds of tealights, a receiving line that actually moves and dinner served before the elders get tired.',
     putUpTitle: 'What goes up for the reception',

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { lamps, TYPES, MATERIALS, ROOMS, PRICES } from '@/content/lamps'
 import { useShop } from '@/lib/shop'
 import { LampTile } from './Lamp'
+import { HangLamp } from './Poster'
 import { Search, Close } from './icons'
 import ui from './ui.module.css'
 import s from './shop.module.css'
@@ -81,8 +82,10 @@ export function Listing() {
   return (
     <div className={s.listing}>
       <div className={s.top}>
-        <h1>All lamps</h1>
-        <p>Every one has a switch. Turn a few on before you choose: a lamp is its light, not its picture.</p>
+        <HangLamp slug="teen" className={s.h0} sizes="(min-width: 900px) 17vw, 40vw" />
+        <HangLamp slug="chatai" className={s.h1} sizes="(min-width: 900px) 22vw, 0px" />
+        <h1>All twelve.</h1>
+        <p>A lamp is its light, not its picture. Switch a few on before you choose.</p>
       </div>
       <div className={s.tools}>
         <label className={s.search}>
@@ -142,7 +145,7 @@ export function Listing() {
           {results.length ? (
             <div className={s.grid}>
               {results.map((l) => (
-                <LampTile key={l.slug} lamp={l} sizes="(min-width: 1100px) 26vw, (min-width: 700px) 31vw, 46vw" />
+                <LampTile key={l.slug} lamp={l} sizes="(min-width: 1000px) 26vw, (min-width: 520px) 46vw, 92vw" />
               ))}
             </div>
           ) : (

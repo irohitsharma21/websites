@@ -1,4 +1,6 @@
+'use client'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import s from './Bar.module.css'
 
 export function Mark({ size = 30 }: { size?: number }) {
@@ -12,18 +14,35 @@ export function Mark({ size = 30 }: { size?: number }) {
 }
 
 export function Bar() {
+  // Over the full-bleed terrain the bar is clear; once the page below arrives it turns solid.
+  const [solid, setSolid] = useState(false)
+  useEffect(() => {
+    const on = () => {
+      const hero = document.querySelector<HTMLElement>('[data-hero]')?.parentElement
+      setSolid(!hero || hero.getBoundingClientRect().bottom < 70)
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
+  }, [])
   return (
-    <header className={s.bar}>
-      <Link href="/" className={s.brand} aria-label="Us Paar, Himalayan treks: home">
-        <Mark />
-        <span className={s.name}>Us Paar</span>
-        <span className={s.desc}>Himalayan treks</span>
-      </Link>
-      <nav className={s.nav} aria-label="Main">
-        <Link href="/#days" className={s.navLink}>The crossing</Link>
-        <Link href="/#treks" className={s.navLink}>Other treks</Link>
-        <Link href="/plan/" className={`btn btn--tent ${s.cta}`}>Plan a trip</Link>
-      </nav>
-    </header>
+    <>
+      <header className={s.bar} data-solid={solid}>
+        <Link href="/" className={s.brand}>
+          <Mark />
+          <span className={s.name}>Us Paar</span>
+          <span className={s.desc}>Himalayan treks</span>
+          <span className="vh">, home</span>
+        </Link>
+        <nav className={s.nav} aria-label="Main">
+          <Link href="/#dates" className={s.navLink}>Dates</Link>
+          <Link href="/#days" className={s.navLink}>The crossing</Link>
+          <Link href="/#treks" className={s.navLink}>Other treks</Link>
+          <Link href="/plan/" className={`btn btn--tent ${s.cta}`}>Plan a trip</Link>
+        </nav>
+      </header>
+      <div className={s.spacer} />
+    </>
   )
 }

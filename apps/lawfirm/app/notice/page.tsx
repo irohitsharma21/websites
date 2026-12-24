@@ -18,7 +18,7 @@ export default function NoticePage() {
   const concept = conceptLink(SLUG)
   return (
     <Page>
-      <header className="spread">
+      <header className="spread dark masthead">
         <p className={`side ${c.crumb}`}>Disclaimer</p>
         <div className="body">
           <h1 className="title wide">Notice to the reader</h1>
