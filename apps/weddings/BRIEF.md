@@ -37,9 +37,12 @@ a scroll pushes them. Reduced motion: no loop, no cloth, the finished set as a s
 
 **Scroll.** Four full-screen scenes, one per ceremony in its own colours, each sliding over the one before
 (sticky stack) with its own entrance for the name: dropped, drawn left to right, lit, bloomed. Each carries its
-ornaments, what goes up, the hours and a typical figure. Then four beads threaded on one line (how we work), then
-the cost block: a rupee range in numerals up to 210 px that counts as guests and city change, on three blocks with
-hard shadows that press. The planner page uses the same blocks, and its total counts too.
+ornaments, what goes up, the hours and a typical figure. The first scene does not repeat the first screen: it is the
+haldi morning, a brass parat seen from above whose three rings turn and open with the scroll. Then an empty haveli
+courtyard, seen through a cusped arch, is dressed in four steps (how we work: the call, the frame, the flowers, the
+last chair), then the cost block: a rupee range in numerals up to 210 px that counts as guests and city change, on three blocks with
+hard shadows that press. The page ends with a wedding card drawn out of its envelope by the scroll, which holds the
+contact details. The planner page uses the same blocks, and its total counts too.
 
 **Feature.** `/plan/`: functions, guests, city, style; eight lines each with −/+ and an Include switch; the plan
 lives in the URL, so Copy link, Share and WhatsApp send the exact plan; a demo enquiry that says it sent nothing.

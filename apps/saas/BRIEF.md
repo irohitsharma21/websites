@@ -22,15 +22,18 @@ letters, the line bottom-left, the dock along the bottom.
 outwards from the shop (1.9 s). Always: scooters ride the round and draw it behind them; stops land with a
 bounce. Scroll (pinned, 300vh): the camera orbits and comes down through three scenes — 7:30 the stops appear
 as they were written, 7:32 the round draws itself while the kilometres count down, 7:33 the camera goes
-overhead and the rider's WhatsApp list types itself on a phone. Below: a running band of trade names, struck
-words, a lime price wall. One easing curve. Reduced motion or no WebGL: the flat plan stays and is the planner;
+overhead and the rider's WhatsApp list types itself on a phone. The town is fitted to the free space
+beside or above the words, so every pin stays on screen; long lists (up to 14 stops) are shortened, then set smaller.
+Below: a pinned blue scene where one 3D scooter rides an endless road past a giant trade name and its load is swapped
+for each of six trades; four rendered objects (pin, traffic light, khata, lamp) that topple as their word is struck;
+a lime price wall. One easing curve. Reduced motion or no WebGL: the flat plan stays and is the planner;
 the three scenes are plain blocks.
 
 **Working feature and pages.** `/` planner (add, remove, drag, keyboard, riders, before/after, WhatsApp list with
 a real wa.me link and copy) · `/pricing/` monthly/yearly toggle, rider stepper, table, FAQ · `/docs/` docs with
 in-page search and anchors · `/start/` demo sign-up · `/og/` share image · custom 404.
 
-**Pictures.** No photographs. The town is built in three.js from the same street grid as the flat SVG plan
+**Pictures.** No photographs. The town, the scooter and the four toppling objects are built in three.js from the same street grid as the flat SVG plan
 (`components/MapArt.tsx` → `components/town.ts`); no models, textures or HDRIs are downloaded.
 
 **Different from its neighbours.** The only lime site, the only one whose hero is a town you can re-plan, and

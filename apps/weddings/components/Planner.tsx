@@ -384,7 +384,7 @@ export default function Planner() {
         </section>
       </div>
 
-      <a className={s.sticky} href="#estimate">
+      <a className={s.sticky} href="#estimate" data-foot-bar="">
         <span>Estimate</span>
         <strong className="num">{none ? 'Choose a function' : <Money>{total}</Money>}</strong>
       </a>

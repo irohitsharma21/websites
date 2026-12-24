@@ -1,0 +1,18 @@
+/* a brass parat seen from above: the metal is CSS light, the flowers are three turning rings */
+.parat { position: relative; aspect-ratio: 1; }
+.parat > * { position: absolute; inset: 0; border-radius: 50%; }
+.shade { background: radial-gradient(circle at 50% 50%, rgba(90, 42, 0, .55) 62%, rgba(90, 42, 0, 0) 71%); transform: translate(2.5%, 5%); }
+.brass { background: conic-gradient(from 20deg, #FFE9A6, #C98A1B 34deg, #8A5208 70deg, #E9B544 112deg, #FFF3C4 150deg, #C98A1B 196deg, #8A5208 236deg, #F6CE68 286deg, #FFE9A6 360deg); }
+.brass::after { content: ''; position: absolute; inset: 1.6%; border-radius: 50%; border: 5px dotted rgba(90, 42, 0, .5); }
+.floor { inset: 4.6% !important; background: radial-gradient(circle at 36% 28%, #FFE08A 0, #E9A92C 34%, #B5700F 68%, #7E4703 100%); box-shadow: inset 0 14px 34px rgba(70, 30, 0, .6); }
+.turn, .turn i { position: absolute; inset: 0; display: block; }
+.turn { will-change: transform; }
+.turn i { background: center / 100% 100% no-repeat; animation: spin linear infinite; }
+.bowl { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+@keyframes spin { to { transform: rotate(360deg); } }
+:global(html.js) .open { opacity: 0; transform: scale(.35) rotate(-70deg); }
+:global(html.js) .parat[data-in] .open { opacity: 1; transform: none; transition: transform 1.3s cubic-bezier(.25, 1.25, .4, 1), opacity .4s var(--ease); transition-delay: calc((3 - var(--i)) * .14s); }
+@media (prefers-reduced-motion: reduce) {
+  :global(html.js) .open { opacity: 1; transform: none; }
+  .turn i { animation: none; }
+}

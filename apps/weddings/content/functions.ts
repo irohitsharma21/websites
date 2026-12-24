@@ -145,19 +145,19 @@ export const FN_BY_ID = Object.fromEntries(FUNCTIONS.map((f) => [f.id, f])) as R
 export const STEPS: { when: string; what: string }[] = [
   {
     when: 'Eight to twelve months before',
-    what: 'We meet at the studio in Civil Lines or on a video call. You tell us the dates, the city and roughly how many people. Within a week you have two or three venues and a first budget for each function.',
+    what: 'You ring, or come to Civil Lines, with the dates, the city and a rough count. Within a week you have two or three venues and a first budget for each function.',
   },
   {
     when: 'Four to six months before',
-    what: 'One design board per function: colours, flowers, seating, lighting. You approve fabric and print samples before anything is ordered. Caterers are tasted, not chosen from a menu card.',
+    what: 'One design board per function. You approve fabric and print samples before anything is ordered, and taste the food before a caterer is chosen.',
   },
   {
     when: 'Six weeks before',
-    what: 'Vendors are locked and paid on a schedule you can see. Each function gets a run sheet timed to the quarter hour, shared with both families.',
+    what: 'Flowers and vendors are locked, and paid on a schedule you can see. Both families get a run sheet timed to the quarter hour.',
   },
   {
     when: 'The week of',
-    what: 'One coordinator per function, on site from the first truck to the last chair. You get a single phone number, and it is answered.',
+    what: 'One coordinator per function, on site from the first truck to the last chair, and a single phone number that is answered.',
   },
 ]
 
@@ -167,5 +167,5 @@ export const STUDIO = {
   address: 'Civil Lines, Jaipur, Rajasthan 302006',
   phone: '+91 141 555 0114',
   email: 'hello@chaarrasmein.example',
-  hours: 'Monday to Saturday, 11 am – 7 pm. Sundays by appointment.',
+  hours: 'Monday to Saturday, 11\u00a0am to 7\u00a0pm. Sundays by appointment.',
 }

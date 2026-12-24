@@ -1,10 +1,12 @@
 'use client'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type FocusEvent } from 'react'
 import { prefersReducedMotion } from '@rohit/kit/reduced-motion'
-import { FN_BY_ID, FUNCTIONS, STEPS, STUDIO, type Fn, type FnId } from '@/content/functions'
+import { FN_BY_ID, FUNCTIONS, STUDIO, type Fn, type FnId } from '@/content/functions'
 import { CITIES, DEFAULT_PLAN, encodePlan, estimate, FN_ORDER, GUESTS_MAX, GUESTS_MIN, group, moneyRange, type CityId, type Plan } from '@/lib/estimate'
 import { Backdrop, Canopy, DiyaRow, Valance } from './Canopy'
+import { Courtyard } from './Courtyard'
+import { Parat } from './Parat'
 import { Arrow, Footer, Glyph, Header, Money } from './Chrome'
 import { useSeen, useSwing, useTween } from './motion'
 import s from './home.module.css'
@@ -39,23 +41,34 @@ function Scene({ x, index }: { x: Fn; index: number }) {
     }
   }, [ref])
   const lower = x.name.toLowerCase()
+  // the scenes are stacked, so a link reached by Tab can lie under the next scene: bring its own scene to the front
+  const onFocus = (e: FocusEvent<HTMLElement>) => {
+    const el = ref.current
+    const box = el?.parentElement
+    if (!el || !box || !e.target.matches(':focus-visible') || getComputedStyle(el).position !== 'sticky') return
+    let y = window.scrollY + box.getBoundingClientRect().top
+    for (let p = el.previousElementSibling; p; p = p.previousElementSibling) y += (p as HTMLElement).offsetHeight
+    y += Math.max(0, el.offsetHeight - window.innerHeight)
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }))
+  }
   return (
-    <section ref={ref} className={s.scene} data-fn={x.id} style={css({ top: `${top}px`, zIndex: index + 1, '--fs': x.fs })} aria-labelledby={`scene-${x.id}`}>
+    <section ref={ref} className={`${s.scene} ${x.id === 'haldi' ? s.morning : ''}`} data-fn={x.id} style={css({ top: `${top}px`, zIndex: index + 1, '--fs': x.fs })} aria-labelledby={`scene-${x.id}`} onFocus={onFocus}>
       <div className="trim" />
-      <Canopy fn={x.id} dressed />
+      {x.id === 'haldi' ? <Parat className={s.parat} /> : <Canopy fn={x.id} dressed />}
       <div className={s.sceneIn}>
         <div className={s.sceneHead}>
           <p className={s.sceneWhen}>
             <Glyph id={x.id} size={22} />
-            {x.when}. {x.change}.
+            {x.id === 'haldi' ? 'The haldi morning' : `${x.when}. ${x.change}.`}
           </p>
+          {/* the first screen has already said "Haldi" as large as it goes, so this scene shows the morning instead */}
           <h2 id={`scene-${x.id}`} className={s.sceneName}>
-            {x.name}
+            {x.id === 'haldi' ? 'Yellow by eleven, done by lunch.' : x.name}
           </h2>
-          <p className={s.sceneLine}>{x.headline}</p>
+          {x.id !== 'haldi' && <p className={s.sceneLine}>{x.headline}</p>}
         </div>
         <ul className={s.putUp}>
-          {x.putUp.slice(0, 4).map((item) => (
+          {x.putUp.slice(0, x.id === 'haldi' ? 3 : 4).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
@@ -99,6 +112,14 @@ export default function Home() {
   const heroRef = useRef<HTMLElement>(null)
   const f = FN_BY_ID[fn]
   useSwing(heroRef, fn)
+
+  // flames, bulbs and rings rest while their section is far off screen, so they cost nothing until they are seen
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-away', !e.isIntersecting)), { rootMargin: '200px 0px' })
+    document.querySelectorAll('#main section').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
 
   const apply = useCallback((next: FnId) => {
     setFn(next)
@@ -150,7 +171,7 @@ export default function Home() {
     if (next < 0) return
     e.preventDefault()
     choose(FN_ORDER[next])
-    tabsRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus()
+    tabsRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus({ preventScroll: true })
   }
 
   // the cost block
@@ -160,7 +181,7 @@ export default function Home() {
   const q = estimate(quick)
   const lo = useTween(q.low)
   const hi = useTween(q.high)
-  const [howRef, howSeen] = useSeen<HTMLOListElement>()
+  const [cardRef, cardSeen] = useSeen<HTMLDivElement>('0px 0px -25% 0px')
   const lower = f.name.toLowerCase()
 
   return (
@@ -215,25 +236,7 @@ export default function Home() {
           ))}
         </div>
 
-        <section className={s.how} id="how">
-          <div className="trim" />
-          <div className={s.howIn}>
-            <h2>
-              From the first call
-              <br />
-              to the last chair.
-            </h2>
-            <ol className={s.steps} ref={howRef} data-in={howSeen || undefined}>
-              {STEPS.map((step, i) => (
-                <li key={step.when} style={css({ '--i': i })}>
-                  <span className={s.bead} aria-hidden="true" />
-                  <h3>{step.when}</h3>
-                  <p>{step.what}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <Courtyard />
 
         <section className={s.cost} id="cost">
           <div className="trim" />
@@ -283,33 +286,52 @@ export default function Home() {
 
         <section className={s.contact} id="contact">
           <DiyaRow />
-          <h2>Come by the studio, or start with a number.</h2>
           <div className={s.contactGrid}>
-            <dl>
-              <div>
-                <dt>Studio</dt>
-                <dd>{STUDIO.address}</dd>
-              </div>
-              <div>
-                <dt>Hours</dt>
-                <dd>{STUDIO.hours}</dd>
-              </div>
-              <div>
-                <dt>Phone</dt>
-                <dd className="num">{STUDIO.phone}</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{STUDIO.email}</dd>
-              </div>
-            </dl>
             <div className={s.contactSide}>
-              <p>The quickest way to a real conversation is a plan. Build one, then send it as an enquiry from the same page.</p>
+              <h2>Come by the studio, or start with a number.</h2>
+              <p>The quickest way to a real conversation is a plan. Build one, then send it from the same page.</p>
               <Link className="btn" href="/plan/#enquiry">
                 Plan and enquire
                 <Arrow />
               </Link>
-              <p className={s.fine}>This is a concept website: the studio is fictional, and the phone number and email above do not work.</p>
+              <p className={s.fine}>This is a concept website: the studio is fictional, and the phone number and email here do not work.</p>
+            </div>
+            {/* the studio's details, printed like a wedding card that comes out of its envelope */}
+            <div className={s.invite} ref={cardRef} data-in={cardSeen || undefined}>
+              <div className={s.envBack} aria-hidden="true" />
+              <div className={s.card}>
+                <div className={s.cardTop} aria-hidden="true">
+                  <svg className={s.cardArt} viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+                    <g fill="none" stroke="#FFD65C" strokeLinecap="round">
+                      <path d="M6 118C8 92 30 88 34 72C54 76 60 58 76 52C92 58 108 40 120 34C136 38 150 24 160 8C170 24 184 38 200 34C212 40 228 58 244 52C260 58 266 76 286 72C290 88 312 92 314 118" strokeWidth="2.4" />
+                      <path d="M18 118C20 100 38 98 43 83C62 86 68 69 82 63C98 67 112 51 124 45C140 48 152 37 160 24C168 37 180 48 196 45C208 51 222 67 238 63C252 69 258 86 277 83C282 98 300 100 302 118" strokeWidth="5" strokeDasharray=".1 9" />
+                    </g>
+                  </svg>
+                  <span className={s.cardFlower} />
+                </div>
+                <p className={s.cardName}>{STUDIO.name}</p>
+                <dl>
+                  <div>
+                    <dt>Studio</dt>
+                    <dd>{STUDIO.address}</dd>
+                  </div>
+                  <div>
+                    <dt>Hours</dt>
+                    <dd>{STUDIO.hours}</dd>
+                  </div>
+                  <div>
+                    <dt>Phone</dt>
+                    <dd className="num">{STUDIO.phone}</dd>
+                  </div>
+                  <div>
+                    <dt>Email</dt>
+                    <dd>{STUDIO.email}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className={s.envFront} aria-hidden="true">
+                <i />
+              </div>
             </div>
           </div>
         </section>

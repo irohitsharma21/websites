@@ -20,8 +20,20 @@ export interface FrameInfo {
   shown: number
   frac: number
   intro: number
+  /** how small the town is drawn next to the first screen, for sizing the pins */
+  scale: number
+}
+/** Where a scene may put the town, in stage pixels. */
+export interface Room {
+  x0: number
+  y0: number
+  x1: number
+  y1: number
 }
 export interface Town {
+  /** Called on every measure: the free space beside or above the words of each of the three scenes. */
+  rooms: (() => (Room | null)[]) | null
+  remeasure(): void
   setState(routes: TownRoute[], stops: TownStop[]): void
   cellAt(clientX: number, clientY: number): Cell | null
   setScroll(p: number): void
@@ -100,6 +112,7 @@ export async function createTown(
 ): Promise<Town> {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2))
+  renderer.debug.checkShaderErrors = false // reading the logs back stalls the page until every shader is linked
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   renderer.shadowMap.autoUpdate = false
@@ -299,6 +312,8 @@ export async function createTown(
   let lapT = 0
   const town: Town = {
     onFrame: null,
+    rooms: null,
+    remeasure: () => measure(),
     setState(rs, stops) {
       routes.forEach((r) => {
         root.remove(r.dim, r.lit, r.scooter)
@@ -387,26 +402,63 @@ export async function createTown(
   let s2: Pose = flatPose
   let s3: Pose = flatPose
   const measure = () => {
-    cw = stage.clientWidth
-    ch = stage.clientHeight
-    renderer.setSize(cw, ch, false)
+    const w = stage.clientWidth
+    const h = stage.clientHeight
+    // resizing throws the drawing away and is slow, so only when the stage really changed
+    if (w !== cw || h !== ch) renderer.setSize(w, h, false)
+    cw = w
+    ch = h
     const sr = stage.getBoundingClientRect()
     const br = box.getBoundingClientRect()
     flatPose = { az: 0, el: 1.564, zoom: br.width / W, cx: br.left - sr.left + br.width / 2, cy: br.top - sr.top + br.height / 2 }
     const narrow = cw < 760
+    // the biggest town that keeps every corner and every numbered pin inside the free space of a scene
+    const fit = (az: number, el: number, r: Room | null | undefined, most: number, back: Pose): Pose => {
+      if (!r) return back
+      if (r.y1 <= r.y0) return { az, el, zoom: most * 0.6, cx: cw / 2, cy: -ch } // no room: it leaves by the top
+      apply({ az, el, zoom: 1, cx: 0, cy: 0 })
+      let x0 = Infinity
+      let y0 = Infinity
+      let x1 = -Infinity
+      let y1 = -Infinity
+      const see = (x: number, y: number, h: number) => {
+        const q = project(x, y, h)
+        x0 = Math.min(x0, q.x)
+        x1 = Math.max(x1, q.x)
+        y0 = Math.min(y0, q.y)
+        y1 = Math.max(y1, q.y)
+      }
+      for (const x of [0, W]) for (const y of [0, H]) for (const h of [-18, 22]) see(x, y, h)
+      for (const x of XS) for (const y of YS) see(x, y, PIN)
+      const pad = 18 // half a numbered pin, which keeps its size however small the town gets
+      const zoom = Math.min(most, Math.max(0.12, Math.min((r.x1 - r.x0 - pad * 2) / (x1 - x0), (r.y1 - r.y0 - pad * 2) / (y1 - y0))))
+      return { az, el, zoom, cx: (r.x0 + r.x1) / 2 - ((x0 + x1) / 2) * zoom, cy: (r.y0 + r.y1) / 2 - ((y0 + y1) / 2) * zoom }
+    }
+    const rooms = town.rooms?.() ?? []
     if (narrow) {
       const z = (cw * 1.02) / 690
       hero = { az: -0.26, el: 0.9, zoom: z, cx: cw * 0.5, cy: ch * 0.445 }
-      s1 = { az: 0.7, el: 0.56, zoom: z * 0.92, cx: cw * 0.5, cy: ch * 0.4 }
-      s2 = { az: 1.75, el: 0.7, zoom: z * 1.17, cx: cw * 0.5, cy: ch * 0.36 }
-      // a short phone has little room above the list, so the town sits higher and the top edge cuts it off
-      s3 = { az: 2.5, el: 0.95, zoom: z * 0.62, cx: cw * 0.5, cy: ch < 780 ? Math.max(20, ch * 0.2 - (780 - ch) * 0.9) : ch * 0.2 }
+      // on a short phone the town shrinks and rises until it is clear of the headline and still shows the name
+      const clear = rooms[3]
+      if (clear) {
+        const ends = () => {
+          apply(hero)
+          const ys = [0, W].flatMap((x) => [0, H].map((y) => project(x, y, -18).y))
+          return [Math.min(...ys), Math.max(...ys)]
+        }
+        const [a, b] = ends()
+        if (b > clear.y1) hero.zoom *= Math.min(1, Math.max(0.8, (clear.y1 - clear.y0) / (b - a)))
+        hero.cy -= Math.max(0, ends()[1] - clear.y1)
+      }
+      s1 = fit(0.7, 0.62, rooms[0], z * 1.1, hero)
+      s2 = fit(1.75, 0.7, rooms[1], z * 1.2, hero)
+      s3 = fit(2.5, 0.95, rooms[2], z, hero)
     } else {
       const z = Math.min((cw * 0.64) / 812, (ch * 0.84) / 560)
-      hero = { az: 0.7, el: 0.7, zoom: z, cx: cw * 0.61, cy: ch * 0.53 }
-      s1 = { az: 1.5, el: 0.62, zoom: z * 1.5, cx: cw * 0.8, cy: ch * 0.62 }
-      s2 = { az: 2.1, el: 0.74, zoom: z * 1.34, cx: cw * 0.71, cy: ch * 0.5 }
-      s3 = { az: 3.3, el: 0.98, zoom: z * 0.94, cx: cw * 0.35, cy: ch * 0.78 }
+      hero = ch > cw ? { az: 0.7, el: 0.7, zoom: (cw * 0.92) / 812, cx: cw * 0.51, cy: ch * 0.5 } : { az: 0.7, el: 0.7, zoom: z, cx: cw * 0.61, cy: ch * (ch < 800 ? 0.49 : 0.53) }
+      s1 = fit(1.36, 0.62, rooms[0], z * 1.5, hero)
+      s2 = fit(2.1, 0.74, rooms[1], z * 1.5, hero)
+      s3 = fit(3.3, 0.98, rooms[2], z * 1.2, hero)
     }
   }
   const dir = new THREE.Vector3()
@@ -486,7 +538,7 @@ export async function createTown(
       o.g.scale.y = Math.max(0.0001, on * b * e)
     })
     renderer.render(scene, cam)
-    town.onFrame?.({ project, p, shown, frac, intro: e })
+    town.onFrame?.({ project, p, shown, frac, intro: e, scale: pose.zoom / hero.zoom })
   }
   if (init) town.setState(init.routes, init.stops)
   apply(flatPose)

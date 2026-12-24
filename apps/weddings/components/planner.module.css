@@ -132,3 +132,5 @@
   .fn .tick::after { left: 4.5px; top: .5px; }
 }
 @media (max-width: 385px) { .fns { grid-template-columns: 1fr; } }
+
+@media (max-width: 479px) { .stepper span { min-width: 6.2em; } .lineCtl { gap: 8px; } }

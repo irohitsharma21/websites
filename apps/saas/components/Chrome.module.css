@@ -23,3 +23,4 @@
   .footNav { grid-template-columns: 1fr; }
   .footNav a { min-height: 44px; }
 }
+@media (max-width: 359px) { .brand { flex: none; gap: 7px; font-size: 19px; } .link { padding: 0 6px; } .cta { padding: 0 11px; margin-left: 2px; } }

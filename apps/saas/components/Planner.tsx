@@ -1,8 +1,8 @@
 'use client'
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent } from 'react'
 import MapArt from './MapArt'
 import s from './Planner.module.css'
-import type { Town, TownRoute, TownStop } from './town'
+import type { Room, Town, TownRoute, TownStop } from './town'
 import { DEPOT, H, MAX_STOPS, W, XS, YS, crossing, fmtKm, fmtMin, fmtRs, measure, riderMessage, routePath, routePoints, same, splitSolve, splitWritten, xy, type Cell, type Stop } from '@/lib/route'
 import { ADD_ORDER, INITIAL_STOPS, NEW_STOPS } from '@/content/stops'
 
@@ -21,6 +21,9 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t)
 }
 const escapeHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+// layout effects do not run on the server and React says so; there the plain one is enough
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 export default function Planner() {
   const [stops, setStops] = useState<Stop[]>(INITIAL_STOPS)
@@ -48,6 +51,9 @@ export default function Planner() {
   const caps = useRef<(HTMLDivElement | null)[]>([])
   const typedRef = useRef<HTMLParagraphElement>(null)
   const kmRef = useRef<HTMLSpanElement>(null)
+  const ghostRef = useRef<HTMLParagraphElement>(null)
+  const chatRef = useRef<HTMLDivElement>(null)
+  const copyRef = useRef<HTMLDivElement>(null)
   const townRef = useRef<Town | null>(null)
   const stopsRef = useRef(stops)
   const pRef = useRef(0)
@@ -73,8 +79,12 @@ export default function Planner() {
   const t = Math.min(tab, groups.length - 1)
   const text = riderMessage(groups[t] ?? [], m.per[t], t + 1, groups.length)
   // on a phone the card shows one line a stop, so the whole round fits; the message that is sent keeps the streets
-  const short = mode3d && narrow
-  const shownText = (short ? (groups[t] ?? []).reduce((a, st) => a.replace(`, ${crossing(st)} — `, ' — '), text) : text).replace(/\*/g, '')
+  // (and on any screen when the round is long: the text is first shortened, then set a little smaller, until it fits)
+  const [fit, setFit] = useState({ short: false, size: 13.5 })
+  const short = mode3d && (narrow || fit.short)
+  const fullText = text.replace(/\*/g, '')
+  const shortText = (groups[t] ?? []).reduce((a, st) => a.replace(`, ${crossing(st)} — `, ' — '), text).replace(/\*/g, '')
+  const shownText = short ? shortText : fullText
 
   // ── the 3D town: loaded after first paint; the flat plan below is the still and the fallback ──
   useEffect(() => {
@@ -98,14 +108,58 @@ export default function Planner() {
           }
           town = made
           townRef.current = town
+          // offsets, not client rects: the captions are shifted by a transform while they fade
+          town.rooms = () => {
+            const W0 = window.innerWidth
+            const H0 = stageRef.current?.clientHeight ?? window.innerHeight
+            const boxOf = (el: HTMLElement | null | undefined) => el && { x0: el.offsetLeft, y0: el.offsetTop, x1: el.offsetLeft + el.offsetWidth, y1: el.offsetTop + el.offsetHeight }
+            const text = caps.current[2]?.children[0] as HTMLElement | undefined
+            const card = caps.current[2]?.children[1] as HTMLElement | undefined
+            if (W0 < 760) {
+              const above = (el: HTMLElement | null) => {
+                const b = boxOf(el)
+                return b ? { x0: 2, x1: W0 - 2, y0: 6, y1: b.y0 - 2 } : null
+              }
+              const rooms: (Room | null)[] = caps.current.slice(0, 3).map(above)
+              if (caps.current[2]?.dataset.tight) rooms[2] = { x0: 0, x1: 0, y0: 0, y1: 0 }
+              const c = copyRef.current
+              const w = wordRef.current
+              rooms[3] = c && w && { x0: 0, x1: W0, y0: w.offsetTop + w.offsetHeight * 0.52, y1: c.offsetTop - 6 }
+              return rooms
+            }
+            const beside = (el: HTMLElement | null) => {
+              const b = boxOf(el)
+              if (!b) return null
+              // an upright tablet has more room under the words than beside them
+              return H0 > W0 ? { x0: 16, x1: W0 - 16, y0: b.y1 + 20, y1: H0 - 24 } : { x0: b.x1 + 16, x1: W0 - 16, y0: 24, y1: H0 - 24 }
+            }
+            const tb = boxOf(text)
+            const cb = boxOf(card)
+            // the card is centred with translateY(-50%), so only its left edge matters here
+            const last = tb && cb ? { x0: 20, x1: cb.x0 - 28, y0: tb.y1 + 14, y1: H0 - 16 } : null
+            return [beside(caps.current[0]), beside(caps.current[1]), last]
+          }
+          let ox = 0
+          let oy = 0
+          let seenW = 0
+          let seenH = 0
+          let pinSize = ''
           town.onFrame = (f) => {
             const box = boxRef.current
             if (!box) return
-            const ox = box.offsetLeft
-            const oy = box.offsetTop
+            // read once per window size: asking the page for its layout on every frame is slow
+            if (seenW !== window.innerWidth || seenH !== window.innerHeight) {
+              seenW = window.innerWidth
+              seenH = window.innerHeight
+              ox = box.offsetLeft
+              oy = box.offsetTop
+            }
             const list = stopsRef.current
             const total = Math.max(1, list.length)
             const story = f.p > 0.06
+            const size = story ? Math.min(1, Math.max(0.64, f.scale / 0.74)).toFixed(3) : '1'
+            if (size !== pinSize) box.style.setProperty('--pin', (pinSize = size))
+            box.toggleAttribute('data-story', story)
             list.forEach((st, i) => {
               const el = btns.current.get(st.id)
               if (!el) return
@@ -145,6 +199,48 @@ export default function Planner() {
     if (town && mode3d) town.setState(args.routes, args.stops)
   }, [solved, written, stops, view, mode3d, where])
 
+  // the list must fit its card whole, however many stops there are; the town then takes the room that is left
+  useIsoLayoutEffect(() => {
+    if (!mode3d) return
+    const ghost = ghostRef.current
+    const chat = chatRef.current
+    if (!ghost || !chat) return
+    const run = () => {
+      // a long list on a short phone takes the whole screen, and the town makes way
+      const cap = caps.current[2]
+      if (cap) {
+        if (narrow && window.innerHeight < 780 && stopsRef.current.length > 10 * (groups.length || 1)) cap.dataset.tight = '1'
+        else delete cap.dataset.tight
+      }
+      const typed = typedRef.current
+      const was = typed?.textContent ?? ''
+      if (typed) typed.textContent = ''
+      const bubble = chat.firstElementChild as HTMLElement
+      const fits = (isShort: boolean, size: number) => {
+        ghost.textContent = isShort ? shortText : fullText
+        bubble.style.fontSize = `${size}px`
+        return chat.scrollHeight <= chat.clientHeight + 1
+      }
+      let isShort = narrow
+      let size = 13.5
+      while (!isShort && size >= 12.5 && !fits(false, size)) size -= 0.5
+      if (!isShort && size < 12.5) {
+        isShort = true
+        size = 13.5
+      }
+      if (isShort) while (size > 10.5 && !fits(true, size)) size -= 0.5
+      ghost.textContent = isShort ? shortText : fullText
+      bubble.style.fontSize = `${size}px`
+      if (typed) typed.textContent = was
+      setFit((f) => (f.short === isShort && f.size === size ? f : { short: isShort, size }))
+      townRef.current?.remeasure()
+    }
+    run()
+    window.addEventListener('resize', run)
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(run)
+    return () => window.removeEventListener('resize', run)
+  }, [mode3d, narrow, fullText, shortText, groups.length])
+
   // ── scroll directs the camera and the three scenes ──
   useEffect(() => {
     if (!mode3d) return
@@ -172,7 +268,9 @@ export default function Planner() {
         if (!el) return
         const o = smooth(ranges[i][0], ranges[i][0] + 0.05, p) * (1 - smooth(ranges[i][1], ranges[i][1] + 0.035, p))
         el.style.opacity = String(o)
-        el.style.visibility = o < 0.02 ? 'hidden' : 'visible'
+        // the last scene holds the WhatsApp buttons: they stay in the tab order, and focusing one scrolls there
+        el.style.visibility = o < 0.02 && i < 2 ? 'hidden' : 'visible'
+        el.toggleAttribute('data-away', o < 0.02)
         el.style.transform = `translate3d(0,${((1 - o) * 28).toFixed(1)}px,0)`
       })
       if (kmRef.current) kmRef.current.textContent = fmtKm(mW.km + (mS.km - mW.km) * smooth(0.335, 0.4, p))
@@ -208,6 +306,12 @@ export default function Planner() {
     const id = window.setTimeout(() => setCopied(''), 2200)
     return () => window.clearTimeout(id)
   }, [copied])
+
+  const toPhone = () => {
+    const w = wrapRef.current
+    if (!w || !mode3d || pRef.current >= 0.72) return
+    requestAnimationFrame(() => window.scrollTo({ top: window.scrollY + w.getBoundingClientRect().top + 0.97 * (w.offsetHeight - window.innerHeight), behavior: 'instant' }))
+  }
 
   const free = (c: Cell, exceptId?: number) => !same(c, DEPOT) && !stops.some((st) => st.id !== exceptId && same(st, c))
   const cellAt = (cx: number, cy: number): Cell | null => {
@@ -364,7 +468,7 @@ export default function Planner() {
         </div>
 
         <div ref={uiRef} className={s.ui}>
-          <div className={s.copy}>
+          <div ref={copyRef} className={s.copy}>
             <h1 id="h-planner" className={s.h1}>
               Today’s delivery round, in the shortest order.
             </h1>
@@ -500,7 +604,7 @@ export default function Planner() {
             </i>
           </p>
         </div>
-        <div className={`${s.cap} ${s.capPhone}`} ref={(el) => void (caps.current[2] = el)}>
+        <div className={`${s.cap} ${s.capPhone}`} ref={(el) => void (caps.current[2] = el)} onFocus={toPhone}>
           <div className={s.capText}>
             <p className={`${s.clock} num`}>7:33</p>
             <h2>Each rider gets a list on WhatsApp.</h2>
@@ -524,10 +628,10 @@ export default function Planner() {
                 </div>
               )}
             </div>
-            <div className={s.chat}>
-              <div className={s.bubble}>
+            <div ref={chatRef} className={s.chat}>
+              <div className={s.bubble} style={mode3d ? { fontSize: fit.size } : undefined}>
                 <div className={s.typing}>
-                  {mode3d && <p className={s.typed} aria-hidden="true">{shownText}</p>}
+                  {mode3d && <p ref={ghostRef} className={s.typed} aria-hidden="true">{shownText}</p>}
                   <p ref={typedRef} className={s.typed} dangerouslySetInnerHTML={{ __html: escapeHtml(shownText) }} />
                 </div>
                 <p className={s.bMeta}>
