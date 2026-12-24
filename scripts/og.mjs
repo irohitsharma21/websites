@@ -16,7 +16,7 @@ if (!slug) {
   process.exit(2)
 }
 const server = await serveSlug(slug)
-const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 3, quiet: true })
+const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 5, quiet: true })
 const browser = await launchChrome()
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
 await page.goto(server.url + String(args.path ?? '/og/'), { waitUntil: 'networkidle' })

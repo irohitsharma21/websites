@@ -2,7 +2,8 @@ node_modules/
 .next/
 out/
 .vercel/
-.shots/
+.shots*/
+.review*/
 assets-src/
 .DS_Store
 *.log

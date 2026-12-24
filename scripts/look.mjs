@@ -6,6 +6,9 @@ import fs from 'node:fs'
 import sharp from 'sharp'
 import { launchChrome } from './browser.mjs'
 import { parseArgs } from './lib.mjs'
+// share the machine: at most five Chromes from these scripts at once
+const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 5, quiet: true })
+process.on('exit', __releaseChrome)
 const { _: items, ...o } = parseArgs(process.argv.slice(2))
 const W = Number(o.w ?? 1440), N = Number(o.frames ?? 6), WAIT = Number(o.wait ?? 2500)
 const H = W < 600 ? 844 : 900

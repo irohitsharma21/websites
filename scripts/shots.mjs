@@ -27,7 +27,7 @@ const outRoot = path.join(appDir(slug), args.out ? String(args.out) : '.shots')
 const server = args.url ? { url: String(args.url).replace(/\/$/, ''), close: async () => {} } : await serveSlug(slug)
 const custom = args.script ? (await import(pathToFileURL(path.resolve(String(args.script))).href)).default : null
 
-const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 3, quiet: true })
+const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 5, quiet: true })
 const browser = await launchChrome({ headed: Boolean(args.headed) })
 const report = { slug, base: server.url, when: new Date().toISOString(), runs: [] }
 let problems = 0
