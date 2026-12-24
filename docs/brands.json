@@ -54,7 +54,7 @@
   "hotel": {
     "name": "Aath Pehar",
     "city": "Mukteshwar",
-    "locality": "Sitla, Nainital district, Uttarakhand",
+    "locality": "Sitla",
     "descriptor": "Hill resort in Kumaon with a valley and snow-line view",
     "checked": true,
     "notes": "Write \"Aath Pehar\" (two words). The line under the name can be \"A hill resort near Mukteshwar\". Do not use a photograph of a recognisable real resort building.",
@@ -78,7 +78,7 @@
   "travel": {
     "name": "Us Paar",
     "city": "Manali",
-    "locality": "Vashisht, Kullu district, Himachal Pradesh",
+    "locality": "Vashisht",
     "descriptor": "Small-group Himalayan treks and trips in Himachal, Ladakh and Uttarakhand",
     "checked": true,
     "notes": "Write \"Us Paar\" as two words in text; a logo or handle may run it together as \"uspaar\". A descriptor line such as \"Himalayan trips\" should sit next to the name so English readers do not read \"Us\" as the English word.",
@@ -115,10 +115,10 @@
   "store": {
     "name": "Peeli Batti",
     "city": "Moradabad",
-    "locality": "Delhi Road (workshop); sells online across India",
+    "locality": "Delhi Road",
     "descriptor": "Online lamp shop: table, floor, wall and pendant lamps in brass, glass and cane",
     "checked": true,
-    "notes": "Two words: \"Peeli Batti\". The checkout is a demo: say so on the page, never ask for card details.",
+    "notes": "Two words: \"Peeli Batti\". It sells online across India; the Moradabad address is its workshop. The checkout is a demo: say so on the page, never ask for card details.",
     "meaning": "\"Peeli batti\" is plain Hindi for \"the yellow light\", the warm bulb people ask for at the electrical shop. It matches the idea that switching the lamps on warms the page. Moradabad is North India's brass and lighting-export town, so a lamp maker selling online from there is believable.",
     "address": "Delhi Road, Moradabad, Uttar Pradesh 244001",
     "phone": "+91 591 555 0110",
