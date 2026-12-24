@@ -46,7 +46,7 @@ scene.render.image_settings.file_format = 'PNG'
 scene.render.image_settings.color_mode = 'RGB'
 try:
     scene.view_settings.view_transform = 'AgX'
-    scene.view_settings.look = 'AgX - Medium High Contrast'
+    scene.view_settings.look = str(arg('look', 'AgX - Punchy'))
 except Exception as e:  # noqa
     print('view transform fallback', e)
 scene.view_settings.exposure = float(arg('exposure', 0.0))
@@ -245,10 +245,10 @@ def cloth_material():
     weft = _noise(nt, oc, 1.0, 2, 0.6, stretch=(26, 1500, 1))
     weave = _math(nt, 'ADD', _math(nt, 'MULTIPLY', warp, 0.5), _math(nt, 'MULTIPLY', weft, 0.5))
     big = _noise(nt, oc, 3.0, 3)
-    cA = (0.0085, 0.098, 0.082)
-    cB = (0.013, 0.135, 0.112)
+    cA = (0.0052, 0.091, 0.094)
+    cB = (0.0068, 0.119, 0.122)
     col = _mix(nt, cA, cB, _ramp(nt, weave, 0.36, 0.64))
-    col = _mix(nt, col, (0.007, 0.085, 0.073), _math(nt, 'MULTIPLY', _ramp(nt, big, 0.35, 0.75), 0.35))
+    col = _mix(nt, col, (0.0046, 0.080, 0.083), _math(nt, 'MULTIPLY', _ramp(nt, big, 0.35, 0.75), 0.35))
     nt.links.new(col, b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = 0.92
     b.inputs['Sheen Weight'].default_value = 0.35
@@ -283,7 +283,7 @@ def M(key):
     if key == 'copper':
         return pbr('copper', (0.80, 0.36, 0.22), 0.26, 1.0, col2=(0.52, 0.21, 0.13), s2=12, rough2=0.42, vor=0.5, vor_scale=80)
     if key == 'tin':
-        return pbr('tin', (0.72, 0.72, 0.70), 0.34, 1.0, col2=(0.50, 0.50, 0.48), s2=18, rough2=0.5, bump=0.08, bump_scale=30)
+        return pbr('tin', (0.50, 0.50, 0.48), 0.36, 1.0, col2=(0.33, 0.33, 0.32), s2=18, rough2=0.5, bump=0.08, bump_scale=30)
     if key == 'steel':
         return pbr('steel', (0.62, 0.62, 0.62), 0.28, 1.0)
     if key == 'iron':
@@ -291,13 +291,13 @@ def M(key):
     if key == 'terracotta':
         return pbr('terracotta', (0.42, 0.17, 0.085), 0.85, 0, col2=(0.30, 0.11, 0.05), s2=25, bump=0.35, bump_scale=160)
     if key == 'linen':
-        return pbr('linen', (0.66, 0.60, 0.48), 0.9, 0, col2=(0.56, 0.50, 0.39), s2=420, lo2=0.35, hi2=0.65, bump=0.5, bump_scale=900, sheen=0.4)
+        return pbr('linen', (0.54, 0.48, 0.37), 0.9, 0, col2=(0.44, 0.39, 0.29), s2=420, lo2=0.35, hi2=0.65, bump=0.5, bump_scale=900, sheen=0.4)
     if key == 'water':
         return pbr('water', (0.01, 0.014, 0.014), 0.02, 0, spec=1.0, ior=1.33)
     if key == 'oil':
-        return pbr('lampoil', (0.20, 0.09, 0.012), 0.03, 0, spec=1.0)
+        return pbr('lampoil', (0.05, 0.02, 0.004), 0.12, 0, spec=0.5)
     if key == 'flame':
-        return pbr('flame', (1, 0.6, 0.2), 0.5, 0, emit=(1.0, 0.55, 0.16), emit_strength=38)
+        return pbr('flame', (1, 0.6, 0.2), 0.5, 0, emit=(1.0, 0.45, 0.10), emit_strength=14)
     if key == 'wick':
         return pbr('wick', (0.02, 0.015, 0.01), 0.9)
     if key == 'coriander':
@@ -361,15 +361,46 @@ def coal_material():
     col = _mix(nt, (0.012, 0.011, 0.01), (0.33, 0.31, 0.29), _math(nt, 'MULTIPLY', ash, 0.7))
     nt.links.new(col, b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = 0.9
-    ecol = _mix(nt, (1.0, 0.10, 0.01), (1.0, 0.42, 0.06), _ramp(nt, n1, 0.6, 0.8))
+    ecol = _mix(nt, (1.0, 0.07, 0.005), (1.0, 0.30, 0.03), _ramp(nt, n1, 0.62, 0.82))
     nt.links.new(ecol, b.inputs['Emission Color'])
-    nt.links.new(_math(nt, 'MULTIPLY', glow, 14.0), b.inputs['Emission Strength'])
+    nt.links.new(_math(nt, 'MULTIPLY', glow, 5.0), b.inputs['Emission Strength'])
     bp = nt.nodes.new('ShaderNodeBump')
     bp.inputs['Strength'].default_value = 0.8
     bp.inputs['Distance'].default_value = 0.003
     nt.links.new(n1, bp.inputs['Height'])
     nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     MATS['coal'] = m
+    return m
+
+
+def stripe_linen():
+    if 'stripe_linen' in MATS:
+        return MATS['stripe_linen']
+    m = bpy.data.materials.new('stripe_linen')
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    oc = tc.outputs['Object']
+    sx = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['UV'], sx.inputs[0])
+
+    def band(at, w):
+        return _math(nt, 'LESS_THAN', _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', sx.outputs[0], at)), w)
+
+    st = _math(nt, 'MAXIMUM', _math(nt, 'MAXIMUM', band(0.075, 0.016), band(0.118, 0.005)), _math(nt, 'MAXIMUM', band(0.925, 0.016), band(0.882, 0.005)))
+    weave = _noise(nt, oc, 420, 3)
+    base = _mix(nt, (0.50, 0.44, 0.33), (0.40, 0.35, 0.25), _ramp(nt, weave, 0.35, 0.65))
+    col = _mix(nt, base, (0.012, 0.075, 0.066), st)
+    nt.links.new(col, b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.9
+    b.inputs['Sheen Weight'].default_value = 0.4
+    bp = nt.nodes.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value = 0.5
+    bp.inputs['Distance'].default_value = 0.0008
+    nt.links.new(_noise(nt, oc, 900, 3), bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    MATS['stripe_linen'] = m
     return m
 
 
@@ -631,7 +662,7 @@ def lagan(x, y):
 
 def platter(x, y, rot=0):
     p = [(0, 0.35), (11.5, 0.35), (13, 0.7), (14.3, 1.5), (14.9, 1.7), (15.1, 1.5), (14.6, 1.1), (13, 0.15), (11, 0), (0, 0)]
-    return put(lathe('platter', p, M('tin'), M('copper'), split=4, seg=128, sxy=(1.0, 0.68)), x, y, 0, rot)
+    return put(lathe('platter', p, pbr('tin_h', (0.40, 0.39, 0.37), 0.4, 1.0, col2=(0.25, 0.24, 0.23), s2=14, rough2=0.55, vor=0.35, vor_scale=70), M('copper'), split=4, seg=128, sxy=(1.0, 0.68)), x, y, 0, rot)
 
 
 def katori(x, y, mat='brass', content=None, cz=3.2):
@@ -699,7 +730,7 @@ def sigri(x, y):
         tube('grill', [(x - half, y + off, 6.0), (x + half, y + off, 6.0)], 0.17, M('iron'))
     li = bpy.data.lights.new('ember', 'POINT')
     li.color = (1.0, 0.30, 0.07)
-    li.energy = 2.2
+    li.energy = 0.55
     li.shadow_soft_size = 0.05
     ob = link(bpy.data.objects.new('ember', li))
     put(ob, x, y, 9.5)
@@ -723,11 +754,13 @@ def napkin(x, y, rot=0, w=8.6, h=21.0, stripe=True):
             faces.append((a, a + 1, a + nx + 2, a + nx + 1))
     ob = mesh_obj('napkin', verts, faces, M('linen'))
     put(ob, x, y, 0, rot)
+    top = mesh_obj('napkin2', [(vx * 0.58 - 0.018, vy * 0.985, vz * 0.55) for (vx, vy, vz) in verts], faces, M('linen'))
+    put(top, x, y, 0.72, rot)
     # brass band
     band = [(-w / 2 - 0.25, 0, 0.3), (-w / 2 - 0.1, 0, 1.05), (0, 0, 1.2), (w / 2 + 0.1, 0, 1.05), (w / 2 + 0.25, 0, 0.3)]
     bt = tube('band', band, 0.55, M('brass'), flat=0.3)
     bt.scale = (1, 1.7, 0.32)
-    put(bt, x, y - 1.0, 0.55, rot)
+    put(bt, x, y - 1.0, 0.95, rot)
     return ob
 
 
@@ -738,17 +771,20 @@ def spoon(x, y, rot=0, mat='brass', length=19.0, serve=False):
     b = lathe('spoonbowl', bowl, M(mat), seg=48, sxy=(1.0, 1.42))
     put(b, x + math.sin(math.radians(-rot)) * (hl / 2 + 3.0 * k) * 0 , y, 0, rot)
     b.location = ((x - math.sin(math.radians(rot)) * (hl / 2 + 2.0 * k)) * CM, (y + math.cos(math.radians(rot)) * (hl / 2 + 2.0 * k)) * CM, 0)
-    # handle: tapered tube flattened
-    n = 16
-    pts, radii = [], []
-    for i in range(n):
-        t = i / (n - 1)
-        ly = (hl / 2 - 0.6 * k) - t * (hl + 0.0)
-        pts.append((0, ly, 0.55 - 0.25 * math.sin(t * math.pi) * 0.0 + 0.35 * (1 - t) ** 2))
-        radii.append(0.55 + 0.75 * t ** 1.6)
-    h = tube('spoonhandle', pts, 0.42, M(mat), radii=radii)
-    h.scale = (1, 1, 0.3)
-    put(h, x, y, 0.1, rot)
+    # handle: a flat tapered blade, like the fork's
+    y0 = hl / 2 - 0.4 * k
+    y1 = -hl / 2 - 0.6 * k
+    o = [(-0.24, y0), (-0.3, y0 - hl * 0.45), (-0.5, y1 + 1.4), (-0.42, y1 + 0.3), (0.0, y1), (0.42, y1 + 0.3), (0.5, y1 + 1.4), (0.3, y0 - hl * 0.45), (0.24, y0)]
+    me = bpy.data.meshes.new('spoonhandle')
+    me.from_pydata([(px * CM, py * CM, 0.0) for (px, py) in o], [], [tuple(range(len(o)))])
+    me.materials.append(M(mat))
+    h = link(bpy.data.objects.new('spoonhandle', me))
+    sol = h.modifiers.new('sol', 'SOLIDIFY')
+    sol.thickness = 0.24 * CM
+    bev = h.modifiers.new('bev', 'BEVEL')
+    bev.width = 0.07 * CM
+    bev.segments = 2
+    put(h, x, y, 0.42, rot)
     return b
 
 
@@ -891,9 +927,9 @@ def kebab_mat(name, col, sear, char, s2=55, lo2=0.42, hi2=0.6, lo3=0.6, hi3=0.72
                coat=coat, coat_rough=0.15, sss=0.12, sss_col=(1, 0.4, 0.2), rough2=rough + 0.2)
 
 
-def patty(x, y, z, r, h, mat, seed=0, rot=0, tilt=(0, 0)):
+def patty(x, y, z, r, h, mat, seed=0, rot=0, tilt=(0, 0), wob=0.07):
     p = [(0, h), (r * 0.6, h * 1.02), (r * 0.88, h * 0.93), (r, h * 0.55), (r * 0.96, h * 0.12), (r * 0.8, 0), (0, 0)]
-    ob = lathe('patty', p, mat, seg=40, sub=1, wobble=0.07 * r / 2.7, wob_scale=55, seed=seed)
+    ob = lathe('patty', p, mat, seg=40, sub=1, wobble=wob * r / 2.7, wob_scale=55, seed=seed)
     return put(ob, x, y, z, rot, tilt)
 
 
@@ -931,7 +967,7 @@ def bread(x, y, z, R, mat, seed=0, rot=0, tear=0.0, thick=0.55, tilt=(0, 0), puf
     return put(ob, x, y, z, rot, tilt)
 
 
-def draped_cloth(x, y, rot=18, side=37.0, bowl_r=12.0, rim_z=3.5):
+def draped_cloth(x, y, rot=18, side=31.0, bowl_r=12.0, rim_z=3.5):
     n = 110
     verts, faces = [], []
     cr, sr = math.cos(math.radians(rot)), math.sin(math.radians(rot))
@@ -950,14 +986,19 @@ def draped_cloth(x, y, rot=18, side=37.0, bowl_r=12.0, rim_z=3.5):
             else:
                 d = r - (bowl_r + 0.3)
                 z = max(0.22, rim_z + 0.15 - 1.35 * d - 0.12 * d * d)
-            fold = (0.32 * math.sin(a * 9 + 1.3) + 0.2 * math.sin(a * 17 + 0.4)) * min(1.0, (r / bowl_r) ** 2) * (1.0 if z > 0.3 else 0.25)
+            fold = (0.5 * math.sin(a * 8 + 1.3) + 0.3 * math.sin(a * 15 + 0.4) + 0.2 * math.sin(a * 23 + 2.0)) * min(1.0, (r / bowl_r) ** 2) * (1.0 if z > 0.3 else 0.25)
             z += fold + 0.12 * mnoise.noise(Vector((px * 0.3, py * 0.3, 2.0)))
             verts.append((px * CM, py * CM, max(0.2, z) * CM))
     for j in range(n):
         for i in range(n):
             a0 = j * (n + 1) + i
             faces.append((a0, a0 + 1, a0 + n + 2, a0 + n + 1))
-    ob = mesh_obj('drape', verts, faces, M('linen'))
+    ob = mesh_obj('drape', verts, faces, stripe_linen())
+    uv = ob.data.uv_layers.new(name='UVMap')
+    for poly in ob.data.polygons:
+        for li in poly.loop_indices:
+            vi = ob.data.loops[li].vertex_index
+            uv.data[li].uv = ((vi % (n + 1)) / n, (vi // (n + 1)) / n)
     return put(ob, x, y, 0)
 
 
@@ -1005,8 +1046,8 @@ CX, CY = 3.0, -1.0          # centre of the main dish
 DIYA = (-29.0, 20.5)
 TUMBLER = (30.0, 20.5)
 NAPKIN = (-28.5, -2.5)
-K1 = (21.5, -23.5)          # side bowl, lower right
-K2 = (-13.0, -23.0)         # side bowl, lower left
+K1 = (21.0, -21.3)          # side bowl, lower right
+K2 = (-13.0, -21.3)         # side bowl, lower left
 
 
 def build_static():
@@ -1029,11 +1070,11 @@ def build_static():
 
     cam_d = bpy.data.cameras.new('cam')
     cam = link(bpy.data.objects.new('cam', cam_d))
-    cam.location = (0, 0, 1.89)
+    cam.location = (0, 0, 1.70)
     cam_d.lens = 85
     cam_d.sensor_width = 36
     cam_d.dof.use_dof = True
-    cam_d.dof.focus_distance = 1.865
+    cam_d.dof.focus_distance = 1.672
     cam_d.dof.aperture_fstop = 5.6
     scene.camera = cam
 
@@ -1055,10 +1096,10 @@ def build_static():
         nt.links.new(warm, bg.inputs['Color'])
     else:
         bg.inputs['Color'].default_value = (0.05, 0.04, 0.03, 1)
-    bg.inputs['Strength'].default_value = float(arg('world', 0.22))
+    bg.inputs['Strength'].default_value = float(arg('world', 0.04))
 
     pool = bpy.data.lights.new('pool', 'SPOT')
-    pool.spot_size = math.radians(40)
+    pool.spot_size = math.radians(float(arg('spot', 33)))
     pool.spot_blend = 1.0
     pool.shadow_soft_size = 0.16
     pool.color = (1.0, 0.86, 0.68)
@@ -1067,22 +1108,33 @@ def build_static():
     target = Vector((0.03, -0.02, 0.0))
     po.rotation_euler = (target - po.location).to_track_quat('-Z', 'Y').to_euler()
 
+    soft = bpy.data.lights.new('softbox', 'AREA')
+    soft.shape = 'RECTANGLE'
+    soft.size = 1.1
+    soft.size_y = 0.7
+    soft.energy = float(arg('soft', 22))
+    soft.color = (1.0, 0.88, 0.72)
+    soft.diffuse_factor = 0.06
+    so = link(bpy.data.objects.new('softbox', soft))
+    so.location = (0.55, -0.45, 1.25)
+    so.rotation_euler = (Vector((0.0, 0.0, 0.0)) - so.location).to_track_quat('-Z', 'Y').to_euler()
+
     flame = bpy.data.lights.new('flame', 'POINT')
-    flame.color = (1.0, 0.52, 0.18)
-    flame.shadow_soft_size = 0.007
+    flame.color = (1.0, 0.50, 0.16)
+    flame.shadow_soft_size = 0.012
     fo = link(bpy.data.objects.new('flamelight', flame))
 
     fx, fy = diya(*DIYA)
-    fo.location = (fx * CM, fy * CM, 5.6 * CM)
+    fo.location = (fx * CM, fy * CM, 9.0 * CM)
     tumbler(*TUMBLER)
     napkin(*NAPKIN)
     return pool, flame
 
 
 def light(pool, flame, p=1.0, f=1.0, warm=0.0):
-    pool.energy = 520.0 * p
+    pool.energy = float(arg('pool', 150)) * p
     pool.color = (1.0, 0.86 - 0.10 * warm, 0.68 - 0.2 * warm)
-    flame.energy = 1.5 * f
+    flame.energy = float(arg('flame', 1.3)) * f
 
 
 def cutlery(spoon_only=False):
@@ -1123,7 +1175,7 @@ def coveronly():
 
 def kebab_setting(chutney=True, onions=True):
     platter(CX, CY, 0)
-    sigri(-24.0, -22.5)
+    sigri(-24.5, -20.3)
     if chutney:
         katori(K1[0], K1[1], 'brass', M('chutney'))
     if onions:
@@ -1137,13 +1189,13 @@ def kebab_setting(chutney=True, onions=True):
 @frame
 def galouti():
     L_ = kebab_setting()
-    par = pbr('ulta_paratha', (0.78, 0.55, 0.20), 0.6, 0, col2=(0.50, 0.26, 0.07), s2=70, lo2=0.4, hi2=0.62, col3=(0.2, 0.09, 0.03), s3=160, lo3=0.62, hi3=0.72, bump=0.5, bump_scale=200, coat=0.15)
-    km = kebab_mat('galouti', (0.21, 0.075, 0.035), (0.11, 0.035, 0.02), (0.03, 0.012, 0.01), coat=0.55, rough=0.36)
+    par = pbr('ulta_paratha', (0.72, 0.46, 0.12), 0.6, 0, col2=(0.42, 0.20, 0.05), s2=45, lo2=0.4, hi2=0.62, col3=(0.2, 0.09, 0.03), s3=160, lo3=0.62, hi3=0.72, bump=0.5, bump_scale=200, coat=0.15)
+    km = kebab_mat('galouti', (0.20, 0.07, 0.028), (0.085, 0.028, 0.014), (0.022, 0.01, 0.007), coat=0.22, rough=0.5, s2=24, s3=34, lo3=0.52, hi3=0.66, bump=1.0, bump_scale=520)
     pos = [(-8.3, 1.2), (-3.3, -2.3), (1.9, 1.6), (-2.6, 3.9)]
-    pos = [(-8.6, -0.2), (-3.4, 2.1), (1.9, -0.6), (-3.2, -4.0)]
+    pos = [(-9.0, -0.4), (-3.2, 2.5), (2.4, -0.6), (-3.4, -3.9)]
     for i, (dx, dy) in enumerate(pos):
-        bread(CX + dx, CY + dy, 0.4, 3.3, par, seed=i * 2.1, rot=i * 50, thick=0.22, puff=0.05)
-        patty(CX + dx + 0.1, CY + dy, 0.62, 2.45, 1.15, km, seed=i * 3.7, rot=i * 77)
+        bread(CX + dx, CY + dy, 0.4, 3.9, par, seed=i * 2.1, rot=i * 50, thick=0.2, puff=0.04)
+        patty(CX + dx + 0.15, CY + dy - 0.1, 0.56, 2.5, 0.95, km, seed=i * 3.7, rot=i * 77, wob=0.22)
     herb(CX - 3, CY - 0.5, 1.9, 6.0, 10, 21, 0.26)
     return L_
 
@@ -1231,7 +1283,7 @@ def handi_setting(sauce_mat, ladle_on=True, R=9.2, z=6.1):
     lemon_wedge(K1[0] - 1.6, K1[1] + 1.6, 3.2, 70)
     cutlery()
     if ladle_on:
-        spoon(-13.5, -22.0, 62, 'brass', 23.0, serve=True)
+        spoon(-14.0, -20.6, 62, 'brass', 22.0, serve=True)
     return dict(p=0.95, f=1.0, warm=0.15)
 
 
@@ -1242,10 +1294,10 @@ SZ = 6.4  # sauce surface height in the handi (incl. underplate)
 def nihari():
     sm = sauce('nihari', (0.20, 0.06, 0.02), (0.12, 0.035, 0.015), (0.42, 0.06, 0.012), oil_lo=0.46, oil_hi=0.6)
     L_ = handi_setting(sm)
-    lumps(CX - 1.5, CY + 0.5, SZ, 5.5, 3, 2.3, sm, seed=4, squash=(1.2, 1, 0.6), rough=0.3)
+    lumps(CX - 1.5, CY + 0.5, SZ, 5.5, 3, 2.0, sm, seed=4, squash=(1.25, 1, 0.5), rough=0.3, sink=0.6)
     # the shank bone
-    bpts = [(CX - 1.0, CY - 1.0, SZ + 0.3), (CX + 2.5, CY + 1.2, SZ + 1.0), (CX + 6.2, CY + 3.6, SZ + 1.7)]
-    tube('bone', bpts, 0.75, M('bone'), radii=[1.5, 0.85, 1.35], res=5)
+    bpts = [(CX - 0.6, CY - 0.8, SZ - 0.2), (CX + 2.5, CY + 1.2, SZ + 0.5), (CX + 5.6, CY + 3.2, SZ + 1.0)]
+    tube('bone', bpts, 0.62, M('bone'), radii=[1.5, 0.85, 1.4], res=5)
     juliennes(CX - 1, CY, SZ + 0.35, 7.0, 26, 7, length=1.7)
     herb(CX, CY, SZ + 0.3, 7.6, 22, 41, 0.3)
     chilli(CX - 4.2, CY - 3.6, SZ + 0.45, 150, length=5.0)
@@ -1322,7 +1374,7 @@ def daldum():  # the house black dal
     katori(K1[0], K1[1], 'brass')
     onion_rings(K1[0], K1[1] + 0.2, 2.6, 3, 9, 1.9)
     chilli(K1[0] + 0.3, K1[1] - 1.2, 3.3, 20, length=4.6)
-    spoon(-13.5, -22.0, 62, 'brass', 23.0, serve=True)
+    spoon(-14.0, -20.6, 62, 'brass', 22.0, serve=True)
     return L_
 
 
@@ -1338,15 +1390,14 @@ def pilidal():
     herb(CX, CY, 6.72, 5.6, 16, 51, 0.28)
     # the tadka ladle alongside
     tl = [(0, 0.3), (2.0, 0.3), (2.9, 0.9), (3.2, 1.7), (3.4, 1.8), (3.5, 1.65), (3.1, 0.6), (2.1, 0), (0, 0)]
-    put(lathe('tadkapan', tl, M('iron'), seg=48), -12.5, -21.5)
-    tube('tadkahandle', [(-9.6, -22.3, 1.5), (3.5, -26.0, 1.6)], 0.28, M('iron'))
-    disc('tadkaghee', 2.9, 1.2, gh, -12.5, -21.5, seg=32, rings=4)
+    put(lathe('tadkapan', tl, M('iron'), seg=48), -13.5, -20.5)
+    tube('tadkahandle', [(-16.3, -19.4, 1.5), (-29.0, -14.6, 1.6)], 0.28, M('iron'))
+    disc('tadkaghee', 2.9, 1.2, gh, -13.5, -20.5, seg=32, rings=4)
     katori(K1[0], K1[1], 'brass', M('achar'))
     return L_
 
 
 def bread_setting(butter=True):
-    bread_bowl(CX, CY)
     draped_cloth(CX, CY, 21)
     if butter:
         katori(K1[0], K1[1], 'brass')
@@ -1371,14 +1422,14 @@ def bread_stack(mat, R=8.6, tear=0.0, n=3, puff=0.16, thick=0.55):
 @frame
 def khameeri():
     L_ = bread_setting()
-    bread_stack(bread_mat('khameeri', (0.74, 0.58, 0.36), (0.50, 0.30, 0.12), (0.15, 0.07, 0.03), lo3=0.63, hi3=0.73), R=8.2, puff=0.22, thick=0.7)
+    bread_stack(bread_mat('khameeri', (0.66, 0.47, 0.24), (0.40, 0.21, 0.07), (0.10, 0.045, 0.02), lo3=0.6, hi3=0.72), R=8.2, puff=0.22, thick=0.7)
     return L_
 
 
 @frame
 def naan():
     L_ = bread_setting()
-    m = bread_mat('naan', (0.82, 0.70, 0.48), (0.58, 0.36, 0.14), (0.12, 0.055, 0.025), s2=26, lo2=0.48, hi2=0.66, s3=22, lo3=0.62, hi3=0.72, coat=0.35, rough=0.55)
+    m = bread_mat('naan', (0.74, 0.58, 0.33), (0.46, 0.25, 0.08), (0.07, 0.03, 0.015), s2=22, lo2=0.44, hi2=0.64, s3=17, lo3=0.58, hi3=0.68, coat=0.4, rough=0.5, bump=0.7, bump_scale=60)
     bread_stack(m, R=7.6, tear=1.0, n=3, puff=0.3)
     juliennes(CX, CY, 4.4, 8.5, 40, 61, length=0.3, w=0.14, pal=(0.02, 0.02, 0.02))  # kalonji
     return L_
@@ -1429,7 +1480,7 @@ def rice_setting(palette, base_col, n=9000, seal=True, mound=2.4, L=0.95, raita=
         juliennes(K1[0], K1[1], 3.26, 3.2, 26, 71, length=0.3, w=0.12, pal=(0.25, 0.10, 0.03))
         herb(K1[0], K1[1], 3.26, 3.0, 6, 73, 0.22)
     cutlery()
-    spoon(-13.0, -22.5, 60, 'brass', 23.0, serve=True)
+    spoon(-14.0, -20.6, 62, 'brass', 22.0, serve=True)
     return dict(p=0.9, f=1.0, warm=0.25)
 
 
@@ -1603,11 +1654,13 @@ try:
     if arg('sheet') and tiles:
         tw = 800
         th = int(tw * tiles[0].height / tiles[0].width)
-        cols = 2 if len(tiles) > 1 else 1
-        rows = (len(tiles) + cols - 1) // cols
-        sheet = Image.new('RGB', (cols * tw, rows * th), (0, 0, 0))
-        for i, im in enumerate(tiles):
-            sheet.paste(im.resize((tw, th), Image.LANCZOS), ((i % cols) * tw, (i // cols) * th))
-        sheet.save(os.path.join(OUT, 'sheet_%s.jpg' % str(arg('sheet'))), quality=88)
+        for page in range(0, len(tiles), 6):
+            part = tiles[page:page + 6]
+            cols = 2 if len(part) > 1 else 1
+            rows = (len(part) + cols - 1) // cols
+            sheet = Image.new('RGB', (cols * tw, rows * th), (0, 0, 0))
+            for i, im in enumerate(part):
+                sheet.paste(im.resize((tw, th), Image.LANCZOS), ((i % cols) * tw, (i // cols) * th))
+            sheet.save(os.path.join(OUT, 'sheet_%s_%d.jpg' % (str(arg('sheet')), page // 6)), quality=86)
 except Exception as e:  # noqa
     print('sheet failed', e)
