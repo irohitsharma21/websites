@@ -5,6 +5,7 @@ import { byModel, ENDS_SHORT, inchRange, MATERIALS, ratingsOf, SERVICES, sizeRan
 import { clearCompare, MAX_COMPARE, toggleCompare, useHydrated, useLists } from '@/lib/store'
 import { ValveDrawing } from './ValveDrawing'
 import { AddButton } from './Lists'
+import { ScrollX } from './ScrollX'
 import s from '@/app/inner.module.css'
 
 const ROWS: { label: string; get: (p: Product) => string }[] = [
@@ -44,13 +45,13 @@ export function CompareView() {
           Open the catalogue
         </Link>
         <p>
-          Or start with a common question:{' '}
+          Or start with a common question:
           <button
             type="button"
-            className="btn btn-quiet btn-sm"
+            className={`btn btn-quiet ${s.askBtn}`}
             onClick={() => ['VG-150-CS', 'VG-300-CS', 'VG-600-CS'].forEach((m) => toggleCompare(m))}
           >
-            cast steel gate valves, Class 150 against 300 and 600
+            Cast steel gate valves: Class 150 against 300 and 600
           </button>
         </p>
       </div>
@@ -90,7 +91,7 @@ export function CompareView() {
           Clear all
         </button>
       </div>
-      <div className="sheet scroll" tabIndex={0} role="region" aria-label="Comparison table">
+      <ScrollX className="sheet" label="Comparison table">
         <table className={`data ${s.cmpTable}`} style={{ minWidth: 112 + list.length * 172 }}>
           <thead>
             <tr>
@@ -140,7 +141,7 @@ export function CompareView() {
             )}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
     </>
   )
 }

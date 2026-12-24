@@ -29,14 +29,21 @@ const METALS: { id: MetalId; word: string; w: number }[] = [
   { id: 'r18', word: 'ROSE', w: 2.62 },
   { id: 'pt', word: 'PLATINUM', w: 5.24 },
 ]
-const BG: [number, string][] = [
-  [0, '#2a0a10'], [2.0, '#2a0a10'], [2.45, STONES[0].bg], [2.95, STONES[0].bg], [3.2, STONES[1].bg], [3.7, STONES[1].bg], [3.95, STONES[2].bg], [4.45, STONES[2].bg],
-  [4.7, STONES[3].bg], [5.3, STONES[3].bg], [5.85, '#26100f'], [7.6, '#26100f'], [8.3, '#06030a'], [9.4, '#06030a'], [10, '#2a0a10'],
-]
 const STONE_AT = 2.3
 const STONE_LEN = 0.75
 const METAL_AT = 5.8
 const METAL_LEN = 0.6
+/** The part of a step in which the reel rolls from one word to the next. */
+const ROLL: [number, number] = [0.66, 0.98]
+// The screen changes colour while the word rolls; the stone, its name and its price change together, half-way.
+const BG: [number, string][] = [
+  [0, '#2a0a10'], [2.0, '#2a0a10'], [2.4, STONES[0].bg],
+  ...STONES.slice(1).flatMap((s, i): [number, string][] => [
+    [STONE_AT + (i + ROLL[0]) * STONE_LEN, STONES[i].bg],
+    [STONE_AT + (i + ROLL[1]) * STONE_LEN, s.bg],
+  ]),
+  [5.3, STONES[3].bg], [5.85, '#26100f'], [7.6, '#26100f'], [8.3, '#06030a'], [9.4, '#06030a'], [10, '#2a0a10'],
+]
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const ss = (a: number, b: number, v: number) => {
@@ -53,11 +60,11 @@ function colourAt(u: number): [number, number, number] {
   const t = ss(BG[i][0], BG[i + 1][0], u)
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 }
-/** A reel that rests on each word and rolls to the next in the last third of its step. */
+/** A reel that rests on each word and rolls to the next in the last third of its step. Its rounded value is the word shown. */
 const reel = (u: number, at: number, len: number, n: number) => {
   const x = clamp((u - at) / len, 0, n - 1)
   const i = Math.floor(x)
-  return Math.min(n - 1, i + ss(0.62, 1, x - i))
+  return Math.min(n - 1, i + ss(ROLL[0], ROLL[1], x - i))
 }
 
 const Arrow = () => (
@@ -74,6 +81,7 @@ export function Poster() {
   const [stoneIdx, setStoneIdx] = useState(0)
   const [metalIdx, setMetalIdx] = useState(0)
   const [touched, setTouched] = useState(false)
+  const [turned, setTurned] = useState(0)
   const els = useRef<Record<string, HTMLElement | null>>({})
   const api = useRef<RingClient | null>(null)
   const drag = useRef<{ x: number; y: number; last: number; on: boolean; id: number } | null>(null)
@@ -102,11 +110,11 @@ export function Poster() {
     const designFor = (u: number): Design => {
       const mine = getDesign()
       if (u > 2.02 && u < 5.55) {
-        const s = STONES[clamp(Math.floor((u - STONE_AT) / STONE_LEN + 0.28), 0, STONES.length - 1)]
+        const s = STONES[Math.round(reel(u, STONE_AT, STONE_LEN, STONES.length))]
         return { ...mine, stone: s.id, cut: s.cut, carat: 1 }
       }
       if (u >= 5.55 && u < 7.9) {
-        const m = METALS[clamp(Math.floor((u - METAL_AT) / METAL_LEN + 0.28), 0, METALS.length - 1)]
+        const m = METALS[Math.round(reel(u, METAL_AT, METAL_LEN, METALS.length))]
         return { ...DEFAULT_DESIGN, metal: m.id, size: mine.size }
       }
       if (u >= 7.9 && u < 9.75) return { ...DEFAULT_DESIGN, metal: mine.metal }
@@ -270,6 +278,7 @@ export function Poster() {
     e.preventDefault()
     setTouched(true)
     api.current?.kick(e.key === 'ArrowLeft' ? -Math.PI / 8 : Math.PI / 8)
+    setTurned((d) => (d + (e.key === 'ArrowLeft' ? 337.5 : 22.5)) % 360)
   }
   const dragProps = { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp }
 
@@ -307,7 +316,7 @@ export function Poster() {
               ))}
             </div>
           </div>
-          <div className={css.reel} ref={set('metals')} aria-hidden="true">
+          <div className={`${css.reel} ${css.reelLow}`} ref={set('metals')} aria-hidden="true">
             <div className={css.strip} ref={set('metalStrip')}>
               {METALS.map((m) => (
                 <span key={m.id} style={{ ['--w' as string]: m.w }}>
@@ -325,8 +334,8 @@ export function Poster() {
             aria-label="The ring. Turn it with the left and right arrow keys, or drag."
             aria-valuemin={0}
             aria-valuemax={359}
-            aria-valuenow={0}
-            aria-valuetext="Turn the ring"
+            aria-valuenow={Math.floor(turned)}
+            aria-valuetext={`Turned ${Math.floor(turned)} degrees`}
           />
 
         </div>

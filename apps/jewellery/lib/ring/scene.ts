@@ -644,6 +644,7 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
       cancelAnimationFrame(raf)
     },
     renderNow() {
+      if (opts.capture) blend(1) // a still shows the finished stone and metal, not a colour on its way there
       render()
     },
     dispose() {

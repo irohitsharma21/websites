@@ -13,7 +13,7 @@ export function EmiCalc() {
   const [y, setY] = useState<number | null>(20)
 
   useQuery({ p, r, y }, (get) => {
-    const a = num(get('p'), 0, 1e9)
+    const a = num(get('p'), 0, 1e9, true)
     if (a !== undefined) setP(a)
     const b = num(get('r'), 0, 40)
     if (b !== undefined) setR(b)

@@ -98,7 +98,7 @@ export function QuoteView() {
     <div className={s.quoteGrid}>
       <section className="sheet" aria-labelledby="ql">
         <h2 id="ql" className={s.blockTitle}>
-          Your list <small>{rfq.length} {rfq.length === 1 ? 'line' : 'lines'}, {totalQty} valves</small>
+          Your list <small>{rfq.length} {rfq.length === 1 ? 'line' : 'lines'}, {totalQty.toLocaleString('en-IN')} {totalQty === 1 ? 'valve' : 'valves'}</small>
         </h2>
         <ul className={s.items}>
           {rfq.map((i) => {
@@ -159,16 +159,7 @@ export function QuoteView() {
                   </div>
                   <div className="field">
                     <label htmlFor={`qty-${i.id}`}>Quantity</label>
-                    <input
-                      id={`qty-${i.id}`}
-                      className="input"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={9999}
-                      value={i.qty}
-                      onChange={(e) => updateItem(i.id, { qty: Math.max(1, Math.min(9999, Math.floor(Number(e.target.value) || 1))) })}
-                    />
+                    <Qty id={`qty-${i.id}`} value={i.qty} onChange={(qty) => updateItem(i.id, { qty })} />
                   </div>
                   <div className="field">
                     <label htmlFor={`n-${i.id}`}>Notes (optional)</label>
@@ -261,6 +252,28 @@ export function QuoteView() {
         </form>
       </section>
     </div>
+  )
+}
+
+/** A quantity you can clear and retype: the list follows each valid figure, and the field tidies itself when you leave it. */
+function Qty({ id, value, onChange }: { id: string; value: number; onChange: (n: number) => void }) {
+  const [text, setText] = useState<string | null>(null)
+  return (
+    <input
+      id={id}
+      className="input"
+      type="number"
+      inputMode="numeric"
+      min={1}
+      max={9999}
+      value={text ?? value}
+      onChange={(e) => {
+        setText(e.target.value)
+        const n = Math.floor(Number(e.target.value))
+        if (n >= 1) onChange(Math.min(9999, n))
+      }}
+      onBlur={() => setText(null)}
+    />
   )
 }
 

@@ -28,7 +28,7 @@ export function Shell({ current = 'none', children }: { current?: Section; child
         Skip to content
       </a>
       <header className={s.header} data-noprint>
-        <div className={s.bar}>
+        <div className={s.bar} data-wide={current === 'home' || undefined}>
           <Link href="/" className={s.brand} aria-label={`${firm.name}, ${firm.style}: home`}>
             <span className={s.brandName}>{firm.name}</span>
             <span className={s.brandSub}>

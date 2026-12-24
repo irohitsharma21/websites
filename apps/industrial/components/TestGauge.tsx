@@ -79,7 +79,24 @@ export function TestGauge() {
       <div className={s.side}>
         <div className={s.picker} role="radiogroup" aria-label="Pressure rating">
           {RATINGS.map((r) => (
-            <button key={r} type="button" role="radio" aria-checked={r === rating} className={s.pick} onClick={() => setRating(r)}>
+            <button
+              key={r}
+              type="button"
+              role="radio"
+              aria-checked={r === rating}
+              tabIndex={r === rating ? 0 : -1}
+              className={s.pick}
+              onClick={() => setRating(r)}
+              onKeyDown={(e) => {
+                const i = RATINGS.indexOf(r)
+                const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: RATINGS.length - 1 }[e.key]
+                if (to === undefined) return
+                e.preventDefault()
+                const n = (to + RATINGS.length) % RATINGS.length
+                setRating(RATINGS[n])
+                ;(e.currentTarget.parentElement?.children[n] as HTMLElement | undefined)?.focus()
+              }}
+            >
               {r}
             </button>
           ))}

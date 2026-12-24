@@ -98,7 +98,7 @@ export function CompareTray() {
   const { compare } = useLists()
   const ready = useHydrated()
   const path = usePathname() ?? '/'
-  if (!ready || compare.length === 0 || path.startsWith('/compare') || path.startsWith('/og')) return null
+  if (!ready || compare.length === 0 || path.startsWith('/compare') || path.startsWith('/quote') || path.startsWith('/og')) return null
   return (
     <>
       <div className={`${s.spacer} no-print`} aria-hidden="true" />

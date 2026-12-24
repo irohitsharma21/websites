@@ -24,7 +24,7 @@ export default function Og() {
           <span>UTGST at 9%</span>
           <span>9,000.00</span>
         </p>
-        <span className={s.stamp}>FILED</span>
+        <span className={s.stamp}>READY</span>
       </div>
       <p className={s.line}>Know what you owe before it is due.</p>
     </div>

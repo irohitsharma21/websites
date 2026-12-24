@@ -20,11 +20,11 @@ export function SipCalc() {
   const [up, setUp] = useState<number | null>(0)
 
   useQuery({ m, r, y, up }, (get) => {
-    const a = num(get('m'), 0, 1e7)
+    const a = num(get('m'), 0, 1e7, true)
     if (a !== undefined) setM(a)
     const b = num(get('r'), 0, 30)
     if (b !== undefined) setR(b)
-    const c = num(get('y'), 0, 40)
+    const c = num(get('y'), 0, 40, true)
     if (c !== undefined) setY(c)
     const d = num(get('up'), 0, 50)
     if (d !== undefined) setUp(d)

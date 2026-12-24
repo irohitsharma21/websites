@@ -27,9 +27,10 @@ export function useQuery(values: Record<string, string | number | null>, read: (
   }, [key])
 }
 
-export function num(v: string | null, min: number, max: number): number | undefined {
+export function num(v: string | null, min: number, max: number, whole = false): number | undefined {
   if (v === null || v.trim() === '') return undefined
   const n = Number(v)
   if (!Number.isFinite(n)) return undefined
-  return Math.min(max, Math.max(min, n))
+  const kept = Math.min(max, Math.max(min, n))
+  return whole ? Math.trunc(kept) : kept
 }

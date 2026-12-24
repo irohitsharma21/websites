@@ -49,6 +49,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .nb { white-space: nowrap; }
 .num { font-family: var(--display); font-variant-numeric: lining-nums tabular-nums; }
+/* numbers inside running text: the display face is too thin to read at this size */
+.numText { font-variant-numeric: lining-nums; }
 /* the one link style of the house: a hairline that the metal colour draws over */
 .go {
   display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0;

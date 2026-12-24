@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ValveDrawing } from '@/components/ValveDrawing'
 import { Stage, type StagePart } from '@/components/Stage'
+import { Crate } from '@/components/Crate'
 import { TestGauge } from '@/components/TestGauge'
 import { Arrow, HomeFinder } from '@/components/HomeFinder'
 import { MATERIALS, products, sizeRange, TYPES, type MaterialKey, type TypeKey } from '@/content/products'
@@ -156,13 +157,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`wrap ${s.section}`} aria-labelledby="exp">
-        <div className="head">
-          <h2 id="exp">Buying from outside India</h2>
-          <p>
-            <Link href="/export/">Export terms in full</Link>
-          </p>
-        </div>
+      <section className={s.section} aria-labelledby="exp">
+        <Crate as="h2" id="exp" word="CRATED" title="Buying from outside India" lede="Every valve leaves Jalandhar in a plywood case on skids, flanges capped, with its test certificates.">
+          <Link href="/export/" className="btn btn-primary">
+            Export terms in full <Arrow />
+          </Link>
+        </Crate>
+        <div className="wrap">
         <div className={s.three}>
           <div>
             <h3>Price basis</h3>
@@ -185,6 +186,7 @@ export default function Home() {
           <Link href="/products/" className="btn btn-primary">
             Start a list in the catalogue <Arrow />
           </Link>
+        </div>
         </div>
       </section>
     </>

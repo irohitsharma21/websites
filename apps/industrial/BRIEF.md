@@ -32,17 +32,17 @@ dimensions, cast / machined / bronze / painted PBR materials, a code-built photo
 canvas. A still of the same scene is the poster and the share image.
 
 **Working feature and pages.**
-- `/` poster, take-apart scene, finder, range matrix, test-bay gauge (pick a rating), standards, export summary.
+- `/` poster, take-apart scene, finder, range matrix, test-bay gauge (pick a rating), standards, export band (CRATED: the valve in its plywood case, the lid swings up with scroll).
 - `/products/` catalogue: six filters with live counts, state in the URL, sortable table / phone cards, compare
   ticks (max four), add to RFQ carrying the chosen size.
 - `/products/<model>/` datasheet (22): drawing with balloons, materials keyed to them, specification, test
   pressures, dimensions by size, add-to-list form, print style.
 - `/compare/` up to four side by side, differing rows marked, differences-only switch.
 - `/quote/` the RFQ list (kept on the device) + company details form: a labelled demo, sends nothing.
-- `/export/` Incoterms, packing, inspection, documents, lead times. Custom 404. `/og/`.
+- `/export/` EXPORT poster with the case, Incoterms, packing, inspection, documents, lead times. Custom 404. `/og/`.
 
 **Pictures.** The 3D valve and its still are made in code. All drawings are generated SVG
-(`components/ValveDrawing.tsx`). No photographs, no downloaded models, textures or HDRIs.
+(`components/ValveDrawing.tsx`). The export case is a Blender render (`blender/crate.py`). No photographs, no downloaded models, textures or HDRIs.
 
 **Different from its neighbours.** The only graphite-and-yellow site, the only one whose subject is a machine part
 that comes apart, and the only one whose inner pages are engineering datasheets.

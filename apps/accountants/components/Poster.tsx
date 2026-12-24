@@ -1,7 +1,8 @@
 'use client'
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { gst } from '@/lib/calc'
+import { readEntry } from '@/lib/entry'
 import { grp, pct, split } from '@/lib/format'
 import { DAYS, daysBetween, fromIso, isoOf, longDate, monShort, shortDate, startOfDay, upcoming } from '@/lib/calendar'
 import { Odometer, odoUnits } from './Odometer'
@@ -9,6 +10,27 @@ import { Arrow } from './Shell'
 import s from './Poster.module.css'
 
 const RATES = [5, 18, 40]
+/** Names short enough to be read in full on the part of the sheet that stays in view. */
+const SHORT: Record<string, string> = {
+  'gstr1-q': 'GSTR-1',
+  'gstr3b-q': 'GSTR-3B',
+  gstr9: 'GSTR-9',
+  'tds-pay': 'TDS',
+  'tds-ret': 'TDS',
+  'tds-cert': 'Form 16',
+  advance: 'Advance tax',
+  'itr-ind': 'ITR',
+  'itr-biz': 'ITR',
+  'itr-audit': 'ITR',
+  'itr-late': 'Late ITR',
+  'tax-audit': 'Tax audit',
+  'pf-esi': 'PF, ESI',
+  llp11: 'Form 11',
+  llp8: 'Form 8',
+  agm: 'AGM',
+  mgt7: 'MGT-7',
+}
+const MAX_SALES = 99999999
 
 function Amt({ v }: { v: number }) {
   const [r, p] = split(v)
@@ -28,14 +50,21 @@ export function Poster({ asOn }: { asOn: string }) {
   const [today, setToday] = useState(() => fromIso(asOn))
   const [text, setText] = useState('1,00,000')
   const [rate, setRate] = useState(18)
+  const [capped, setCapped] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const box = useRef<HTMLInputElement>(null)
   const stack = useRef<HTMLDivElement>(null)
+  // select the old figure before the next key can arrive, so typing always replaces it
+  useLayoutEffect(() => {
+    if (focused) box.current?.select()
+  }, [focused])
   useEffect(() => {
     const now = startOfDay(new Date())
     if (isoOf(now) !== asOn) setToday(now)
   }, [asOn])
 
-  const typed = Number(text.replace(/[^\d.]/g, ''))
-  const sales = text.trim() === '' || !Number.isFinite(typed) ? 0 : Math.min(typed, 99999999)
+  const typed = Math.trunc(Number(text.replace(/[^\d.]/g, '')))
+  const sales = text.trim() === '' || !Number.isFinite(typed) ? 0 : Math.min(typed, MAX_SALES)
   const g = gst(sales, rate, 'add', 'intra')
   const owe = Math.round(g.tax)
 
@@ -74,13 +103,27 @@ export function Poster({ asOn }: { asOn: string }) {
                 autoComplete="off"
                 aria-label="Your sales for the month, in rupees"
                 value={text}
-                onChange={(e) => setText(e.target.value.replace(/[^\d]/g, '').slice(0, 8))}
-                onFocus={(e) => {
-                  setText(sales ? String(sales) : '')
-                  const el = e.currentTarget
-                  requestAnimationFrame(() => el.select())
+                ref={box}
+                aria-describedby={capped ? 'sales-cap' : undefined}
+                onChange={(e) => {
+                  const r = readEntry(e.target.value, text)
+                  const over = r.value !== null && Math.trunc(r.value) > MAX_SALES
+                  setCapped(over)
+                  setText(over ? String(MAX_SALES) : r.text)
                 }}
-                onBlur={() => setText(sales ? grp(sales) : '')}
+                onFocus={(e) => {
+                  const start = sales ? String(sales) : ''
+                  setText(start)
+                  setFocused(true)
+                  const el = e.currentTarget
+                  requestAnimationFrame(() => {
+                    if (el.value === start && document.activeElement === el) el.select()
+                  })
+                }}
+                onBlur={() => {
+                  setFocused(false)
+                  setText(sales ? grp(sales) : '')
+                }}
               />
             </span>
           </label>
@@ -96,6 +139,11 @@ export function Poster({ asOn }: { asOn: string }) {
               </label>
             ))}
           </fieldset>
+          {capped && (
+            <p id="sales-cap" className={s.cap} role="status">
+              This poster stops at ₹{grp(MAX_SALES)}. The <Link href="/calculators/gst/">GST calculator</Link> goes further.
+            </p>
+          )}
         </form>
       </div>
 
@@ -111,24 +159,23 @@ export function Poster({ asOn }: { asOn: string }) {
           <div className={`${s.sheet} ${s.back}`}>
             <p className={s.sheetHead}>
               <b>Due next</b>
-              <span>as on {shortDate(today)}</span>
             </p>
             <p className={s.colHead}>
-              <span>Date · particulars</span>
               <span>Days</span>
+              <span>Date</span>
             </p>
             {rows.map((d) => {
               const n = daysBetween(today, d.date)
               return (
                 <p key={d.rule.id + d.iso} className={s.row}>
+                  <span className={s.amt} data-soon={n <= 7 || undefined}>
+                    {n}
+                  </span>
                   <span>
                     <b>
                       {String(d.date.getDate()).padStart(2, '0')} {monShort(d.date.getMonth())}
                     </b>{' '}
-                    {d.rule.title}
-                  </span>
-                  <span className={s.amt} data-soon={n <= 7 || undefined}>
-                    {n === 0 ? 'today' : n}
+                    {SHORT[d.rule.id] ?? d.rule.title}
                   </span>
                 </p>
               )

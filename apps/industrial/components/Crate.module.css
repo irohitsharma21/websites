@@ -1,0 +1,106 @@
+.crate {
+  --p: 1;
+  --away: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(60% 70% at 58% 42%, #2b3035, #14171a 62%, #0e1012);
+  color: #f1f3f4;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.word {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(6px, 1.4vw, 22px) 0 auto;
+  margin: 0;
+  text-align: center;
+  font-family: var(--cond);
+  font-weight: 800;
+  font-size: calc(196vw / var(--n));
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  color: #ffa800;
+  white-space: nowrap;
+  transform: translateY(calc((1 - var(--p)) * 34% + var(--away) * 30%));
+}
+.scene {
+  position: relative;
+  width: 128vw;
+  margin: 12vw 0 -6vw -19vw;
+  aspect-ratio: 4 / 3;
+}
+.scene picture,
+.scene img {
+  display: block;
+}
+.scene img {
+  width: 100%;
+  height: auto;
+}
+.lid {
+  position: absolute;
+  inset: 0;
+  transform-origin: 62% 82%;
+  transform: translate(calc((1 - var(--p)) * 34%), calc((1 - var(--p)) * 5%)) rotate(calc((1 - var(--p)) * 26deg));
+}
+.copy {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-block: 0 32px;
+}
+.copy h1,
+.copy h2 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 0.96;
+  max-width: 12em;
+}
+.copy p {
+  max-width: 44ch;
+  color: #c2c9cf;
+  font-size: 1.1rem;
+}
+@media (min-width: 900px) {
+  .crate {
+    min-height: min(94svh, 60vw);
+    display: grid;
+    align-items: end;
+  }
+  .word {
+    font-size: min(calc(196vw / var(--n)), 78svh);
+  }
+  .scene {
+    position: absolute;
+    right: max(-4vw, calc(50vw - 860px));
+    bottom: -5%;
+    width: min(59vw, 98svh);
+    margin: 0;
+  }
+  .copy {
+    padding-block: 0 clamp(32px, 5vw, 64px);
+  }
+  .copy h1,
+  .copy h2 {
+    max-width: 7.4em;
+  }
+  .copy p {
+    max-width: 30ch;
+  }
+}
+.close {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #343a40, #14171a 75%);
+}
+.close img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .lid {
+    transform: none;
+  }
+}

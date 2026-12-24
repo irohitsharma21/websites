@@ -1,6 +1,6 @@
 # Assets — jewellery (Ratti & Tola)
 
-No photographs are used. Every picture on the site is captured from the site's own three.js scene.
+No photographs are used. Pictures are captured from the site's own three.js scene, plus one Blender render on `/visit/`.
 
 | File | What | Source | Author | Licence |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ No photographs are used. Every picture on the site is captured from the site's o
 | `public/seq/ring-00…35.webp` | 36-frame turntable for low-quality, no-WebGL and reduced-motion visitors | Same capture script | Own work | Own work |
 | `public/seq/pose-stone.webp`, `pose-claws.webp`, `pose-inside.webp` | Stills of the three story poses for the same visitors | Same capture script | Own work | Own work |
 | `public/seq/s-gallery.webp`, `s-diamond/ruby/emerald/sapphire.webp`, `s-y22/r18/pt.webp` | Cut-out stills of the home scenes (setting, four stones, three metals) for the stills version of the home page | Same capture script | Own work | Own work |
+| `assets-src/img/visit/tray-wide.png`, `tray-tall.png` → `public/img/visit/*` | Loose diamond, ruby, emerald and sapphire on a white tray with a loupe and an unlettered lab report; stones cut from the same facet angles as the site's own gem | Modelled and rendered in Blender, `blender/tray.py` (`--shape wide`, `--shape tall`) | Own work | Own work |
 | `public/seq/og.webp`, `public/og.jpg` | Ring for the share image; share image from `/og/` via `scripts/og.mjs` | Same capture script | Own work | Own work |
 | `app/icon.svg` | Favicon: ring and stone | Drawn by hand | Own work | Own work |
 | Ring geometry and gem shader | Band, claws and the 73-plane round brilliant are generated in `lib/ring/gem.ts` and `lib/ring/scene.ts` | Code | Own work | Own work |

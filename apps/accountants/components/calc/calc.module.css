@@ -26,6 +26,7 @@
 .affix { color: var(--ink-3); font-size: 1.125rem; white-space: nowrap; }
 .inputWrap[data-size='lg'] .affix { font-size: 1.5rem; }
 .hint { font-size: 0.875rem; color: var(--ink-3); }
+.hint[data-note] { color: var(--red); font-weight: 600; }
 
 .range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: none; margin: 0; cursor: pointer; touch-action: pan-y; }
 .range::-webkit-slider-runnable-track { height: 2px; background: var(--rule-2); }

@@ -16,7 +16,7 @@ export function Footer() {
           <br />
           By appointment, Tuesday to Sunday, 11 am – 7 pm
           <br />
-          <span className="num">+91 141 555 0106</span>
+          <span className="numText">+91 141 555 0106</span>
         </p>
         <ul className={css.links}>
           <li>

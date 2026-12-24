@@ -40,6 +40,7 @@ sweeping, SIP curve drawing). Reduced motion: no pinned scenes, static dial list
 - custom 404, `/og/` share-image route.
 
 **Pictures.** No photographs. The subject is made: CSS-3D paper, SVG pen, dial and charts, all drawn for this site.
+Two Blender renders: the partners' rubber stamps, which come down and leave their mark in “Two partners” (`components/Partners.tsx`).
 
 **Different from neighbours.** lawfirm is a white printed book in a serif; clinic navy/coral; company white/green
 with a map; saas grey/lime. This is the only one built on giant rolling numerals, green/red/cream ink-and-paper,

@@ -139,7 +139,7 @@ export function Panel({ as = 'h1' }: { as?: 'h1' | 'h2' }) {
             ))}
           </div>
           <p className={css.note}>
-            About <span className="num">{stoneWidth(design.carat, design.cut).toFixed(1)} mm</span> across{design.cut === 'oval' ? ' and ' + (stoneWidth(design.carat, design.cut) * 1.36).toFixed(1) + ' mm long' : ''}.
+            About <span className="numText">{stoneWidth(design.carat, design.cut).toFixed(1)} mm</span> across{design.cut === 'oval' ? ' and ' + (stoneWidth(design.carat, design.cut) * 1.36).toFixed(1) + ' mm long' : ''}.
           </p>
         </fieldset>
 
@@ -172,7 +172,7 @@ export function Panel({ as = 'h1' }: { as?: 'h1' | 'h2' }) {
 
         <Slip design={design} id="slip" />
         <p className={css.weight}>
-          Finished weight about <span className="num">{metalGrams(design).toFixed(2)} g</span> of metal for size <span className="num">{design.size}</span>. Ready in 18 to 21 days.
+          Finished weight about <span className="numText">{metalGrams(design).toFixed(2)} g</span> of metal for size <span className="numText">{design.size}</span>. Ready in 18 to 21 days.
         </p>
 
         <div className={css.actions}>
@@ -297,7 +297,7 @@ function Enquiry({ design, total }: { design: Design; total: number }) {
         <p className={css.demoDone}>This is a demo: nothing was sent and no enquiry or order was made.</p>
         <p className={css.lede}>
           On a real site, Ratti &amp; Tola would now have this design: {describe(design)}
-          {design.engraving.trim() ? `, engraved “${design.engraving.trim()}”` : ''}, estimated at <span className="num">{formatINR(total)}</span>.
+          {design.engraving.trim() ? `, engraved “${design.engraving.trim()}”` : ''}, estimated at <span className="numText">{formatINR(total)}</span>.
         </p>
         <button type="button" className={css.btnGhost} onClick={form.reset}>
           Start another enquiry
@@ -310,7 +310,7 @@ function Enquiry({ design, total }: { design: Design; total: number }) {
     <section className={css.enquiry} id="enquire">
       <h2>Send this design to the atelier.</h2>
       <p className={css.lede}>
-        {describe(design)}, about <span className="num">{formatINR(total)}</span>.
+        {describe(design)}, about <span className="numText">{formatINR(total)}</span>.
       </p>
       <form ref={form.formRef} onSubmit={form.submit} noValidate>
         <div className={css.field}>

@@ -79,7 +79,7 @@
 .cap4 h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 64px); line-height: 1; letter-spacing: -0.02em; }
 
 /* the last scene: the ring stays on stage, the choices arrive beside it */
-.make { position: relative; }
+.make { position: relative; margin-top: -56svh; }
 .makeStage {
   position: sticky; top: 0; height: 44svh; z-index: 3; touch-action: pan-y; cursor: grab;
   background: var(--oxblood);
@@ -93,7 +93,10 @@
   .row2 { font-size: min(calc(var(--fit) / 3.76), 38.4svh); }
   .row2 i { display: inline-block; }
   .poster { transform: translate(-50%, -50%); }
-  .word, .reel { top: 47%; }
+  /* the word stands above the stone, its feet just behind the claws: every letter can be read */
+  .word, .reel { top: 26%; }
+  .reel:not(.reelLow) { --cap: min(23.5vw, 35svh); }
+  .reelLow { top: 47%; }
   .cap { right: auto; max-width: min(24vw, 340px); bottom: max(36px, 6svh); gap: 10px; }
   .cap0 { max-width: none; right: var(--gutter); grid-template-columns: 1fr auto; align-items: end; }
   .cap0 .hint { grid-column: 1 / -1; }
@@ -102,6 +105,7 @@
   .cap h2 { font-size: 22px; }
   .cap p:not(.n):not(.lede):not(.hint) { font-size: 17px; }
   .cap4 { max-width: none; right: 0; bottom: 0; padding-bottom: 6svh; }
+  .cap4 h2 { font-size: clamp(44px, 5vw, 84px); }
   .make { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
   .makeStage { height: 100svh; background: none; }
   .makeStage::after { display: none; }
@@ -137,4 +141,9 @@
     inset: -72px calc(var(--gutter) * -1) calc(max(26px, 5svh) * -1);
     background: linear-gradient(rgba(26, 6, 10, 0), rgba(26, 6, 10, 0.9) 34%, rgba(26, 6, 10, 0.95));
   }
+}
+
+/* upright tablets: the stone is large, so its name stands higher and stays whole */
+@media (min-width: 600px) and (orientation: portrait) {
+  .reel:not(.reelLow) { top: 15%; --cap: 23vw; }
 }

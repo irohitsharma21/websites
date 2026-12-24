@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Close, Crate } from '@/components/Crate'
 import s from '../inner.module.css'
 
 export const metadata: Metadata = {
@@ -24,18 +25,16 @@ const LEAD = [
 
 export default function ExportPage() {
   return (
+    <>
+      <Crate as="h1" word="EXPORT" title="Export terms, packing and inspection" lede="What a buyer outside India usually asks before the first order, answered in plain words." eager />
     <div className={`wrap ${s.page}`}>
-      <header className={s.top}>
-        <h1>Export terms, packing and inspection</h1>
-        <p>What a buyer outside India usually asks before the first order, answered in plain words.</p>
-      </header>
       <div className={s.prose}>
         <section aria-labelledby="inco">
           <div className="head">
             <h2 id="inco">Price basis</h2>
             <p>Incoterms 2020. Choose one in the RFQ form.</p>
           </div>
-          <div className="sheet scroll" tabIndex={0} role="region" aria-label="Incoterms table">
+          <div className="sheet">
             <table className={`data ${s.inco}`}>
               <thead>
                 <tr>
@@ -49,9 +48,9 @@ export default function ExportPage() {
                 {INCO.map((r) => (
                   <tr key={r.term}>
                     <th scope="row">{r.term}</th>
-                    <td>{r.we}</td>
-                    <td>{r.you}</td>
-                    <td>{r.risk}</td>
+                    <td data-label="We pay for">{r.we}</td>
+                    <td data-label="You pay for">{r.you}</td>
+                    <td data-label="Risk passes">{r.risk}</td>
                   </tr>
                 ))}
               </tbody>
@@ -63,7 +62,8 @@ export default function ExportPage() {
           <div className="head">
             <h2 id="pack">Packing and marking</h2>
           </div>
-          <div className={s.cols}>
+          <div className={s.packCols}>
+            <Close />
             <div>
               <h3>How the valves travel</h3>
               <ul>
@@ -138,5 +138,6 @@ export default function ExportPage() {
         </section>
       </div>
     </div>
+    </>
   )
 }

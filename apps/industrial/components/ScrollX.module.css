@@ -1,0 +1,55 @@
+.outer {
+  position: relative;
+}
+.outer::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  background: linear-gradient(to right, rgba(20, 32, 43, 0), rgba(20, 32, 43, 0.3));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease);
+}
+.outer[data-right]::after {
+  opacity: 1;
+}
+.cue {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--marker-wash);
+  color: #14202b;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+.cue svg {
+  flex: none;
+  animation: slide 1.6s var(--ease) infinite alternate;
+}
+.cue svg[data-flip] {
+  rotate: 180deg;
+  animation: none;
+}
+@keyframes slide {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+@media print {
+  .outer::after {
+    display: none;
+  }
+}

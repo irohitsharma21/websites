@@ -44,9 +44,9 @@ reduced-motion visitors.
 **Working feature.** The last scene of the home page and `/make/`: metal (22k, 18k yellow, 18k rose, 18k white, platinum 950), stone (diamond,
 ruby, emerald, blue sapphire), cut (round, oval), carat, Indian ring size with a find-my-size helper,
 engraving. The slip recalculates: metal weight × indicative rate, stone, making, setting, GST 3 %, total.
-Save designs (local), copy a share link, send an enquiry (demo). `/visit/` has the atelier facts.
+Save designs (local), copy a share link, send an enquiry (demo). `/visit/` has the atelier facts and the stones on the tray, seen as the window shutters open.
 
-**Pictures.** No photographs. Every image is captured from the site's own 3D scene by `capture.mjs`
+**Pictures.** No photographs. The tray on `/visit/` is a Blender render (`blender/tray.py`); every other image is captured from the site's own 3D scene by `capture.mjs`
 (poster, turntable, share image). HDRI: Poly Haven, CC0.
 
 **Different from neighbours.** The only real-time 3D object in the set; the only dark red site; Didone type

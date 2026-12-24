@@ -3,6 +3,7 @@
 .header { background: var(--green); color: var(--cream); position: relative; z-index: 5; }
 .header :focus-visible { outline-color: var(--cream); }
 .bar { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.25rem; }
+.bar[data-wide] { max-width: none; }
 .brand { display: flex; flex-direction: column; padding: 0.85rem 0 0.75rem; text-decoration: none; min-width: 0; }
 .brandName { font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
 .brandSub { font-size: 0.8125rem; color: var(--on-ink-2); line-height: 1.35; white-space: nowrap; }

@@ -1,0 +1,59 @@
+.pages { display: grid; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+.page { --c: var(--red); position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.1rem, 3vw, 2.6rem) 1.4rem clamp(2.3rem, 4.4vw, 4rem); color: var(--ink); border-radius: 2px; background-color: #F6EFDD; background-image: linear-gradient(to right, transparent 0 1.25rem, rgba(194, 43, 25, 0.6) 1.25rem calc(1.25rem + 1px), transparent calc(1.25rem + 1px) calc(1.25rem + 4px), rgba(194, 43, 25, 0.6) calc(1.25rem + 4px) calc(1.25rem + 5px), transparent calc(1.25rem + 5px)), repeating-linear-gradient(to bottom, transparent 0 2.1rem, rgba(16, 36, 27, 0.1) 2.1rem calc(2.1rem + 1px)); box-shadow: 1px 1px 0 #ddd2b7, 2px 2px 0 #d2c7ab, 3px 4px 0 #c8bda1, 20px 30px 46px rgba(0, 0, 0, 0.45); transform: rotate(-0.8deg); }
+.page[data-tone='green'] { --c: #0F5A41; transform: rotate(0.7deg); }
+.name { font-size: clamp(2.7rem, 1.6rem + 4.2vw, 5.6rem); font-weight: 600; font-stretch: 75%; line-height: 0.86; letter-spacing: -0.012em; }
+.work { margin-top: 0.8rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; color: var(--c); }
+.does { margin-top: 0.35rem; max-width: 36ch; color: var(--ink-2); font-size: 1.0625rem; font-weight: 500; }
+.pad { position: relative; margin-top: auto; padding-top: 1.2rem; display: grid; grid-template-columns: minmax(0, 1fr) clamp(118px, 36%, 250px); align-items: end; gap: 0.75rem; }
+.mark { width: 100%; max-width: 25rem; height: auto; margin-bottom: 1.6rem; color: var(--c); transform: rotate(-7deg); opacity: 0; }
+.page[data-tone='green'] .mark { transform: rotate(5deg); }
+.markText { font-weight: 700; font-stretch: 75%; }
+.stamp { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; filter: drop-shadow(14px 12px 10px rgba(30, 20, 5, 0.34)); }
+.stamp img { display: block; width: 100%; height: auto; transition: transform 0.22s var(--ease); }
+.stamp:hover img { transform: translateY(-8px) rotate(-2deg); }
+.stamp:active img { transform: translateY(3px); }
+.page .stamp:focus-visible { outline: 3px solid var(--c); outline-offset: 4px; border-radius: 4px; }
+.page[data-in] .mark { opacity: 0.94; animation: inked 0.05s linear 0.52s backwards; }
+.page[data-in] .stamp { opacity: 1; animation: press 1.5s linear backwards; }
+.page[data-tone='green'][data-in] .mark { animation-delay: 0.77s; }
+.page[data-tone='green'][data-in] .stamp { animation-delay: 0.25s; }
+@keyframes inked { from { opacity: 0; } }
+@keyframes press {
+  0% { opacity: 0; transform: translate(-150%, -90%) rotate(-16deg) scale(1.25); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  12% { opacity: 1; }
+  33% { transform: translate(-128%, -2%) rotate(0deg) scale(1); animation-timing-function: ease-out; }
+  37% { transform: translate(-128%, 0%) scale(1.03, 0.96); }
+  46% { transform: translate(-128%, 0%); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+  72% { transform: translate(-50%, -30%) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6); }
+  92% { transform: none; animation-timing-function: ease-out; }
+  96% { transform: translateY(-1.5%); }
+  100% { transform: none; }
+}
+@keyframes pressAgain {
+  0% { opacity: 0; transform: translate(-150%, -90%) rotate(-16deg) scale(1.25); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  12% { opacity: 1; }
+  33% { transform: translate(-128%, -2%) rotate(0deg) scale(1); animation-timing-function: ease-out; }
+  37% { transform: translate(-128%, 0%) scale(1.03, 0.96); }
+  46% { transform: translate(-128%, 0%); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+  72% { transform: translate(-50%, -30%) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6); }
+  92% { transform: none; animation-timing-function: ease-out; }
+  96% { transform: translateY(-1.5%); }
+  100% { transform: none; }
+}
+@keyframes inkedAgain { from { opacity: 0; } }
+.page[data-in] .pad[data-again] .stamp { animation-delay: 0s; }
+.page[data-in] .pad[data-again] .mark { animation-delay: 0.52s; }
+.page[data-in] .pad[data-again='a'] .stamp { animation-name: pressAgain; }
+.page[data-in] .pad[data-again='a'] .mark { animation-name: inkedAgain; }
+@media (min-width: 760px) {
+  .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+  .page { min-height: clamp(30rem, 44vw, 42rem); }
+}
+@media (min-width: 760px) and (max-width: 979px) {
+  .name { font-size: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page .mark { opacity: 0.94; animation: none; }
+  .page .stamp { opacity: 1; animation: none; }
+  .page[data-in] .mark, .page[data-in] .stamp { animation: none; }
+}

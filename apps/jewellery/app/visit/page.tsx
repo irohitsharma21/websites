@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TrayWindow } from '@/components/site/TrayWindow'
 import css from './visit.module.css'
 
 export const metadata = {
@@ -11,8 +12,9 @@ export default function Visit() {
   return (
     <main id="main" className={css.page}>
       <h1>
-        One room in <span className="nb">C-Scheme</span>, one bench, one visitor at a time.
+        <span>One room in C-Scheme,</span> <span>one bench,</span> <span>one visitor at a time.</span>
       </h1>
+      <TrayWindow />
       <dl className={css.facts}>
         <div>
           <dt>Where</dt>

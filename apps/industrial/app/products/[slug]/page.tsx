@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ValveDrawing } from '@/components/ValveDrawing'
 import { AddToList, PrintButton } from '@/components/ProductActions'
 import { CompareToggle } from '@/components/Lists'
+import { ScrollX } from '@/components/ScrollX'
 import {
   bySlug, dimLegend, dimsFor, ENDS, inch, inchRange, MATERIALS, products, ratingsOf, SERVICES, sizeRange, testPressures, TYPES,
 } from '@/content/products'
@@ -178,7 +179,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <h2 id="dims" className={s.blockTitle}>
           Dimensions and weights <small>mm and kg, {p.ends[0] === 'flanged' ? 'flanged ends' : ENDS[p.ends[0]].toLowerCase()}</small>
         </h2>
-        <div className="scroll" tabIndex={0} role="region" aria-label="Dimensions table">
+        <ScrollX label="Dimensions table">
           <table className={`data ${s.dimTable}`}>
             <thead>
               <tr>
@@ -216,7 +217,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
         <p className={s.note}>
           For guidance only. A certified general arrangement drawing is issued with the order acknowledgement. This is a
           concept website: the figures are illustrative.

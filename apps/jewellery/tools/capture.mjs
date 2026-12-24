@@ -1,15 +1,17 @@
 // Photograph the site's own ring: poster, 36-frame turntable, pose stills, share picture.
-//   node apps/jewellery/tools/capture.mjs [--test]
+//   node apps/jewellery/tools/capture.mjs [--test <dir>] [--scenes]   (--scenes: only the four stones and three metals)
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { launchChrome } from '../../../scripts/browser.mjs'
+import { acquireLock } from '../../../scripts/lib.mjs'
 import { serveSlug } from '../../../scripts/serve.mjs'
 
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const test = process.argv.includes('--test')
 const server = await serveSlug('jewellery')
+const release = await acquireLock('chrome', { slots: 5, quiet: true })
 const browser = await launchChrome()
 const page = await browser.newPage({ viewport: { width: 1080, height: 1080 }, deviceScaleFactor: 1 })
 page.on('console', (m) => m.type() === 'error' && console.log('console:', m.text().slice(0, 300)))
@@ -37,7 +39,12 @@ const out = (p) => {
   return f
 }
 const webp = async (png, file, size = 720, q = 80) => sharp(png).resize(size).webp({ quality: q, alphaQuality: 90 }).toFile(out(file))
-if (test) {
+async function scenes() {
+  for (const [stone, cut] of [['diamond', 'round'], ['ruby', 'round'], ['emerald', 'oval'], ['sapphire', 'oval']]) await webp(await snap({ stone, cut }, STONE), `public/seq/s-${stone}.webp`)
+  for (const metal of ['y22', 'r18', 'pt']) await webp(await snap({ metal }, { ...BASE, yaw: -1.0, pitch: 0.5, zoom: 1.3, focus: 0.05 }), `public/seq/s-${metal}.webp`)
+}
+if (process.argv.includes('--scenes')) await scenes()
+else if (test) {
   const dir = process.argv[process.argv.indexOf('--test') + 1]
   fs.mkdirSync(dir, { recursive: true })
   const save = async (n, d, p) => sharp(await snap(d, p)).flatten({ background: '#2a0a10' }).jpeg({ quality: 84 }).toFile(path.join(dir, n + '.jpg'))
@@ -55,10 +62,10 @@ if (test) {
   await webp(await snap({}, { ...BASE, yaw: 0.95, pitch: 0.02, zoom: 2.3, focus: 0.8 }), 'public/seq/pose-claws.webp')
   await webp(await snap({}, { ...BASE, yaw: 0, pitch: 0.98, zoom: 1.45, focus: 0 }), 'public/seq/pose-inside.webp')
   await webp(await snap({}, { ...BASE, yaw: 0.95, pitch: 0.02, zoom: 2.0, focus: 0.8 }), 'public/seq/s-gallery.webp')
-  for (const [stone, cut] of [['diamond', 'round'], ['ruby', 'round'], ['emerald', 'oval'], ['sapphire', 'oval']]) await webp(await snap({ stone, cut }, STONE), `public/seq/s-${stone}.webp`)
-  for (const metal of ['y22', 'r18', 'pt']) await webp(await snap({ metal }, { ...BASE, yaw: -1.0, pitch: 0.5, zoom: 1.3, focus: 0.05 }), `public/seq/s-${metal}.webp`)
+  await scenes()
   await webp(await snap({}, { ...HERO, zoom: 1.35 }), 'public/seq/og.webp', 900, 90)
 }
 await browser.close()
+if (typeof release === 'function') await release()
 await server.close()
 console.log('captured')

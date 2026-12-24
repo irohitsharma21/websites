@@ -3,6 +3,7 @@ import { Poster } from '@/components/Poster'
 import { MonthWheel } from '@/components/MonthWheel'
 import { ServicesRun } from '@/components/ServicesRun'
 import { CalcShow } from '@/components/CalcShow'
+import { Partners } from '@/components/Partners'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { firm, promises } from '@/content/firm'
 import { isoOf } from '@/lib/calendar'
@@ -27,17 +28,17 @@ export default function Home() {
 
       <section className={s.firmBand} aria-labelledby="firm-h">
         <div className={s.firm}>
-          <div>
+          <div className={s.firmHead}>
             <h2 id="firm-h">Two partners, and you will know both</h2>
-            <p className={s.firmLede}>
-              {firm.partners[0].name} looks after income tax and audit; {firm.partners[1].name} looks after GST, payroll and company law. One of them signs your work, and it is the same one who picks up when you call.
-            </p>
+            <p className={s.firmLede}>One of them stamps your work, and it is the same one who picks up when you call.</p>
+          </div>
+          <Partners />
+          <div className={s.firmFoot}>
             <ul className={s.promises}>
               {promises.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
-          </div>
           <dl className={s.office}>
             <div>
               <dt>Office</dt>
@@ -53,13 +54,8 @@ export default function Home() {
                 <dd>{h}</dd>
               </div>
             ))}
-            {firm.partners.map((p) => (
-              <div key={p.name}>
-                <dt>{p.name}, partner</dt>
-                <dd>{p.work}</dd>
-              </div>
-            ))}
           </dl>
+          </div>
         </div>
       </section>
 

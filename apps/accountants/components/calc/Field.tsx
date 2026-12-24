@@ -1,5 +1,6 @@
 'use client'
-import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { readEntry } from '@/lib/entry'
 import { grp, inr } from '@/lib/format'
 import { Odometer, odoUnits } from '../Odometer'
 import s from './calc.module.css'
@@ -22,8 +23,15 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
   const id = useId()
   const [focused, setFocused] = useState(false)
   const [text, setText] = useState('')
-  const [capped, setCapped] = useState(false)
+  const [note, setNote] = useState('')
+  const box = useRef<HTMLInputElement>(null)
   const shown = focused ? text : value === null ? '' : grp(value, Number.isInteger(value) ? 0 : Math.min(decimals, String(value).split('.')[1]?.length ?? 0))
+  const unit = suffix ? (suffix === '%' ? '%' : ` ${suffix}`) : ''
+  const say = (n: number) => `${prefix ?? ''}${grp(n, Number.isInteger(n) ? 0 : Math.min(decimals, String(n).split('.')[1]?.length ?? 0))}${unit}`
+  // select the figure before the next key can arrive, so typing always replaces it
+  useLayoutEffect(() => {
+    if (focused) box.current?.select()
+  }, [focused])
   return (
     <div className={s.field}>
       <label htmlFor={id} className={s.label}>
@@ -36,38 +44,47 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
           </span>
         )}
         <input
+          ref={box}
           id={id}
           className={s.input}
           type="text"
           inputMode={decimals ? 'decimal' : 'numeric'}
           autoComplete="off"
           value={shown}
-          aria-describedby={hint || capped ? `${id}-h` : undefined}
+          aria-describedby={hint || note ? `${id}-h` : undefined}
           onFocus={(e) => {
-            setText(value === null ? '' : String(value))
+            const start = value === null ? '' : String(value)
+            setText(start)
             setFocused(true)
+            // a mouse click puts the caret back after focus: select again, unless something was typed meanwhile
             const el = e.currentTarget
-            requestAnimationFrame(() => el.select())
+            requestAnimationFrame(() => {
+              if (el.value === start && document.activeElement === el) el.select()
+            })
           }}
           onBlur={() => setFocused(false)}
           onChange={(e) => {
-            let t = e.target.value.replace(/[^\d.]/g, '')
-            const dot = t.indexOf('.')
-            // a whole-number field keeps the point on screen while you type: dropping it would turn 2.5 into 25
-            if (dot !== -1) t = t.slice(0, dot + 1) + t.slice(dot + 1).replace(/\./g, '').slice(0, decimals || 2)
-            if (t === '' || t === '.') {
-              setText(t)
-              setCapped(false)
+            const r = readEntry(e.target.value, shown)
+            if (r.value === null) {
+              setText(r.text)
+              setNote(r.noFigure ? 'That had no figure in it. Type numbers only.' : '')
               onChange(null)
               return
             }
-            let n = decimals ? Number(t) : Math.trunc(Number(t))
-            setCapped(n > max)
+            // a whole-number field keeps the point on screen while you type: dropping it would turn 2.5 into 25
+            const [whole, frac] = r.text.split('.')
+            const kept = frac === undefined ? whole : `${whole}.${frac.slice(0, decimals || 2)}`
+            let n = decimals ? Number(kept) : Math.trunc(r.value)
+            let msg = ''
+            if (r.minus) msg = `The minus sign is left out: ${say(Math.min(n, max))} is used.`
+            else if (!decimals && r.value !== n) msg = `Whole ${prefix ? 'rupees' : (suffix ?? 'numbers')} only, so ${say(n)} is used.`
+            else if (decimals && frac && /[1-9]/.test(frac.slice(decimals))) msg = `Up to ${decimals} decimal ${decimals === 1 ? 'place' : 'places'}, so ${say(n)} is used.`
             if (n > max) {
               n = max
-              t = String(max)
-            }
-            setText(t)
+              msg = `This works up to ${say(max)}, so that is what is used.`
+              setText(String(max))
+            } else setText(kept)
+            setNote(msg)
             onChange(n)
           }}
         />
@@ -86,13 +103,17 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
           max={slider.max}
           step={slider.step}
           value={Math.min(slider.max, Math.max(slider.min, value ?? slider.min))}
-          onChange={(e) => onChange(Number(e.target.value))}
+          aria-valuetext={value === null ? 'No figure yet' : say(value)}
+          onChange={(e) => {
+            setNote('')
+            onChange(Number(e.target.value))
+          }}
           data-noprint
         />
       )}
-      {(hint || capped) && (
-        <p id={`${id}-h`} className={s.hint}>
-          {capped ? `This works up to ${prefix ?? ''}${grp(max, 0)}${suffix ? (suffix === '%' ? '%' : ` ${suffix}`) : ''}, so that is what is used.` : hint}
+      {(hint || note) && (
+        <p id={`${id}-h`} className={s.hint} data-note={note ? '' : undefined}>
+          {note || hint}
         </p>
       )}
     </div>

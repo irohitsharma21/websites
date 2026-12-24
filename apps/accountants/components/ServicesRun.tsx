@@ -21,14 +21,16 @@ export function ServicesRun() {
     let dist = 0
     let fanPx = 1
     const measure = () => {
-      fanPx = window.innerHeight * 0.55
+      fanPx = window.innerHeight * 0.4
       dist = Math.max(0, tr.offsetWidth - window.innerWidth)
       el.style.height = `${window.innerHeight + fanPx + dist}px`
     }
     setLive(true)
     measure()
     const off = onScrollThrough(el, (px) => {
-      tr.style.setProperty('--fan', (1 - Math.min(1, px / fanPx)).toFixed(4))
+      // the pile starts to open while the section is still rising, so it is readable soon after it fills the screen
+      const rise = (window.innerHeight - el.getBoundingClientRect().top) / window.innerHeight
+      tr.style.setProperty('--fan', (1 - Math.min(1, Math.max(0, (rise - 0.35) / 0.9))).toFixed(4))
       tr.style.transform = `translate3d(${-Math.min(dist, Math.max(0, px - fanPx)).toFixed(1)}px,0,0)`
     })
     window.addEventListener('resize', measure)

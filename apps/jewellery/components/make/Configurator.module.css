@@ -7,6 +7,7 @@
 .title { font-size: clamp(40px, 10vw, 76px); line-height: 0.96; letter-spacing: -0.025em; }
 .lede { color: var(--ivory-2); max-width: 46ch; margin-top: -22px; }
 .group { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; scroll-margin-top: 48svh; }
+.group :is(button, input, select, summary, a), .enquiry :is(button, input, select, textarea) { scroll-margin-bottom: 120px; }
 .group legend, .legend { font-family: var(--display); font-size: 28px; line-height: 1; padding: 0; margin-bottom: 14px; display: block; }
 .legend { margin-bottom: 0; }
 .note { font-size: 15px; color: var(--ivory-3); max-width: 50ch; }

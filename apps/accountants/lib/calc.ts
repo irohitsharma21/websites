@@ -19,25 +19,31 @@ export interface GstResult {
  */
 export function gst(amount: number, ratePct: number, mode: GstMode, supply: GstSupply): GstResult {
   const paise = Math.round(amount * 100)
-  const bp = Math.round(ratePct * 100) // rate in hundredths of a per cent
+  const rate = Math.round(ratePct * 1000) // thousandths of a per cent, so 0.125% is exact
   let cg = 0
   let sg = 0
   let ig = 0
   let base = paise
   if (mode === 'add') {
     if (supply === 'intra') {
-      cg = Math.round((paise * bp) / 20000)
+      cg = part(paise, rate, 200000)
       sg = cg
-    } else ig = Math.round((paise * bp) / 10000)
+    } else ig = part(paise, rate, 100000)
   } else {
     if (supply === 'intra') {
-      cg = Math.round((paise * bp) / (2 * (10000 + bp)))
+      cg = part(paise, rate, 2 * (100000 + rate))
       sg = cg
-    } else ig = Math.round((paise * bp) / (10000 + bp))
+    } else ig = part(paise, rate, 100000 + rate)
     base = paise - cg - sg - ig
   }
   const tax = cg + sg + ig
   return { taxable: base / 100, cgst: cg / 100, sgst: sg / 100, igst: ig / 100, tax: tax / 100, total: (base + tax) / 100 }
+}
+
+/** a × b ÷ c to the nearest whole paisa, halves up. Big integers: at a thousand crore, a × b no longer fits a double. */
+function part(a: number, b: number, c: number): number {
+  const d = BigInt(c)
+  return Number((BigInt(2) * BigInt(a) * BigInt(b) + d) / (BigInt(2) * d))
 }
 
 export interface EmiYear {
