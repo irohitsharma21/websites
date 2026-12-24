@@ -1,8 +1,10 @@
 'use client'
 // The building level by level: one section drawing, cut into rows so every label sits on its own floors.
 import { useEffect, useRef } from 'react'
-import { formatCr, homeBands, homes, homesOnLevel, totals, type Band, type Status } from '@/content/homes'
+import { homeBands, homes, homesOnLevel, onSaleRange, rangeText, totals, type Band, type Status } from '@/content/homes'
+import { Picture } from '@rohit/kit/picture'
 import { project } from '@/content/project'
+import { pictures } from '@/lib/pictures'
 import s from './levels.module.css'
 
 const STEP = 36
@@ -31,25 +33,13 @@ function Floors({ band }: { band: Band }) {
   )
 }
 
-function Base({ kind }: { kind: 'lounge' | 'club' | 'ground' | 'basement' }) {
+function Base({ kind }: { kind: 'lounge' | 'basement' }) {
   return (
     <svg className={s.slice} viewBox={`0 0 ${W} 100`} preserveAspectRatio="none" aria-hidden="true">
       {kind === 'lounge' && (
         <>
           <path d="M96 100V34H308V100M80 34H324M194 34V6H226V34" className={s.outline} />
           <path d="M52 100H352" className={s.slab} />
-        </>
-      )}
-      {kind === 'club' && (
-        <>
-          <path d="M8 100V0H376V100" className={s.outline} />
-          <path d="M20 0V26H60V0M96 100V0M194 100V0M226 100V0M308 100V0" className={s.thin} />
-        </>
-      )}
-      {kind === 'ground' && (
-        <>
-          <path d="M8 100V0H376V100M0 100H400" className={s.outline} />
-          <path d="M64 100V0M128 100V0M194 100V0M226 100V0M292 100V0M340 100V0" className={s.thin} />
         </>
       )}
       {kind === 'basement' && (
@@ -65,8 +55,7 @@ function Base({ kind }: { kind: 'lounge' | 'club' | 'ground' | 'basement' }) {
 function bandFacts(band: Band) {
   const list = homes.filter((h) => h.level >= band.from && h.level <= band.to)
   const count = (st: Status) => list.filter((h) => h.status === st).length
-  const prices = list.map((h) => h.price)
-  return { available: count('available'), hold: count('hold'), sold: count('sold'), from: Math.min(...prices), to: Math.max(...prices) }
+  return { available: count('available'), hold: count('hold'), sold: count('sold'), price: rangeText(onSaleRange(list)) }
 }
 
 export default function Levels() {
@@ -101,7 +90,17 @@ export default function Levels() {
   const [lounge, club, arrival, parking] = project.amenities
   const amenity = (a: (typeof project.amenities)[number], kind: 'lounge' | 'club' | 'ground' | 'basement') => (
     <li className={s.row} key={a.level}>
-      <Base kind={kind} />
+      {kind === 'club' || kind === 'ground' ? (
+        <Picture
+          img={pictures[kind === 'club' ? 'pool' : 'lobby']}
+          alt={kind === 'club' ? 'The pool on the podium roof at dusk, with the tower rising behind it.' : 'The entrance lobby: a double-height hall in stone and timber with a cluster of hanging lights.'}
+          sizes="(min-width: 900px) 46vw, 43vw"
+          className={s.shot}
+          imgClassName={s.photo}
+        />
+      ) : (
+        <Base kind={kind} />
+      )}
       <div className={s.text}>
         <h3>{a.title}</h3>
         <p className={`fig ${s.level}`}>{a.level}</p>
@@ -152,7 +151,7 @@ export default function Levels() {
                       Levels {band.from}–{band.to}
                     </p>
                     <p className={`fig ${s.range}`}>
-                      {formatCr(f.from)} to {formatCr(f.to)}
+                      {f.price}
                     </p>
                     <p className={s.count}>
                       {f.available} available, {f.hold} on hold, {f.sold} sold

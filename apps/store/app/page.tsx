@@ -36,7 +36,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={s.block} aria-labelledby="kinds">
+      <section className={`night ${s.block} ${s.where}`} aria-labelledby="kinds">
         <h2 id="kinds" className={s.h2solo}>Where is it going?</h2>
         <ul className={s.kinds}>
           {TYPES.map((t) => {

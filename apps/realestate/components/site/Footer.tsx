@@ -3,6 +3,7 @@ import { conceptLink } from '@rohit/kit/concept'
 import { project } from '@/content/project'
 import { PRICE_NOTE } from '@/content/homes'
 import { SLUG } from '@/site'
+import { AskLink } from '@/components/assistant/AskLink'
 import { OffOg } from './OffOg'
 import s from './footer.module.css'
 
@@ -52,6 +53,9 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/visit/">Book a visit</Link>
+                </li>
+                <li>
+                  <AskLink />
                 </li>
               </ul>
             </nav>

@@ -5,9 +5,8 @@ Luxury residential tower, Sector 65, Golf Course Extension Road, Gurugram. Cinem
 ## The idea
 
 "Surmai" is the kohl-blue of the sky just after sunset. The site is one photograph of the tower at that hour,
-and the architect's drawing that lies exactly underneath it. You look at the photograph; wherever your cursor
-or finger goes, a lens shows how the building is made. Scroll, and the same building comes apart along its
-core into bands of floors; pick a floor and its plan opens. Everything after that (plans, finder, map) is drawn
+and the architect's drawing of the same building. Scroll, and the building comes apart along its core into
+bands of floors; pick a floor and its plan opens. Everything after that (plans, finder, map) is drawn
 in the same drawing language, so the visitor never leaves the building.
 
 Buyers at this price want to know three things fast: what the tower is, which homes are left, what they cost.
@@ -39,37 +38,25 @@ No italics, no all-caps eyebrow labels above headings. Uppercase only inside dra
 
 ## First screen
 
-- 390 px: the portrait render fills the screen (100svh). Sky takes the top third: "Surmai" and one sentence
-  ("Eighty-nine homes, three to a floor, on Golf Course Extension Road") sit there, left-aligned. The tower
-  stands in the lower two-thirds. The lens drifts slowly over it by itself until the visitor touches it.
-  One line of instruction and a "Whole drawing" switch at the bottom-left; "Book a visit" in the top bar.
-- 1440 px: the landscape render. Tower right of centre, name and sentence on the calm sky at the left,
-  price-and-possession facts in a single line beneath. Lens follows the cursor from the first move.
-No centred hero, no pair of pill buttons, no text over the building.
+The word SURMAI across the whole width, the lit tower standing in front of it, a real dusk sky behind. One
+sentence ("Every lit window is a home you can still buy.") and one button. Windows come on in the first two
+seconds, only for homes on sale; sold homes and homes on hold stay dark.
 
 ## Signature moment
 
-1. **Lens.** Photograph and drawing are made from one Blender scene and one camera, so they align to the pixel.
-   The photograph is a Cycles render (Poly Haven dusk HDRI, lit flats, real glass reflections, haze). The
-   drawing is projected from the same geometry with the same camera matrix: every structural edge is
-   ray-cast against the model to sort visible from hidden lines, then drawn as white and pale linework on
-   Prussian blue with grid bubbles, level markers and dimension strings. A WebGL shader reveals the drawing
-   inside a soft-edged lens with a fine rim; without WebGL or on weak devices a CSS mask does the same.
-   Touch: a horizontal drag or a tap moves the lens; vertical swipes scroll the page (`touch-action: pan-y`).
-   "Whole drawing" opens the lens to the full sheet (keyboard and screen-reader route to the same content).
-2. **Floors separate.** The first screen is pinned. As you scroll, a pre-rendered sequence from the same
-   camera is scrubbed on a canvas: the top band lifts first, then each band below, sliding along the
-   concrete core. Band names and price ranges appear beside the tower as each one frees itself.
-3. **Pick a floor.** At the end the frame sharpens to a still. Per-floor outlines exported from Blender
-   (screen-space polygons) make each floor hoverable, tappable and focusable (arrow keys walk the floors).
-   Selecting one opens its plan: the floor plate with its three homes, what is available, and prices.
-Reduced motion: no pinning, no drift, no scrubbing; the assembled and separated stills are shown one after the
-other with the same floor picker. Low quality: CSS lens, shorter and smaller sequence.
+1. **The tower comes apart.** One real-time model (`components/hero/tower.ts`, three.js) built from
+   `content/geometry.json`. Glass has a furnished, lit room behind each pane and mirrors the same dusk sky.
+   Scroll lifts the bands of floors along the concrete core; each band's name, levels, price range (homes on
+   sale only) and count come in beside it.
+2. **Pick a floor.** A level slider with minus and plus; the plan of that floor is drawn beside it and each
+   home on it is a control that opens its sheet.
+Without WebGL, on software rendering or with reduced motion: stills of the same model, unlit fading to lit,
+and the bands as a plain list. No three.js is downloaded then.
 
 ## Motion
 
 One curve everywhere: `cubic-bezier(.2, .8, .2, 1)`. 180–320 ms for colour and border, 450–700 ms for
-movement. Lens position is damped (critically, ~120 ms), radius eases. Scroll scenes are tied to position and
+movement. Scroll scenes are tied to position and
 reverse exactly. Sections below do not share one fade-up: plans draw their lines, the availability stack
 lights floor by floor, the map draws its route, tables do not animate at all.
 
@@ -88,17 +75,16 @@ lights floor by floor, the map draws its route, tables do not animate at all.
 
 ## Where every picture comes from
 
-- Tower photograph, drawing, separation sequence: Blender (`blender/`), geometry shared with the site through
-  `content/geometry.json`. Sky and light: Poly Haven `qwantani_dusk_2_puresky` (CC0).
+- Rooms, deck, pool, lobby, city: Blender (`blender/pictures.py`), using the real floor height, deck depth and
+  glass lines. Tower from below, scale model and the stills: the site's own real-time tower.
 - Plans, floor plate, building section, location drawing, icons: SVG drawn in code from the same geometry.
-- No photographs of people, no stock pictures.
+- No photographs of people, no stock pictures. The site says the pictures are computer renders.
 
 ## Different from its neighbours
 
 Garage explodes an object too, but in bright daylight on concrete with condensed red type; here it is dusk,
-Prussian blue and a wide grotesque, and the idea is seeing through, not taking apart. Hotel also uses a sky,
-but as time passing; here the sky is one fixed minute. No other sample uses a drawing layer, a lens, or
-blueprint linework as its interface language.
+Prussian blue and a wide grotesque, and the parts are floors with prices on them. Hotel also uses a sky,
+but as time passing; here the sky is one fixed minute. No other sample uses blueprint linework as its interface language.
 
 ## Facts (single source: `content/`)
 

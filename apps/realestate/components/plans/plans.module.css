@@ -354,7 +354,10 @@
 .home[data-selected='true'] .homeShape {
   stroke-width: 54;
 }
+/* the lines around a home are already dark, so focus turns the whole home over */
 .home:focus-visible .homeShape {
+  fill: var(--prussian);
+  fill-opacity: 1;
   stroke: var(--focus);
   stroke-width: 60;
 }
@@ -384,4 +387,9 @@
   font-size: var(--ps);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+.home:focus-visible .homeId,
+.home:focus-visible .homeSub {
+  fill: #fff;
+  fill-opacity: 1;
 }

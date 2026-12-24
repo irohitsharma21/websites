@@ -34,14 +34,12 @@ function loggiaRect(l: (typeof geometry.loggias)[number]): [number, number, numb
 function HomeRegion({ f, home, shape, at, selected, lit, onSelect, showStatus, hatch }: { f: Frame; home: Home; shape: ReactNode; at: Pt; selected: boolean; lit: boolean; onSelect?: (id: string) => void; showStatus: boolean; hatch: ReactNode }) {
   const t = homeTypes[home.type]
   const c = f.T(at)
-  const first = home.type === 'S' ? t.name : t.short
-  const rest = home.type === 'S' ? ` · ${t.short}` : ` · ${facingLabel(home.facing)}`
+  const wide = home.type === 'S' ? t.name : facingLabel(home.facing)
   const lines: string[] = []
   if (showStatus) {
     lines.push(statusLabel(home.status))
     if (home.status !== 'sold') lines.push(formatCr(home.price))
   }
-  const label = `Home ${home.id}, ${t.name}, ${facingLabel(home.facing).toLowerCase()}${showStatus ? `, ${statusLabel(home.status).toLowerCase()}${home.status !== 'sold' ? `, ${formatCr(home.price)}` : ''}` : ''}`
   const interactive = Boolean(onSelect)
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -49,27 +47,30 @@ function HomeRegion({ f, home, shape, at, selected, lit, onSelect, showStatus, h
       onSelect?.(home.id)
     }
   }
+  // the words drawn on the home are its spoken name too, so the two can never differ
   return (
     <g
       className={s.home}
       data-status={showStatus ? home.status : lit ? 'lit' : 'plain'}
       data-selected={selected}
       data-interactive={interactive}
-      {...(interactive ? { role: 'button', tabIndex: 0, 'aria-pressed': selected, 'aria-label': label, onClick: () => onSelect?.(home.id), onKeyDown: onKey } : {})}
+      {...(interactive ? { role: 'button', tabIndex: 0, 'aria-pressed': selected, onClick: () => onSelect?.(home.id), onKeyDown: onKey } : {})}
     >
       {shape}
       {showStatus && home.status === 'sold' ? hatch : null}
-      <text x={c[0].toFixed(0)} y={c[1].toFixed(0)} textAnchor="middle" aria-hidden={interactive ? true : undefined}>
-        <tspan className={s.homeId} x={c[0].toFixed(0)} dy={lines.length === 2 ? '-0.8em' : lines.length === 1 ? '-0.42em' : '-0.05em'}>
+      <text x={c[0].toFixed(0)} y={c[1].toFixed(0)} textAnchor="middle">
+        <tspan className={s.homeId} x={c[0].toFixed(0)} dy={lines.length === 2 ? '-1.1em' : lines.length === 1 ? '-0.75em' : '-0.35em'}>
           {home.id}
-        </tspan>
+        </tspan>{' '}
         <tspan className={`fig ${s.homeSub}`} x={c[0].toFixed(0)} dy="1.32em">
-          {first}
-          <tspan className={s.wideText}>{rest}</tspan>
+          {t.short}
+        </tspan>{' '}
+        <tspan className={`fig ${s.homeSub} ${s.wideText}`} x={c[0].toFixed(0)} dy="1.32em">
+          {wide}{' '}
         </tspan>
         {lines.map((line, i) => (
           <tspan key={i} className={`fig ${s.homeSub}`} x={c[0].toFixed(0)} dy="1.32em">
-            {line}
+            {line}{' '}
           </tspan>
         ))}
       </text>

@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { webglInfo } from '@rohit/kit/quality'
 import { prefersReducedMotion } from '@rohit/kit/reduced-motion'
 import { FloorPlate } from '@/components/plans/FloorPlate'
-import { formatCr, homeBands, homes, homesOnLevel, totals } from '@/content/homes'
+import { formatCr, homeBands, homes, homesOnLevel, onSaleRange, rangeText, totals } from '@/content/homes'
 import s from './hero.module.css'
 
 const rows = homeBands
@@ -13,33 +14,50 @@ const rows = homeBands
   .reverse()
   .map((b) => {
     const list = homes.filter((h) => h.band === b.id)
-    const p = list.map((h) => h.price)
-    return { ...b, label: b.id === 'sky' ? 'Sky residences' : b.name, price: `${formatCr(Math.min(...p))} to ${formatCr(Math.max(...p))}`, open: list.filter((h) => h.status === 'available').length }
+    return { ...b, label: b.id === 'sky' ? 'Sky residences' : b.name, price: rangeText(onSaleRange(list)), open: list.filter((h) => h.status === 'available').length }
   })
+
+/** The same tower as a picture, framed exactly as the real-time one is: full height, centred, any width. */
+function Still({ name, className, priority }: { name: 'dark' | 'lit'; className: string; priority?: boolean }) {
+  return (
+    <picture className={`${s.still} ${className}`} aria-hidden="true">
+      <source media="(max-aspect-ratio: 1/1)" srcSet={`/img/tower-${name}-tall.avif`} type="image/avif" />
+      <source srcSet={`/img/tower-${name}-wide.avif`} type="image/avif" />
+      <source media="(max-aspect-ratio: 1/1)" srcSet={`/img/tower-${name}-tall.webp`} type="image/webp" />
+      <img src={`/img/tower-${name}-wide.webp`} alt="" fetchPriority={priority ? 'high' : 'auto'} />
+    </picture>
+  )
+}
 
 export default function Hero() {
   const wrap = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [level, setLevel] = useState(17)
+  // wait: the unlit picture holds the place. live: the real-time tower has taken over. still: the lit picture stays.
+  const [mode, setMode] = useState<'wait' | 'live' | 'still'>('wait')
   const router = useRouter()
   const onSale = homesOnLevel(level).filter((h) => h.status === 'available').length
   useEffect(() => {
     const el = wrap.current!
-    const still = prefersReducedMotion()
+    const gl = webglInfo()
+    if (prefersReducedMotion() || !gl.supported || gl.software) {
+      setMode('still')
+      return
+    }
     const progress = () => {
       const r = el.getBoundingClientRect()
-      const p = still ? 0 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
       el.style.setProperty('--p', p.toFixed(4))
-      el.dataset.open = String(p > 0.62)
+      el.dataset.open = p > 0.62 ? 'true' : p > 0.26 ? 'soon' : 'false'
       return p
     }
     let off: (() => void) | undefined
     let dead = false
     import('./tower')
       .then((m) => {
-        if (!dead && canvas.current) off = m.mountTower(canvas.current, progress, still)
+        if (!dead && canvas.current) off = m.mountTower(canvas.current, progress, () => setMode('live'))
       })
-      .catch(() => {})
+      .catch(() => setMode('still'))
     return () => {
       dead = true
       off?.()
@@ -47,7 +65,7 @@ export default function Hero() {
   }, [])
   return (
     <>
-      <section ref={wrap} className={s.scene} data-ground="photo" aria-label="The tower">
+      <section ref={wrap} className={s.scene} data-mode={mode} data-ground="photo" aria-label="The tower">
         <div className={s.stage}>
           <div className={s.sky} aria-hidden="true" />
           <h1 className={s.name}>
@@ -58,6 +76,11 @@ export default function Hero() {
               </text>
             </svg>
           </h1>
+          <Still name="dark" className={s.dark} priority />
+          {mode === 'still' && <Still name="lit" className={s.lit} />}
+          <noscript>
+            <Still name="lit" className={s.lit} />
+          </noscript>
           <canvas ref={canvas} className={s.canvas} role="img" aria-label="The tower at dusk. The lit windows are homes on sale." />
           <div className={s.copy}>
             <p>Every lit window is a home you can still buy.</p>

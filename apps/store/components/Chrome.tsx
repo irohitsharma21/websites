@@ -40,7 +40,7 @@ export function Footer() {
   const c = conceptLink('store')
   const { lit, allOff } = useShop()
   return (
-    <footer className={s.foot}>
+    <footer className={`night ${s.foot}`}>
       <div>
         <h2>Peeli Batti</h2>
         <p>Lamps in brass, cane and glass, made at our workshop and sent across India.</p>
@@ -52,7 +52,7 @@ export function Footer() {
         {lit.length > 0 && (
           <p>
             <button type="button" className={s.textLink} onClick={allOff}>
-              Leaving? Switch all <span className="num">{lit.length}</span> off
+              <span>{lit.length === 1 ? 'Leaving? Switch the lamp off' : `Leaving? Switch all ${lit.length} off`}</span>
             </button>
           </p>
         )}
@@ -73,13 +73,14 @@ export function Footer() {
           <li><Link href="/help/#returns">Returns and warranty</Link></li>
           <li><Link href="/help/#bulbs">Bulbs and fitting</Link></li>
           <li><Link href="/help/#care">Care</Link></li>
+          <li><button type="button" onClick={() => window.dispatchEvent(new Event('pb:ask'))}>Ask a question</button></li>
         </ul>
       </nav>
       <p className={s.concept}>
         <a href={c.href} title={c.title} target="_blank" rel="noopener">{c.label} ↗</a>
         <span>{c.disclosure}</span>
       </p>
-      <div className={s.footWord} aria-hidden="true" data-t="PEELI BATTI" />
+      <div className={s.footWord} aria-hidden="true" data-clear data-t="PEELI BATTI" />
     </footer>
   )
 }

@@ -35,13 +35,13 @@
   .title { flex-direction: row; gap: .2em; font-size: 16.6vw; padding-top: 12svh; letter-spacing: -0.03em; }
 }
 
-.reveal { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; --cy: calc(var(--d) + var(--w) * .6); }
+.reveal { will-change: opacity; position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; --cy: calc(var(--d) + var(--w) * .6); }
 .reveal[data-on='true'] { opacity: 1; }
 .pool { position: absolute; inset: 0; background: radial-gradient(circle at var(--x) var(--cy), var(--pool-a) 0, var(--pool-b) calc(var(--w) * .8 + 60px), transparent calc(var(--w) * 1.9 + 260px)); }
 .lit { color: transparent; -webkit-background-clip: text; background-clip: text;
   background-image: radial-gradient(circle at var(--x) var(--cy), var(--gold-a) 0, var(--gold-b) calc(var(--w) * .8 + 60px), transparent calc(var(--w) * 1.9 + 260px)); }
 
-.paint { transition: color .8s var(--ease), text-shadow .8s var(--ease); }
+.paint { transition: color .8s var(--ease); }
 .poster[data-glow='1'] .paint { color: #A8855F; }
 .poster[data-glow='2'] .paint { color: #C99A45; }
 .poster[data-glow='3'] .paint { color: #EDB62F; text-shadow: 0 0 .16em rgba(255, 176, 40, .4); }
@@ -65,10 +65,10 @@
 .onCut { opacity: 0; transition: opacity .25s var(--ease); }
 .bob[data-on='true'] .onCut { opacity: 1; animation: catch .5s var(--ease) both; }
 @keyframes catch { 0% { opacity: 0; } 16% { opacity: .8; } 28% { opacity: .2; } 44% { opacity: .92; } 56% { opacity: .62; } 100% { opacity: 1; } }
-.beam { position: absolute; left: -60%; right: -60%; top: 80%; height: 170%; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); filter: blur(22px); }
+.beam { will-change: opacity; position: absolute; left: -60%; right: -60%; top: 80%; height: 170%; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); filter: blur(22px); }
 .beam::before { content: ''; position: absolute; inset: 0; clip-path: polygon(40% 0, 60% 0, 96% 100%, 4% 100%); background: linear-gradient(180deg, rgba(255, 206, 120, .55), rgba(255, 190, 100, .16) 50%, transparent 92%); }
 .bob[data-on='true'] .beam { opacity: 1; }
-.halo { position: absolute; inset: -55%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 104, .62), rgba(255, 170, 70, .2) 45%, transparent 72%); opacity: 0; transform: scale(.6); transition: opacity .7s var(--ease), transform .9s var(--ease); pointer-events: none; mix-blend-mode: screen; }
+.halo { will-change: opacity, transform; position: absolute; inset: -55%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 104, .62), rgba(255, 170, 70, .2) 45%, transparent 72%); opacity: 0; transform: scale(.6); transition: opacity .7s var(--ease), transform .9s var(--ease); pointer-events: none; mix-blend-mode: screen; }
 .bob[data-on='true'] .halo { opacity: 1; transform: scale(1); }
 @media (hover: hover) { .bob:hover .cut { filter: brightness(1.14); } .cut { transition: filter .4s var(--ease); } }
 
@@ -82,7 +82,8 @@
 .go { position: absolute; right: 86px; bottom: 0; display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-weight: 500; text-decoration: none; transition: transform .3s var(--ease), background-color .9s var(--ease), color .9s var(--ease); }
 .go svg { transition: transform .5s var(--ease); }
 @media (hover: hover) { .go:hover svg { transform: translateX(4px); } }
-@media (max-width: 899px) { .say { max-width: 44vw; font-size: 15px; } .say span { display: none; } .go { right: 0; bottom: 66px; height: 48px; padding: 0 14px; } }
+@media (max-width: 599px) { .meter { display: none; } }
+@media (max-width: 899px) { .state { padding-right: 112px; line-height: 1.25; } .state button { flex: none; } .say { max-width: 44vw; font-size: 15px; } .say span { display: none; } .go { right: 0; bottom: 66px; height: 48px; padding: 0 14px; } }
 @media (min-width: 900px) {
   .foot { grid-template-columns: 1fr auto; align-items: end; padding-right: 300px; }
   .say { font-size: 17px; max-width: 34ch; }

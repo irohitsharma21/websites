@@ -6,12 +6,15 @@ import {
   facingLabel,
   formatCr,
   formatSqft,
+  homeBands,
   homeById,
   homeTypes,
   homes,
   homesOnLevel,
   nearestAvailable,
+  onSaleRange,
   ordinal,
+  rangeText,
   statusLabel,
   summaryOf,
   totals,
@@ -51,7 +54,7 @@ export const kb: KbEntry[] = [
     label: 'What do homes cost?',
     ask: ['What do homes cost', 'price', 'how much is a flat', 'starting price', 'price list', 'kitne ka hai', 'rate per sq ft', 'cost of 3 bhk', 'budget'],
     keywords: ['price', 'cost', 'crore', 'rate'],
-    answer: `Available 3 BHK homes start at ${formatCr(availFrom('A') ?? sumA.from)} and 4 BHK homes at ${formatCr(availFrom('B') ?? sumB.from)}. The two sky residences are ${formatCr(sumS.from)} and ${formatCr(sumS.to)}. The rate starts at ₹36,500 per sq ft of carpet area on level 2 and rises by ₹160 per sq ft with each floor. ${PRICE_NOTE}`,
+    answer: `Available 3 BHK homes start at ${formatCr(availFrom('A') ?? sumA.from)} and 4 BHK homes at ${formatCr(availFrom('B') ?? sumB.from)}. ${sumS.available === 1 ? 'The one sky residence on sale is' : 'Sky residences start at'} ${formatCr(sumS.from)}. The rate starts at ₹36,500 per sq ft of carpet area on level 2 and rises by ₹160 per sq ft with each floor. ${PRICE_NOTE}`,
     action: { label: 'See available homes with prices', href: finderHref({ avail: true }) },
     next: ['available', 'four-bed', 'visit'],
   },
@@ -312,6 +315,18 @@ export function answerFromData(query: string): LocalReply | null {
   if (ids.length > 0 && /\b(flat|home|unit|apartment|number|no)\b/.test(q)) {
     return {
       text: `There is no home ${ids[0]}. Homes are numbered by floor and then position: 201 to 3003 on levels 2 to 30 (01 north-east, 02 south-east, 03 west), and 3101 and 3201 for the sky residences.`,
+      actions: [{ label: 'Open the availability chart', href: '/residences/' }],
+      suggestions: follow,
+    }
+  }
+
+  // a group of floors by name: "price of the canopy floors"
+  const band = homeBands.find((b) => q.includes(b.name.toLowerCase().split(' ')[0]) && (b.id !== 'sky' || /sky residence/.test(q)))
+  if (band && band.id !== 'sky') {
+    const list = homes.filter((h) => h.band === band.id)
+    const open = list.filter((h) => h.status === 'available')
+    return {
+      text: `The ${band.name} are levels ${band.from} to ${band.to}. ${open.length} of ${list.length} homes there are on sale, at ${rangeText(onSaleRange(list))}. ${PRICE_NOTE}`,
       actions: [{ label: 'Open the availability chart', href: '/residences/' }],
       suggestions: follow,
     }

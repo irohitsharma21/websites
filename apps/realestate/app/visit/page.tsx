@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Picture } from '@rohit/kit/picture'
 import { VisitForm } from '@/components/visit/VisitForm'
 import { project } from '@/content/project'
+import { pictures } from '@/lib/pictures'
 import s from './page.module.css'
 
 export const metadata: Metadata = {
@@ -31,6 +33,10 @@ export default function VisitPage() {
             Request a visit
           </h2>
           <VisitForm />
+          <figure className={s.model}>
+            <Picture img={pictures.model} alt="The whole tower on its square of ground, seen from above like a scale model, with the homes on sale lit." sizes="(min-width: 1000px) 54vw, 100vw" imgClassName={s.photo} />
+            <figcaption>The tower and its ground, rendered by computer. Lit homes are on sale.</figcaption>
+          </figure>
         </section>
 
         <aside className={s.side} aria-label="About the visit">

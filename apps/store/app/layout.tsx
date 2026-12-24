@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
   title: 'Peeli Batti · Brass, cane and glass lamps from Moradabad',
   description: 'Table, floor, wall and pendant lamps made in a Moradabad workshop and sent across India. Every lamp on the site has a switch: turn them on and the page lights up.',
   url: SITE_URL,
-  ogImageAlt: 'A cane pendant lamp, switched on, throwing a lattice of light on a plum wall',
+  ogImageAlt: 'Four hanging lamps, switched on, in front of the words Peeli Batti in large yellow letters',
 })
 export const viewport = buildViewport('#3B2F4A')
 

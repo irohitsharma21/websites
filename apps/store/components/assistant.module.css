@@ -1,6 +1,6 @@
 .dock { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 40; display: grid; justify-items: end; gap: 10px; pointer-events: none; }
 .dock > * { pointer-events: auto; }
-.launch { display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 18px 0 15px; border: 0; border-radius: 12px; cursor: pointer; background: var(--btn); color: var(--btn-ink); font-weight: 500; font-size: 16.5px; box-shadow: 0 8px 24px rgba(20, 10, 30, .38); transition: transform .3s var(--ease), background-color .9s var(--ease), color .9s var(--ease); touch-action: manipulation; }
+.launch { white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 18px 0 15px; border: 0; border-radius: 12px; cursor: pointer; background: var(--btn); color: var(--btn-ink); font-weight: 500; font-size: 16.5px; box-shadow: 0 8px 24px rgba(20, 10, 30, .38); transition: transform .3s var(--ease), background-color .9s var(--ease), color .9s var(--ease); touch-action: manipulation; }
 .launch:active { transform: scale(.97); }
 @media (hover: hover) { .launch:hover { transform: translateY(-2px); } }
 .loading { padding: 14px 16px; border-radius: 12px; background: #F6ECDD; color: #2B2136; font-size: 15px; box-shadow: 0 10px 40px rgba(20, 10, 30, .4); }
@@ -37,4 +37,12 @@
 .ask button { width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 9px; background: #3B2F4A; color: #FFE7B0; cursor: pointer; }
 .ask button[disabled] { opacity: .4; cursor: not-allowed; }
 
-.dock[data-tuck='true'] .launch { transform: translateX(calc(100% + 30px)); visibility: hidden; transition: transform .28s var(--ease), visibility 0s .28s; }
+/* Words under the button: on a wide screen it folds into a tab in the page margin, on a narrow one it steps off the edge. */
+@media (min-width: 1200px) {
+  .dock[data-tuck='true'] { right: 0; }
+  .dock[data-tuck='true'] .launch { width: 44px; padding: 0; justify-content: center; border-radius: 12px 0 0 12px; }
+  .dock[data-tuck='true'] .launch span { display: none; }
+}
+@media (max-width: 1199.98px) {
+  .dock[data-tuck='true'] .launch:not(:focus-visible) { transform: translateX(calc(100% + 30px)); opacity: 0; pointer-events: none; }
+}

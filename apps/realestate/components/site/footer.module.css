@@ -79,7 +79,14 @@
   gap: 2px;
   font-size: var(--fs-small);
 }
-.links a {
+.links button {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  background-color: transparent;
+}
+.links :is(a, button) {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -89,13 +96,13 @@
   transition: background-size var(--t-move) var(--ease), color var(--t-state) var(--ease);
 }
 @media (hover: hover) {
-  .links a:hover {
+  .links :is(a, button):hover {
     color: var(--fg);
     background-size: 100% 1px;
   }
 }
 @media (hover: none) {
-  .links a {
+  .links :is(a, button) {
     min-height: 44px;
   }
 }

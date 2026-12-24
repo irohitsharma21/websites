@@ -39,7 +39,7 @@ export function Room() {
   const all = n >= lamps.length
   const sizes = '(min-width: 900px) 100vw, 180vw'
   return (
-    <section className={s.room} aria-labelledby="room">
+    <section className={`night ${s.room}`} aria-labelledby="room">
       <div className={s.roomHead}>
         <h2 id="room">All twelve, in one room.</h2>
         <p>{n === 0 ? 'Nobody has switched anything on yet.' : all ? 'Every lamp in the shop is on.' : `${n} of ${lamps.length} on. The room follows the page.`}</p>

@@ -64,6 +64,7 @@ function Cell({ home, match, selected, onPick, wide }: { home: Home; match: bool
     <button
       type="button"
       className={s.cell}
+      data-home={home.id}
       data-status={home.status}
       data-match={match}
       data-wide={wide ? 'true' : undefined}
@@ -150,10 +151,12 @@ export function Finder() {
     [set],
   )
   const close = useCallback(() => {
+    // opened from a link, there is no opener: the home's own cell takes the focus instead
+    const known = opener.current && document.contains(opener.current) ? opener.current : null
+    const el = known ?? document.querySelector<HTMLElement>(`button[data-home="${st.flat}"]`)
     set({ flat: null })
-    const el = opener.current
-    if (el && document.contains(el)) requestAnimationFrame(() => el.focus({ preventScroll: true }))
-  }, [set])
+    if (el) requestAnimationFrame(() => el.focus({ preventScroll: true }))
+  }, [set, st.flat])
   const clear = useCallback(() => set({ type: 'all', facing: 'all', band: 'all', max: null, avail: false }), [set])
 
   const sorted = useMemo(() => {
@@ -400,7 +403,7 @@ export function Finder() {
                     {sorted.map((h) => (
                       <tr key={h.id} data-selected={st.flat === h.id} data-status={h.status}>
                         <th scope="row">
-                          <button type="button" className={`fig ${s.rowBtn}`} onClick={(e) => pick(h.id, e.currentTarget)} aria-label={`${h.id}, ${homeTypes[h.type].name}, ${facingLabel(h.facing).toLowerCase()}, level ${h.level}, ${statusLabel(h.status).toLowerCase()}, ${formatCr(h.price)}`}>
+                          <button type="button" data-home={h.id} className={`fig ${s.rowBtn}`} onClick={(e) => pick(h.id, e.currentTarget)} aria-label={`${h.id}, ${homeTypes[h.type].name}, ${facingLabel(h.facing).toLowerCase()}, level ${h.level}, ${statusLabel(h.status).toLowerCase()}, ${formatCr(h.price)}`}>
                             {h.id}
                           </button>
                         </th>

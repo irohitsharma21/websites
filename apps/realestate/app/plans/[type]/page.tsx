@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Picture } from '@rohit/kit/picture'
 import { notFound } from 'next/navigation'
 import { FloorPlate } from '@/components/plans/FloorPlate'
 import { PlanExplorer } from '@/components/plans/PlanExplorer'
@@ -17,6 +18,7 @@ import {
 } from '@/content/homes'
 import { project } from '@/content/project'
 import { finderHref } from '@/lib/query'
+import { pictures } from '@/lib/pictures'
 import s from './page.module.css'
 
 export const dynamicParams = false
@@ -25,8 +27,10 @@ export function generateStaticParams() {
   return SLUGS.map((type) => ({ type }))
 }
 
-const COPY: Record<HomeType, { h1: string; lede: string; title: string; description: string; sits: string; level: number; lit: string[]; avail: string }> = {
+const COPY: Record<HomeType, { shot: 'living' | 'deck' | 'sky'; alt: string; h1: string; lede: string; title: string; description: string; sits: string; level: number; lit: string[]; avail: string }> = {
   A: {
+    shot: 'living',
+    alt: 'The living room of a 3 BHK after sunset, with glass on two sides.',
     h1: 'The 3 BHK plan',
     title: '3 BHK floor plan: 2,100 sq ft, east side',
     description:
@@ -38,6 +42,8 @@ const COPY: Record<HomeType, { h1: string; lede: string; title: string; descript
     avail: 'See available 3 BHK homes',
   },
   B: {
+    shot: 'deck',
+    alt: 'The west deck of a 4 BHK at dusk, with the city beyond the glass rail.',
     h1: 'The 4 BHK plan',
     title: '4 BHK floor plan: 2,780 sq ft, the west end',
     description:
@@ -49,6 +55,8 @@ const COPY: Record<HomeType, { h1: string; lede: string; title: string; descript
     avail: 'See available 4 BHK homes',
   },
   S: {
+    shot: 'sky',
+    alt: 'The great room of a sky residence at dusk, with glass on three sides.',
     h1: 'The sky residence plan',
     title: 'Sky residence floor plan: 7,100 sq ft, a whole floor',
     description:
@@ -135,6 +143,11 @@ export default async function PlanPage({ params }: { params: Promise<{ type: str
           </dl>
         </div>
       </section>
+
+      <figure className={s.shot}>
+        <Picture img={pictures[copy.shot]} alt={copy.alt} sizes="100vw" imgClassName={s.photo} />
+        <figcaption>A computer render, not a photograph.</figcaption>
+      </figure>
 
       <section data-ground="paper" className={s.plan} aria-label="Floor plan">
         {/* the plan draws itself with script; without script it must simply be there */}

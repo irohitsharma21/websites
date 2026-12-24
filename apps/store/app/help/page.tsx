@@ -1,5 +1,6 @@
 import { delivery, returns, bulbs, care, ZONES, shop } from '@/content/info'
 import { PinCheck } from '@/components/Small'
+import { HangLamp } from '@/components/Poster'
 import s from '@/components/buy.module.css'
 
 export const metadata = { title: 'Delivery, returns and bulbs', description: 'How Peeli Batti lamps are delivered, how returns work, which bulb fits (B22 or E27) and how to look after brass, cane and glass.' }
@@ -7,6 +8,7 @@ export const metadata = { title: 'Delivery, returns and bulbs', description: 'Ho
 export default function Help() {
   return (
     <div className={s.help}>
+      <HangLamp slug="jharokha" className={s.helpLamp} sizes="(min-width: 900px) 20vw, 34vw" />
       <h1>Delivery, returns, bulbs and care</h1>
       <nav className={s.toc} aria-label="On this page">
         <a href="#delivery">Delivery</a><a href="#returns">Returns and warranty</a><a href="#bulbs">Bulbs and fitting</a><a href="#care">Care</a><a href="#contact">Contact</a>

@@ -257,28 +257,36 @@ export function ordinal(n: number): string {
   return `${n}${s}`
 }
 
+/** The one price rule of this site: every "from" and every range counts homes on sale. If none is left, all homes. */
+export function onSaleRange(list: Home[]): { from: number; to: number } {
+  const open = list.filter((h) => h.status === 'available')
+  const prices = (open.length ? open : list).map((h) => h.price)
+  return { from: Math.min(...prices), to: Math.max(...prices) }
+}
+/** "₹7.70 Cr to ₹10.79 Cr", or a single price when only one home is on sale. */
+export function rangeText({ from, to }: { from: number; to: number }): string {
+  return from === to ? formatCr(from) : `${formatCr(from)} to ${formatCr(to)}`
+}
+
 export interface TypeSummary {
   type: HomeType
   total: number
   available: number
   hold: number
   sold: number
-  /** Lowest and highest price among homes that are not sold; falls back to all homes of the type. */
+  /** Lowest and highest price among homes on sale. */
   from: number
   to: number
 }
 export function summaryOf(type: HomeType): TypeSummary {
   const list = homes.filter((h) => h.type === type)
-  const open = list.filter((h) => h.status !== 'sold')
-  const priced = (open.length ? open : list).map((h) => h.price)
   return {
     type,
     total: list.length,
     available: list.filter((h) => h.status === 'available').length,
     hold: list.filter((h) => h.status === 'hold').length,
     sold: list.filter((h) => h.status === 'sold').length,
-    from: Math.min(...priced),
-    to: Math.max(...priced),
+    ...onSaleRange(list),
   }
 }
 export const totals = {

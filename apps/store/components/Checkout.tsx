@@ -9,6 +9,7 @@ import { useShop } from '@/lib/shop'
 import { Lines, Totals } from './Cart'
 import { Arrow } from './icons'
 import ui from './ui.module.css'
+import { HangLamp } from './Poster'
 import s from './buy.module.css'
 
 const STATES = ['Andhra Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Odisha', 'Punjab', 'Rajasthan', 'Tamil Nadu', 'Telangana', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Other state or UT']
@@ -146,6 +147,7 @@ export function OrderSummary() {
   if (!order)
     return (
       <div className={s.page}>
+        <HangLamp slug="teen" className={s.emptyLamp} sizes="(min-width: 900px) 20vw, 36vw" />
         <h1>No order here.</h1>
         <p className={s.muted}>This page shows the summary after a demo checkout. Nothing has been checked out on this device yet.</p>
         <p><Link href="/shop/" className={ui.btn}>See all lamps <Arrow /></Link></p>

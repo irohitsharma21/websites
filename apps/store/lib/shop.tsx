@@ -2,7 +2,7 @@
 // Cart, the lamps that are switched on, and the last demo order. All kept on this device only.
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react'
 import { useLocalState } from '@rohit/kit/storage'
-import { bySlug, defaultChoice, lamps, priceOf, type Choice } from '@/content/lamps'
+import { availability, bySlug, defaultChoice, lamps, priceOf, type Choice } from '@/content/lamps'
 import { shop } from '@/content/info'
 
 export interface Line { id: string; slug: string; choice: Choice; qty: number }
@@ -11,6 +11,12 @@ export interface Order {
   pay: string; subtotal: number; shipping: number; cod: number; total: number; days: string
 }
 export const levelFor = (n: number) => (n >= 5 ? 4 : n >= 3 ? 3 : n)
+/** The most of one lamp an order can hold: nine, or what is left. */
+export const maxOf = (slug: string, choice: Choice) => {
+  const lamp = bySlug(slug)
+  const left = lamp ? availability(lamp, choice).left : 0
+  return left == null ? 9 : Math.min(9, left)
+}
 export const lineId = (slug: string, choice: Choice) => slug + '|' + Object.keys(choice).sort().map((k) => `${k}:${choice[k]}`).join(',')
 
 interface ShopState {
@@ -53,11 +59,13 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       if (!lamp) return
       const c = choice ?? defaultChoice(lamp)
       const id = lineId(slug, c)
-      setCart((p) => (p.some((l) => l.id === id) ? p.map((l) => (l.id === id ? { ...l, qty: Math.min(9, l.qty + qty) } : l)) : [...p, { id, slug, choice: c, qty }]))
+      const max = maxOf(slug, c)
+      if (max < 1) return
+      setCart((p) => (p.some((l) => l.id === id) ? p.map((l) => (l.id === id ? { ...l, qty: Math.min(max, l.qty + qty) } : l)) : [...p, { id, slug, choice: c, qty: Math.min(max, qty) }]))
     },
     [setCart],
   )
-  const setQty = useCallback((id: string, qty: number) => setCart((p) => p.map((l) => (l.id === id ? { ...l, qty: Math.max(1, Math.min(9, qty)) } : l))), [setCart])
+  const setQty = useCallback((id: string, qty: number) => setCart((p) => p.map((l) => (l.id === id ? { ...l, qty: Math.max(1, Math.min(maxOf(l.slug, l.choice), qty)) } : l))), [setCart])
   const remove = useCallback((id: string) => setCart((p) => p.filter((l) => l.id !== id)), [setCart])
   const clear = useCallback(() => setCart([]), [setCart])
 

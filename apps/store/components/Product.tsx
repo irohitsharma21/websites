@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { lamps, bySlug, defaultChoice, priceOf, availability, TYPES, MATERIALS, ROOMS, type Choice } from '@/content/lamps'
 import { shop } from '@/content/info'
-import { useShop } from '@/lib/shop'
+import { lineId, useShop } from '@/lib/shop'
 import { LampView, Switch, LampTile } from './Lamp'
 import { Arrow, Tick } from './icons'
 import ui from './ui.module.css'
@@ -12,13 +12,15 @@ import s from './shop.module.css'
 
 export function Product({ slug }: { slug: string }) {
   const lamp = bySlug(slug)!
-  const { add, isLit } = useShop()
+  const { add, cart, isLit } = useShop()
   const [choice, setChoice] = useState<Choice>(() => defaultChoice(lamp))
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(0)
   const price = priceOf(lamp, choice)
   const av = availability(lamp, choice)
   const max = av.left != null ? Math.max(1, Math.min(9, av.left)) : 9
+  const inCart = cart.find((l) => l.id === lineId(lamp.slug, choice))?.qty ?? 0
+  const full = inCart >= max
   const type = TYPES.find((t) => t.id === lamp.type)!
   const related = useMemo(() => {
     const score = (l: (typeof lamps)[number]) => (l.type === lamp.type ? 2 : 0) + l.materials.filter((m) => lamp.materials.includes(m)).length
@@ -84,16 +86,16 @@ export function Product({ slug }: { slug: string }) {
               type="button"
               data-clear
               className={`${ui.btn} ${s.grow}`}
-              disabled={av.state === 'out'}
+              disabled={av.state === 'out' || full}
               onClick={() => { add(lamp.slug, choice, qty); setAdded((n) => n + qty) }}
             >
-              {av.state === 'out' ? 'Sold out in this shade' : `Add to cart · ${formatINR(price * qty)}`}
+              {av.state === 'out' ? 'Sold out in this shade' : full ? (av.left != null && av.left <= 9 ? `All ${max} are in your cart` : 'Nine is the most per order') : `Add to cart · ${formatINR(price * qty)}`}
             </button>
           </div>
           <p className={s.added} role="status">
             {added > 0 && (
               <>
-                <Tick /> <span>{added} in your cart.</span>
+                <Tick /> <span>{inCart} in your cart.</span>
                 <Link href="/cart/" className={ui.textLink}>View cart <Arrow /></Link>
               </>
             )}

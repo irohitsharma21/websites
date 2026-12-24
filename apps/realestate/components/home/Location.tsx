@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Picture } from '@rohit/kit/picture'
 import { project } from '@/content/project'
+import { pictures } from '@/lib/pictures'
 import s from './location.module.css'
 
 const place = (id: string) => project.places.find((p) => p.id === id)!
@@ -41,6 +43,7 @@ export default function Location() {
 
   return (
     <section ref={ref} className={s.section} data-ground="blue" data-state={state} aria-labelledby="location-title">
+      <Picture img={pictures.city} alt="" sizes="100vw" className={s.view} imgClassName={s.photo} />
       <div className={`wrap ${s.head}`}>
         <h2 id="location-title" className={s.title}>
           One road out, and the city is on it.

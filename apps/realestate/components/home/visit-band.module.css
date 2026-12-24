@@ -1,31 +1,44 @@
 .band {
-  --fg: #f3f8fc;
-  --bg: var(--prussian);
-  --focus: var(--lamp);
   position: relative;
+  min-height: max(100svh, 640px);
+  display: grid;
+  overflow: clip;
+  background: var(--prussian-deep);
+}
+.picture {
+  position: absolute;
+  inset: 0;
+}
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 50%;
+}
+/* the words stand on the darker sky; on a phone the foot of the picture darkens for them */
+.band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(7 29 53 / 0.55), rgb(7 29 53 / 0) 40%, rgb(7 29 53 / 0.2) 55%, rgb(7 29 53 / 0.92) 88%);
+}
+.body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 100svh;
-  overflow: clip;
-  color: var(--fg);
-  background: linear-gradient(#071d35 0%, #0b2a4a 34%, #1d446b 62%, #4d6f8f 82%, #a9b4bf 100%);
-}
-.body {
-  padding-block: var(--s6) var(--s5);
+  gap: var(--s5);
+  padding-block: clamp(96px, 12vw, 150px) var(--s5);
 }
 .title {
-  max-width: 9ch;
-  font-size: clamp(3.75rem, 12.4vw, 12rem);
+  max-width: 7ch;
+  font-size: clamp(3.5rem, 11.6vw, 11.5rem);
   font-stretch: var(--w-display);
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 0.88;
   letter-spacing: -0.035em;
-}
-.row {
-  display: grid;
-  gap: var(--s4);
-  margin-top: var(--s5);
+  color: #f6ead9;
 }
 .hours {
   font-size: clamp(1.375rem, 2.2vw, 2rem);
@@ -38,36 +51,38 @@
   font-weight: 400;
   margin-top: var(--s1);
 }
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: var(--s3);
+}
 .act p {
-  margin-top: var(--s2);
   font-size: var(--fs-small);
 }
-.windows {
-  flex: none;
-  width: 100%;
-  height: clamp(150px, 15vw, 260px);
-}
-.slab {
-  fill: var(--prussian-deep);
-}
-.pane {
-  fill: #12365b;
-}
-.lit {
-  fill: var(--lamp);
-  transition: fill var(--t-state) var(--ease);
-}
-.band[data-dark] .lit {
-  fill: #12365b;
-}
-
-@media (min-width: 900px) {
-  .title {
-    max-width: none;
-    font-size: clamp(5rem, 10.2vw, 11rem);
+@media (max-width: 899px) {
+  /* sky for the words, the lit corner beside them */
+  .photo {
+    object-position: 56% 50%;
   }
-  .row {
-    grid-template-columns: 1fr auto;
-    align-items: end;
+  .band::after {
+    background: linear-gradient(rgb(7 29 53 / 0.72) 20%, rgb(7 29 53 / 0) 52%, rgb(7 29 53 / 0.94) 82%), linear-gradient(90deg, rgb(7 29 53 / 0.55), rgb(7 29 53 / 0) 60%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .photo {
+      animation: rise linear both;
+      animation-timeline: view();
+    }
+    @keyframes rise {
+      from {
+        transform: scale(1.18) translateY(5%);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
   }
 }

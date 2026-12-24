@@ -82,11 +82,12 @@
 @media (min-width: 620px) { .hideS { display: inline-flex; } }
 
 /* ---------- footer ---------- */
-.foot { position: relative; z-index: 1; margin-top: clamp(64px, 10vw, 130px); padding: 34px var(--gutter) 28px; border-top: 1px solid var(--line); display: grid; gap: 28px; font-size: 15.5px; padding-bottom: 84px; }
+.foot { position: relative; z-index: 1; margin-top: clamp(64px, 10vw, 130px); padding: clamp(44px, 5vw, 72px) var(--gutter) 28px; display: grid; gap: 28px; font-size: 15.5px; padding-bottom: 84px; }
 .foot h2 { font-size: 15.5px; font-weight: 500; letter-spacing: 0; margin-bottom: 8px; line-height: 1.4; }
 .foot p, .foot li { color: var(--ink2); }
 .foot li a { display: inline-flex; min-height: 34px; align-items: center; text-decoration: none; }
-@media (hover: hover) { .foot li a:hover { text-decoration: underline; } }
+.foot li button { min-height: 34px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+@media (hover: hover) { .foot li button:hover, .foot li a:hover { text-decoration: underline; } }
 .concept { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; font-size: 14.5px; color: var(--ink2); }
 .concept a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 760px) { .foot { grid-template-columns: 1.4fr 1fr 1fr; } }

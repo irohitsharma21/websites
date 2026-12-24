@@ -268,3 +268,27 @@
     transform: translateX(8px);
   }
 }
+
+.shot {
+  position: relative;
+  height: clamp(300px, 46vw, 78svh);
+  background: var(--prussian-deep);
+}
+.shot picture {
+  position: absolute;
+  inset: 0;
+}
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shot figcaption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 14px;
+  padding: 6px 10px;
+  background: rgb(7 29 53 / 0.82);
+  color: #f3f8fc;
+  font-size: 0.875rem;
+}

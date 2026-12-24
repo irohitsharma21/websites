@@ -4,9 +4,12 @@
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCovered } from '@/lib/clear-space'
 import s from './assistant.module.css'
 
 const Panel = dynamic(() => import('./Panel').then((m) => m.Panel), { ssr: false })
+
+const PLACE = { right: 24, bottom: 24 }
 
 export function AssistantLauncher() {
   const pathname = usePathname() ?? '/'
@@ -16,6 +19,7 @@ export function AssistantLauncher() {
   const [small, setSmall] = useState(false)
   const [passing, setPassing] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
+  const covering = useCovered(btn, PLACE)
 
   useEffect(() => {
     // tuck the launcher away while someone is typing in a form on a small screen, and shorten it once they scroll
@@ -51,6 +55,15 @@ export function AssistantLauncher() {
     }
   }, [])
 
+  useEffect(() => {
+    const ask = () => {
+      setWanted(true)
+      setOpen(true)
+    }
+    window.addEventListener('surmai:ask', ask)
+    return () => window.removeEventListener('surmai:ask', ask)
+  }, [])
+
   const close = useCallback(() => setOpen(false), [])
   // following one of the assistant's links closes the panel so the page it opened can be seen
   useEffect(() => {
@@ -67,6 +80,7 @@ export function AssistantLauncher() {
         className={s.launcher}
         data-open={open}
         data-away={away || passing}
+        data-aside={covering}
         data-small={small || pathname.startsWith('/visit')}
         aria-haspopup="dialog"
         aria-expanded={open}
