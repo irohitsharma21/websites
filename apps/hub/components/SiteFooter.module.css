@@ -24,8 +24,8 @@
   .honest { margin-top: 0.5rem; }
 }
 
-/* night ground; on the home page the contact poster sits right above, so the footer does not repeat it */
+/* night ground; the home page and the sample pages end with their own contact block, so the footer does not repeat it */
 .footer { background: var(--night); }
-:global(main:has(#contact)) + .footer { padding-top: 1.5rem; }
-:global(main:has(#contact)) + .footer .top { display: none; }
-:global(main:has(#contact)) + .footer .bottom { border-top: 0; }
+:global(main:has(#contact, #want)) + .footer { padding-top: 1.5rem; }
+:global(main:has(#contact, #want)) + .footer .top { display: none; }
+:global(main:has(#contact, #want)) + .footer .bottom { border-top: 0; }

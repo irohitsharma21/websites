@@ -1,7 +1,7 @@
 .section { position: relative; overflow: hidden; color: var(--on-dusk); padding-block: clamp(4.5rem, 11vw, 9rem) clamp(4rem, 9vw, 7rem); background: linear-gradient(to bottom, var(--night) 0%, #101c33 52%, #2b3050 76%, #b8614a 94%, var(--ember) 100%); }
 .inner { position: relative; }
-.line { font-size: clamp(3rem, 12.5vw, 10rem); line-height: 0.88; letter-spacing: -0.05em; max-width: 9.5em; }
-.lede { margin-top: 1.25rem; max-width: 40ch; font-size: 1.125rem; line-height: 1.45; color: var(--on-dusk); }
+.line { font-size: clamp(3rem, 12.5vw, 10rem); line-height: 0.88; letter-spacing: -0.032em; max-width: 9.5em; }
+.lede { margin-top: clamp(1.75rem, 4vw, 3.5rem); max-width: 40ch; font-size: 1.125rem; line-height: 1.45; color: var(--on-dusk); }
 .ways { list-style: none; margin: clamp(1.75rem, 4vw, 3rem) 0 0; padding: 0; display: grid; gap: 0.75rem; max-width: 62rem; }
 .way { display: flex; align-items: center; gap: 1rem; min-height: 4.75rem; padding: 0.9rem 1.2rem; background: var(--night); color: var(--on-dusk); border: 2px solid rgba(246, 241, 230, 0.6); border-radius: 10px; text-decoration: none; transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease); }
 .way svg { flex: none; width: 1.7rem; height: 1.7rem; }
@@ -19,7 +19,12 @@
 @keyframes breathe { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
 
 @media (min-width: 760px) {
-  .ways { grid-template-columns: 1.25fr 1fr 1.2fr; }
+  .ways { grid-template-columns: 1fr 1fr; max-width: 36rem; }
+  .ways li:first-child { grid-column: span 2; }
   .lamp { display: block; }
+}
+@media (min-width: 1000px) {
+  .ways { grid-template-columns: 1.25fr 1fr 1.2fr; max-width: 62rem; }
+  .ways li:first-child { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .glow { animation: none; } .way { transition: none; } }

@@ -6,7 +6,7 @@
 .lit { animation: flicker 9s linear infinite; }
 @keyframes flicker { 0%, 61%, 63.5%, 66%, 100% { opacity: 1; } 62%, 65% { opacity: 0.25; } 62.6% { opacity: 0.8; } }
 .main { min-width: 0; }
-.name { font-size: clamp(3.2rem, 13vw, 9rem); line-height: 0.86; letter-spacing: -0.05em; }
+.name { font-size: clamp(3.2rem, 13vw, 9rem); line-height: 0.86; letter-spacing: -0.032em; }
 .intro { margin-top: 1.25rem; max-width: 40ch; font-size: clamp(1.125rem, 2.2vw, 1.4rem); line-height: 1.4; }
 .work { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.5rem; max-width: 52ch; color: var(--on-dusk-muted); }
 .work li { position: relative; padding-left: 1.4rem; line-height: 1.45; }

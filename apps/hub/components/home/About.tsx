@@ -46,7 +46,7 @@ export function About() {
             ))}
             <li className={s.item}>
               <strong>B.Tech</strong>
-              <span>{owner.education.replace(/^B\.Tech,\s*/, '').replace(' — ', ', ')}</span>
+              <span>{owner.education.replace(/^B\.Tech,\s*/, '').replace(' — ', ', ')}. Expected August 2027.</span>
             </li>
           </ul>
           <ul className={s.links}>

@@ -140,6 +140,21 @@ export function mediaFor(s: Sample): SampleMedia {
   }
 }
 
+/** Each sample's own signature colour: the ground behind its pictures (an average of the picture is only grey). */
+const GROUND: Record<string, string> = {
+  realestate: '#0b2a4a', garage: '#c81e18', hotel: '#6f5f86', jewellery: '#4a1520', travel: '#e8541f', interiors: '#5f7a63',
+  portfolio: '#6d6660', restaurant: '#0f4c45', store: '#b4641c', gym: '#1f3bff', cafe: '#c98a1b', salon: '#a03a22', weddings: '#e09a10',
+  company: '#00594c', clinic: '#ee5f3e', lawfirm: '#6b0f1a', accountants: '#1c5236', school: '#2f7fd0', saas: '#7fb800', industrial: '#0f6f98',
+  'rohit-sharma': '#23313c',
+}
+export function groundFor(s: Sample): string {
+  return GROUND[s.slug] ?? images[`samples/${s.slug}/desktop`]?.color ?? '#16263f'
+}
+
+/** Samples whose website has a working assistant today. The services panel links to them. */
+const WITH_ASSISTANT = ['clinic', 'hotel', 'store', 'realestate']
+export const chatSamples: Sample[] = WITH_ASSISTANT.flatMap((slug) => samples.filter((s) => s.slug === slug))
+
 // ── contact ────────────────────────────────────────────────────────────
 export function waMessage(s?: Sample): string {
   if (!s) return 'Hi Rohit, I saw your website samples. I’d like to talk about a website for my business.'

@@ -62,7 +62,7 @@ export const copy: Record<string, SampleCopy> = {
     features: [
       'A wheel corner that comes apart as you scroll: alloy, disc, caliper and suspension',
       'Each part opens its service and price',
-      'Service estimate builder that totals the chosen jobs',
+      'Estimate builder by car size, with parts, labour and GST listed separately',
       'Slot booking as a demo, with validation and a clear confirmation',
       'Works by touch on phones, with a simpler version for slower devices',
     ],
@@ -102,7 +102,7 @@ export const copy: Record<string, SampleCopy> = {
       'Common questions about food, the road and the weather are answered at any hour by the site assistant.',
     ],
     features: [
-      'A valley view that moves from dawn to night as you scroll',
+      'A valley view that moves through eight watches of the day as you scroll',
       'What a guest does at each hour, told alongside the view',
       'Room and date booking with prices, as a demo',
       'A site assistant that answers from the site’s own content and can start a booking',
@@ -178,8 +178,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'food-stay',
     alsoFor: ['trek operator', 'tour operator', 'travel agent', 'adventure camp', 'taxi and tour service', 'pilgrimage tours', 'bike trip organiser'],
     place: 'Vashisht, Manali',
-    pitch: 'The shop’s name rises behind a snow ridge, and scrolling flies you over the Hampta Pass route.',
-    moment: 'Scroll to fly the five-day route from Manali over the pass.',
+    pitch: 'The company’s name rises behind a snow ridge, and scrolling flies you over the Hampta Pass route.',
+    moment: 'Scroll to fly the route, from the road at Jobra over the pass to Chhatru.',
     does: [
       'Trekkers see the actual route and camps, so they trust the trip before they pay.',
       'The cost for their days and group size is worked out on the page, which cuts the back-and-forth on WhatsApp.',
@@ -188,8 +188,9 @@ export const copy: Record<string, SampleCopy> = {
     ],
     features: [
       'A flight over real mountain terrain along the route, stopping at each camp',
-      'Trip builder: days, group size and difficulty',
-      'Cost that updates as the trip changes',
+      'Trip builder: pick a trek, your days and who is coming, and get a day-by-day plan',
+      'A price per person that updates as the trip changes',
+      'Departure dates for 2027, each with the season to expect',
       'Demo enquiry with validation; nothing is sent',
       'A lighter version for slower phones and for visitors who prefer less motion',
     ],
@@ -229,9 +230,10 @@ export const copy: Record<string, SampleCopy> = {
       'It helps a small studio look established and careful.',
     ],
     features: [
-      'One room from one fixed camera, with photoreal changes',
+      'One room from one fixed camera, lit again for each hour',
       'Change wall, floor, sofa and time of day',
-      'Save a look',
+      'A cost range for the finishes you choose, line by line',
+      'Save a look, or share it as a link',
       'Send the saved look as a demo enquiry; nothing is sent',
       'Works by touch on phones',
     ],
@@ -262,7 +264,7 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'personal-events',
     alsoFor: ['photographer', 'wedding photographer', 'artist', 'designer', 'videographer', 'model', 'architect'],
     place: 'Landour, Mussoorie',
-    pitch: 'Full-screen photographs with the photographer’s name behind the hills, and 32 frames in four series.',
+    pitch: 'The photographer’s name stands inside full-screen photographs, above 32 frames in four series.',
     moment: 'Open any picture full screen and move through the series with the arrow keys.',
     does: [
       'The pictures get all the attention, which is what a client is hiring you for.',
@@ -271,9 +273,9 @@ export const copy: Record<string, SampleCopy> = {
       'Enquiries can arrive with the kind of shoot and the date already mentioned.',
     ],
     features: [
-      'Full-screen photographs with the photographer’s name set behind the hills',
+      'Full-screen photographs with the photographer’s name set into the picture',
       'Images open from a contact sheet to full screen without a cut',
-      'Filter by series',
+      '32 photographs in four series, with a filter',
       'A gallery you can move through from the keyboard',
       'Demo enquiry with validation; nothing is sent',
     ],
@@ -309,8 +311,8 @@ export const copy: Record<string, SampleCopy> = {
       'A well-set menu makes the place look worth its prices before anyone walks in.',
     ],
     features: [
-      'The menu as the hero: moving through dishes changes the table setting behind them',
-      'Filters for veg, spice level and allergens',
+      'Moving through the dishes changes the table setting beside them',
+      '28 dishes with filters for veg, Jain, spice level and allergens',
       'Table booking as a demo, with validation and a clear confirmation',
       'Works by touch on phones, with a still version for visitors who prefer less motion',
     ],
@@ -394,7 +396,7 @@ export const copy: Record<string, SampleCopy> = {
     features: [
       'A barbell you load by hand, over letters that take the weight',
       'Class timetable',
-      'Plan finder that suggests a membership',
+      'Plan finder that suggests a membership after four questions',
       'Trial booking as a demo, with validation; nothing is sent',
       'Works by touch on phones, with a calm version for visitors who prefer less motion',
     ],
@@ -478,6 +480,7 @@ export const copy: Record<string, SampleCopy> = {
       'A ribbon motion that links service, stylist and time in one flow',
       'Multi-service booking, as a demo',
       'Total time and price update as services are added',
+      'Shows who can do everything on the list, and when they are free',
       'Validation and a clear confirmation; nothing is sent',
       'Works by touch on phones, with a calm version for visitors who prefer less motion',
     ],
@@ -559,9 +562,9 @@ export const copy: Record<string, SampleCopy> = {
       'A clear, exact site helps a growing company look as organised as it is.',
     ],
     features: [
-      'A precise network map of locations',
-      'Services and locations pages on a strict grid',
-      'Careers page with job filters',
+      'A network map of 24 cities, with distance and transit time between any two',
+      'A page for the four services, with what each one includes',
+      'Careers page with 14 openings, filtered by function, city and experience',
       'Demo forms with validation; nothing is sent',
     ],
     addOns: [
@@ -600,7 +603,8 @@ export const copy: Record<string, SampleCopy> = {
       'Timings and common questions are answered at any hour by the site assistant.',
     ],
     features: [
-      'Find a doctor by problem',
+      'Find a doctor by problem, typed in plain words or tapped',
+      'Who is sitting today, and the next free time of each doctor',
       'Slot booking as a demo, with validation and a clear confirmation',
       'English and Hindi, switched in one tap',
       'A site assistant that answers from the site’s own content and can start a booking',
@@ -642,9 +646,11 @@ export const copy: Record<string, SampleCopy> = {
       'Each practice area lists the first steps, the time limits and the papers to bring.',
     ],
     features: [
-      'Practice finder',
+      'Practice finder that reads plain English or Hinglish',
+      'For each matter: the first steps, the time limits and the papers to bring',
+      'Seven practice areas explained in everyday words',
+      'The Bar Council notice, shown to every reader first',
       'Consultation request as a demo, with validation; nothing is sent',
-      'Full keyboard use and readable contrast',
     ],
     addOns: [
       {
@@ -724,9 +730,10 @@ export const copy: Record<string, SampleCopy> = {
       'Enquiries can arrive with the child’s class already mentioned.',
     ],
     features: [
-      'Admission steps laid out in order',
-      'Fee estimate',
-      'Timetable',
+      'Six admission steps, each with its date',
+      'Fee estimate by class, with the school bus, sibling concession and coaching',
+      'Timetable for every class, day by day',
+      'A page for the evening coaching centre',
       'Demo forms with validation; nothing is sent',
     ],
     addOns: [
@@ -765,10 +772,10 @@ export const copy: Record<string, SampleCopy> = {
       'It helps a small team look like a product company from the first screen.',
     ],
     features: [
-      'A hero that is a small, really working version of the product',
-      'Interactive demo that runs in the browser',
-      'Pricing toggle',
-      'Docs page',
+      'The first screen is a small working version of the product',
+      'Add a stop, drag it, or send out more riders, and the round is worked out again',
+      'Pricing by month or year, worked out for the number of riders',
+      'Docs page you can search',
     ],
     addOns: [
       {
@@ -806,8 +813,8 @@ export const copy: Record<string, SampleCopy> = {
       'A tidy, technical site helps overseas buyers take the company seriously.',
     ],
     features: [
-      'Product filter across the range',
-      'Specification comparison, side by side',
+      '22 series filtered by type, material, size, pressure and use',
+      'Up to four series compared side by side, with the differences marked',
       'A quote request list you add products to',
       'Demo quote request with validation; nothing is sent',
     ],

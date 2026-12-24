@@ -15,7 +15,7 @@
 **Motion, one idea per section.**
 - Street: pinned, scroll = walk (drag, swipe, arrow keys, previous / next); shops ignite three different ways; hover or press lifts and lights a shop and shows what it is; haze drifts, stars twinkle, a scooter passes.
 - Samples: a wall of moving previews (clips play in view or on hover), filters, cards grow into the sample page.
-- Services: a deck of four coloured panels that slide over each other, each with a working miniature (site frames, a chat that plays, a call with a waveform, a booking flow).
+- Services: a deck of four coloured panels that slide over each other, each with a working miniature (site frames, an assistant that really answers from this site's words, a call with a waveform, a booking flow).
 - How I work: a lamp-yellow road; each step's street lamp switches on as you reach it; on wide screens the road runs sideways with the scroll.
 - About: his own shop on the street, lit. Contact: horizon, one huge line, three big actions.
 - No JavaScript / reduced motion / weak device: the still poster, every shop lit, street swiped by hand, no pinned scenes.

@@ -46,6 +46,8 @@ h1, h2, h3, h4 { font-family: var(--font-d); font-weight: 700; line-height: 1.05
 h1 { font-size: var(--h1); }
 h2 { font-size: var(--h2); }
 h3 { font-size: var(--h3); line-height: 1.2; letter-spacing: -0.01em; }
+/* the display face sets a narrow space: without this “I build” reads as one word */
+main :is(h1, h2, h3) { word-spacing: 0.06em; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 ul, ol { margin: 0; padding: 0; list-style: none; }

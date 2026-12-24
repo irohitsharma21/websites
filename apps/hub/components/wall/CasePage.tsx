@@ -3,7 +3,7 @@
 import type { CSSProperties } from 'react'
 import { owner } from '@rohit/kit/owner'
 import { Picture } from '@rohit/kit/picture'
-import { categories, listed, mediaFor, waLink, type Sample } from '@/content/catalog'
+import { categories, listed, groundFor, mediaFor, waLink, type Sample } from '@/content/catalog'
 import { IconArrow, IconBack, IconChat, IconMail, IconOut, IconPhone } from '@/lib/icons'
 import { Stage } from './Stage'
 import s from './case.module.css'
@@ -67,7 +67,7 @@ export function CasePage({ sample: x }: { sample: Sample }) {
   const next = listed.length > 2 ? listed[(i + 1) % listed.length] : undefined
   const wa = waLink(x)
   const m = mediaFor(x)
-  const tint = { '--tint': m.desktop?.color ?? '#16263f' } as CSSProperties
+  const tint = { '--tint': groundFor(x) } as CSSProperties
   return (
     <main id="main" className={s.main}>
       <section className={s.hero} data-dusk style={tint}>
@@ -117,9 +117,16 @@ export function CasePage({ sample: x }: { sample: Sample }) {
 
       <section className={s.does} aria-labelledby="does">
         <div className={`wrap ${s.split}`}>
-          <h2 id="does" className={s.h2}>
-            {w.does}
-          </h2>
+          <div className={s.doesHead}>
+            <h2 id="does" className={s.h2}>
+              {w.does}
+            </h2>
+            {m.shopOn && (
+              <div className={s.shop} aria-hidden="true">
+                <Picture img={m.shopOn} alt="" sizes="(min-width: 900px) 420px, 94vw" placeholder="none" imgClassName={s.shopImg} />
+              </div>
+            )}
+          </div>
           <ul className={s.claims}>
             {x.does.map((t) => (
               <li key={t}>{t}</li>

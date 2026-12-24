@@ -1,7 +1,7 @@
 .section { background: var(--lamp); color: var(--ink); }
 .pin { padding-top: clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
 .head { display: grid; gap: 1rem; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
-.head h2 { font-size: clamp(2.7rem, 9.5vw, 7rem); line-height: 0.9; letter-spacing: -0.045em; max-width: 12ch; color: var(--ink); }
+.head h2 { font-size: clamp(2.7rem, 9.5vw, 7rem); line-height: 0.9; letter-spacing: -0.032em; max-width: 12ch; color: var(--ink); }
 .lede { max-width: 40ch; font-size: 1.0625rem; line-height: 1.45; color: rgba(18, 23, 34, 0.86); }
 .viewport { min-width: 0; }
 .track { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; }
@@ -35,6 +35,15 @@
   .section[data-pin] { height: calc(100svh + var(--travel, 0px)); }
   .section[data-pin] .pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
   .section[data-pin] .viewport { overflow: hidden; }
+}
+/* no sideways walk (reduced motion, a short window, no script): all six lamps at once, in two rows */
+@media (min-width: 900px) {
+  .section:not([data-pin]) .pin { min-height: 0; }
+  .section:not([data-pin]) .viewport { overflow: visible; }
+  .section:not([data-pin]) .track { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1rem; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); }
+  .section:not([data-pin]) .step { width: auto; --lh: 19rem; }
+  .section:not([data-pin]) .title { font-size: clamp(1.7rem, 2.3vw, 2.4rem); }
+  .section:not([data-pin]) .body { font-size: 1.0625rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bulb, .cone, .pool, .txt { transition: none; }

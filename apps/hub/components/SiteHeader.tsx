@@ -15,7 +15,7 @@ const NAV = [
 export function SiteHeader({ current }: { current?: string }) {
   return (
     <header className={s.header} data-dusk>
-      <div className={`wrap ${s.row}`}>
+      <div className={`wrap ${s.row}`} data-wide={current === '/websites/' || undefined}>
         <Link href="/" className={s.brand} aria-label="Rohit Sharma, home">
           <span className={s.name}>Rohit Sharma</span>
           <span className={s.tag}>Websites · chatbots · voice agents</span>

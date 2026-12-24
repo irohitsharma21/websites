@@ -1,10 +1,9 @@
-.page { background: var(--dusk-900); color: var(--on-dusk); min-height: 100svh; display: grid; }
-.in { display: grid; grid-template-rows: auto 1fr; padding-block: 1rem clamp(3rem, 8vw, 6rem); }
-.brand { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-d); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
-.brand:hover { color: var(--lamp); }
-.middle { align-self: center; display: grid; gap: 1.25rem; justify-items: start; padding-top: 2rem; }
-/* a closed shutter: the one unlit shop */
-.shutter { width: 6.5rem; height: 5rem; }
-.h1 { max-width: 13ch; }
-.text { max-width: 44ch; color: var(--on-dusk-muted); }
-.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.page { display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: calc(100svh - 4rem); overflow: hidden; color: var(--on-dusk); background: linear-gradient(to bottom, var(--night) 0%, #1f3157 50%, #c7775a 82%, #f2a65a 100%); }
+.words { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.1rem; padding-block: clamp(1.5rem, 5vw, 4rem) 1rem; }
+.h1 { max-width: 13ch; font-size: clamp(2.6rem, 8vw, 7rem); line-height: 0.9; letter-spacing: -0.032em; }
+.text { max-width: 44ch; font-size: 1.0625rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+/* six shops, one of them dark. The pictures carry empty sky above and wet road below, so the row is pulled up and cut. */
+.street { --h: clamp(28rem, 58vw, 62rem); align-self: end; display: flex; justify-content: center; height: calc(var(--h) * 0.71); overflow: hidden; }
+.shop { flex: none; height: var(--h); margin-top: calc(var(--h) * -0.14); }
+.shopImg { display: block; width: auto; height: 100%; }

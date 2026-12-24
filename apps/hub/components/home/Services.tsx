@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { allSamples, img, samples, visibleCategories } from '@/content/catalog'
+import { chatSamples, mediaFor, samples, visibleCategories, waLink } from '@/content/catalog'
+import { kb, kbOptions } from '@/content/kb'
 import { services } from '@/content/site'
 import { IconArrow } from '@/lib/icons'
 import { CallDemo, ChatDemo, FlowDemo, SiteDemo } from './Demos'
@@ -9,15 +10,12 @@ const tones: Record<string, string> = { websites: 'night', chatbots: 'lamp', 'vo
 
 export function Services() {
   const withSamples = new Set(visibleCategories.map((c) => c.id))
-  // three shopfronts for the laptop: samples that are on show first, then any that have been rendered
-  const seen = new Set<string>()
-  const shots = [...samples, ...allSamples]
-    .filter((x) => (seen.has(x.shop) ? false : (seen.add(x.shop), true)))
-    .flatMap((x) => {
-      const image = img(`street/on/${x.shop}`)
-      return image ? [{ img: image, name: x.shop }] : []
-    })
-    .slice(0, 3)
+  // the laptop and the phone show real first screens of four very different samples
+  const shots = ['restaurant', 'gym', 'hotel', 'saas'].flatMap((slug) => {
+    const x = samples.find((y) => y.slug === slug)
+    const m = x && mediaFor(x)
+    return x && m?.desktop ? [{ name: x.name, desk: { ...m.desktop, blur: '' }, phone: m.phone && { ...m.phone, blur: '' } }] : []
+  })
   return (
     <section id="services" data-dusk aria-labelledby="services-h" className={s.section}>
       <div className="wrap">
@@ -29,7 +27,14 @@ export function Services() {
           {services.map((sv, i) => (
             <li key={sv.id} className={s.panel} data-tone={tones[sv.id] ?? 'night'} style={{ ['--i' as string]: i }}>
               <div className={s.words}>
-                <h3 className={s.name}>{sv.title}</h3>
+                <h3 className={s.name}>{sv.title.startsWith('End-to-end') ? (
+                    <>
+                      <span className={s.keep}>End-to-end</span> builds
+                    </>
+                  ) : (
+                    sv.title
+                  )}
+                </h3>
                 <div className={s.lines}>
                   {sv.body.map((line) => (
                     <p key={line}>{line}</p>
@@ -45,12 +50,23 @@ export function Services() {
                     <IconArrow />
                   </Link>
                 ) : null}
+                {sv.id === 'chatbots' && chatSamples.length > 0 && (
+                  <p className={s.tryOn}>
+                    <strong>Working on these samples:</strong>
+                    {chatSamples.map((x) => (
+                      <a key={x.slug} href={x.url} target="_blank" rel="noopener">
+                        {x.name}
+                        <span className="vh"> (opens in a new tab)</span>
+                      </a>
+                    ))}
+                  </p>
+                )}
               </div>
               <div className={s.thing}>
                 {sv.id === 'websites' ? (
                   shots.length ? <SiteDemo shots={shots} /> : null
                 ) : sv.id === 'chatbots' ? (
-                  <ChatDemo />
+                  <ChatDemo kb={kb} options={kbOptions} whatsapp={waLink()} />
                 ) : sv.id === 'voice-agents' ? (
                   <CallDemo />
                 ) : (

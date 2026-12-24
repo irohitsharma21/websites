@@ -26,11 +26,11 @@
 .mark[data-status='real'] { color: var(--lamp); }
 .mark[data-status='real']::before { background: var(--lamp); border-color: var(--lamp); }
 
-/* the business type is the poster line; the window sits on its last line */
+/* the business type is the poster line; the window starts right under it */
 .h1 {
   margin-top: clamp(1rem, 3vw, 2rem);
-  font-size: clamp(2.9rem, 11.4vw, 10.5rem); line-height: 0.86; letter-spacing: -0.05em;
-  overflow-wrap: break-word; text-wrap: balance; margin-bottom: -0.125em;
+  font-size: clamp(2.9rem, 11.4vw, 10.5rem); line-height: 0.86; letter-spacing: -0.032em;
+  overflow-wrap: break-word; text-wrap: balance; margin-bottom: 0.1em; padding-bottom: 0.02em;
 }
 .stage { position: relative; z-index: 1; }
 
@@ -48,6 +48,10 @@
 .h2 { font-size: clamp(1.7rem, 2.6vw + 0.9rem, 3.1rem); line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
 .split { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); }
 .does { padding-block: clamp(3rem, 8vw, 7rem); }
+.doesHead { display: grid; gap: 1.75rem; align-content: start; }
+/* the sample's own shop from the street on the home page */
+.shop { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 1 / 1; background: linear-gradient(to bottom, #0b1530 0%, #1f3157 40%, #c7775a 76%, #f2a65a 100%); }
+.shopImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .claims { display: grid; }
 .claims li {
   position: relative; padding: 1.15rem 0 1.25rem 2.4rem; border-top: 1px solid var(--line);
@@ -80,7 +84,7 @@
 /* ── act ── */
 .band { background: var(--lamp); color: var(--ink); padding-block: clamp(3rem, 8vw, 6.5rem); }
 .bandIn { display: grid; gap: 1.75rem; }
-.bandH { font-size: clamp(2.3rem, 7vw + 0.4rem, 6.2rem); line-height: 0.9; letter-spacing: -0.045em; max-width: 12ch; }
+.bandH { font-size: clamp(2.3rem, 7vw + 0.4rem, 6.2rem); line-height: 0.9; letter-spacing: -0.032em; max-width: 12ch; }
 .bandSide { display: grid; gap: 1.25rem; align-content: end; }
 .bandText { max-width: 44ch; font-weight: 500; }
 .bandButtons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -105,6 +109,8 @@
   .say { padding-right: 0; }
   .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .addGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .addOn:last-child:nth-child(odd) { grid-column: span 2; }
+  .doesHead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .addOn { padding: 1.9rem 1.75rem 2.2rem; }
   .pagerIn { gap: 2rem; }
 }
@@ -113,7 +119,8 @@
   .about { justify-self: end; text-align: right; }
   .sell { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 4rem; align-items: start; }
   .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 4rem; align-items: start; }
-  .does .h2, .worksHead { position: sticky; top: 2rem; }
+  .doesHead { grid-template-columns: none; }
+  .doesHead, .worksHead { position: sticky; top: 2rem; }
   .bandIn { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; align-items: end; }
   .pagerIn { grid-template-columns: minmax(0, 22rem) minmax(0, 22rem); justify-content: space-between; }
 }

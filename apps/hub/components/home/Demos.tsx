@@ -1,12 +1,14 @@
 'use client'
 // The made things inside the service panels: each plays only while it is on screen.
 // Without JavaScript or with reduced motion they show their final state.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { createAssistant, type AssistantOptions, type AssistantReply, type KbEntry } from '@rohit/kit/assistant'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
-import { IconChat, IconPhone, IconStreet } from '@/lib/icons'
+import { IconArrow, IconChat, IconPhone, IconStreet } from '@/lib/icons'
 import s from './Demos.module.css'
 
-function useSteps<T extends Element>(count: number, ms: number, hold = 2800) {
+/** Counts from `from` to `count` and round again. `from` is never an empty state, so no demo starts as a blank box. */
+function useSteps<T extends Element>(count: number, ms: number, hold = 2800, from = 0) {
   const ref = useRef<T>(null)
   const [step, setStep] = useState(count)
   const [live, setLive] = useState(false)
@@ -20,70 +22,146 @@ function useSteps<T extends Element>(count: number, ms: number, hold = 2800) {
   }, [])
   useEffect(() => {
     if (!live) return
-    let n = 0
+    let n = from
     let t = 0
-    setStep(0)
+    setStep(from)
     const tick = () => {
-      n = n >= count ? 0 : n + 1
+      n = n >= count ? from : n + 1
       setStep(n)
       t = window.setTimeout(tick, n >= count ? hold : ms)
     }
     t = window.setTimeout(tick, ms)
     return () => window.clearTimeout(t)
-  }, [live, count, ms, hold])
+  }, [live, count, ms, hold, from])
   return { ref, step, live }
 }
 
-/** A laptop and a phone showing shopfronts from the street, one after another. */
-export function SiteDemo({ shots }: { shots: { img: ImgEntry; name: string }[] }) {
-  const { ref, step } = useSteps<HTMLDivElement>(Math.max(1, shots.length), 3200, 3200)
-  const on = shots.length ? step % shots.length : 0
+export interface SiteShot {
+  name: string
+  desk: ImgEntry
+  phone?: ImgEntry
+}
+
+/** A laptop and a phone showing the sample websites, one after another. */
+export function SiteDemo({ shots }: { shots: SiteShot[] }) {
+  const { ref, step } = useSteps<HTMLDivElement>(Math.max(0, shots.length - 1), 3000, 3000)
   return (
     <div className={s.site} ref={ref} aria-hidden="true">
       <div className={s.desk}>
         <span className={s.chrome} />
         <div className={s.view}>
           {shots.map((x, i) => (
-            <div key={x.name} className={s.shot} data-on={i === on || undefined}>
-              <Picture img={x.img} alt="" sizes="(min-width: 900px) 520px, 88vw" placeholder="none" imgClassName={s.shotImg} />
+            <div key={x.name} className={s.shot} data-on={i === step || undefined}>
+              <Picture img={x.desk} alt="" sizes="(min-width: 900px) 600px, 80vw" imgClassName={s.shotImg} />
             </div>
           ))}
         </div>
       </div>
       <div className={s.handset}>
-        {shots.map((x, i) => (
-          <div key={x.name} className={s.shot} data-on={i === on || undefined}>
-            <Picture img={x.img} alt="" sizes="(min-width: 900px) 240px, 40vw" placeholder="none" imgClassName={s.shotImg} />
-          </div>
-        ))}
+        {shots.map((x, i) =>
+          x.phone ? (
+            <div key={x.name} className={s.shot} data-on={i === step || undefined}>
+              <Picture img={x.phone} alt="" sizes="(min-width: 900px) 170px, 26vw" imgClassName={s.shotImg} />
+            </div>
+          ) : null,
+        )}
       </div>
     </div>
   )
 }
 
-const chat: { who: 'c' | 'a'; text: string; show: number; typing?: number }[] = [
-  { who: 'c', text: 'Are you open on Sunday?', show: 1 },
-  { who: 'a', text: 'Yes, 10 am to 8 pm. Shall I book you a table?', typing: 2, show: 3 },
-  { who: 'c', text: 'For four at 8', show: 4 },
-  { who: 'a', text: 'Done. I have sent it to the owner on WhatsApp.', typing: 5, show: 6 },
-]
+interface Line {
+  who: 'c' | 'a'
+  /** The first exchange is an example, not something the visitor typed. */
+  example?: boolean
+  text: string
+  action?: AssistantReply['action']
+}
 
-/** A short exchange that plays itself. */
-export function ChatDemo() {
-  const { ref, step } = useSteps<HTMLElement>(6, 950, 3600)
+/** The product itself: a small assistant that answers from the words on this site and says so when it cannot. */
+export function ChatDemo({ kb, options, whatsapp }: { kb: KbEntry[]; options: AssistantOptions; whatsapp: string }) {
+  const bot = useMemo(() => createAssistant(kb, options), [kb, options])
+  const [lines, setLines] = useState<Line[]>(() => {
+    const [first] = bot.starters()
+    const said = bot.answerById(first.id)
+    return [
+      { who: 'a', text: options.greeting },
+      { who: 'c', text: first.label, example: true },
+      { who: 'a', text: said?.text ?? '', action: said?.action },
+    ]
+  })
+  const [chips, setChips] = useState(() => bot.starters().slice(1))
+  const [text, setText] = useState('')
+  const [typing, setTyping] = useState(false)
+  const log = useRef<HTMLDivElement>(null)
+  const timer = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  useEffect(() => {
+    const el = log.current
+    if (el && (lines.length > 3 || typing)) el.scrollTop = el.scrollHeight
+  }, [lines, typing])
+
+  const ask = (question: string, reply: AssistantReply | null) => {
+    if (!reply) return
+    // the kit's fixed words speak of a team; here there is one person
+    const said = reply.kind === 'identity' ? 'I am an automated assistant, not a person. I answer from what is written on this site. For anything else, Rohit replies himself.' : reply.text
+    setLines((old) => [...old, { who: 'c', text: question }])
+    setTyping(true)
+    setText('')
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(
+      () => {
+        setTyping(false)
+        setLines((old) => [...old, { who: 'a', text: said, action: reply.action }])
+        if (reply.suggestions.length) setChips(reply.suggestions)
+      },
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650,
+    )
+  }
+  const send = (e: FormEvent) => {
+    e.preventDefault()
+    const q = text.trim()
+    if (q && !typing) ask(q, bot.reply(q))
+  }
+
   return (
-    <figure className={s.chat} ref={ref}>
-      <figcaption className={s.chatTop}>
-        <span className={s.online} aria-hidden="true" />
-        Example conversation
-      </figcaption>
-      {chat.map((m) => (
-        <p key={m.text} className={s.msg} data-who={m.who} data-state={step >= m.show ? 'in' : step === m.typing ? 'typing' : 'out'}>
-          <span className="vh">{m.who === 'c' ? 'Customer: ' : 'Assistant: '}</span>
-          <span>{m.text}</span>
-        </p>
-      ))}
-    </figure>
+    <section className={s.chat} aria-label="Try the assistant">
+      <p className={s.chatTop}>
+        <strong>Try it here</strong>
+        <span>Automated assistant</span>
+      </p>
+      <div className={s.log} ref={log} role="log" aria-label="Conversation" tabIndex={0}>
+        {lines.map((m, i) => (
+          <div key={i} className={s.msg} data-who={m.who}>
+            <span className="vh">{m.example ? 'Example question: ' : m.who === 'c' ? 'You: ' : 'Assistant: '}</span>
+            {m.text}
+            {m.action && (
+              <a className={s.msgLink} href={m.action.href ?? whatsapp} {...((m.action.href ?? 'http').startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                {m.action.label}
+                <IconArrow />
+              </a>
+            )}
+          </div>
+        ))}
+        {typing && (
+          <div className={s.msg} data-who="a" data-state="typing">
+            <span className="vh">The assistant is typing</span>
+          </div>
+        )}
+      </div>
+      <div className={s.chips}>
+        {chips.map((c) => (
+          <button key={c.id} type="button" disabled={typing} onClick={() => ask(c.label, bot.answerById(c.id))}>
+            {c.label}
+          </button>
+        ))}
+      </div>
+      <form className={s.ask} onSubmit={send}>
+        <input value={text} onChange={(e) => setText(e.target.value)} aria-label="Type a question" placeholder="Type a question" autoComplete="off" enterKeyHint="send" maxLength={200} />
+        <button type="submit">Ask</button>
+      </form>
+    </section>
   )
 }
 
@@ -91,16 +169,16 @@ const bars = [0.5, 0.85, 0.35, 1, 0.6, 0.9, 0.4, 0.75, 0.55, 0.95, 0.3, 0.8, 0.5
 
 /** A phone call that the agent answers. */
 export function CallDemo() {
-  const { ref, step, live } = useSteps<HTMLElement>(4, 1300, 3600)
+  const { ref, step, live } = useSteps<HTMLElement>(4, 2200, 8000, 3)
   return (
-    <figure className={s.call} ref={ref} data-live={(live && step > 0) || undefined}>
+    <figure className={s.call} ref={ref} data-live={live || undefined}>
       <figcaption className={s.callTop}>
-        <span className={s.callIcon} data-ring={step === 0 || undefined} aria-hidden="true">
+        <span className={s.callIcon} aria-hidden="true">
           <IconPhone />
         </span>
         <span>
           <span className={s.callLabel}>Example call</span>
-          <span className={s.callState}>{step === 0 ? 'Ringing' : 'Answered by the agent'}</span>
+          <span className={s.callState}>Answered by the agent</span>
         </span>
       </figcaption>
       <div className={s.wave} aria-hidden="true">
@@ -108,10 +186,10 @@ export function CallDemo() {
           <i key={i} style={{ ['--h' as string]: h, ['--n' as string]: i }} />
         ))}
       </div>
-      <p className={s.line} data-state={step >= 2 ? 'in' : 'out'}>
+      <p className={s.line}>
         <b>Caller</b> Can I bring my car in tomorrow morning?
       </p>
-      <p className={s.line} data-state={step >= 3 ? 'in' : 'out'}>
+      <p className={s.line}>
         <b>Agent</b> Yes, 9:30 is free. Shall I book it?
       </p>
       <p className={s.sent} data-state={step >= 4 ? 'in' : 'out'}>
@@ -135,32 +213,45 @@ const flow = [
   },
 ]
 
+/** What the owner sees at each stop. */
+const slips = [
+  { top: 'New enquiry', main: 'Do you have a table on Saturday?', sub: 'Typed on the website at 11:40 pm' },
+  { top: 'Answered in the chat', main: 'Yes. For how many, and at what time?', sub: 'The assistant replied from the booking sheet' },
+  { top: 'Confirmed on a call', main: 'Four people, at 8 pm', sub: 'The voice agent picked up and noted it down' },
+  { top: 'New booking', main: 'Saturday, 8:00 pm, table for four', sub: 'Sent to your WhatsApp and added to your sheet' },
+]
+
 /** One enquiry travelling from the website to a booking in the owner's hands. */
 export function FlowDemo() {
-  const { ref, step } = useSteps<HTMLElement>(5, 850, 3400)
+  const { ref, step } = useSteps<HTMLElement>(3, 2300, 5200)
+  const at = Math.min(step, 3)
   return (
     <figure className={s.flow} ref={ref}>
       <figcaption className="vh">Example: an enquiry moves from the website, to the chat, to a call, and lands as a booking.</figcaption>
       <div className={s.nodesBox}>
         <span className={s.rail} aria-hidden="true">
-          <i style={{ transform: `scaleX(${Math.min(1, Math.max(0, (step - 1) / 3))})` }} />
+          <i style={{ transform: `scaleX(${at / 3})` }} />
         </span>
         <ol className={s.nodes}>
           {flow.map((n, i) => (
-            <li key={n.label} className={s.node} data-on={step > i || undefined}>
+            <li key={n.label} className={s.node} data-on={at >= i || undefined}>
               <b aria-hidden="true">{n.icon}</b>
               {n.label}
             </li>
           ))}
         </ol>
       </div>
-      <div className={s.booked} data-state={step >= 5 ? 'in' : 'out'}>
-        <p className={s.bookedTop}>
-          <span>New booking</span>
-          <span>Example</span>
-        </p>
-        <p className={s.bookedMain}>Saturday, 8:00 pm, table for four</p>
-        <p className={s.bookedSub}>Sent to your WhatsApp and added to your sheet</p>
+      <div className={s.slips}>
+        {slips.map((x, i) => (
+          <div key={x.top} className={s.booked} data-state={i === at ? 'in' : i < at ? 'past' : 'out'} aria-hidden={i !== at}>
+            <p className={s.bookedTop}>
+              <span>{x.top}</span>
+              <span>Example</span>
+            </p>
+            <p className={s.bookedMain}>{x.main}</p>
+            <p className={s.bookedSub}>{x.sub}</p>
+          </div>
+        ))}
       </div>
     </figure>
   )

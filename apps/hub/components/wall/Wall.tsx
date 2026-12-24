@@ -3,14 +3,11 @@
 // WallClient.tsx adds the filters, the search and the motion.
 import { owner } from '@rohit/kit/owner'
 import type { ImgEntry } from '@rohit/kit/picture'
-import { img, listed, mediaFor, sectors, visibleCategories, visibleSectors, waLink } from '@/content/catalog'
-import { WallClient, type Card, type Shape } from './WallClient'
+import { groundFor, img, listed, mediaFor, sectors, visibleCategories, visibleSectors, waLink } from '@/content/catalog'
+import { WallClient, type Card } from './WallClient'
 
 const slim = (e: ImgEntry): ImgEntry => ({ ...e, blur: '' })
 const fileAt = (e: ImgEntry, target: number) => `${e.src}-${e.widths.find((x) => x >= target) ?? e.widths[e.widths.length - 1]}.webp`
-
-/** The rhythm of the wall: a large card, two small, a tall one with the phone view, four small, a large one on the right. */
-const RHYTHM: Shape[] = ['big', 'screen', 'screen', 'duo', 'screen', 'screen', 'screen', 'screen', 'bigR']
 
 /** Words a business owner might type that the copy does not already contain. */
 const EXTRA: Record<string, string> = {
@@ -38,13 +35,10 @@ const EXTRA: Record<string, string> = {
 }
 
 export function Wall({ compact = false, id, wide = false }: { compact?: boolean; id?: string; wide?: boolean }) {
-  const cards: Card[] = listed.map((s, i) => {
+  const cards: Card[] = listed.map((s) => {
     const m = mediaFor(s)
     const sectorTitle = sectors.find((x) => x.id === s.sector)?.title ?? ''
     const shot = m.clip ? (img(m.clip.poster) ?? m.desktop) : m.desktop
-    let shape: Shape = RHYTHM[i % RHYTHM.length]
-    if (!shot) shape = 'poster'
-    else if (shape === 'duo' && !m.phone) shape = 'screen'
     return {
       slug: s.slug,
       shop: s.shop,
@@ -52,16 +46,16 @@ export function Wall({ compact = false, id, wide = false }: { compact?: boolean;
       businessType: s.businessType,
       typeNoun: s.typeNoun,
       pitch: s.pitch,
+      moment: s.moment,
       status: s.status,
       url: s.url,
       sector: s.sector,
       category: s.category,
       hay: [s.name, s.businessType, s.typeNoun, ...s.alsoFor, sectorTitle, EXTRA[s.slug] ?? ''].join(' | ').toLowerCase(),
-      shape,
-      color: shot?.color ?? '#16263f',
-      clip: m.clip && shot ? { mp4: m.clip.mp4, webm: m.clip.webm, poster: fileAt(shot, shape === 'big' || shape === 'bigR' ? 1080 : 768) } : undefined,
+      color: groundFor(s),
+      clip: m.clip && shot ? { mp4: m.clip.mp4, webm: m.clip.webm, poster: fileAt(shot, 1080) } : undefined,
       shot: shot ? slim(shot) : undefined,
-      phone: shape === 'duo' && m.phone ? slim(m.phone) : undefined,
+      phone: m.phone ? slim(m.phone) : undefined,
       shopOn: !shot && m.shopOn ? slim(m.shopOn) : undefined,
     }
   })

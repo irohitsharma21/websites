@@ -28,7 +28,9 @@ designing. A production build shows a sample only when its `live` flag is true.
 | `content/images.json` | Written by `scripts/img.mjs`. Do not edit by hand. |
 | `content/clips.json` | Recordings: `{ "<slug>": { "mp4": "/clips/<slug>.mp4", "webm": "/clips/<slug>.webm", "poster": "samples/<slug>/desktop", "w": 1280, "h": 800, "seconds": 8 } }` |
 | `components/SampleList*` | The plain list and its filters. |
-| `components/SampleMedia.tsx`, `ClipPlayer.tsx` | Recording / screenshots on a sample page. |
+| `components/wall/Stage.tsx`, `Clip.tsx` | Recording / screenshots on a sample page. |
+| `lib/layout.ts` | Which cards on the wall are big, tall or normal, for any number of cards, with no holes. |
+| `content/kb.ts` | What the small assistant in the services section can answer. Keep it to what the site says. |
 | `app/websites/[slug]/page.tsx` | One page per sample. |
 | `blender/` | The street scene. |
 
@@ -37,7 +39,7 @@ designing. A production build shows a sample only when its `live` flag is true.
 1. Screenshots: `assets-src/img/samples/<slug>/desktop.png` (1440×900 view) and `phone.png` (390×844 view),
    then `node scripts/img.mjs hub`. They become `samples/<slug>/desktop` and `samples/<slug>/phone` in
    `content/images.json`.
-2. Recording (optional): `public/clips/<slug>.mp4` and `.webm`, plus an entry in `content/clips.json` (shape
+2. Recording (optional, always 24 fps: a 20 or 30 fps clip drops the whole page to 30 fps in Chrome): `public/clips/<slug>.mp4` and `.webm`, plus an entry in `content/clips.json` (shape
    above). It is silent, shows its poster first, plays only while on screen, and never plays by itself on
    data saver or with reduced motion.
 3. Rebuild. Nothing else to edit: a page uses the recording if there is one, else the screenshot, else that

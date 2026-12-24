@@ -52,6 +52,7 @@ fi
 if [ "$ONLY" != "shots" ]; then
   WEBM=1; [ "$FAST" = "1" ] && WEBM=0
   echo "$LIST" | while IFS="$TAB" read -r slug url; do
+    # Always 24 fps. A 20 or 30 fps clip makes Chrome lower the whole page to 30 fps, and it stays there.
     # laid out at 1280x800, saved at 960x600: sharp enough for a card or a framed screen, small enough for a phone
     if node scripts/record.mjs "$slug" --url "$url" --width 1280 --height 800 --out-width 960 --fps 24 --seconds 7 --screens 2.2 --crf 30 --webm $WEBM < /dev/null >> "$LOG" 2>&1; then
       say "clip ok    $slug  $(du -k apps/hub/public/clips/$slug.mp4 | cut -f1) KB"

@@ -5,9 +5,9 @@ import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { whatsappLink } from '@rohit/kit/whatsapp'
 import { FILTER_EVENT, type FilterDetail } from '@/lib/filter'
 import { IconChat, IconOut } from '@/lib/icons'
+import { layout, type Shape, type Slot } from '@/lib/layout'
 import s from './wall.module.css'
 
-export type Shape = 'big' | 'bigR' | 'screen' | 'duo' | 'poster'
 export interface Card {
   slug: string
   shop: string
@@ -15,14 +15,15 @@ export interface Card {
   businessType: string
   typeNoun: string
   pitch: string
+  /** The one thing to try first: shown on the big cards. */
+  moment: string
   status: 'concept' | 'real'
   url: string
   sector: string
   category: string
   /** Lower-case text the search box looks in. */
   hay: string
-  shape: Shape
-  /** Average colour of the first screen: the card's own ground. */
+  /** The sample's signature colour: the card's own ground. */
   color: string
   /** Silent recording of the sample. */
   clip?: { mp4: string; webm?: string; poster?: string }
@@ -49,8 +50,7 @@ const SIZES: Record<Shape, string> = {
   big: '(min-width: 1040px) 62vw, 94vw',
   bigR: '(min-width: 1040px) 62vw, 94vw',
   screen: '(min-width: 1040px) 31vw, (min-width: 640px) 46vw, 94vw',
-  duo: '(min-width: 1040px) 38vw, (min-width: 640px) 58vw, 116vw',
-  poster: '(min-width: 1040px) 31vw, (min-width: 640px) 46vw, 94vw',
+  duo: '(min-width: 1040px) 28vw, (min-width: 640px) 42vw, 84vw',
 }
 
 const BACK = `addEventListener('pagereveal',function(e){try{if(!e.viewTransition||!window.navigation||!navigation.activation||!navigation.activation.from)return;var m=/\\/websites\\/([a-z0-9-]+)\\/$/.exec(new URL(navigation.activation.from.url).pathname);if(!m)return;var c=document.querySelector('[data-cell="'+m[1]+'"]');var el=c&&!c.hidden&&c.querySelector('[data-screen]');if(!el)return;c.setAttribute('data-in','');el.style.viewTransitionName='sample-'+m[1];e.viewTransition.finished.then(function(){el.style.viewTransitionName=''},function(){el.style.viewTransitionName=''})}catch(_){}})`
@@ -74,7 +74,9 @@ function hit(hay: string, t: string): boolean {
 }
 
 /** One preview. `live` = the visitor is on it (pointer, keyboard) or it is in the middle of the screen. */
-function Tile({ c, live, hot, named, eager }: { c: Card; live: boolean; hot: boolean; named: boolean; eager: boolean }) {
+function Tile({ c, shape, live, hot, named, eager }: { c: Card; shape: Shape; live: boolean; hot: boolean; named: boolean; eager: boolean }) {
+  const big = shape === 'big' || shape === 'bigR'
+  const duo = shape === 'duo' && Boolean(c.phone)
   const video = useRef<HTMLVideoElement>(null)
   const [armed, setArmed] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -119,12 +121,22 @@ function Tile({ c, live, hot, named, eager }: { c: Card; live: boolean; hot: boo
         <source src={c.clip.mp4} type="video/mp4" />
       </video>
     ) : null
-  const still = c.shot ? <Picture img={c.shot} alt="" sizes={SIZES[c.shape]} className={s.layer} imgClassName={s.shot} priority={eager} draggable={false} /> : null
+  const still = c.shot ? <Picture img={c.shot} alt="" sizes={SIZES[shape]} className={s.layer} imgClassName={s.shot} priority={eager} draggable={false} /> : null
 
   return (
     <article className={s.card} data-live={live || undefined} data-hot={hot || undefined} data-noclip={!c.clip || undefined}>
       <a className={s.open} href={`/websites/${c.slug}/`}>
-        {c.shape === 'duo' ? (
+        {!c.shot ? (
+          <div className={s.media} data-shape="poster" style={{ ...tint, ...vt }} data-screen>
+            {c.shopOn ? (
+              <Picture img={c.shopOn} alt="" sizes={SIZES.screen} className={s.layer} imgClassName={s.tile} placeholder="none" draggable={false} />
+            ) : (
+              <span className={s.word} aria-hidden="true">
+                {c.name}
+              </span>
+            )}
+          </div>
+        ) : duo ? (
           <div className={s.media} data-shape="duo" style={tint}>
             <div className={s.win}>
               <span className={s.bar} aria-hidden="true">
@@ -139,22 +151,12 @@ function Tile({ c, live, hot, named, eager }: { c: Card; live: boolean; hot: boo
             </div>
             {c.phone && (
               <div className={s.phone}>
-                <Picture img={c.phone} alt="" sizes="(min-width: 1040px) 12vw, (min-width: 640px) 18vw, 36vw" className={s.layer} imgClassName={s.shot} draggable={false} />
+                <Picture img={c.phone} alt="" sizes="(min-width: 1040px) 14vw, (min-width: 640px) 21vw, 42vw" className={s.layer} imgClassName={s.shot} draggable={false} />
               </div>
             )}
           </div>
-        ) : c.shape === 'poster' ? (
-          <div className={s.media} data-shape="poster" style={{ ...tint, ...vt }} data-screen>
-            {c.shopOn ? (
-              <Picture img={c.shopOn} alt="" sizes={SIZES.poster} className={s.layer} imgClassName={s.tile} placeholder="none" draggable={false} />
-            ) : (
-              <span className={s.word} aria-hidden="true">
-                {c.name}
-              </span>
-            )}
-          </div>
         ) : (
-          <div className={s.media} data-shape={c.shape === 'screen' ? 'screen' : 'big'} style={{ ...tint, ...vt }} data-screen>
+          <div className={s.media} data-shape={big ? 'big' : 'screen'} style={{ ...tint, ...vt }} data-screen>
             {still}
             {clip}
           </div>
@@ -162,7 +164,7 @@ function Tile({ c, live, hot, named, eager }: { c: Card; live: boolean; hot: boo
         <div className={s.label}>
           <h3 className={s.type}>{c.businessType}</h3>
           <p className={s.who}>
-            <span className={s.name}>{c.name}</span>
+            <span className={s.name}>{c.name}</span>{' '}
             <span className={s.mark} data-status={c.status}>
               {c.status === 'real' ? 'Real work' : 'Concept'}
             </span>
@@ -170,7 +172,14 @@ function Tile({ c, live, hot, named, eager }: { c: Card; live: boolean; hot: boo
         </div>
       </a>
       <div className={s.under}>
-        <p className={s.pitch}>{c.pitch}</p>
+        <div className={s.about}>
+          <p className={s.pitch}>{c.pitch}</p>
+          {big && (
+            <p className={s.moment}>
+              <strong>Try this first.</strong> {c.moment}
+            </p>
+          )}
+        </div>
         <a className={s.visit} href={c.url} target="_blank" rel="noopener" aria-label={`Visit the ${c.name} website (opens in a new tab)`}>
           Visit site
           <IconOut />
@@ -224,24 +233,39 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
     for (const c of cells) if (c.getBoundingClientRect().top < vh * 0.95) c.setAttribute('data-in', '')
     setJs(true)
     setTouch(window.matchMedia('(hover: none)').matches)
+    // A recording starts when the visitor stops on a card, not while the page is flying past it: creating players in
+    // the middle of a scroll costs frames, and nobody can watch them then.
+    const now: Record<string, boolean> = {}
+    let rest = 0
+    const settle = () => {
+      setSeen((old) => {
+        let same = true
+        for (const k in now) if (Boolean(old[k]) !== now[k]) same = false
+        return same ? old : { ...old, ...now }
+      })
+    }
+    const wait = () => {
+      window.clearTimeout(rest)
+      rest = window.setTimeout(settle, 180)
+    }
     const io = new IntersectionObserver(
       (entries) => {
-        const next: Record<string, boolean> = {}
         for (const e of entries) {
           const t = e.target as HTMLElement
           if (e.isIntersecting) t.setAttribute('data-in', '')
-          next[t.dataset.cell as string] = e.isIntersecting && e.intersectionRatio >= 0.6
+          now[t.dataset.cell as string] = e.isIntersecting && e.intersectionRatio >= 0.6
         }
-        setSeen((old) => {
-          let same = true
-          for (const k in next) if (Boolean(old[k]) !== next[k]) same = false
-          return same ? old : { ...old, ...next }
-        })
+        wait()
       },
       { threshold: [0.05, 0.6] },
     )
     cells.forEach((c) => io.observe(c))
-    return () => io.disconnect()
+    window.addEventListener('scroll', wait, { passive: true })
+    return () => {
+      io.disconnect()
+      window.clearTimeout(rest)
+      window.removeEventListener('scroll', wait)
+    }
   }, [])
 
   // the "Open" badge that follows the pointer over a card
@@ -307,6 +331,7 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
       ? r.slug === onlyCard.slug
       : (!cat || r.category === cat) && (sector === 'all' || r.sector === sector) && tokens.every((t) => hit(r.hay, t))
   const count = cards.filter(shown).length
+  const plan = useMemo(() => layout(count), [count])
   const total = onlyCard ? cards.length : inCat.length
   const filtered = Boolean(onlyCard) || sector !== 'all' || tokens.length > 0
   const reset = () => {
@@ -318,10 +343,10 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
   const askWa = typed
     ? whatsappLink(waNumber, `Hi Rohit, I saw your website samples. My business: ${typed}. What would you build for it?`)
     : wa
-  let firstShown = true
+  let at = -1
 
   return (
-    <div className={s.root} id={id} ref={root} data-dusk data-compact={compact || undefined} data-wide={wide || undefined} data-js={js || undefined} data-few={count < 3 || undefined}>
+    <div className={s.root} id={id} ref={root} data-dusk data-compact={compact || undefined} data-wide={wide || undefined} data-js={js || undefined}>
       <h2 className="vh">All samples</h2>
       <noscript>
         <style>{'[data-needs-js]{display:none!important}'}</style>
@@ -365,7 +390,7 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
             enterKeyHint="search"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Your business: dentist, boutique, coaching…"
+            placeholder="Try dentist, boutique…"
             value={q}
             onChange={(e) => {
               // typing looks through every sample, whatever chip was on
@@ -435,16 +460,18 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
       <ul className={s.wall}>
         {cards.map((c) => {
           const visible = shown(c)
-          const eager = visible && firstShown
-          if (visible) firstShown = false
-          const big = c.shape === 'big' || c.shape === 'bigR'
+          if (visible) at++
+          const slot: Slot = (visible && plan[at]) || { shape: 'screen', block: 1 }
+          const eager = visible && at === 0
+          const big = slot.shape === 'big' || slot.shape === 'bigR'
           return (
             <li
               key={c.slug}
               className={s.cell}
               hidden={!visible}
               data-cell={c.slug}
-              data-shape={c.shape}
+              data-shape={slot.shape}
+              data-block={slot.block}
               data-openable
               style={flip ? ({ viewTransitionName: `cell-${c.slug}` } as CSSProperties) : undefined}
               onPointerEnter={(e) => {
@@ -461,7 +488,7 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
               }}
               onBlur={() => setHot((h) => (h === c.slug ? null : h))}
             >
-              <Tile c={c} hot={hot === c.slug} live={visible && (hot === c.slug || (Boolean(seen[c.slug]) && (touch || big)))} named={named === c.slug && !flip} eager={eager} />
+              <Tile c={c} shape={slot.shape} hot={hot === c.slug} live={visible && (hot === c.slug || (Boolean(seen[c.slug]) && (touch || big)))} named={named === c.slug && !flip} eager={eager} />
             </li>
           )
         })}
