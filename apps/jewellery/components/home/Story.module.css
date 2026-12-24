@@ -1,0 +1,51 @@
+.story { position: relative; }
+.stageCol { position: sticky; top: 0; z-index: 2; height: min(100vw, 54svh); background: var(--oxblood); }
+.stageCol::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -28px; height: 28px; pointer-events: none;
+  background: linear-gradient(var(--oxblood), rgba(42, 10, 16, 0));
+}
+.stage { width: 100%; height: 100%; }
+.chapters { position: relative; z-index: 1; padding: 0 var(--gutter); }
+.chapter {
+  min-height: calc(100svh - min(100vw, 54svh));
+  padding: 34px 0 56px;
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 18px;
+}
+.chapter:not(.hero) { min-height: 0; padding: 40px 0 72px; }
+.chapter:last-child { padding-bottom: 96px; }
+.chapter h1 { font-size: clamp(38px, 10.4vw, 52px); line-height: 0.98; letter-spacing: -0.025em; max-width: 11ch; }
+.chapter h2 { font-size: clamp(31px, 8.4vw, 42px); line-height: 1.02; letter-spacing: -0.02em; max-width: 14ch; }
+.chapter p { color: var(--ivory-2); max-width: 44ch; }
+.chapter .aside { font-size: 15px; color: var(--ivory-3); padding-left: 16px; border-left: 1px solid var(--line-2); }
+.facts { display: flex; gap: clamp(22px, 5vw, 44px); margin: 6px 0; }
+.facts dt { font-size: 14px; color: var(--ivory-3); }
+.facts dd { font-size: 26px; line-height: 1.2; }
+.metals { display: flex; flex-wrap: wrap; gap: 10px 6px; margin-top: 4px; }
+.metal { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 62px; cursor: pointer; padding: 6px 0; }
+.metal input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2), inset 0 1px 1px rgba(255, 255, 255, 0.5); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.metal input:checked + .swatch { box-shadow: 0 0 0 3px var(--oxblood), 0 0 0 4px var(--metal); transform: scale(0.92); }
+.metal input:focus-visible + .swatch { box-shadow: 0 0 0 3px var(--oxblood), 0 0 0 5px var(--ivory); }
+.metal:active .swatch { transform: scale(0.86); }
+.metalName { font-size: 13px; line-height: 1.2; text-align: center; color: var(--ivory-2); }
+.metal input:checked ~ .metalName { color: var(--ivory); }
+.metalNote { min-height: 4.6em; }
+.metalNote strong { font-weight: 500; color: var(--ivory); }
+@media (hover: hover) { .metal:hover .swatch { transform: scale(1.06); } }
+
+@media (min-width: 900px) {
+  .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .stageCol { grid-column: 2; grid-row: 1; height: 100svh; }
+  .stageCol::after { display: none; }
+  .chapters { grid-column: 1; grid-row: 1; padding: 0 0 0 var(--gutter); }
+  .chapter, .chapter:not(.hero) { min-height: 100svh; justify-content: center; padding: 96px clamp(0px, 2vw, 40px) 96px 0; gap: 24px; }
+  .chapter.hero { justify-content: flex-end; padding-bottom: clamp(48px, 9vh, 110px); }
+  .chapter h1 { font-size: clamp(56px, 6.3vw, 116px); line-height: 0.94; max-width: 9.5ch; }
+  .chapter h2 { font-size: clamp(40px, 4vw, 72px); line-height: 1; max-width: 13ch; }
+  .chapter p { font-size: 18px; }
+  .chapter .aside { font-size: 16px; }
+  .facts dd { font-size: 32px; }
+  .metal { width: 76px; }
+  .swatch { width: 52px; height: 52px; }
+  .metalName { font-size: 14px; }
+}

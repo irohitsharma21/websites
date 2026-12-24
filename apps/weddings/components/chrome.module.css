@@ -1,0 +1,19 @@
+.bar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--bar); padding: 0 var(--gutter); background: var(--ground); }
+.mark { display: flex; flex-direction: column; justify-content: center; min-height: 44px; text-decoration: none; line-height: 1.05; }
+.name { font-family: var(--font-display), Georgia, serif; font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -.01em; white-space: nowrap; }
+.desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); font-size: 15.5px; font-weight: 500; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; background: linear-gradient(currentColor, currentColor) left calc(100% - 9px) / 0 1.5px no-repeat; transition: background-size .5s var(--ease); }
+.nav a.plan { background-size: 100% 1.5px; font-weight: 600; }
+.nav a[aria-current='page'] { background-size: 100% 2.5px; }
+@media (hover: hover) { .nav a:hover { background-size: 100% 1.5px; } }
+.wide { display: none !important; }
+@media (min-width: 860px) { .wide { display: inline-flex !important; } }
+
+.foot { background: var(--ground-2); }
+.footIn { display: grid; gap: 28px; padding: clamp(36px, 5vw, 64px) var(--gutter) clamp(36px, 5vw, 56px); font-size: 15px; color: var(--ink-2); }
+.footIn p + p { margin-top: 4px; }
+.footName { font-family: var(--font-display), Georgia, serif; font-size: 30px; color: var(--ink); line-height: 1.1; margin-bottom: 8px; }
+.concept { max-width: 44ch; }
+.concept a { color: var(--ink); min-height: 44px; }
+@media (min-width: 860px) { .footIn { grid-template-columns: 1.1fr 1fr 1.1fr; gap: 48px; } }

@@ -1,0 +1,7 @@
+.nf { padding: clamp(32px, 6vw, 80px) 0 clamp(64px, 10vw, 140px); min-height: 70svh; }
+.nf :global(.wrap) { display: grid; gap: 18px; justify-items: start; }
+.big { display: flex; align-items: flex-end; font-weight: 900; font-stretch: 56%; font-size: clamp(150px, 40vw, 420px); line-height: 0.76; letter-spacing: -0.02em; border-bottom: max(4px, 0.03em) solid var(--signal); padding-bottom: 0.02em; }
+.plate { display: inline-block; font-stretch: 120%; transform-origin: 50% 100%; animation: sag 2.6s cubic-bezier(0.3, 0, 0.3, 1) infinite alternate; }
+@keyframes sag { from { transform: scale(1, 1); } to { transform: scale(1.06, 0.72); } }
+@media (prefers-reduced-motion: reduce) { .plate { animation: none; transform: scale(1.04, 0.8); } }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 10px; }

@@ -1,0 +1,111 @@
+.crumb.crumb {
+  font-style: normal;
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--red);
+  margin: 0 0 calc(var(--line) * 0.5);
+}
+.crumb a {
+  color: var(--ink);
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+@media (min-width: 76rem) {
+  .crumb.crumb {
+    margin-top: calc(var(--fs-title) * 0.32);
+  }
+  .crumb a {
+    padding-block: 0;
+  }
+}
+.lead {
+  margin-top: calc(var(--line) * 0.75);
+}
+@media (min-width: 62rem) {
+  .leadNote {
+    margin-top: calc(var(--line) * 0.75);
+    padding-top: 0.42em;
+  }
+}
+
+/* ── the index of situations */
+.group {
+  margin-top: calc(var(--line) * 1.25) !important;
+}
+.groupHead.groupHead {
+  font-size: var(--fs-body, var(--body));
+  font-style: normal;
+  color: var(--ink-2);
+  line-height: 1.5;
+  margin-bottom: 0.1rem;
+}
+.groupHead.groupHead {
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+@media (min-width: 76rem) {
+  .groupHead.groupHead {
+    margin-top: 0.62em;
+  }
+}
+.said {
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+}
+.said a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .said a:hover {
+    text-decoration-color: var(--red);
+  }
+}
+
+/* ── a clerk's note */
+.saidTitle {
+  font-style: italic;
+}
+.belongs {
+  margin-top: calc(var(--line) * 0.75);
+}
+.disclaimer {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-block: 0.7rem;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.disclaimer b {
+  color: var(--red);
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-right: 0.6em;
+}
+.limitText {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.related {
+  font-style: italic;
+}
+.related a {
+  display: inline-block;
+  padding-block: 0.28rem;
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .related a:hover {
+    text-decoration-color: var(--red);
+  }
+}

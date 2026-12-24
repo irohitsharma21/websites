@@ -1,0 +1,143 @@
+/* ---------- the drawing ---------- */
+.sheet { position: relative; background: #fff; border: 1px solid var(--ink); aspect-ratio: 835 / 720; }
+.sheet:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.svg { width: 100%; height: 100%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.graticule line { stroke: rgba(12, 28, 24, 0.1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.graticule text, .scale text, .north text { font-family: var(--text); font-size: 11px; fill: #5f6c68; }
+.scale path, .north path { fill: none; stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.scale text, .north text { fill: var(--ink); }
+
+.lane { stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; transition: stroke 0.3s var(--ease), opacity 0.3s var(--ease), stroke-width 0.3s var(--ease); }
+.trunk { stroke-width: 4; }
+.lanesDim .lane { opacity: 0.5; }
+.lanesDim .laneOn { opacity: 1; stroke: var(--ink); stroke-width: 4.5; }
+.runner { fill: var(--amber); stroke: var(--ink); stroke-width: 1.5; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .runner { display: none; } }
+
+.city { cursor: pointer; }
+.mark { transition: opacity 0.3s var(--ease); }
+.hit { fill: transparent; }
+.dot { fill: #fff; stroke: var(--green); stroke-width: 2.2; transition: fill 0.2s var(--ease), stroke 0.2s var(--ease); }
+.hub .dot { fill: var(--green); }
+.label { font-family: var(--text); font-size: 14px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.hub .label { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
+.ring { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.to .ring { stroke-width: 2; }
+.to .dot { fill: var(--amber); stroke: var(--ink); }
+.from .dot { fill: var(--ink); stroke: var(--ink); }
+.to .label, .from .label { font-weight: 700; }
+.off .mark { opacity: 0.22; }
+.off.to .mark, .off.from .mark { opacity: 1; }
+.coldOn .dot { stroke: var(--cold); }
+.coldOn.hub .dot { fill: var(--cold); }
+.coldOn.to .dot { fill: var(--amber); stroke: var(--ink); }
+.coldOn.from .dot { fill: var(--ink); stroke: var(--ink); }
+@media (hover: hover) { .city:hover .dot { stroke: var(--ink); } .city:hover .label { fill: var(--green); } }
+
+/* Phones: the drawing is under 400 px wide, so marks are drawn larger and only hubs and the chosen pair are named. */
+@media (max-width: 599px) {
+  .mark { transform: scale(1.8); }
+  .label { display: none; font-size: 13.5px; }
+  .hub .label, .to .label, .from .label { display: block; font-size: 13.5px; }
+  .graticule text { display: none; }
+  .scale text, .north text { font-size: 22px; }
+  .north text { transform: translateY(-4px); }
+  .lane { stroke-width: 2.6; }
+  .trunk { stroke-width: 6; }
+  .lanesDim .laneOn { stroke-width: 7; }
+  .runner { r: 9px; }
+}
+
+.sheetWrap { display: grid; gap: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.875rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; flex: none; }
+.kHub { width: 11px; height: 11px; background: var(--green); }
+.kDepot { width: 11px; height: 11px; border: 2px solid var(--green); border-radius: 50%; background: #fff; }
+.kTrunk { width: 22px; height: 4px; background: var(--green); }
+.kBranch { width: 22px; height: 1.5px; background: var(--green); }
+.kTo { width: 11px; height: 11px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--amber); }
+.caption { font-size: 0.875rem; color: var(--ink-3); max-width: 44em; }
+
+/* ---------- planner ---------- */
+.planner { display: grid; gap: 16px; }
+.pickers { display: grid; grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1fr); gap: 10px; align-items: end; }
+.swap { width: 50px; height: 50px; display: grid; place-items: center; background: #fff; border: 1px solid #6b7773; border-radius: 2px; cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.swap svg { transition: transform 0.4s var(--ease); }
+@media (hover: hover) { .swap:hover { background: var(--ink); border-color: var(--ink); color: #fff; } .swap:hover svg { transform: rotate(180deg); } }
+.swap:active { background: var(--green); border-color: var(--green); color: #fff; }
+.readout { border: 1px solid var(--ink); border-top-width: 6px; border-top-color: var(--green); background: #fff; padding: 18px clamp(16px, 2vw, 24px) 20px; display: grid; gap: 12px; min-height: 236px; align-content: start; }
+.lane2 { font-family: var(--display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.015em; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px 16px; border-block: 1px solid var(--line); padding-block: 12px; }
+.facts dt { font-size: 0.8125rem; color: var(--ink-3); }
+.big { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+.via, .at { font-size: 0.9375rem; color: var(--ink-2); }
+.at strong { color: var(--ink); }
+.note { font-size: 0.875rem; color: var(--ink-3); }
+
+/* ---------- home hero layout ---------- */
+.hero { row-gap: 28px; align-items: start; }
+.intro, .heroMap, .heroPlan { grid-column: 1 / -1; }
+.heroPlan { display: grid; gap: 20px; }
+.heroMap { display: grid; gap: 24px; }
+.afterSide { display: none; }
+@media (min-width: 960px) {
+  .hero { grid-template-rows: auto 1fr; row-gap: 36px; }
+  .intro { grid-column: 1 / span 6; grid-row: 1; padding-right: 8px; }
+  .heroPlan { grid-column: 1 / span 5; grid-row: 2; }
+  .heroMap { grid-column: 7 / -1; grid-row: 1 / span 2; }
+  .afterSide { display: block; }
+  .afterPlan { display: none; }
+}
+@media (min-width: 760px) and (max-width: 959px) {
+  .intro { grid-column: 1 / span 10; }
+  .heroPlan { grid-column: 1 / span 8; }
+}
+
+/* ---------- full tool ---------- */
+.full { display: grid; gap: 20px; }
+.bar { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+.seg { border: 0; padding: 0; margin: 0; min-width: 0; }
+.seg legend { padding: 0; font-family: var(--display); font-weight: 600; font-size: 0.9375rem; margin-bottom: 6px; }
+.seg > div { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--ink); border-radius: 2px; background: #fff; }
+.seg label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; font-family: var(--display); font-weight: 600; font-size: 0.9375rem; cursor: pointer; white-space: nowrap; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+.seg label:nth-child(even) { border-left: 1px solid var(--ink); }
+.seg label:nth-child(n + 3) { border-top: 1px solid var(--ink); }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; z-index: 1; }
+@media (hover: hover) { .seg label:hover { background: var(--green-tint); } }
+.seg .segOn, .seg .segOn:hover { background: var(--green); color: #fff; }
+@media (min-width: 560px) {
+  .seg > div { grid-template-columns: repeat(4, auto); }
+  .seg label:nth-child(n) { border-top: 0; border-left: 1px solid var(--ink); }
+  .seg label:first-child { border-left: 0; }
+}
+.tabs { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-radius: 2px; background: #fff; }
+.tabs button { min-height: 46px; min-width: 84px; padding: 0 18px; background: transparent; border: 0; font-family: var(--display); font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+.tabs button + button { border-left: 1px solid var(--ink); }
+@media (hover: hover) { .tabs button:hover { background: var(--green-tint); } }
+.tabs .tabOn, .tabs .tabOn:hover { background: var(--ink); color: #fff; }
+.work { row-gap: 24px; align-items: start; }
+.workMain, .workSide { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 960px) {
+  .workMain { grid-column: 1 / span 7; }
+  .workSide { grid-column: 8 / -1; position: sticky; top: 20px; }
+}
+
+.tableWrap { overflow-x: auto; border: 1px solid var(--ink); background: #fff; }
+.tableWrap:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.table { font-size: 0.9375rem; }
+.table caption { caption-side: top; text-align: left; padding: 12px 14px; color: var(--ink-2); border-bottom: 1px solid var(--ink); }
+.table th, .table td { text-align: left; padding: 0 14px; height: 46px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+.table thead th { font-family: var(--display); font-weight: 700; font-size: 0.875rem; border-bottom: 1px solid var(--ink); background: var(--tint); }
+.table .num { text-align: right; }
+.table .nw { white-space: nowrap; }
+.table { min-width: 0; }
+.tableNote { font-size: 0.9375rem; color: var(--ink-2); margin-bottom: 12px; max-width: 40em; }
+.table tbody th { font-weight: 600; padding: 0; }
+.table tbody th button { display: flex; align-items: center; width: 100%; min-height: 46px; padding: 0 14px; background: none; border: 0; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.3em; }
+.table tbody th button:disabled { text-decoration: none; cursor: default; color: var(--ink); }
+.table tbody tr { transition: background-color 0.2s var(--ease); }
+@media (hover: hover) { .table tbody tr:hover { background: var(--tint); } }
+.table .rowOn, .table .rowOn:hover { background: #fdf1cf; }

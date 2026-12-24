@@ -1,0 +1,430 @@
+'use client'
+// The street: a pinned stage whose strip of shopfronts moves with the page scroll.
+// Without JavaScript, with reduced motion, or on a weak device it is a still band you can swipe, all shops lit.
+import Link from 'next/link'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react'
+import type { ImgEntry } from '@rohit/kit/picture'
+import { detectQuality } from '@rohit/kit/quality'
+import { sendFilter } from '@/lib/filter'
+import { IconArrow, IconBack, IconChat, IconDown, IconMail, IconOut, IconPhone } from '@/lib/icons'
+import s from './Street.module.css'
+
+export interface Shop {
+  slug: string
+  name: string
+  type: string
+  pitch: string
+  real: boolean
+  url: string
+  w: number
+  off: ImgEntry
+  on: ImgEntry
+  spill?: ImgEntry
+}
+export interface StreetProps {
+  shops: Shop[]
+  capLeft?: ImgEntry
+  capRight?: ImgEntry
+  capW: number
+  H: number
+  ground: number
+  spillW: number
+  sprites: { name: string; img: ImgEntry; w: number; x: number }[]
+  headline: string
+  lede: string
+  contact: { wa: string; tel: string; mail: string }
+  groups: { title: string; items: { slug: string; label: string }[] }[]
+}
+
+const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
+const set = (img: ImgEntry, ext: 'avif' | 'webp') => img.widths.map((w) => `${img.src}-${w}.${ext} ${w}w`).join(', ')
+
+function Layer({ img, className, eager, sizes }: { img: ImgEntry; className?: string; eager?: boolean; sizes: string }) {
+  return (
+    <picture>
+      <source type="image/avif" srcSet={set(img, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={set(img, 'webp')} sizes={sizes} />
+      <img
+        className={className}
+        src={`${img.src}-${img.widths[img.widths.length - 1]}.webp`}
+        alt=""
+        width={img.w}
+        height={img.h}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={eager ? 'high' : 'auto'}
+        draggable={false}
+      />
+    </picture>
+  )
+}
+
+export function Street(p: StreetProps) {
+  const { shops } = p
+  const hasStreet = shops.length > 0
+  const walk = useRef<HTMLDivElement>(null)
+  const street = useRef<HTMLDivElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
+  const fg = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLSpanElement>(null)
+  const geo = useRef({ top: 0, L: 0, travel: 0, start: 0, viewW: 0, line: 0, ratio: 1.2, edges: [] as number[], widths: [] as number[] })
+  const litRef = useRef(-1)
+  const movedRef = useRef(false)
+  const raf = useRef(0)
+  const drag = useRef<{ x: number; y: number; last: number; active: boolean; id: number } | null>(null)
+  const swallow = useRef(false)
+  const [mode, setMode] = useState<'static' | 'walk'>('static')
+  const [lit, setLit] = useState(0)
+  const [moved, setMoved] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [type, setType] = useState('')
+
+  const apply = useCallback(() => {
+    raf.current = 0
+    const g = geo.current
+    if (!strip.current) return
+    const y = window.scrollY - g.top
+    const prog = g.L > 0 ? clamp(y / g.L, 0, 1) : 0
+    const x = g.start + prog * g.travel
+    strip.current.style.transform = `translate3d(${-x}px,0,0)`
+    if (fg.current) fg.current.style.transform = `translate3d(${-x * 1.16}px,0,0)`
+    if (rail.current) rail.current.style.transform = `scaleX(${prog})`
+    let n = 0
+    if (g.travel === 0) n = g.edges.length
+    else for (const e of g.edges) if (e - x < g.line) n++
+    if (n !== litRef.current) {
+      litRef.current = n
+      setLit(n)
+    }
+    const m = y > 14
+    if (m !== movedRef.current) {
+      movedRef.current = m
+      setMoved(m)
+    }
+  }, [])
+
+  const measure = useCallback(() => {
+    const w = walk.current
+    const st = street.current
+    const sp = strip.current
+    if (!w || !st || !sp) return
+    const viewW = st.clientWidth
+    const els = Array.from(sp.querySelectorAll<HTMLElement>('[data-shop]'))
+    const edges = els.map((e) => e.offsetLeft)
+    const widths = els.map((e) => e.offsetWidth)
+    const narrow = viewW < 700
+    const start = narrow && edges.length ? Math.max(0, edges[0] - viewW * 0.12) : 0
+    const travel = Math.max(0, sp.scrollWidth - viewW - start)
+    const ratio = narrow ? 1.45 : 1.2
+    const L = Math.round(travel / ratio)
+    w.style.setProperty('--travel', `${L}px`)
+    st.toggleAttribute('data-short', travel === 0)
+    geo.current = { top: w.offsetTop, L, travel, start, viewW, line: viewW * (narrow ? 0.52 : 0.62), ratio, edges, widths }
+    apply()
+  }, [apply])
+
+  // decide once whether the street may take over the scroll
+  useIso(() => {
+    if (!hasStreet) return
+    let saved: string | null = null
+    try {
+      saved = window.localStorage.getItem('hub:view')
+    } catch {}
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!reduce && saved !== 'list' && detectQuality() !== 'low') setMode('walk')
+  }, [hasStreet])
+
+  useEffect(() => {
+    if (mode !== 'walk') {
+      if (strip.current) strip.current.style.transform = ''
+      if (fg.current) fg.current.style.transform = ''
+      walk.current?.style.removeProperty('--travel')
+      return
+    }
+    measure()
+    const t = window.setTimeout(() => setReady(true), 420)
+    const onScroll = () => {
+      if (!raf.current) raf.current = requestAnimationFrame(apply)
+    }
+    const ro = new ResizeObserver(() => measure())
+    if (street.current) ro.observe(street.current)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.clearTimeout(t)
+      ro.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      if (raf.current) cancelAnimationFrame(raf.current)
+      raf.current = 0
+    }
+  }, [mode, measure, apply])
+
+  const goTo = useCallback((i: number, smooth = true) => {
+    const g = geo.current
+    if (!g.edges.length) return
+    const k = clamp(i, 0, g.edges.length - 1)
+    const target = g.edges[k] + g.widths[k] / 2 - g.viewW * 0.45
+    const prog = g.travel > 0 ? clamp((target - g.start) / g.travel, 0, 1) : 0
+    window.scrollTo({ top: g.top + Math.max(prog * g.L, 18), behavior: smooth ? 'smooth' : 'auto' })
+  }, [])
+
+  const active = mode === 'walk' ? Math.max(0, lit - 1) : 0
+  const shop = shops[active]
+  const showCaption = mode === 'walk' && moved && !!shop
+
+  // arrow keys walk the street while it is on screen
+  useEffect(() => {
+    if (mode !== 'walk') return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+      const t = e.target as HTMLElement | null
+      if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return
+      const g = geo.current
+      const y = window.scrollY
+      if (y < g.top - 80 || y > g.top + g.L + 80) return
+      e.preventDefault()
+      goTo(Math.max(0, litRef.current - 1) + (e.key === 'ArrowRight' ? 1 : -1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mode, goTo])
+
+  const toList = () => {
+    try {
+      window.localStorage.setItem('hub:view', 'list')
+    } catch {}
+    setMode('static')
+    requestAnimationFrame(() => document.getElementById('samples')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+  const toStreet = () => {
+    try {
+      window.localStorage.setItem('hub:view', 'street')
+    } catch {}
+    setMode('walk')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  const pick = (slug: string) => {
+    setType(slug)
+    const i = shops.findIndex((x) => x.slug === slug)
+    if (mode === 'walk' && i >= 0) {
+      goTo(i)
+      return
+    }
+    sendFilter(slug || null)
+    document.getElementById('samples')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  // drag or swipe sideways = walk
+  const onDown = (e: RPointerEvent<HTMLDivElement>) => {
+    if (mode !== 'walk' || (e.pointerType === 'mouse' && e.button !== 0)) return
+    drag.current = { x: e.clientX, y: e.clientY, last: e.clientX, active: false, id: e.pointerId }
+  }
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    const d = drag.current
+    if (!d || d.id !== e.pointerId) return
+    const dx = e.clientX - d.x
+    const dy = e.clientY - d.y
+    if (!d.active && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      d.active = true
+      street.current?.setPointerCapture(e.pointerId)
+      street.current?.setAttribute('data-dragging', '')
+    }
+    if (d.active) {
+      window.scrollBy(0, -(e.clientX - d.last) / geo.current.ratio)
+      d.last = e.clientX
+    }
+  }
+  const onUp = () => {
+    const d = drag.current
+    drag.current = null
+    street.current?.removeAttribute('data-dragging')
+    if (d?.active) {
+      swallow.current = true
+      window.setTimeout(() => (swallow.current = false), 60)
+    }
+  }
+
+  const vars = { '--H': p.H } as CSSProperties
+  const sz = (w: number) => `(min-width: 900px) ${Math.round(w * 0.46)}px, ${Math.round(w * 0.32)}px`
+  const tileSizes = sz(p.capW)
+
+  return (
+    <div className={s.walk} ref={walk} data-mode={mode} data-empty={!hasStreet || undefined} data-dusk>
+      <div className={s.stage}>
+        <header className={s.bar}>
+          <Link href="/" className={s.brand}>
+            <span className={s.brandName}>Rohit Sharma</span>
+            <span className={s.brandLine}>Websites · chatbots · voice agents</span>
+          </Link>
+          <nav className={s.nav} aria-label="Sections">
+            <a href="#samples">Samples</a>
+            <a href="#services">Services</a>
+            <a href="#process">How I work</a>
+            <a href="#about">About</a>
+          </nav>
+          <div className={s.reach}>
+            <a className={s.iconBtn} href={p.contact.tel} aria-label="Call Rohit">
+              <IconPhone />
+              <span>Call</span>
+            </a>
+            <a className={s.iconBtn} href={p.contact.mail} aria-label="Email Rohit">
+              <IconMail />
+              <span>Email</span>
+            </a>
+            <a className={`btn ${s.wa}`} href={p.contact.wa} target="_blank" rel="noopener">
+              <IconChat />
+              WhatsApp
+            </a>
+          </div>
+        </header>
+
+        <div className={s.intro}>
+          <div className={s.sky}>
+            <div className={s.head} data-hidden={showCaption || undefined}>
+              <h1>{p.headline}</h1>
+              <p className={s.lede}>{p.lede}</p>
+            </div>
+            <div className={s.caption} data-hidden={!showCaption || undefined} inert={!showCaption} aria-live="polite">
+              {shop && (
+                <div key={shop.slug} className={s.capIn}>
+                  <p className={s.capType}>
+                    {shop.type}
+                    <span className={shop.real ? s.tagReal : s.tag}>{shop.real ? 'Real work' : 'Concept'}</span>
+                  </p>
+                  <p className={s.capName}>{shop.name}</p>
+                  <p className={s.capPitch}>{shop.pitch}</p>
+                  <div className={s.capActions}>
+                    <Link className="btn" href={`/websites/${shop.slug}/`}>
+                      See this sample
+                      <IconArrow />
+                    </Link>
+                    <a className="btn btn--line" href={shop.url} target="_blank" rel="noopener" aria-label={`View the ${shop.name} website (opens in a new tab)`}>
+                      View website
+                      <IconOut />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className={s.controls}>
+            {hasStreet ? (
+              <div className={s.seg} role="group" aria-label="How to browse the samples">
+                <button type="button" aria-pressed={mode === 'walk'} onClick={toStreet}>
+                  Street
+                </button>
+                <button type="button" aria-pressed={mode !== 'walk'} onClick={toList}>
+                  List
+                </button>
+              </div>
+            ) : (
+              <a className={`btn ${s.toList}`} href="#samples">
+                See the samples
+                <IconDown />
+              </a>
+            )}
+            <label className={s.pick}>
+              <span className="vh">Business type</span>
+              <select value={type} onChange={(e) => pick(e.target.value)}>
+                <option value="">Your business type</option>
+                {p.groups.map((g) => (
+                  <optgroup key={g.title} label={g.title}>
+                    {g.items.map((it) => (
+                      <option key={it.slug} value={it.slug}>
+                        {it.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <IconDown />
+            </label>
+            {hasStreet && (
+              <div className={s.steps}>
+                <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous shop" disabled={mode !== 'walk' || !moved}>
+                  <IconBack />
+                </button>
+                <button type="button" onClick={() => goTo(moved ? active + 1 : Math.max(1, active))} aria-label="Next shop" disabled={mode !== 'walk' || active >= shops.length - 1}>
+                  <IconArrow />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {hasStreet && (
+          <div
+            className={s.street}
+            ref={street}
+            style={vars}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            onClickCapture={(e) => {
+              if (swallow.current) {
+                e.preventDefault()
+                e.stopPropagation()
+              }
+            }}
+          >
+            <div className={s.strip} ref={strip}>
+              {p.capLeft && (
+                <div className={s.cap} style={{ '--w': p.capW } as CSSProperties} aria-hidden="true">
+                  <Layer img={p.capLeft} className={s.off} eager sizes={tileSizes} />
+                </div>
+              )}
+              {shops.map((x, i) => {
+                const isLit = mode !== 'walk' || (ready && i < lit)
+                return (
+                  <Link
+                    key={x.slug}
+                    href={`/websites/${x.slug}/`}
+                    className={s.shop}
+                    data-shop
+                    data-lit={isLit || undefined}
+                    data-ignite={i % 3}
+                    style={{ '--w': x.w } as CSSProperties}
+                    aria-label={`${x.name}: ${x.type} sample`}
+                    onFocus={(e) => {
+                      if (mode === 'walk' && e.currentTarget.matches(':focus-visible')) goTo(i)
+                    }}
+                    draggable={false}
+                  >
+                    <Layer img={x.off} className={s.off} eager={i < 2} sizes={sz(x.w)} />
+                    <Layer img={x.on} className={s.on} eager={i < 2} sizes={sz(x.w)} />
+                    {x.spill && (
+                      <span className={s.spill} style={{ '--sw': x.w + 2 * p.spillW, '--sm': p.spillW, '--g': p.ground } as CSSProperties}>
+                        <Layer img={x.spill} sizes={sz(x.w + 2 * p.spillW)} />
+                      </span>
+                    )}
+                  </Link>
+                )
+              })}
+              {p.capRight && (
+                <div className={s.cap} style={{ '--w': p.capW } as CSSProperties} aria-hidden="true">
+                  <Layer img={p.capRight} className={s.off} sizes={tileSizes} />
+                </div>
+              )}
+            </div>
+            <div className={s.fg} ref={fg} aria-hidden="true">
+              {p.sprites.map((sp, i) => (
+                <span key={i} className={s.sprite} style={{ '--w': sp.w, '--x': sp.x } as CSSProperties}>
+                  <Layer img={sp.img} sizes={sz(sp.w)} />
+                </span>
+              ))}
+            </div>
+            <p className={s.hint} data-hidden={moved || mode !== 'walk' || undefined} aria-hidden="true">
+              Scroll to walk the street
+              <IconDown />
+            </p>
+            <span className={s.rail} aria-hidden="true">
+              <span ref={rail} />
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

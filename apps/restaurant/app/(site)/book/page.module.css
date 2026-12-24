@@ -1,0 +1,4 @@
+.page { padding: clamp(26px, 5vw, 64px) var(--gutter) clamp(56px, 9vw, 120px); max-width: 1320px; margin: 0 auto; min-height: 80svh; }
+.head { margin-bottom: clamp(26px, 4vw, 48px); }
+.head h1 { font-size: clamp(42px, 6vw, 84px); line-height: 0.98; }
+.head p { margin-top: 14px; color: var(--ivory-2); max-width: 58ch; font-size: 18px; }

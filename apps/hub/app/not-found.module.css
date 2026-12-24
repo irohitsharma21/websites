@@ -1,0 +1,10 @@
+.page { background: var(--dusk-900); color: var(--on-dusk); min-height: 100svh; display: grid; }
+.in { display: grid; grid-template-rows: auto 1fr; padding-block: 1rem clamp(3rem, 8vw, 6rem); }
+.brand { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-d); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
+.brand:hover { color: var(--lamp); }
+.middle { align-self: center; display: grid; gap: 1.25rem; justify-items: start; padding-top: 2rem; }
+/* a closed shutter: the one unlit shop */
+.shutter { width: 6.5rem; height: 5rem; }
+.h1 { max-width: 13ch; }
+.text { max-width: 44ch; color: var(--on-dusk-muted); }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }

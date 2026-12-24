@@ -1,0 +1,46 @@
+.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 20; background: var(--ink); color: var(--on-ink); padding: 0.75rem 1rem; text-decoration: none; transition: top 0.2s var(--ease); }
+.skip:focus { top: 0.5rem; outline-color: var(--red); }
+.header { border-bottom: 1px solid var(--rule-2); }
+.bar { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.25rem; }
+.brand { display: flex; flex-direction: column; padding: 0.85rem 0 0.75rem; text-decoration: none; min-width: 0; }
+.brandName { font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+.brandSub { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.35; white-space: nowrap; }
+.brandWhere { display: none; }
+@media (min-width: 480px) { .brandWhere { display: inline; } }
+.nav { order: 3; flex: 0 0 calc(100% + var(--gutter) * 2); margin: 0 calc(var(--gutter) * -1); padding: 0 calc(var(--gutter) - 0.6rem); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; }
+.navLink { display: inline-flex; align-items: center; min-height: 46px; padding: 0 0.6rem; font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 transparent; transition: box-shadow 0.2s var(--ease), color 0.2s var(--ease); color: var(--ink-2); }
+.navMore { display: none; }
+@media (min-width: 350px) { .navMore { display: inline; } }
+@media (max-width: 400px) { .nav { padding: 0 calc(var(--gutter) - 0.35rem); } .navLink { padding: 0 0.35rem; font-size: 0.9rem; } }
+.navLink:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--rule-2); }
+.navLink[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.enquire { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; background: var(--ink); color: var(--on-ink); font-weight: 500; font-size: 0.9375rem; text-decoration: none; border-radius: 2px; transition: background-color 0.2s var(--ease), transform 0.12s var(--ease); }
+.enquire:hover { background: #21402e; }
+.enquire:active { transform: translateY(1px); }
+.arrow { flex: none; transition: transform 0.24s var(--ease); }
+.printHead { display: none; }
+.main { display: block; }
+.footer { background: var(--ink); color: var(--on-ink); margin-top: clamp(4rem, 9vw, 8rem); }
+.footer :focus-visible { outline-color: var(--on-ink); }
+.footGrid { max-width: var(--max); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 2rem; display: grid; gap: 2.25rem; }
+.footName { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; }
+.footMuted { color: var(--on-ink-2); }
+.footLine { margin-top: 1rem; }
+.footHead { font-weight: 600; margin-bottom: 0.6rem; }
+.hours div { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(220, 235, 221, 0.18); max-width: 24rem; }
+.hours dt { color: var(--on-ink-2); }
+.footNav a { display: inline-flex; align-items: center; min-height: 40px; text-decoration-color: rgba(220, 235, 221, 0.35); }
+.footNav a:hover { text-decoration-color: currentColor; }
+.concept { max-width: var(--max); margin: 0 auto; padding: 1.25rem var(--gutter) 2rem; border-top: 1px solid rgba(220, 235, 221, 0.18); font-size: 0.875rem; color: var(--on-ink-2); display: grid; gap: 0.35rem; }
+.concept a { color: var(--on-ink); font-weight: 500; white-space: nowrap; display: inline-block; padding: 0.35rem 0; }
+@media (min-width: 860px) {
+  .bar { flex-wrap: nowrap; }
+  .brand { padding: 1.1rem 0 1rem; margin-right: auto; }
+  .nav { order: 0; flex: none; margin: 0; padding: 0; border: 0; gap: 0.5rem; align-self: stretch; }
+  .navLink { min-height: 100%; padding: 0 0.85rem; }
+  .footGrid { grid-template-columns: 1.3fr 1.2fr 1fr; gap: 3rem; }
+  .concept { grid-template-columns: 1fr auto; column-gap: 2rem; }
+}
+@media print {
+  .printHead { display: block; font-size: 9pt; border-bottom: 1px solid #000; padding-bottom: 6pt; margin-bottom: 14pt; }
+}

@@ -38,8 +38,11 @@ export function parseArgs(argv = process.argv.slice(2)) {
 }
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-/** Cross-process named lock (directory based) with N slots. Waits until a slot is free. Returns release(). */
-export async function acquireLock(name, { quiet = false, slots = 1 } = {}) {
+/**
+ * Cross-process named lock (directory based) with N slots. Waits until a slot is free. Returns release().
+ * fifo: waiters take a numbered ticket and are served oldest first, so nobody starves in a busy queue.
+ */
+export async function acquireLock(name, { quiet = false, slots = 1, fifo = false } = {}) {
   const dir = path.join(ROOT, '.locks')
   fs.mkdirSync(dir, { recursive: true })
   const alive = (pid) => {
@@ -58,20 +61,46 @@ export async function acquireLock(name, { quiet = false, slots = 1 } = {}) {
       return NaN
     }
   }
+  // slot 0 keeps the plain name so older waiters and newer ones agree on it
+  const slotPath = (i) => path.join(dir, i === 0 ? `${name}.lock` : `${name}.${i}.lock`)
+  const qdir = path.join(dir, `${name}.queue`)
+  let ticket = null
+  if (fifo) {
+    fs.mkdirSync(qdir, { recursive: true })
+    ticket = path.join(qdir, `${String(Date.now()).padStart(15, '0')}-${process.pid}`)
+    fs.writeFileSync(ticket, '')
+  }
+  const dropTicket = () => {
+    if (ticket) fs.rmSync(ticket, { force: true })
+    ticket = null
+  }
+  const myTurn = () => {
+    if (!fifo) return true
+    const names = fs.readdirSync(qdir).sort()
+    const live = []
+    for (const n of names) {
+      const pid = Number(n.split('-')[1])
+      if (alive(pid)) live.push(n)
+      else fs.rmSync(path.join(qdir, n), { force: true })
+    }
+    return live.indexOf(path.basename(ticket)) < slots
+  }
   let announced = false
   let mine = null
   while (!mine) {
-    for (let i = 0; i < slots && !mine; i++) {
-      const lock = path.join(dir, slots === 1 ? `${name}.lock` : `${name}.${i}.lock`)
-      try {
-        fs.mkdirSync(lock)
-        fs.writeFileSync(path.join(lock, 'pid'), String(process.pid))
-        mine = lock
-      } catch {
-        if (!alive(readPid(lock))) {
-          // holder died, or has not written its pid yet: look again shortly before stealing
-          await sleep(400)
-          if (!alive(readPid(lock))) fs.rmSync(lock, { recursive: true, force: true })
+    if (myTurn()) {
+      for (let i = 0; i < slots && !mine; i++) {
+        const lock = slotPath(i)
+        try {
+          fs.mkdirSync(lock)
+          fs.writeFileSync(path.join(lock, 'pid'), String(process.pid))
+          mine = lock
+        } catch {
+          if (!alive(readPid(lock))) {
+            // holder died, or has not written its pid yet: look again shortly before stealing
+            await sleep(400)
+            if (!alive(readPid(lock))) fs.rmSync(lock, { recursive: true, force: true })
+          }
         }
       }
     }
@@ -80,13 +109,15 @@ export async function acquireLock(name, { quiet = false, slots = 1 } = {}) {
         console.error(`[lock:${name}] busy, waiting for my turn…`)
         announced = true
       }
-      await sleep(1200 + Math.random() * 600)
+      await sleep(900 + Math.random() * 500)
     }
   }
+  dropTicket()
   let released = false
   const release = () => {
     if (released) return
     released = true
+    dropTicket()
     fs.rmSync(mine, { recursive: true, force: true })
   }
   process.on('exit', release)

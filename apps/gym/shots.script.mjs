@@ -1,0 +1,37 @@
+// Hero interaction frames: add plates, catch the dip, the ring and the settled state; then press and strip.
+export default async function ({ page, shot, path }) {
+  if (path !== '/') return
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(2600)
+  await shot('hero-a-settled-140')
+  const b25 = page.getByRole('button', { name: 'Add 25 kilograms a side' })
+  await b25.click()
+  await page.waitForTimeout(300)
+  await shot('hero-b-plate-sliding')
+  await page.waitForTimeout(190)
+  await shot('hero-c-landing-dip')
+  await page.waitForTimeout(160)
+  await shot('hero-d-rebound')
+  await page.waitForTimeout(1900)
+  await shot('hero-e-settled-190')
+  await b25.click()
+  await page.waitForTimeout(2400)
+  await shot('hero-f-full-240')
+  const stage = page.getByRole('button', { name: /under a loaded barbell/ })
+  const box = await stage.boundingBox()
+  await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.4)
+  await page.mouse.down()
+  await page.waitForTimeout(500)
+  await shot('hero-g-pressed-right')
+  await page.mouse.up()
+  await page.waitForTimeout(120)
+  await shot('hero-h-released')
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole('button', { name: 'Strip' }).click()
+    await page.waitForTimeout(140)
+  }
+  await page.waitForTimeout(260)
+  await shot('hero-i-stripping')
+  await page.waitForTimeout(2200)
+  await shot('hero-j-empty-bar')
+}

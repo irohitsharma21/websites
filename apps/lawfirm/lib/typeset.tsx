@@ -2,6 +2,7 @@
 // would: non-breaking spaces where a line must not break, and small capitals for acronyms and am/pm.
 // Pure function, so it runs at build time on the server and (for the finder) in the browser alike.
 import type { ReactNode } from 'react'
+import { formatINR } from '@rohit/kit/inr'
 
 const NB = '\u00A0'
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
@@ -58,7 +59,6 @@ export function T({ children }: { children: string }) {
   return <>{typeset(children)}</>
 }
 
-/** ₹7,500 with Indian digit grouping (kept local so the fee tables need no client code). */
-const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
-export const rupees = (n: number) => `₹${inr.format(n)}`
-export const rupeeRange = (from: number, to: number) => `${rupees(from)}–${rupees(to)}`
+/** ₹7,500–₹15,000: Indian digit grouping, en dash for the range. */
+export const rupees = (n: number) => formatINR(n)
+export const rupeeRange = (from: number, to: number) => `${formatINR(from)}–${formatINR(to)}`

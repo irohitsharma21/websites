@@ -1,0 +1,105 @@
+.og {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--prussian);
+  color: #f3f8fc;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  width: 1200px;
+  height: 630px;
+  fill: none;
+  stroke: rgb(207 224 238 / 0.42);
+  stroke-width: 1;
+}
+.tick {
+  stroke: rgb(207 224 238 / 0.8);
+  stroke-width: 1.5;
+}
+.text {
+  position: absolute;
+  left: 64px;
+  top: 96px;
+  bottom: 96px;
+  width: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.by {
+  font-size: 30px;
+  font-stretch: 112%;
+  font-weight: 500;
+  color: rgb(232 242 250 / 0.86);
+}
+.name {
+  margin-top: 6px;
+  font-size: 176px;
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin-left: -8px;
+}
+.line {
+  margin-top: 30px;
+  font-size: 34px;
+  font-stretch: 100%;
+  font-weight: 500;
+  line-height: 1.25;
+  max-width: 560px;
+  color: #f3f8fc;
+}
+.slot {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45%;
+  height: 630px;
+  background: var(--prussian-deep);
+  border-left: 1px solid rgb(207 224 238 / 0.42);
+}
+.tower {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ground {
+  stroke: rgb(207 224 238 / 0.7);
+  stroke-width: 1.5;
+  fill: none;
+}
+.podium {
+  fill: var(--prussian);
+  stroke: rgb(207 224 238 / 0.7);
+  stroke-width: 1.5;
+}
+.outline {
+  fill: none;
+  stroke: rgb(207 224 238 / 0.85);
+  stroke-width: 1.5;
+}
+.crown {
+  fill: var(--lamp);
+}
+.bay {
+  fill: var(--prussian);
+}
+.bay[data-status='available'] {
+  fill: var(--lamp);
+}
+.bay[data-status='hold'] {
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 1.5;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}

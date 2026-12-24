@@ -1,0 +1,32 @@
+.mono {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--mono, 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--lilac);
+  color: var(--ink);
+  flex: none;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.motif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.3;
+}
+.letter {
+  position: relative;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--mono, 44px) * 0.5);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}

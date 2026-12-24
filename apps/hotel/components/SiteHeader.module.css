@@ -1,0 +1,17 @@
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--gutter); }
+.scene { position: absolute; left: 0; right: 0; top: 0; z-index: 3; color: inherit; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+.page { color: var(--ink); border-bottom: 1px solid var(--line); }
+.mark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--font-d); font-size: clamp(20px, 2vw, 24px); letter-spacing: 0.01em; white-space: nowrap; }
+.mark svg { flex: none; transition: transform 0.8s var(--ease); }
+.nav { display: flex; align-items: center; gap: clamp(4px, 2vw, 28px); }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: 16px; font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) 6px calc(100% - 9px) / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
+.book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1.5px solid currentColor; border-radius: var(--radius); white-space: nowrap; transition: background-color 0.35s var(--ease), color 0.35s var(--ease); }
+.book:active { transform: translateY(1px); }
+.wide { display: none; }
+@media (min-width: 640px) { .wide { display: inline-flex; } }
+@media (hover: hover) {
+  .mark:hover svg { transform: rotate(45deg); }
+  .link:hover { background-size: calc(100% - 12px) 1px; }
+  .page .book:hover { background: var(--ink); color: var(--mist); }
+  .scene .book:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}

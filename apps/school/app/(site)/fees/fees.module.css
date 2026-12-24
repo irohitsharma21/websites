@@ -1,0 +1,68 @@
+.cols {
+  display: grid;
+  gap: 24px;
+}
+.tableWrap {
+  min-width: 0;
+}
+.card {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--navy);
+}
+.card th,
+.card td {
+  padding: 13px 0 13px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--line-strong);
+  vertical-align: baseline;
+}
+.card th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.card thead th {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+.card tbody th {
+  font-weight: 600;
+}
+.card tbody td {
+  font-weight: 600;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.notes {
+  margin-top: 22px;
+  display: grid;
+  gap: 10px;
+  max-width: 64ch;
+}
+.notes li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+.notes li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+.next {
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .cols {
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(40px, 6vw, 96px);
+  }
+}

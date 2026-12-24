@@ -1,0 +1,15 @@
+{
+  "detail/alloy": {
+    "src": "/img/detail/alloy",
+    "w": 1400,
+    "h": 1120,
+    "widths": [
+      480,
+      768,
+      1080,
+      1400
+    ],
+    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoUABAAPu1iqU2ppaOiMAgBMB2JQAB8qDafamYkNq5FbE7NAAD6Cu5sVZG2kcT5njbAGu6X+Pkk0KgS5TJ95g8tztoM+v9niOyEibmrqdVSMUjge49xaN0eql7Vvexuj+oD08h8j3kJC8T366oTeNZxQjo0ojVIRB0nOe0UPB4AAA==",
+    "color": "#827c7e"
+  }
+}

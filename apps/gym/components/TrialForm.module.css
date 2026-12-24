@@ -1,0 +1,16 @@
+.form { display: grid; gap: 20px; }
+.pair { display: grid; gap: 20px; }
+@media (min-width: 620px) { .pair { grid-template-columns: 1fr 1fr; } }
+.plan { padding: 12px 14px; background: rgba(31, 59, 255, 0.1); border-left: 6px solid var(--cobalt); border-radius: 2px; }
+.opt { font-weight: 500; font-size: 14px; color: var(--ink-2); margin-left: 6px; }
+.submit { display: grid; gap: 12px; justify-items: start; margin-top: 6px; }
+.formErr { color: var(--bad); font-weight: 700; }
+.spin { width: 22px; height: 6px; background: currentColor; border-radius: 1px; animation: rep 0.7s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate; }
+@keyframes rep { from { transform: translateY(-5px) scaleX(0.7); } to { transform: translateY(5px) scaleX(1.1); } }
+.done { display: grid; gap: 16px; justify-items: start; outline: none; animation: in 0.6s var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.demoBig { font-weight: 800; padding: 12px 14px; background: var(--signal); color: var(--ink); border-radius: 2px; }
+.sum { width: 100%; border-top: 3px solid var(--ink); }
+.sum > div { display: grid; grid-template-columns: 6.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sum dt { font-weight: 800; }
+.doneActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 6px; }

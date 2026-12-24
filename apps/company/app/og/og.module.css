@@ -1,0 +1,7 @@
+.og { position: fixed; inset: 0; z-index: 50; width: 1200px; height: 630px; background: #fff; display: grid; grid-template-columns: 560px 1fr; align-items: center; gap: 32px; padding: 44px 44px 44px 56px; border-top: 14px solid var(--green); }
+.left { display: grid; gap: 28px; align-content: center; }
+.brand { display: flex; align-items: center; gap: 16px; font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -0.03em; }
+.line { font-family: var(--display); font-weight: 700; font-size: 62px; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+.sub { font-size: 22.5px; font-weight: 500; color: var(--green); white-space: nowrap; }
+.map { width: 548px; }
+.map text { font-size: 19px !important; }

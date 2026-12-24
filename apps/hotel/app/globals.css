@@ -1,4 +1,56 @@
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; }
-img, picture, video, canvas, svg { display: block; max-width: 100%; }
+:root {
+  --mist: #e9eef0;
+  --mist-2: #dce4e7;
+  --paper: #f5f8f9;
+  --ink: #14232b;
+  --ink-2: rgba(20, 35, 43, 0.74);
+  --ink-3: rgba(20, 35, 43, 0.56);
+  --line: rgba(20, 35, 43, 0.14);
+  --line-2: rgba(20, 35, 43, 0.3);
+  --ember: #b8431a;
+  --sun: #f2b24a;
+  --night: #0e1726;
+  --on-night: #e6ecf2;
+  --on-night-2: rgba(230, 236, 242, 0.72);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: clamp(18px, 4vw, 56px);
+  --font-d: var(--font-display), 'Marcellus', Georgia, 'Times New Roman', serif;
+  --font-t: var(--font-text), 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 3px;
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-t);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+h1, h2, h3, h4 { font-family: var(--font-d); font-weight: 400; margin: 0; letter-spacing: -0.01em; line-height: 1.06; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, canvas, svg { display: block; max-width: 100%; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: var(--sun); color: var(--ink); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus, var(--ember)); outline-offset: 3px; border-radius: 2px; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.skip {
+  position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--mist);
+  border-radius: var(--radius); transform: translateY(-200%); transition: transform 0.3s var(--ease); text-decoration: none;
+}
+.skip:focus-visible { transform: none; outline-color: var(--sun); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.2s !important; scroll-behavior: auto !important; }
+}

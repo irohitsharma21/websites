@@ -1,0 +1,58 @@
+.page { padding: clamp(18px, 3.4vw, 60px) var(--gutter) 0; }
+.title { font-size: clamp(2rem, 5.6vw, 4.75rem); font-weight: 800; letter-spacing: -0.048em; line-height: 1; max-width: 18ch; }
+.cols { display: grid; gap: 32px; margin: clamp(24px, 4vw, 56px) 0 clamp(36px, 6vw, 80px); }
+.prose { display: grid; gap: 16px; max-width: 36rem; align-content: start; }
+.lead { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.25; }
+.how { display: grid; align-content: start; border-top: 2px solid #000; }
+.how li { padding: 14px 0 16px; border-bottom: 2px solid #000; }
+.how strong { font-weight: 800; letter-spacing: -0.015em; }
+.section { margin-top: clamp(48px, 8vw, 110px); }
+.h2 { font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -0.045em; }
+.tableWrap { margin-top: clamp(16px, 2.6vw, 30px); }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table thead th { padding: 0 0 10px; font-weight: 650; font-size: 1rem; border-bottom: 2px solid #000; }
+.table tbody th, .table td { padding: 16px 20px 18px 0; vertical-align: top; border-bottom: 2px solid #000; }
+.table tbody th { font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; width: 24%; }
+.table td:last-child, .table th:last-child { padding-right: 0; }
+.num { text-align: right; white-space: nowrap; }
+.num strong { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.extra { font-weight: 700; }
+.small { margin: 18px 0 26px; max-width: 40rem; }
+.note { margin-top: clamp(48px, 8vw, 110px); padding: 20px 0 0; border-top: 2px solid #000; max-width: 46rem; }
+.note h2 { font-size: 1.375rem; letter-spacing: -0.03em; }
+.note p { margin-top: 10px; }
+.note a { font-weight: 700; }
+@media (max-width: 699px) {
+  .table, .table tbody, .table tr, .table td, .table tbody th { display: block; width: auto; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tbody tr { padding: 16px 0 18px; border-bottom: 2px solid #000; }
+  .table tbody tr:first-child { border-top: 2px solid #000; }
+  .table tbody th, .table td { padding: 0; border: 0; }
+  .table td { margin-top: 6px; }
+  .num { text-align: left; white-space: normal; }
+  .num br { display: none; }
+}
+@media (min-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; }
+}
+
+/* credits */
+.credits { margin-top: clamp(24px, 4vw, 48px); display: grid; gap: clamp(36px, 5vw, 64px); }
+.credits h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.04em; }
+.clist { margin-top: 12px; border-top: 2px solid #000; }
+.clist li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 10px 0; border-bottom: 2px solid #000; }
+.cthumb { display: block; background: var(--film); padding: 4px; }
+.cthumb img { width: 100%; height: 56px; object-fit: contain; }
+.cmeta { display: grid; gap: 2px; }
+.cmeta strong { font-weight: 800; letter-spacing: -0.02em; }
+.cmeta a { font-weight: 700; display: inline-block; padding: 6px 0; }
+.cno { font-weight: 650; }
+@media (min-width: 900px) {
+  .clist li { grid-template-columns: 96px minmax(0, 1.2fr) minmax(0, 1fr); }
+  .cthumb img { height: 64px; }
+  .cmeta { grid-template-columns: subgrid; grid-column: 2 / -1; align-items: center; }
+}
+
+/* 404 */
+.lost { display: grid; gap: 20px; justify-items: start; padding-bottom: 20px; }
+.blank { width: min(100%, 420px); margin-top: 8px; }

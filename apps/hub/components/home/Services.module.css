@@ -1,0 +1,121 @@
+.section {
+  padding-block: clamp(4rem, 9vw, 8rem);
+  background: var(--paper);
+}
+
+.head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+.lede {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.rows {
+  border-top: 2px solid var(--ink);
+}
+.row {
+  display: grid;
+  gap: 0.9rem;
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.row:last-child {
+  border-bottom-color: var(--ink);
+}
+/* a lamp-coloured tick on the rule lights when the row is under the pointer */
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 3.5rem;
+  height: 2px;
+  background: var(--lamp);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.row:hover::before,
+.row:focus-within::before {
+  transform: scaleX(1);
+}
+
+.name {
+  font-size: clamp(1.6rem, 2.2vw + 1rem, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.body {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 62ch;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.75rem;
+  width: fit-content;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.18s var(--ease);
+}
+.more svg {
+  width: 1.05em;
+  height: 1.05em;
+  transition: transform 0.25s var(--ease);
+}
+.more:hover {
+  text-decoration-color: var(--lamp);
+}
+.more:hover svg {
+  transform: translateX(4px);
+}
+
+.good {
+  font-size: var(--small);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 44ch;
+}
+.goodLabel {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+    gap: 2rem;
+  }
+  .lede {
+    justify-self: end;
+  }
+  .row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    align-items: start;
+  }
+  .good {
+    padding-top: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row::before {
+    transition: none;
+  }
+}

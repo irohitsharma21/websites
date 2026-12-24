@@ -1,0 +1,19 @@
+.sheet { background: var(--sheet); border: 1px solid var(--rule-2); border-radius: 2px; }
+.table { width: 100%; border-collapse: collapse; }
+.table caption { text-align: left; padding: 0.8rem 1rem 0.75rem; border-bottom: 1px solid var(--rule-2); }
+.capTitle { font-weight: 600; font-size: 1.0625rem; }
+.capDate { float: right; color: var(--ink-3); font-size: 0.9375rem; }
+.table th, .table td { padding: 0.62rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: baseline; }
+.table thead th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-3); padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.table th:first-child, .table td:first-child { padding-left: 1rem; }
+.date { white-space: nowrap; width: 1%; }
+.dd { font-weight: 600; }
+.dow { display: block; font-size: 0.8125rem; color: var(--ink-3); line-height: 1.2; }
+.what { font-weight: 500 !important; line-height: 1.3; }
+.period { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--ink-3); margin-top: 0.1rem; }
+.days { text-align: right !important; white-space: nowrap; width: 1%; padding-left: 0.9rem !important; padding-right: 1rem !important; border-left: 3px double var(--red-rule); }
+td.days { font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+td.days[data-soon] { color: var(--red); font-weight: 500; }
+.more { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 50px; padding: 0 1rem; font-weight: 500; text-decoration: none; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); margin-bottom: -1px; transition: background-color 0.2s var(--ease); }
+.more:hover { background: rgba(20, 40, 29, 0.07); }
+.more:hover svg { transform: translateX(4px); }

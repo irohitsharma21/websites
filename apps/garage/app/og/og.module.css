@@ -1,0 +1,52 @@
+.og {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--concrete);
+}
+.text {
+  position: absolute;
+  left: 56px;
+  top: 44px;
+  z-index: 2;
+}
+.name {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+.h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 176px;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+.sub {
+  margin: 22px 0 0;
+  font-size: 30px;
+  font-weight: 500;
+}
+.img {
+  position: absolute;
+  right: -40px;
+  top: -70px;
+  width: 760px;
+  height: 760px;
+}
+.stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: var(--hazard);
+}

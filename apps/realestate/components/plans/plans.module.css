@@ -259,14 +259,20 @@
   --ps: 92px;
 }
 @container (max-width: 560px) {
-  .plate {
+  .plate .svg {
     --pl: 250px;
     --ps: 150px;
   }
   .plate .gridText {
-    font-size: 110px;
+    font-size: 132px;
   }
-  .plate .plateDim {
+  .plate .bubble {
+    r: 118px;
+  }
+  .plate .wideText {
+    display: none;
+  }
+  .plate .dimText {
     font-size: 120px;
   }
   .plate .lobby {
@@ -292,10 +298,8 @@
   font-size: 84px;
   font-weight: 600;
 }
-.plateDim {
-  fill: var(--plan-ink);
-  font-size: 84px;
-  letter-spacing: 0.04em;
+.paperFill {
+  fill: var(--plan-paper);
 }
 .home {
   outline: none;
@@ -311,6 +315,14 @@
 .home[data-status='available'] .homeShape {
   fill: var(--lamp);
   fill-opacity: 0.92;
+}
+.home[data-status='lit'] .homeShape {
+  fill: var(--lamp);
+  fill-opacity: 0.92;
+}
+.home[data-status='lit'] .homeId,
+.home[data-status='lit'] .homeSub {
+  fill: var(--prussian-deep);
 }
 .home[data-status='hold'] .homeShape {
   fill: var(--lamp);

@@ -1,0 +1,83 @@
+{
+  "slug": "hub",
+  "base": "http://127.0.0.1:4100",
+  "when": "2026-12-24T20:13:07.315Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 205,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Rohit Sharma — websites, chatbots and voice agents for your business",
+      "pageHeight": 9698,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 390,
+      "path": "/websites/lawfirm/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 24,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Law firm website sample — Raizada Kidwai & Bhalla · Rohit Sharma",
+      "pageHeight": 4066,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 211,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Rohit Sharma — websites, chatbots and voice agents for your business",
+      "pageHeight": 7995,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/websites/lawfirm/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 23,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Law firm website sample — Raizada Kidwai & Bhalla · Rohit Sharma",
+      "pageHeight": 3738,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    }
+  ]
+}

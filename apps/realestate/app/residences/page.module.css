@@ -1,0 +1,29 @@
+.page {
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top));
+  min-height: 100svh;
+}
+.intro {
+  padding-block: clamp(28px, 5vw, 64px) clamp(20px, 3vw, 36px);
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 48px;
+  }
+}
+.h1 {
+  font-stretch: 118%;
+  max-width: 14ch;
+}
+.lede {
+  font-size: var(--fs-lede);
+  color: var(--fg-2);
+  max-width: 46ch;
+}
+.lede :global(.fig) {
+  color: var(--fg);
+  font-weight: 700;
+}

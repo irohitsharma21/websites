@@ -1,0 +1,22 @@
+.body { padding: clamp(24px, 4vw, 48px) 0 clamp(48px, 7vw, 96px); }
+.band { padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 8vw, 104px); border-top: 3px solid var(--ink); }
+.defs { display: grid; gap: 0 48px; margin-top: 20px; }
+.defs > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.defs dt { font-weight: 850; font-stretch: 92%; font-size: 20px; }
+.defs dt span { font-weight: 600; font-stretch: 100%; font-size: 15px; color: var(--cobalt); margin-left: 6px; }
+.defs dd { color: var(--ink-2); max-width: 50ch; }
+@media (min-width: 860px) { .defs { grid-template-columns: 1fr 1fr; } }
+.narrow { max-width: 760px; }
+.split { display: grid; gap: 40px; }
+@media (min-width: 1020px) { .split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 72px; align-items: start; } }
+.aside { display: grid; gap: 14px; padding: 22px; background: var(--ink); color: var(--chalk); border-radius: 2px; }
+.aside h2 { color: var(--signal); }
+.aside li { padding: 10px 0; border-top: 1px solid rgba(243, 241, 234, 0.22); }
+.aside li:first-child { border-top: 0; padding-top: 0; }
+.all { border-top: 3px solid var(--ink); margin-top: 20px; }
+.all li { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.all h3 { font-weight: 850; font-stretch: 90%; font-size: 22px; line-height: 1.15; }
+.all .p { font-weight: 880; font-stretch: 72%; font-size: 30px; line-height: 1; color: var(--cobalt); }
+.all .p small { font-size: 15px; font-weight: 600; font-stretch: 100%; color: var(--ink-2); }
+.all ul { color: var(--ink-2); font-size: 16px; }
+@media (min-width: 860px) { .all li { grid-template-columns: 1fr 1.3fr auto; gap: 32px; align-items: start; } .all .p { text-align: right; } }

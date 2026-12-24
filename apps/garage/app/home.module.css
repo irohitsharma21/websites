@@ -1,0 +1,115 @@
+.h2 {
+  font-size: clamp(3.4rem, 13vw, 9.5rem);
+  margin-left: -0.03em;
+}
+.red {
+  color: var(--red-deep);
+}
+.detail {
+  position: relative;
+  z-index: 5;
+  padding: clamp(3.5rem, 9vw, 8rem) var(--gutter) clamp(3.5rem, 8vw, 7rem);
+  background: var(--slab);
+}
+.detailHead {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  max-width: 76rem;
+}
+.copy {
+  margin: 0;
+  max-width: 31rem;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.5;
+}
+.day {
+  padding: clamp(3.5rem, 9vw, 8rem) var(--gutter);
+}
+.hours {
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 76rem;
+  border-top: 2px solid var(--ink);
+}
+.hour {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  padding: 1.1rem 0 1.2rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.hour p {
+  margin: 0.3rem 0 0;
+  max-width: 34rem;
+}
+.time {
+  font-size: clamp(2.4rem, 8vw, 4.4rem);
+  color: var(--red-deep);
+  white-space: nowrap;
+}
+.h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.visit {
+  position: relative;
+  background: var(--paper);
+  padding: 0 var(--gutter) clamp(3.5rem, 8vw, 7rem);
+}
+.stripe {
+  height: 14px;
+  margin: 0 calc(var(--gutter) * -1) clamp(3rem, 7vw, 6rem);
+  background: var(--hazard);
+}
+.visitGrid {
+  display: grid;
+  gap: 2rem;
+  max-width: 76rem;
+}
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 2px solid var(--ink);
+}
+.facts div {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.8fr) 2fr;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+.facts dt {
+  color: var(--grey);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+.visitCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 860px) {
+  .detailHead {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+  }
+  .hour {
+    grid-template-columns: 34% 1fr;
+    align-items: baseline;
+    padding: 1.4rem 0 1.5rem;
+  }
+  .visitGrid {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+  .visitCta {
+    grid-column: 2;
+  }
+}

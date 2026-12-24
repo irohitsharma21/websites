@@ -1,0 +1,14 @@
+.foot { background: var(--deep); color: #eaf3f6; padding: clamp(40px, 7vw, 80px) 0 28px; margin-top: clamp(56px, 9vw, 120px); }
+.grid { display: grid; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: -0.04em; }
+.mean { margin-top: 12px; max-width: 34ch; color: rgba(234, 243, 246, 0.8); }
+.addr { font-style: normal; color: rgba(234, 243, 246, 0.86); }
+.phone { display: block; margin-top: 10px; color: #fff; }
+.phone em { font-style: normal; color: rgba(234, 243, 246, 0.72); font-size: 14px; }
+.links { display: grid; gap: 2px; align-content: start; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; background: linear-gradient(var(--tent), var(--tent)) no-repeat 0 76% / 0 2px; transition: background-size 0.5s var(--ease); }
+@media (hover: hover) { .links a:hover { background-size: 100% 2px; } }
+.base { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(234, 243, 246, 0.2); display: grid; gap: 8px; font-size: 14px; color: rgba(234, 243, 246, 0.78); }
+.concept { color: #fff; text-underline-offset: 3px; display: inline-block; padding: 6px 0; }
+.foot :focus-visible { outline-color: #fff; }
+@media (min-width: 760px) { .grid { grid-template-columns: 1.3fr 1fr 0.8fr; gap: 48px; } .base { grid-template-columns: 1.4fr 1fr; gap: 48px; } }

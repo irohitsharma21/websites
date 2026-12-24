@@ -1,0 +1,223 @@
+.launch {
+  display: none;
+}
+@media (min-width: 900px) {
+  .launch {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.4rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--navy);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(11, 36, 64, 0.22);
+    transition:
+      background-color 180ms var(--ease),
+      transform 120ms var(--ease);
+  }
+  .launch:hover {
+    background: var(--navy-deep);
+  }
+  .launch:active {
+    transform: translateY(1px);
+  }
+}
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+.dialog::backdrop {
+  background: rgba(11, 36, 64, 0.5);
+}
+.dialog[open] {
+  display: grid;
+  align-items: end;
+  animation: sheet 240ms var(--ease);
+}
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: min(100%, 46rem);
+  max-height: 100dvh;
+  background: var(--paper);
+  border-radius: 1rem 1rem 0 0;
+  overflow: hidden;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.8rem 0.8rem 1.1rem;
+  background: var(--navy-deep);
+  color: #dbe6f2;
+}
+.top h2 {
+  color: #fff;
+  font-size: 1.25rem;
+}
+.top p {
+  font-size: 0.95rem;
+}
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.9rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.5rem;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius);
+  font-weight: 700;
+  transition: background-color 180ms var(--ease);
+}
+.close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.log {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.log:focus-visible {
+  outline-offset: -4px;
+}
+.bot,
+.me {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 92%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+}
+.bot {
+  justify-self: start;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-top-left-radius: 0.25rem;
+}
+.me {
+  justify-self: end;
+  background: var(--navy);
+  color: #fff;
+  border-top-right-radius: 0.25rem;
+  font-weight: 600;
+}
+.action {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.4rem 1rem;
+  background: var(--coral);
+  color: var(--navy-deep);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease);
+}
+.action:hover {
+  background: var(--coral-press);
+  color: var(--navy-deep);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chips button {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.85rem;
+  background: var(--paper);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius);
+  font-weight: 650;
+  font-size: 0.95rem;
+  transition: background-color 180ms var(--ease);
+}
+.chips button:hover {
+  background: var(--sky);
+}
+.ask {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  background: var(--white);
+  border-top: 1px solid var(--line-strong);
+}
+.ask label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+.askRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+.askRow input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--white);
+  color: var(--navy-deep);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 1.0625rem;
+}
+.askRow input:focus-visible {
+  border-color: var(--navy);
+  outline-offset: 2px;
+}
+.note {
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 900px) {
+  .dialog[open] {
+    justify-items: end;
+    padding: 1.5rem;
+  }
+  .panel {
+    width: 27rem;
+    height: min(100%, 42rem);
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgba(11, 36, 64, 0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+}

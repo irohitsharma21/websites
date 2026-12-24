@@ -1,0 +1,13 @@
+.footer { background: var(--night); color: var(--on-night-2); --focus: var(--sun); padding: clamp(44px, 7vw, 88px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 28px); font-size: 16px; }
+.inner { max-width: 1180px; margin: 0 auto; display: grid; gap: 34px; }
+.name { font-family: var(--font-d); font-size: clamp(30px, 4vw, 44px); line-height: 1.05; color: var(--on-night); margin-bottom: 8px; }
+.addr { margin-top: 10px; max-width: 26em; }
+.h { font-family: var(--font-t); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--on-night); margin-bottom: 10px; line-height: 1.4; }
+.small { margin-top: 8px; font-size: 14.5px; max-width: 24em; }
+.footer ul { display: grid; }
+.footer li a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--on-night-2); transition: color 0.35s var(--ease); }
+.base { max-width: 1180px; margin: clamp(36px, 5vw, 64px) auto 0; padding-top: 20px; border-top: 1px solid rgba(230, 236, 242, 0.18); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; align-items: center; font-size: 14.5px; padding-right: 72px; }
+.base p { max-width: 46em; }
+.concept { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-night); text-underline-offset: 5px; text-decoration-thickness: 1px; white-space: nowrap; }
+@media (hover: hover) { .footer li a:hover { color: var(--sun); } .concept:hover { color: var(--sun); } }
+@media (min-width: 760px) { .inner { grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; } }

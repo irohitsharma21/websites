@@ -76,6 +76,7 @@ STEEL = pr(hx('#9CA3AA'), rough=0.3, metal=1.0)
 CHROME = pr((0.82, 0.83, 0.85), rough=0.12, metal=1.0)
 BRASS = pr(hx('#C99A3C'), rough=0.3, metal=1.0)
 GOLD = pr(hx('#E0B24C'), rough=0.2, metal=1.0)
+GILT = pr(hx('#E9BE5A'), rough=0.45, emit=hx('#FFD27A'), es=3.2)
 WOOD_D = pr(hx('#3F2616'), rough=0.5, bump=0.12, bscale=90)
 WOOD_M = pr(hx('#7A4E2C'), rough=0.5, bump=0.1, bscale=90)
 WOOD_L = pr(hx('#B98A57'), rough=0.55, bump=0.08, bscale=90)
@@ -447,7 +448,7 @@ def b_restaurant(c):
     top = 8.3
     base(c, wall, top, pr(hx('#2A2420'), rough=0.25), pr(hx('#12443E'), rough=0.7))
     sf_arches(c, wall, n=3, frame=pr(hx('#0D3B36'), rough=0.4), band=trim, kickm=green)
-    sign(c, brand('restaurant'), 'YesevaOne-Regular', green, GOLD, size=0.46, sub='North Indian dining', subm=GOLD, lamps=3, frame=BRASS)
+    sign(c, brand('restaurant'), 'YesevaOne-Regular', green, GILT, size=0.5, sub='North Indian dining', subm=GILT, lamps=3, frame=BRASS)
     lights(c, WARM, power=90, n=2, tubes=False, spill=55)
     # tables with white cloths and brass covers
     for tx, ty in ((0.2, 1.0), (0.52, 1.9), (0.83, 1.05)):
@@ -494,7 +495,7 @@ def b_store(c):
     top = 7.9
     base(c, wall, top, pr(hx('#5A4636'), rough=0.35), pr(hx('#33283F'), rough=0.8))
     sf_glass(c, pr(hx('#221A2B'), rough=0.4), door='r', kick=0.22, transom=None, mull=9)
-    sign(c, brand('store'), 'Pacifico-Regular', plum, em(hx('#FFC533'), 9), size=0.44, sub='lamps, made in Moradabad', subfont='Poppins-Medium', subm=em(hx('#FFE2A0'), 2.5), up=0.02)
+    sign(c, brand('store'), 'Pacifico-Regular', plum, em(hx('#FFC533'), 9), size=0.54, sub='lamps, made in Moradabad', subfont='Poppins-Medium', subm=em(hx('#FFE2A0'), 2.5), up=0.02)
     lights(c, WARM, power=30, n=2, tubes=False, spill=70)
     kinds = ['cone', 'globe', 'drum', 'cone', 'globe', 'drum', 'cone', 'globe']
     shades = [BRASS, pr((1, 0.85, 0.6), emit=(1.0, 0.6, 0.25), es=7, rough=0.4), pr(hx('#E8DCC0'), emit=(1.0, 0.7, 0.4), es=3, rough=0.9), pr(hx('#8B2E2A'), rough=0.5), pr((1, 0.9, 0.7), emit=(1.0, 0.72, 0.38), es=6), pr(hx('#C9B38A'), emit=(1.0, 0.66, 0.3), es=2.5, rough=0.9), pr(hx('#1F4D4A'), rough=0.4), pr((1, 0.85, 0.6), emit=(1.0, 0.55, 0.2), es=8)]
@@ -526,7 +527,7 @@ def b_store(c):
 def b_lawfirm(c):
     wall = plaster(hx('#A39C8F'), stain=0.75, joints=(0.9, 0.38))
     trim = plaster(hx('#C9C2B4'), stain=0.5)
-    top = 9.25
+    top = 8.95
     base(c, wall, top, pr(hx('#3A2A20'), rough=0.3), pr(hx('#5C1420'), rough=0.8), band=True)
     # solid ground floor: panelled door + one tall window onto the library
     dx0, dx1 = c.X(0.08), c.X(0.08) + 1.3
@@ -581,7 +582,7 @@ def b_lawfirm(c):
     cyl((lx - 0.14, 1.7, FLOOR + 1.06), 0.07, 0.28, em(hx('#2FA36B'), 5, base=hx('#1F6B48')), axis='x', n=12)
     point((lx, 1.6, FLOOR + 0.98), 10, SOFT)
     lights(c, SOFT, power=60, n=1, tubes=False, spill=22)
-    sign(c, brand('lawfirm').upper(), 'Marcellus-Regular', None, BRASS, size=0.3, sub='Advocates & Solicitors', subfont='Marcellus-Regular', subm=BRASS, spacing=1.06, up=0.02)
+    sign(c, brand('lawfirm').upper(), 'Marcellus-Regular', pr(hx('#5C1420'), rough=0.6), GILT, size=0.3, sub='Advocates & Solicitors', subfont='Marcellus-Regular', subm=GILT, frame=BRASS, spacing=1.06, up=0.02)
     for x in (c.X(0.2), c.X(0.5), c.X(0.8)):
         spot((x, -0.45, 4.6), 7, SOFT, (math.radians(52), 0, 0), size=1.4, blend=0.8)
     # two upper floors of sash windows; the first is still at work
@@ -589,7 +590,7 @@ def b_lawfirm(c):
     cornice(c, SIGN_TOP, trim, proj=0.12, h=0.12)
     upper(c, wall, z1, 6.75, [dict(x=c.X(t), w=0.82, lit=hx('#FFD9A0') if i != 1 else hx('#FFE6BE'), curtain=hx('#6B0F1A')) for i, t in enumerate((0.17, 0.5, 0.83))], z1 + 0.55, 1.6, frame=WHITE, es=2.6)
     cornice(c, 6.75, trim, proj=0.1, h=0.1)
-    upper(c, wall, 6.85, top - 0.2, [dict(x=c.X(t), w=0.82) for t in (0.17, 0.5, 0.83)], 7.3, 1.35, frame=WHITE)
+    upper(c, wall, 6.85, top - 0.2, [dict(x=c.X(t), w=0.82) for t in (0.17, 0.5, 0.83)], 7.2, 1.25, frame=WHITE)
     cornice(c, top - 0.2, trim, proj=0.2, h=0.2)
     pipe(c.x1 - 0.14, FLOOR, top - 0.3)
     roof(c, top - 0.1)
@@ -601,7 +602,7 @@ def b_cafe(c):
     top = 5.45
     base(c, wall, top, pr(hx('#B9A27C'), rough=0.3), pr(hx('#F3E3B5'), rough=0.8))
     sf_glass(c, pr(hx('#3A1D12'), rough=0.4), door='l', kick=0.5, kickm=pr(hx('#4A2718'), rough=0.5), transom=None, mull=9)
-    sign(c, brand('cafe'), 'Pacifico-Regular', cocoa, em(hx('#FFD65C'), 5.5), size=0.42, sub='bakery & café', subm=em(hx('#FFF0C0'), 2), z0=3.92, z1=4.62, up=0.03)
+    sign(c, brand('cafe'), 'Pacifico-Regular', cocoa, em(hx('#FFD65C'), 6.5), size=0.5, sub='bakery & café', subm=em(hx('#FFF0C0'), 2), z0=3.92, z1=4.62, up=0.03)
     awning(c, 3.85, 1.05, 0.5, hx('#FFD65C'), hx('#F6EFE0'))
     lights(c, SOFT, power=120, n=2, tubes=False, spill=60)
     # counter with a glass display of bakes
@@ -704,7 +705,7 @@ def b_clinic(c):
     top = 8.1
     base(c, wall, top, pr(hx('#D6DCE0'), rough=0.2), pr(hx('#F4F8FA'), rough=0.8))
     sf_glass(c, WHITE, door='c', kick=0.3, kickm=navy, transom=2.72, doorw=1.3, mull=9)
-    sign(c, brand('clinic'), 'Poppins-SemiBold', em((1, 1, 1), 2.6, base=hx('#E8ECEF')), pr(hx('#12355B'), rough=0.5), size=0.4, sub='multi-speciality · open till 9 pm', subm=pr(hx('#12355B'), rough=0.5), inset=0.5)
+    sign(c, brand('clinic'), 'Poppins-SemiBold', em((1, 1, 1), 1.1, base=hx('#E8ECEF')), pr(hx('#12355B'), rough=0.5), size=0.44, sub='multi-speciality · open till 9 pm', subm=pr(hx('#12355B'), rough=0.5), inset=0.5)
     # plain plus mark, coral
     px = c.a + 0.62
     plus = em(hx('#F06A5E'), 5)
@@ -743,7 +744,7 @@ def b_jewellery(c):
     top = 8.45
     base(c, wall, top, pr(hx('#2B2224'), rough=0.2), pr(hx('#3A0D16'), rough=0.9), plinthm=plaster(hx('#3A3336'), stain=0.3))
     arches = sf_arches(c, wall, n=3, frame=BRASS, band=trim, kickm=ox, door=1)
-    sign(c, brand('jewellery'), 'AbrilFatface-Regular', ox, GOLD, size=0.42, sub='fine jewellery · made to order', subfont='Marcellus-Regular', subm=GOLD, frame=GOLD)
+    sign(c, brand('jewellery'), 'AbrilFatface-Regular', ox, GILT, size=0.42, sub='fine jewellery · made to order', subfont='Marcellus-Regular', subm=GILT, frame=GOLD)
     for x in (c.X(0.2), c.X(0.5), c.X(0.8)):
         spot((x, -0.5, 4.75), 16, SOFT, (math.radians(48), 0, 0), size=1.2, blend=0.8)
     lights(c, SOFT, power=45, n=2, tubes=False, spill=45)
@@ -807,7 +808,7 @@ def b_gym(c):
     base(c, wall, top, pr((0.03, 0.03, 0.035), rough=0.6, bump=0.2, bscale=60), pr(hx('#1B33DD'), rough=0.8), plinthm=plaster(hx('#2A2C31'), stain=0.4))
     fr = pr((0.02, 0.02, 0.022), rough=0.35, metal=0.5)
     sf_glass(c, fr, door='r', kick=0, transom=2.72, mull=1.35)
-    sign(c, brand('gym').upper(), 'Anton-Regular', pr((0.015, 0.015, 0.018), rough=0.5), em((0.95, 0.97, 1.0), 9), size=0.6, sub=None, spacing=1.12, z0=3.46, z1=4.26)
+    sign(c, brand('gym').upper(), 'Anton-Regular', pr((0.015, 0.015, 0.018), rough=0.5), em((0.95, 0.97, 1.0), 9), size=0.7, sub=None, spacing=1.22, z0=3.46, z1=4.26)
     lights(c, COOL, power=190, n=2, spill=65)
     text('LIFT', c.X(0.3), FLOOR + 1.75, YB - 0.02, 0.85, 'Anton-Regular', pr(hx('#EDEBE4'), rough=0.9), extrude=0.004)
     # rack, bar and plates
@@ -912,7 +913,7 @@ def b_salon(c):
     top = 8.2
     base(c, wall, top, pr(hx('#E9E4EC'), rough=0.2), pr(hx('#EDE8F2'), rough=0.8))
     sf_glass(c, WHITE, door='r', kick=0.25, kickm=WHITE, transom=None, mull=9)
-    sign(c, brand('salon'), 'GreatVibes-Regular', pr(hx('#F4F1F6'), rough=0.6), em(tomato, 6), size=0.72, sub='salon & spa', subfont='Poppins-Medium', subm=pr(hx('#3A3340'), rough=0.6), up=-0.02)
+    sign(c, brand('salon'), 'AbrilFatface-Regular', pr(hx('#F4F1F6'), rough=0.6), em(tomato, 6), size=0.5, sub='salon & spa', subfont='Poppins-Medium', subm=pr(hx('#3A3340'), rough=0.6), up=-0.02)
     for x in (c.X(0.25), c.X(0.75)):
         spot((x, -0.45, 4.7), 9, NEUT, (math.radians(50), 0, 0), size=1.4, blend=0.8)
     lights(c, NEUT, power=170, n=2, tubes=False, spill=65)
@@ -952,7 +953,7 @@ def b_salon(c):
 def b_accountants(c):
     wall = plaster(hx('#C9D3C4'), stain=0.6)
     ink = pr(hx('#14281D'), rough=0.5)
-    top = 9.2
+    top = 9.0
     base(c, wall, top, pr(hx('#8E8B82'), rough=0.3), pr(hx('#DCEBDD'), rough=0.8))
     sf_glass(c, pr(hx('#14281D'), rough=0.4), door='l', kick=0.75, kickm=wall, transom=2.72, mull=1.2)
     sign(c, brand('accountants'), 'DMSerifDisplay-Regular', pr(hx('#F2F4EE'), rough=0.6), ink, size=0.34, sub='Chartered Accountants', subfont='Poppins-Medium', subm=ink, lamps=2, lampcol=NEUT, lamppower=14, frame=ink)
@@ -992,7 +993,7 @@ def b_hotel(c):
         box(x, x + 0.14, -0.06, 0.2, FLOOR, LINTEL, wood)
     box(c.a, c.b, -0.08, 0.2, LINTEL - 0.18, LINTEL, wood)
     sf_glass(c, WOOD_D, door='r', kick=0.55, kickm=wood, transom=None, mull=9, a=c.a + 0.14, b=c.b - 0.14, doorw=1.1, handle=BRASS)
-    sign(c, brand('hotel').upper(), 'Marcellus-Regular', green, GOLD, size=0.36, sub='A hill resort near Mukteshwar', subfont='Marcellus-Regular', subm=GOLD, spacing=1.18, lamps=2, lamppower=14, frame=BRASS)
+    sign(c, brand('hotel').upper(), 'Marcellus-Regular', green, GILT, size=0.36, sub='A hill resort near Mukteshwar', subfont='Marcellus-Regular', subm=GILT, spacing=1.18, lamps=2, lamppower=14, frame=BRASS)
     lights(c, WARM, power=85, n=2, tubes=False, spill=55)
     # mountain picture at dawn, lit
     px0, px1 = c.X(0.05), c.X(0.55)
@@ -1101,7 +1102,7 @@ def b_interiors(c):
     top = 8.0
     base(c, wall, top, WOOD_L, pr(hx('#BFC5B4'), rough=0.9), plinthm=plaster(hx('#8E9087'), stain=0.4))
     sf_glass(c, pr(hx('#2B2B28'), rough=0.4), door='l', kick=0, transom=None, mull=9, doorw=0.95)
-    sign(c, brand('interiors'), 'Poppins-Medium', None, em(hx('#FFF4DE'), 5.5), size=0.34, spacing=1.12, up=-0.04)
+    sign(c, brand('interiors'), 'Poppins-Medium', None, em(hx('#FFF4DE'), 7.5), size=0.42, spacing=1.12, up=-0.04)
     lights(c, SOFT, power=70, n=2, tubes=False, spill=55)
     # one styled room
     sx0, sx1 = c.X(0.36), c.X(0.86)
@@ -1232,7 +1233,7 @@ def b_weddings(c):
     top = 8.5
     base(c, wall, top, pr(hx('#E9E0D0'), rough=0.2), pr(hx('#A8134C'), rough=0.9))
     sf_glass(c, GOLD, door='c', kick=0.3, kickm=rani, transom=None, mull=9, doorw=1.4, handle=GOLD)
-    sign(c, brand('weddings'), 'YesevaOne-Regular', rani, GOLD, size=0.4, sub='weddings & events', subfont='Marcellus-Regular', subm=GOLD, lamps=3, lamppower=14, frame=GOLD)
+    sign(c, brand('weddings'), 'YesevaOne-Regular', rani, GILT, size=0.4, sub='weddings & events', subfont='Marcellus-Regular', subm=GILT, lamps=3, lamppower=14, frame=GOLD)
     lights(c, WARM, power=110, n=2, tubes=False, spill=65)
     # marigold strings across the front, and a curtain of small bulbs
     for i in range(int(c.W / 0.32) + 1):
@@ -1289,10 +1290,10 @@ def b_company(c):
     wall = plaster(hx('#ECEDEA'), stain=0.3, bump=0.08)
     green = pr(hx('#00594C'), rough=0.5)
     fr = pr(hx('#20262A'), rough=0.3, metal=0.6)
-    top = 9.3
+    top = 9.05
     base(c, wall, top, pr(hx('#C4C8C6'), rough=0.2), pr(hx('#F3F5F3'), rough=0.8), plinthm=plaster(hx('#4A5054'), stain=0.3))
     sf_glass(c, fr, door='r', kick=0, transom=2.72, mull=1.6)
-    sign(c, brand('company').upper(), 'ArchivoBlack-Regular', em((1, 1, 1), 2.4, base=hx('#E8ECEA')), pr(hx('#00594C'), rough=0.5), size=0.38, sub='road freight · warehousing · cold chain', subfont='Poppins-SemiBold', subm=pr(hx('#00594C'), rough=0.5), spacing=1.05)
+    sign(c, brand('company').upper(), 'ArchivoBlack-Regular', em((1, 1, 1), 1.1, base=hx('#E8ECEA')), pr(hx('#00594C'), rough=0.5), size=0.42, sub='road freight · warehousing · cold chain', subfont='Poppins-SemiBold', subm=pr(hx('#00594C'), rough=0.5), spacing=1.05)
     lights(c, NEUT, power=190, n=2, spill=60)
     # network map: North Indian corridor as dots and lines
     mx0, mx1 = c.X(0.04), c.X(0.6)
@@ -1319,9 +1320,9 @@ def b_company(c):
         box(px + dx - 0.035, px + dx + 0.035, dy - 0.004, dy, FLOOR + dz, FLOOR + dz + sz, tape)
     # clad office floors, green band
     z1 = SIGN_TOP
-    for (zz0, zs, lits) in ((z1, z1 + 0.7, (0, 1)), (6.85, 7.4, (2,))):
+    for (zz0, zs, lits) in ((z1, z1 + 0.7, (0, 1)), (6.85, 7.1, (2,))):
         box(c.a, c.b, 0, WT, zz0, zs, wall)
-        box(c.a, c.b, 0, WT, zs + 1.45, zz0 + 2.55, wall)
+        box(c.a, c.b, 0, WT, zs + 1.45, min(zz0 + 2.55, top - 0.42), wall)
         n = 4
         for i in range(n):
             x0 = c.a + i * c.W / n
@@ -1345,7 +1346,7 @@ def b_portfolio(c):
     top = 7.7
     base(c, wall, top, pr(hx('#4A4A4A'), rough=0.3), grey, plinthm=plaster(hx('#55565A'), stain=0.4))
     sf_glass(c, pr((0.02, 0.02, 0.02), rough=0.4), door='r', kick=0, transom=None, mull=9, doorw=0.95)
-    sign(c, brand('portfolio'), 'Poppins-Medium', None, em((1.0, 0.98, 0.94), 5), size=0.3, sub='photographs', subm=em((0.9, 0.9, 0.88), 1.6), spacing=1.1, up=-0.02)
+    sign(c, brand('portfolio'), 'Poppins-Medium', None, em((1.0, 0.98, 0.94), 7), size=0.38, sub='photographs', subm=em((0.9, 0.9, 0.88), 1.6), spacing=1.1, up=-0.02)
     lights(c, NEUT, power=45, n=1, tubes=False, spill=45)
     # five prints, each with its own picture light: the only colour in the room
     prints = [('#C2553A', 0.52, 0.72), ('#2F6F8F', 0.72, 0.5), ('#E3A82B', 0.5, 0.66), ('#3E6B4A', 0.68, 0.48), ('#8A3B6E', 0.46, 0.62)]
@@ -1476,7 +1477,7 @@ def b_rohit(c):
     top = 8.2
     base(c, wall, top, WOOD_L, pr(hx('#F3EEE2'), rough=0.9), plinthm=plaster(hx('#5A6270'), stain=0.4))
     sf_glass(c, WOOD_M, door='r', kick=0.3, kickm=WOOD_M, transom=None, mull=9, handle=BRASS)
-    sign(c, 'Rohit Sharma', 'Poppins-SemiBold', pr(hx('#0E1A2F'), rough=0.5), em(lamp, 8), size=0.4, sub='websites · chatbots · voice agents', subm=em(hx('#F3EEE2'), 2), up=0.02)
+    sign(c, 'Rohit Sharma', 'Poppins-SemiBold', pr(hx('#0E1A2F'), rough=0.5), em(lamp, 8), size=0.48, sub='websites · chatbots · voice agents', subm=em(hx('#F3EEE2'), 2), up=0.02)
     lights(c, SOFT, power=95, n=2, tubes=False, spill=65)
     # the desk: two screens, a lamp, a shelf of books
     d0, d1 = c.X(0.3), c.X(0.82)
@@ -1667,12 +1668,12 @@ def setup_world():
     for pos, colr in ((0.47, (0.02, 0.03, 0.06, 1)), (0.515, (0.62, 0.36, 0.30, 1)), (0.6, (0.20, 0.26, 0.48, 1)), (0.75, (0.07, 0.14, 0.40, 1))):
         e = els.new(pos)
         e.color = colr
-    bg.inputs['Strength'].default_value = float(arg('world', 1.0))
+    bg.inputs['Strength'].default_value = float(arg('world', 1.45))
     nt.links.new(ramp.outputs[0], bg.inputs['Color'])
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     # the last of the daylight, from the left: gives the street its soft shadows
     sun = bpy.data.lights.new('afterglow', 'SUN')
-    sun.energy = float(arg('sun', 0.35))
+    sun.energy = float(arg('sun', 0.5))
     sun.color = (0.75, 0.82, 1.0)
     sun.angle = math.radians(40)
     o = bpy.data.objects.new('afterglow', sun)
@@ -1713,9 +1714,9 @@ def setup_render(x0, x1, out, transparent=True):
         print('view transform fallback', e)
     vs.exposure = float(arg('exposure', 0.0))
     w = x1 - x0
-    scene.render.resolution_x = int(round(w * PPM))
-    scene.render.resolution_y = int(round((SMAX - SMIN) * PPM))
-    scene.render.resolution_percentage = int(round(SCALE * 100))
+    scene.render.resolution_x = int(round(w * PPM * SCALE))
+    scene.render.resolution_y = int(round((SMAX - SMIN) * PPM * SCALE))
+    scene.render.resolution_percentage = 100
     cam = bpy.data.cameras.new('cam')
     cam.type = 'ORTHO'
     cam.sensor_fit = 'HORIZONTAL'

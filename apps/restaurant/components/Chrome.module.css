@@ -1,0 +1,35 @@
+.header {
+  position: sticky; top: 0; z-index: 40; height: var(--header); display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--gutter); background: var(--cloth); border-bottom: 1px solid var(--line-soft);
+}
+.home { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.mark { display: inline-flex; align-items: baseline; gap: 10px; font-family: var(--display); font-size: 27px; line-height: 1; letter-spacing: 0.005em; color: var(--ivory); white-space: nowrap; }
+.markLarge { composes: mark; font-size: clamp(38px, 5vw, 60px); gap: 16px; }
+.hindi { font-size: 0.62em; color: var(--brass); transform: translateY(-0.04em); }
+.nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
+.link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--ivory-2);
+  text-decoration: none; transition: color 0.3s var(--ease);
+}
+.link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+.link:hover { color: var(--ivory); }
+.link:hover::after { transform: scaleX(1); }
+.book { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.wide { display: none; }
+@media (min-width: 720px) { .wide { display: inline-flex; } span.wide { display: inline; } }
+@media (max-width: 420px) { .nav { gap: 12px; } .link { font-size: 15px; } .mark { font-size: 24px; gap: 7px; } }
+@media (max-width: 359px) { .hindi { display: none; } }
+
+.footer { background: var(--shadow); padding: clamp(40px, 7vw, 88px) var(--gutter) 28px; color: var(--ivory-2); }
+.fTop { display: grid; gap: 36px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .fTop { grid-template-columns: 1.2fr 1.3fr 0.7fr; gap: 56px; } }
+.fLine { margin-top: 14px; max-width: 32ch; }
+.fHours { display: grid; gap: 10px; }
+.fHours div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+.fHours dt { color: var(--brass); font-weight: 600; }
+.fLinks { display: grid; gap: 2px; align-content: start; }
+.fLinks a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.3s var(--ease); }
+.fLinks a:hover { color: var(--brass-hi); }
+.concept { margin-top: clamp(36px, 6vw, 64px); padding-top: 18px; border-top: 1px solid var(--line-soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ivory-3); }
+.concept a { color: var(--brass); text-underline-offset: 3px; }
+.concept a:hover { color: var(--brass-hi); }

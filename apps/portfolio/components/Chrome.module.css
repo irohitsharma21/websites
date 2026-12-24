@@ -1,0 +1,40 @@
+.head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px var(--gutter) 0; min-height: 64px;
+}
+.mark {
+  font-weight: 800; font-size: 1.25rem; letter-spacing: -0.035em; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.nav { display: flex; gap: clamp(2px, 1.6vw, 20px); margin-right: -10px; }
+.link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; text-decoration: none;
+}
+.link span {
+  background: linear-gradient(#000, #000) 0 100% / 0% 2px no-repeat; padding-bottom: 3px;
+  transition: background-size 0.5s var(--ease);
+}
+.link[aria-current='page'] span { background-size: 100% 2px; }
+@media (hover: hover) { .link:hover span { background-size: 100% 2px; } }
+.link:active span { background-size: 100% 4px; }
+
+.foot { padding: clamp(56px, 9vw, 120px) var(--gutter) 28px; }
+.footTop {
+  display: grid; gap: 28px; padding-top: 28px; border-top: 2px solid #000;
+  grid-template-columns: 1fr;
+}
+.footName { font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: -0.04em; line-height: 1; }
+.footName span { display: block; margin-top: 10px; font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.005em; line-height: 1.4; }
+.addr { font-style: normal; }
+.tel { font-variant-numeric: tabular-nums; font-weight: 700; }
+.footNav { display: grid; gap: 0; }
+.footNav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
+@media (hover: hover) { .footNav a:hover { text-decoration-thickness: 4px; } }
+.concept { margin-top: 36px; max-width: 46rem; font-size: 1rem; line-height: 1.5; }
+.concept a { font-weight: 700; }
+.concept > a { display: block; width: fit-content; padding: 10px 0 6px; }
+.concept > span { display: block; }
+@media (min-width: 760px) {
+  .footTop { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+}

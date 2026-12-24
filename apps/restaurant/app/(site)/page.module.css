@@ -1,0 +1,32 @@
+.rest { position: relative; z-index: 30; background: var(--cloth-deep); padding: clamp(20px, 4vw, 56px) var(--gutter) clamp(48px, 8vw, 110px); }
+.band { display: grid; gap: 18px; padding: clamp(34px, 5.5vw, 76px) 0; border-bottom: 1px solid var(--line-soft); scroll-margin-top: var(--header); }
+.last { border-bottom: 0; padding-bottom: 0; }
+.band h2 { font-size: clamp(30px, 3.9vw, 58px); line-height: 1.02; max-width: 12ch; }
+.col { display: grid; gap: 22px; justify-items: start; max-width: 720px; }
+.big { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; color: var(--ivory); max-width: 46ch; }
+.small { color: var(--ivory-3); font-size: 15.5px; max-width: 52ch; }
+.dim { color: var(--ivory-3); }
+.figs { display: flex; flex-wrap: wrap; gap: 18px clamp(28px, 5vw, 64px); }
+.figs dt { font-size: 14.5px; color: var(--ivory-3); }
+.figs dd { font-family: var(--display); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.1; color: var(--brass-hi); }
+.figs small { font-family: var(--text); font-size: 15px; color: var(--ivory-3); }
+.hours { border-collapse: collapse; width: 100%; font-size: 17px; }
+.hours th, .hours td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line-soft); vertical-align: baseline; }
+.hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+.hours th { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--brass-hi); white-space: nowrap; }
+.ways { display: grid; gap: 14px; }
+.ways li { display: grid; gap: 2px; }
+.ways strong { color: var(--brass); font-weight: 600; }
+.ways span { color: var(--ivory-2); max-width: 56ch; }
+.rules { display: grid; gap: 0; counter-reset: r; width: 100%; }
+.rules li { padding: 14px 0; border-bottom: 1px solid var(--line-soft); color: var(--ivory-2); max-width: 60ch; }
+.rules li:first-child { padding-top: 0; }
+@media (max-width: 640px) {
+  .hours, .hours tbody, .hours tr, .hours th, .hours td { display: block; }
+  .hours tr { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .hours tr:last-child { border-bottom: 0; }
+  .hours th, .hours td { padding: 0; border: 0; }
+}
+@media (min-width: 900px) {
+  .band { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+}

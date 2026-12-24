@@ -1,0 +1,290 @@
+{
+  "lamps/chaand-off": {
+    "src": "/img/lamps/chaand-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAwCdASoUABQAPu1qrVEppaQiqAqpMB2JZwDM0BbpwZQA/uyB8Lqyav+pQnbojDDcWyIqRZDQP0lAAAA=",
+    "color": "#473147"
+  },
+  "lamps/chaand-on": {
+    "src": "/img/lamps/chaand-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBQCdASoUABQAPu1gqk2ppSQiMBgMATAdiWUAzBwN2lnF8NljIQJqLLtO8dlE1sQAAP5vvlpZ+p0OIVwh0ZA1fH60hsnfxIryLu1Gd9TuvJe7kmuMAAAA",
+    "color": "#977763"
+  },
+  "lamps/chatai-off": {
+    "src": "/img/lamps/chatai-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAwCdASoUABQAPu1usFKzpiSiqAgCcB2JZwC/OBmJBQAA/u2lQhscFXqFT9wEQn1n/w2gooAAAA==",
+    "color": "#412d40"
+  },
+  "lamps/chatai-on": {
+    "src": "/img/lamps/chatai-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwBACdASoUABQAPu1ep06ppKMiMBgMATAdiWUAs4APS1OsR/xhz63p7A3KLA+IW9QA/nFoDJvfJTFdfH4loBm5hsEyq/vqTrqRnX88lDCTBxZM5oTNzDczB2ZAAA==",
+    "color": "#926f58"
+  },
+  "lamps/chhatri-off": {
+    "src": "/img/lamps/chhatri-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUABQAPu1urlIppiQiqAgBMB2JZwC/OBl03IHo7FUAAP7tpwLqH9xO7pC7RPYlYSRLSzcd8UmzI0hDHQEGNVAA",
+    "color": "#3f2a3e"
+  },
+  "lamps/chhatri-on": {
+    "src": "/img/lamps/chhatri-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoUABQAPu1oqVAppiOtqA1RsB2JYwDM0BEcdZMvtYiu5dJVTFI7KvyxpfQAAP64r0rm7+SFC+a4vlIit+xUz23mprniNUUV9hafe3xkIVGG1h+Diwi6G78OoeoKLOWSMAA=",
+    "color": "#8c6b5c"
+  },
+  "lamps/ghanti-off": {
+    "src": "/img/lamps/ghanti-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoUABQAPu1wsFKppiSiqAgBMB2JaQDDcBeKADAA/u2lITZWQb0C75CIyJ4GLGTmXuxP67g24GAAAA==",
+    "color": "#412d40"
+  },
+  "lamps/ghanti-on": {
+    "src": "/img/lamps/ghanti-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBQCdASoUABQAPt1apU2opSOiN/qoARAbiWUAvkgh4UvfzH7u7Vo5qqG9WvRT2QFAAP7ZI3b72RFQqa0kUiLdkJMGcfoZRffwOBmIFZHELemRgY/2oh+RoN7AAA==",
+    "color": "#6d5350"
+  },
+  "lamps/jharokha-off": {
+    "src": "/img/lamps/jharokha-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoUABQAPu1wsFIppiSiqAgBMB2JZwC7ABEdnrvaOChAAP7LqcvpkF5c9/zLzVtZUbNVuuYFnSEd+QAA",
+    "color": "#412c3f"
+  },
+  "lamps/jharokha-on": {
+    "src": "/img/lamps/jharokha-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBQCdASoUABQAPu1cq02ppKQiMBgMATAdiUATpll5EAInsK00dVjAMCnQrXkcOmMAAP5xacX3sod0OAE1To5SelrEJrM3IJv22e+KiM1RX1MqoPhNkH+WUaLoKn8mrfaPOh+2A3qfIAAA",
+    "color": "#916d59"
+  },
+  "lamps/kansa-off": {
+    "src": "/img/lamps/kansa-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUABQAPu1ur1KppiQiqAgBMB2JZwC+SBZl/XgsfJeAAP7tZu3ig3WNP1DxdyU7HvQ/kZtw+Mcp73AYLT8AAAAA",
+    "color": "#402a3e"
+  },
+  "lamps/kansa-on": {
+    "src": "/img/lamps/kansa-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBQCdASoUABQAPu1ur1IppiQiqAgBMB2JYwC7AAyZPXw+YXE2cRa5IP9jEtlA7LYAAP5wzW8O0BhAFKyfBF/VKEAvTHCtCivz1qxSJ7B3jebL/yACBUOJ5im3Nn4YmFjf7EBl3ewpo3jItChgmibAAAA=",
+    "color": "#926e59"
+  },
+  "lamps/moti-off": {
+    "src": "/img/lamps/moti-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAgCdASoUABQAPu1sq1EppaSiqAqpMB2JZwAAO30RAAD+7MnZC7fbRwd2/exiOpNtHp4W4UAAAA==",
+    "color": "#442f45"
+  },
+  "lamps/moti-on": {
+    "src": "/img/lamps/moti-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoUABQAPu1qrlCppaQiqAqpMB2JYwAAJdx0vQTk4Eu0h7B6O14zAADreFymxVOfGrDRH1/FKqTlz/Q0ahiPbJ3pLaAEEGjeLwpkYdghrVR43Kiy7pFrq+xSUW4YAAAA",
+    "color": "#b39376"
+  },
+  "lamps/seedha-off": {
+    "src": "/img/lamps/seedha-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAwCdASoUABQAPu1sqlGtJaOiqAqpoB2JZwDBzBbppYAA/uzV4YYdIJJWGlQSvGhHq2QyDDPdFMfnBFBoAAAA",
+    "color": "#453045"
+  },
+  "lamps/seedha-on": {
+    "src": "/img/lamps/seedha-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoUABQAPu1oqk8ppiOiMBgIATAdiWMAvkgMWBkJ35AwycpB3l6PtUAA/p6gt+TAx8c+wdeSHXiaK160xuvDjesLC1BZAUDAtPfdlkPrX0Av4A3i5nNwlMcAAAA=",
+    "color": "#836155"
+  },
+  "lamps/surahi-off": {
+    "src": "/img/lamps/surahi-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUABQAPu1qrVEppaQiqAqpMB2JZQCzgBEcn/w84QvQagD+yzDuTXKjMKny6EG62zRm9k4zy9f3hfZqP/7LazSLLXZAiAAAAAA=",
+    "color": "#3d2737"
+  },
+  "lamps/surahi-on": {
+    "src": "/img/lamps/surahi-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUABQAPu1kq06ppaQiKA1RMB2JYgCxG9SA5Z5WsLqodybEBxfANtu11AAA/p2Cmrq1MsAkbYwFWnarm7CMEJQFIMec4RUt2lSjNc0HId8EtWryOdQX9AvBrFJETwp3+OFySCYpYLBgEPpJ4AA=",
+    "color": "#90604d"
+  },
+  "lamps/taak-off": {
+    "src": "/img/lamps/taak-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAwCdASoUABQAPu1wsVKppiSiqAgBMB2JaQDKABan4gAA/u0e6rxO794StDco+J0g6hHHeMAAAA==",
+    "color": "#443045"
+  },
+  "lamps/taak-on": {
+    "src": "/img/lamps/taak-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUABQAPu1cq04ppKQiMBgMATAdiWMAvkgPX9n8Myi4rm2jJangAPtc3/0kvflGjJDxm6MzqR1eqc9AOZstwImO3gjse+9RFYXn9y8xLR8jkleAF4EwyyH7yrXKqd8AAAA=",
+    "color": "#a3846c"
+  },
+  "lamps/teen-off": {
+    "src": "/img/lamps/teen-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUABQAPu1wsVKppiSiqAgBMB2JaQDM0BanFAAA/u0P1bRp3rClci9mAcIlYeCvAAA=",
+    "color": "#443044"
+  },
+  "lamps/teen-on": {
+    "src": "/img/lamps/teen-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwBACdASoUABQAPu1kq04ppaQiKA1RMB2JZQAAKdrw3Dl4qU+CtdNgw5jSX4DAAP0TbJJpORR3QnC11LfeN6Wp86M9dHUvv6GjUMR7bLRJ0R8B00u2izUnAAA=",
+    "color": "#aa8a6d"
+  },
+  "lamps/tokri-off": {
+    "src": "/img/lamps/tokri-off",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUABQAPu1urlIppiQiqAgBMB2JZwCuHBZl/xuJlVl2AP7tpwntsa3oeTeAjeLQ7fLGZJ+nAea6lA5KaAAAAA==",
+    "color": "#402a3c"
+  },
+  "lamps/tokri-on": {
+    "src": "/img/lamps/tokri-on",
+    "w": 900,
+    "h": 900,
+    "widths": [
+      360,
+      540,
+      900
+    ],
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQBACdASoUABQAPu1qrVEppaQiqAqpMB2JQBOmUJBTAh7+0237Bu49/U7UxQAA/nFgplb7E7Qbh9mH6IdvEVGAWAjgFlMLmFh1z46yTugyVYiIEnZIC7f/vk6nnkSLVb3u3Z32sDjZpEQtQAA=",
+    "color": "#8b6451"
+  }
+}

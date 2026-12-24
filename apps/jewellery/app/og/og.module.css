@@ -1,0 +1,7 @@
+.og { position: fixed; inset: 0; z-index: 100; width: 1200px; height: 630px; background: #2a0a10; overflow: hidden; }
+.ring { position: absolute; right: -40px; top: -75px; width: 780px; height: 780px; max-width: none; }
+.text { position: absolute; left: 70px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+.mark { font-family: var(--display); font-size: 104px; line-height: 0.92; letter-spacing: -0.02em; color: var(--ivory); }
+.mark span { color: var(--metal); }
+.line { font-size: 36px; line-height: 1.2; color: var(--ivory); max-width: 14em; }
+.where { font-size: 28px; color: var(--metal); }

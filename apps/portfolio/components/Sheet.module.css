@@ -1,0 +1,83 @@
+.wrap { padding-top: clamp(20px, 3vw, 36px); }
+.controls { padding: 0 var(--gutter); display: grid; gap: 10px; }
+.filters { position: relative; display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0 -10px; }
+.filter {
+  position: relative; z-index: 1; min-height: 46px; padding: 0 10px; border: 0; background: none;
+  font-weight: 650; font-size: 1rem; letter-spacing: -0.015em; white-space: nowrap; color: #000;
+  -webkit-tap-highlight-color: transparent; transition: transform 0.15s var(--ease);
+}
+.filter sup { margin-left: 3px; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; vertical-align: 0.5em; line-height: 0; }
+.filter[aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.filters[data-ringed] .filter[aria-pressed='true'] { text-decoration: none; }
+.filter:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .filter:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .filters[data-ringed] .filter[aria-pressed='true']:hover { text-decoration: none; }
+}
+.ring {
+  position: absolute; left: 0; top: 0; width: 60px; height: 40px; opacity: 0; overflow: visible; pointer-events: none;
+  transition: left 0.62s var(--ease), top 0.62s var(--ease), width 0.62s var(--ease), height 0.62s var(--ease), opacity 0.4s var(--ease);
+}
+.ring path { fill: none; stroke: var(--wax); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; }
+.blurb { max-width: 44rem; min-height: 4.5em; font-size: 1.0625rem; line-height: 1.45; animation: blurb 0.5s var(--ease) backwards; }
+.blurb strong { font-weight: 750; }
+@keyframes blurb { from { opacity: 0; transform: translateY(4px); } }
+
+/* The sheet: strips of film on grey paper. Rows justify themselves: basis = ratio x height, grow = ratio. */
+.sheet {
+  --h: 102px; --rt: 15px; --rb: 28px; --sw: 2.5;
+  display: flex; flex-wrap: wrap; row-gap: 10px; margin-top: clamp(14px, 2vw, 22px);
+}
+.frame {
+  position: relative; box-sizing: content-box;
+  flex: var(--ar) 1 calc(var(--ar) * var(--h));
+  padding: var(--rt) 3px var(--rb);
+  background: var(--film); color: #fff; text-decoration: none; cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+}
+.frame::before, .frame::after, .tail::before, .tail::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 6px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0 27%, var(--grey) 27% 73%, transparent 73% 100%) 0 0 / 13px 100% round;
+}
+.frame::before, .tail::before { top: 4px; }
+.frame::after, .tail::after { bottom: 4px; }
+.frame:focus-visible { outline: 3px solid var(--wax); outline-offset: -1px; z-index: 3; }
+.pic { display: block; transition: transform 0.2s var(--ease); }
+.pic img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); }
+.frame:active .pic { transform: scale(0.985); }
+.frame[data-away] .pic { visibility: hidden; }
+.num, .numA {
+  position: absolute; bottom: 12px; font-size: 0.75rem; line-height: 14px; font-weight: 650;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+}
+.num { left: 7px; }
+.numA { right: 7px; }
+.num::after {
+  content: ''; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 2px; background: var(--wax);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease);
+}
+@media (hover: hover) { .frame:hover .num::after { transform: scaleX(1); } }
+.frame:focus-visible .num::after { transform: scaleX(1); }
+.tail { position: relative; flex: 1000 1 0px; min-width: 0; overflow: hidden; background: var(--film); }
+
+.mark {
+  position: absolute; z-index: 2; left: -3px; top: calc(var(--rt) - 6px);
+  width: calc(100% + 6px); height: calc(100% - var(--rt) - var(--rb) + 12px);
+  overflow: visible; pointer-events: none;
+}
+.mark path {
+  fill: none; stroke: var(--wax); stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; opacity: 0.96;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  animation: draw 0.95s cubic-bezier(0.5, 0, 0.2, 1) backwards; animation-delay: calc(0.55s + var(--o) * 0.14s);
+}
+@keyframes draw { 0% { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 0.96; } 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .mark path { animation: none; } }
+
+@media (min-width: 520px) { .sheet { --h: 128px; } }
+@media (min-width: 760px) {
+  .sheet { --h: 168px; --rt: 17px; --rb: 30px; --sw: 1.9; row-gap: 14px; margin-left: var(--gutter); margin-right: var(--gutter); }
+  .filter { font-size: 1.0625rem; padding: 0 12px; }
+  .filters { margin: 0 -12px; }
+}
+@media (min-width: 1200px) { .sheet { --h: 208px; --sw: 1.6; } }
+@media (min-width: 1800px) { .sheet { --h: 248px; --sw: 1.4; } }

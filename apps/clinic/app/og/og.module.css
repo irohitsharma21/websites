@@ -1,0 +1,88 @@
+.card {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 48px;
+  width: 1200px;
+  height: 630px;
+  padding: 56px 60px;
+  background: #f4f7fa;
+  font-size: 18px;
+  overflow: hidden;
+}
+.left {
+  display: grid;
+  align-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #12355b;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.brand > span {
+  display: grid;
+}
+.brand span span {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: #3d5673;
+}
+.q {
+  color: #12355b;
+  font-size: 82px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin-top: 8px;
+}
+.qHi {
+  color: #b5371f;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.where {
+  color: #10294a;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tiles {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+.tiles li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 88px;
+  padding: 14px 20px;
+  background: #fff;
+  border: 2px solid #a9b8c9;
+  border-radius: 16px;
+  color: #0b2440;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tiles li > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #ffede7;
+  color: #b5371f;
+}
+.tiles svg {
+  width: 34px;
+  height: 34px;
+}

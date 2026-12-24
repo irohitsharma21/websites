@@ -20,7 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, str(arg('out', '../assets-src/renders'))))
 SCALE = float(arg('scale', 1.0))
 SAMPLES = int(arg('samples', 96))
-W, H = 1800, 1440
+W = int(arg('w', 1440))
+H = int(W * 0.8)
 CM = 0.01
 os.makedirs(OUT, exist_ok=True)
 

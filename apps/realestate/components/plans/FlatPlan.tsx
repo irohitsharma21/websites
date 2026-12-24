@@ -89,6 +89,8 @@ interface SheetProps {
   title: string
   shortTitle: string
   lobbyLabel: { at: Pt; text: string }
+  /** Narrow sheets put the title on its own line under the scale bar. */
+  stack: boolean
   uid: string
   className: string
   interactive: boolean
@@ -96,8 +98,9 @@ interface SheetProps {
   onRoom?: (id: string | null) => void
 }
 
-function Sheet({ layout, bounds, orient, ls, title, shortTitle, lobbyLabel, uid, className, interactive, activeRoom, onRoom }: SheetProps) {
-  const f: Frame = useMemo(() => makeFrame(bounds, orient, { t: 1.0, r: 0.9, b: 2.9, l: 2.0 }), [bounds, orient])
+function Sheet({ layout, bounds, orient, ls, title, shortTitle, lobbyLabel, stack, uid, className, interactive, activeRoom, onRoom }: SheetProps) {
+  const bottom = stack ? (470 + 0.9 * ls * U) / U : 3.9
+  const f: Frame = useMemo(() => makeFrame(bounds, orient, { t: 1.0, r: 0.9, b: bottom, l: 2.0 }), [bounds, orient, bottom])
   const walls = useMemo(() => cutWalls(wallsOf(layout), layout.doors), [layout])
   const inside = layout.rooms.filter((r) => r.kind !== 'out')
   const outside = layout.rooms.filter((r) => r.kind === 'out')
@@ -121,7 +124,7 @@ function Sheet({ layout, bounds, orient, ls, title, shortTitle, lobbyLabel, uid,
     const rw = (orient === 'north' ? x1 - x0 : y1 - y0) * U
     const rh = (orient === 'north' ? y1 - y0 : x1 - x0) * U
     const availW = (r.labelAt ? Math.min(rw, 760) : rw) - 36
-    const est = (t: string, size: number) => t.length * size * 0.6
+    const est = (t: string, size: number) => t.length * size * 0.68
     let text = r.name
     if (est(text, L) > availW && r.abbr) text = r.abbr
     let size = L
@@ -200,7 +203,7 @@ function Sheet({ layout, bounds, orient, ls, title, shortTitle, lobbyLabel, uid,
         <Seg key={i} f={f} a={a} b={b} className={s.slabEdge} />
       ))}
       <g clipPath={`url(#${uid}-clip)`}>
-        <Core f={f} label={lobbyLabel} />
+        <Core f={f} label={{ ...lobbyLabel, rotate: orient === 'east' }} />
       </g>
 
       {inside.map((r) => (
@@ -234,11 +237,11 @@ function Sheet({ layout, bounds, orient, ls, title, shortTitle, lobbyLabel, uid,
       <g className={s.fade}>
         <Dim f={f} a={orient === 'north' ? [ix0, iy0] : [ix0, iy1]} b={orient === 'north' ? [ix1, iy0] : [ix0, iy0]} n={[0, 1]} off={(orient === 'north' ? iy0 - by0 : ix0 - bx0) * U + 96} text={mm(orient === 'north' ? ix1 - ix0 : iy1 - iy0)} />
         <Dim f={f} a={orient === 'north' ? [ix0, iy1] : [ix1, iy1]} b={orient === 'north' ? [ix0, iy0] : [ix0, iy1]} n={[-1, 0]} off={(orient === 'north' ? ix0 - bx0 : by1 - iy1) * U + 96} text={mm(orient === 'north' ? iy1 - iy0 : ix1 - ix0)} />
-        <ScaleBar x={sheetLeft} y={sheetBottom + 196} />
-        <text x={sheetLeft + 5 * U + 90} y={sheetBottom + 196 + 18} className={`fig ${s.title}`}>
+        <ScaleBar x={sheetLeft} y={sheetBottom + 284} />
+        <text x={stack ? sheetLeft : sheetLeft + 5 * U + 110} y={stack ? sheetBottom + 284 + 150 + L * 0.7 : sheetBottom + 284 + 20} className={`fig ${s.title}`}>
           {shortTitle}
         </text>
-        <NorthArrow f={f} x={f.w - 0.9 * U - L * 1.5} y={sheetBottom + 190} r={L * 1.3} />
+        <NorthArrow f={f} x={f.w - 0.9 * U - L * 1.5} y={sheetBottom + 310} r={L * 1.3} />
       </g>
 
       {interactive &&
@@ -275,7 +278,7 @@ export function FlatPlan({ type, unit, className, interactive = false, activeRoo
   const sizes = { A: { wide: 0.43, narrow: 0.47 }, B: { wide: 0.46, narrow: 0.6 }, S: { wide: 0.62, narrow: 0.8 } }[type]
   const narrowOrient: Orient = type === 'B' ? 'north' : 'east'
   const shortTitle = type === 'A' ? `3 BHK · ${facingLabel(u === '02' ? 'south-east' : 'north-east')} · ${u}` : type === 'B' ? '4 BHK · West · 03' : 'Sky residence · Levels 31–32'
-  const lobbyLabel: { at: Pt; text: string } = type === 'A' ? { at: [2.4, u === '02' ? -0.55 : 0.55], text: 'Lobby' } : type === 'B' ? { at: [-3.6, 0], text: 'Lobby' } : { at: [0, 0], text: 'Lift lobby' }
+  const lobbyLabel: { at: Pt; text: string } = type === 'A' ? { at: [2.4, u === '02' ? -0.55 : 0.55], text: 'Lobby' } : type === 'B' ? { at: [-3.3, 0], text: 'Lobby' } : { at: [0, 0], text: 'Lift lobby' }
   const shared = { layout, bounds, title, shortTitle, lobbyLabel, interactive, activeRoom, onRoom }
   return (
     <div
@@ -284,8 +287,8 @@ export function FlatPlan({ type, unit, className, interactive = false, activeRoo
       data-inview={inView}
       data-plan={info.slug}
     >
-      <Sheet {...shared} orient="north" ls={sizes.wide} uid={`${uid}w`} className={s.wide} />
-      <Sheet {...shared} orient={narrowOrient} ls={sizes.narrow} uid={`${uid}n`} className={s.narrow} />
+      <Sheet {...shared} orient="north" ls={sizes.wide} stack={false} uid={`${uid}w`} className={s.wide} />
+      <Sheet {...shared} orient={narrowOrient} ls={sizes.narrow} stack uid={`${uid}n`} className={s.narrow} />
     </div>
   )
 }

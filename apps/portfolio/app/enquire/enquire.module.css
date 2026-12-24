@@ -1,0 +1,8 @@
+.cols { display: grid; gap: 48px; margin-top: clamp(24px, 4vw, 56px); }
+.side { display: grid; gap: 22px; align-content: start; }
+.facts { display: grid; border-top: 2px solid #000; margin: 0; }
+.facts div { padding: 12px 0 14px; border-bottom: 2px solid #000; }
+.facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+.facts dt { font-weight: 800; letter-spacing: -0.015em; }
+.tel { font-variant-numeric: tabular-nums; }
+@media (min-width: 960px) { .cols { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 72px; } }

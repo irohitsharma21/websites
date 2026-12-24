@@ -1,0 +1,7 @@
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0f4c45; color: #f4ede0; }
+.pic { position: absolute; right: -235px; top: -175px; width: 1225px; height: 980px; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 40%); mask-image: linear-gradient(90deg, transparent 22%, #000 40%); }
+.text { position: absolute; left: 64px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.hindi { font-family: var(--display); font-size: 58px; line-height: 1; color: #e3c272; }
+.text h1 { font-size: 150px; line-height: 1; margin-top: 4px; letter-spacing: -0.01em; }
+.line { font-size: 40px; font-weight: 600; margin-top: 18px; }
+.where { font-size: 34px; color: #e3c272; margin-top: 2px; }

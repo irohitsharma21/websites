@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react'
 import { Archivo } from 'next/font/google'
-import { buildMetadata, buildViewport } from '@rohit/kit/seo'
+import { buildMetadata, buildViewport, jsonLd } from '@rohit/kit/seo'
 import { SITE_URL } from '@/site'
+import { Header } from '@/components/site/Header'
+import { Footer } from '@/components/site/Footer'
+import { AssistantLauncher } from '@/components/assistant/Launcher'
+import { project } from '@/content/project'
 import './globals.css'
 
 // One variable file carries every width and weight the site uses.
@@ -24,6 +28,23 @@ export const metadata = buildMetadata({
 })
 export const viewport = buildViewport('#0b2a4a')
 
+const structured = {
+  '@context': 'https://schema.org',
+  '@type': 'ApartmentComplex',
+  name: project.fullName,
+  description: 'A concept website for a fictional residential tower. Not a real project.',
+  url: SITE_URL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Sector 65, Golf Course Extension Road',
+    addressLocality: 'Gurugram',
+    addressRegion: 'Haryana',
+    postalCode: '122102',
+    addressCountry: 'IN',
+  },
+  numberOfAccommodationUnits: project.homes,
+}
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={archivo.variable}>
@@ -31,7 +52,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <Header />
         {children}
+        <Footer />
+        <AssistantLauncher />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
       </body>
     </html>
   )

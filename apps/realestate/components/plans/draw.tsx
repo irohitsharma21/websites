@@ -1,6 +1,6 @@
 // Shared drawing parts for the plans: the coordinate mapping, the core, dimension strings, north arrow,
 // scale bar. Everything is drawn in centimetres (1 m = 100 units) so lettering sizes stay whole numbers.
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import geometry from '@/content/geometry.json'
 import type { Pt } from './plan-data'
 import s from './plans.module.css'
@@ -70,7 +70,7 @@ export function sheetRect(f: Frame, r: [number, number, number, number]) {
   return { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]) }
 }
 
-export function Seg({ f, a, b, className, style }: { f: Frame; a: Pt; b: Pt; className?: string; style?: React.CSSProperties }) {
+export function Seg({ f, a, b, className, style }: { f: Frame; a: Pt; b: Pt; className?: string; style?: CSSProperties }) {
   const p = f.T(a)
   const q = f.T(b)
   return <line x1={p[0].toFixed(1)} y1={p[1].toFixed(1)} x2={q[0].toFixed(1)} y2={q[1].toFixed(1)} className={className} style={style} pathLength={1} />
@@ -93,7 +93,7 @@ export function HatchDefs({ id }: { id: string }) {
 const C = geometry.core
 
 /** Lifts, stairs and the lobby inside the core. Shared by the floor plate and the flat plans. */
-export function Core({ f, label = { at: [0, 0], text: 'Lift lobby' } }: { f: Frame; label?: { at: Pt; text: string } | null }) {
+export function Core({ f, label = { at: [0, 0], text: 'Lift lobby' } }: { f: Frame; label?: { at: Pt; text: string; rotate?: boolean } | null }) {
   const lifts: [number, number, number, number][] = [
     [-4.4, 1.35, -2.35, 3.65],
     [-2.2, 1.35, -0.15, 3.65],
@@ -139,7 +139,7 @@ export function Core({ f, label = { at: [0, 0], text: 'Lift lobby' } }: { f: Fra
         </g>
       ))}
       {label && (
-        <text x={lc[0]} y={lc[1]} className={`fig ${s.lobby}`} textAnchor="middle" dominantBaseline="central">
+        <text x={lc[0]} y={lc[1]} className={`fig ${s.lobby}`} textAnchor="middle" dominantBaseline="central" transform={label.rotate ? `rotate(-90 ${lc[0]} ${lc[1]})` : undefined}>
           {label.text}
         </text>
       )}

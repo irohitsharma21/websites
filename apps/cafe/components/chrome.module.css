@@ -1,0 +1,128 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+}
+.word {
+  font-size: 1.625rem;
+  line-height: 1;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  padding: 10px 0;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.nav {
+  display: none;
+  gap: clamp(16px, 2.2vw, 34px);
+}
+.nav a {
+  position: relative;
+  padding: 12px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.4s var(--ease);
+}
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.order {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px 1px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.18s var(--ease);
+}
+.order:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.order:active {
+  transform: translateY(2px);
+}
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+  }
+  .word {
+    font-size: 1.875rem;
+  }
+}
+
+.footer {
+  margin-top: clamp(56px, 9vw, 120px);
+  padding: clamp(36px, 6vw, 72px) var(--gutter) 28px;
+  border-top: 3px solid var(--ink);
+}
+.big {
+  margin: 0;
+  font-size: clamp(2.2rem, 8.4vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cols {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(24px, 4vw, 48px);
+  font-weight: 500;
+}
+.cols p {
+  margin: 0;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.links a {
+  padding: 6px 0;
+  font-weight: 700;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.concept {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.concept a {
+  padding: 6px 0;
+  font-weight: 700;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+.concept span {
+  padding: 6px 0;
+  max-width: 70ch;
+}
+@media (min-width: 760px) {
+  .cols {
+    grid-template-columns: 1fr 1.2fr auto;
+    gap: 40px;
+  }
+}

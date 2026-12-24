@@ -1,4 +1,13 @@
 # Assets — weddings
 
+No photographs, renders or downloaded artwork are used on this site. Every ornament is drawn in code.
+
 | File | What | Source | Author | Licence |
 |---|---|---|---|---|
+| `lib/tiles.ts` | Marigold strings, mango-leaf ends, festoon bulbs, shisha mirror latkans, tassels, roses, blossoms, dahlias, foliage, tealight orb and flame, the four border trims, list bullets (SVG generated at build time, inlined as CSS custom properties) | Drawn for this site | Rohit Sharma (concept build) | Original work |
+| `lib/henna.ts`, `components/Canopy.tsx` | Henna mandala, paisleys and vine (generated SVG paths) | Drawn for this site | Rohit Sharma (concept build) | Original work |
+| `components/Chrome.tsx` | Function glyphs and arrow icons (inline SVG) | Drawn for this site | Rohit Sharma (concept build) | Original work |
+| `app/icon.svg` | Favicon: a marigold on rani pink | Drawn for this site | Rohit Sharma (concept build) | Original work |
+| `public/og.jpg` | Share image, a screenshot of this site's own `/og/` route | Generated with `scripts/og.mjs` | Rohit Sharma (concept build) | Original work |
+| Gloock (400) | Display typeface, self-hosted by `next/font` | https://fonts.google.com/specimen/Gloock | Duarte Pinto | SIL Open Font Licence 1.1 |
+| Instrument Sans (400, 500, 600) | Text typeface, self-hosted by `next/font` | https://fonts.google.com/specimen/Instrument+Sans | Rodrigo Fuenzalida, Jordan Egstad | SIL Open Font Licence 1.1 |

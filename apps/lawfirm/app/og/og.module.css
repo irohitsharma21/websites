@@ -1,0 +1,44 @@
+.card {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 1200px;
+  height: 630px;
+  background: #fff;
+  color: #111;
+  padding: 58px 76px 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 14px solid #111;
+}
+.top {
+  font-size: 27px;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.name {
+  font-size: 138px;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  font-variation-settings: 'opsz' 72;
+  margin-top: -6px;
+}
+.amp {
+  font-style: italic;
+  color: #6b0f1a;
+  margin-right: 0.04em;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 2px solid #111;
+  padding-top: 20px;
+  font-size: 34px;
+}
+.it {
+  font-style: italic;
+  color: #4a4a4a;
+}

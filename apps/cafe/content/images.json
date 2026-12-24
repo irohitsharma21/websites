@@ -1,0 +1,145 @@
+{
+  "bakes/bun": {
+    "src": "/img/bakes/bun",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwIszAyResnSUGrSmY+8AA/u6hvHKkUmxc5tJHILDvk+/ASx7TradxbT6EHYh7AdQw1TTyj2rhoPwBsbDUNk5Si3bqgMh2zBGL8QAHHf1jo7XNyzczJ6OKY3C0ZZYHdMrnXPWb2wPSsJvjas1dIqqfx2OBwbAA",
+    "color": "#7a422a"
+  },
+  "bakes/chai": {
+    "src": "/img/bakes/chai",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYgCdMoMft0idEWdW62xbqP4HHqRAAP7CKcTzzvzZ4TpGtdbcoac3u6TbB4mGrvm10F5Jyypo5QRJ6sjna47xQGr7EG6IcWybeDfA5Govrt7jKKuX7r9bUXhOBS/YuU2GVGBREimEVyQqUhrwDMqWblfTTL74DXmW1QAA",
+    "color": "#5c4937"
+  },
+  "bakes/fruit-cake": {
+    "src": "/img/bakes/fruit-cake",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwACnduwl/bdsoNwSPkeAA/uhB26ohItqKQDS5TSoXemLNO8V8/RUyOBHTtP/rbBhXZUSCT/qB/KWyEH+Qk+rZHKWoBCIRlwog8NidJtJz/K2ugB3C3MheA1Sb9CabCa+9wDUGpJYAAA==",
+    "color": "#cea066"
+  },
+  "bakes/milk-bread": {
+    "src": "/img/bakes/milk-bread",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoADKSFMEC/To57d6AD+5zsx/50fZ4y7UKd3AHg6OH4ExTJ74EqexKNglal88HvS8FGsUfrM2vfbqxQ6AGEeYWpLJ/bM646utyoPBr9bDVJ+sgVYceoktHr5hgZFiKn8wWGVi7KmrD6vd4mKtiSAAA==",
+    "color": "#c1854f"
+  },
+  "bakes/nankhatai": {
+    "src": "/img/bakes/nankhatai",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdL1yAiGPQCCi7YgAA/mAFNt740M9FtW5M1vmBcGRMaSqLZkWl3vZeb7LB55gRI/t0Fd9ycfryfX+d45tkhLT8heyXXSMnwGvxAkZafROmkFRAEqBg0XVIp3AA",
+    "color": "#c5aa90"
+  },
+  "bakes/oven": {
+    "src": "/img/bakes/oven",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JQBbZBH26HqeapAvjgAD+5ScdLpgQ3AwqVuheE88IGnArx5cPaXa7iXxm4f66GwGFenWT8mlG2Cz+jaFYarAyiPvRL0i1+7LUqj0cNzkm0eI36+KbktkAAAA=",
+    "color": "#423338"
+  },
+  "bakes/patties": {
+    "src": "/img/bakes/patties",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoLUC7O89UAhnWN2Ubq134AA/rXcFY1DsdWP1reVeeJMGwjEOdMknNU6ItifXZUQd8t6+HMVfmlghnyUWSMZWj9AV+Xv4dgzhpIrrTL5smdwGqwVQp1U+R4D53l7DL5d2VumaAbph3HbeN4I8HoPpNTv5MVhmfagfw51k7vrcvaBBFIIcEJp+AowFR5EM9+UoLTjoAAA",
+    "color": "#db9a55"
+  },
+  "bakes/pav": {
+    "src": "/img/bakes/pav",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoMYJn/G8C4DmfwqVikBqvw3/fzFgAD+wSkL5LMFyL+u8fg2NYZQC9SKPYDfNQ9Hh4DH1XYbTQ2mRd9brK6NLu9aTFZxUREli8hEWEcKXOLKPFJpj2lOKkCBafzcC2rFX5WpXNsfh8JiOJ8J5Q5Qh6jzEFB/aY94t58DlC0tKDTFwZzfS5+I0gvRKiqoNNqW/QDo85BJQJAAAA==",
+    "color": "#9b7134"
+  },
+  "bakes/plum-cake": {
+    "src": "/img/bakes/plum-cake",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JagCdMoAC2/WUeiN8fTuZAAD9sPbOhTJatQ0owGqCmXbtzyPgodKg1QmX7+YKrAAhXLyWE9GgeFyMDvBVv+Q/Tt01lso+U/O3ykY0At0XwJb4D8G1wujuhE9A1jpqCH72na4/raPQmm/4L7jA0DnAo8XYgJBupp0RcdI/gAA=",
+    "color": "#8d6144"
+  },
+  "bakes/puff": {
+    "src": "/img/bakes/puff",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwACKtmjsmkjqqTegAAP7lLXrCHMGnT1FoYt3L9QezOB22SJaAfk8Kah3KPFw+Ykx+V7HZvbc11cLw+L0cYgd78cVhSzz5Nzl1ewsLtFpiBSv0ysz4fJxwe7GRkGpwREpyaqvI2nvjGvp4uCAAAA==",
+    "color": "#7a563a"
+  },
+  "bakes/rusk": {
+    "src": "/img/bakes/rusk",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbAC7ACF52+H6EULF5IPFgAD+8rFMC0rnv7e3N/HjKQgNEEOLlRakopv0VnxTlKrDMunK7tDByARX0RcujNDUBH799ROpc7y9mEmeN9g3xo6ayUvbPmJ8kzyZ9ScKZb5l2AAA",
+    "color": "#4e3221"
+  }
+}

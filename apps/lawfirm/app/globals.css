@@ -1,4 +1,726 @@
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; }
-img, picture, video, canvas, svg { display: block; max-width: 100%; }
+/* Raizada Kidwai & Bhalla — the page as a typeset object.
+   One typeface (Newsreader), one weight, two inks. Vertical space is counted in lines of text. */
+
+:root {
+  --paper: #fff;
+  --ink: #111;
+  --ink-2: #4a4a4a;
+  --ink-3: #6f6f6f;
+  --rule: #d4d4d4;
+  --red: #6b0f1a;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* reading size and the baseline unit */
+  --body: clamp(1.125rem, 1.02rem + 0.42vw, 1.3125rem);
+  --line: calc(var(--body) * 1.5);
+
+  /* the printer's scale, relative to a twelve-point body */
+  --fs-note: calc(var(--body) * 0.78);
+  --fs-small: calc(var(--body) * 0.875);
+  --fs-lead: calc(var(--body) * 1.1667);
+  --fs-side: calc(var(--body) * 1.4);
+  --fs-title: clamp(2.25rem, 1.3rem + 3.5vw, 3.75rem);
+  --fs-display: clamp(2.125rem, 1.1rem + 4.1vw, 4.25rem);
+  --fs-caps: max(0.8125rem, calc(var(--body) * 0.72));
+
+  /* the page: left margin for side-heads, text, right margin for notes */
+  --col-a: 13rem;
+  --col-b: 36rem;
+  --col-c: 15rem;
+  --gap: 3rem;
+  --gutter: 1.375rem;
+  --page: calc(var(--col-a) + var(--col-b) + var(--col-c) + 2 * var(--gap));
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first last;
+  scroll-padding-top: 1.5rem;
+  background: var(--paper);
+}
+@media (min-width: 112.5rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-news), 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+  font-size: var(--body);
+  line-height: 1.5;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: proportional-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+table {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+b,
+strong,
+th {
+  font-weight: 400;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+dd {
+  text-wrap: pretty;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+em,
+i,
+cite {
+  font-style: italic;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* room for the notice slip at the foot of a phone screen, until it has been read */
+html:not([data-notice='read']) body {
+  padding-bottom: 12.5rem;
+}
+@media (min-width: 44rem) {
+  html:not([data-notice='read']) body {
+    padding-bottom: 7.5rem;
+  }
+}
+@media (min-width: 76rem) {
+  html:not([data-notice='read']) body {
+    padding-bottom: 6rem;
+  }
+}
+@media print {
+  html body {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* ───────────────────────── Links, focus */
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: max(1px, 0.055em);
+  text-underline-offset: 0.2em;
+  transition:
+    color 0.3s var(--ease),
+    text-decoration-color 0.3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  a:hover {
+    color: var(--red);
+  }
+}
+a:active {
+  color: var(--red);
+  text-decoration-thickness: max(2px, 0.1em);
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  transform: translateY(-120%);
+  z-index: 20;
+  padding: 0.5rem 0.875rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: var(--fs-small);
+}
+.skip:focus {
+  transform: none;
+  color: var(--paper);
+}
+
+/* ───────────────────────── The three voices */
+
+/* Small capitals. Newsreader has none drawn, so these are capitals from the six-point optical master
+   at three-quarter size: the low-size master is wider and darker, which is what a small capital is. */
+.sc {
+  font-size: 0.74em;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.caps {
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+.title .sc,
+.display .sc {
+  font-variation-settings: 'opsz' 20;
+  letter-spacing: 0.03em;
+}
+
+.display {
+  font-size: var(--fs-display);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+.title {
+  font-size: var(--fs-title);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.42;
+}
+.small {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.muted {
+  color: var(--ink-2);
+}
+.red {
+  color: var(--red);
+}
+.nowrap {
+  white-space: nowrap;
+}
+/* an opening quotation mark hangs in the margin (Safari does it natively) */
+@supports not (hanging-punctuation: first) {
+  .hang {
+    text-indent: -0.43em;
+  }
+}
+
+/* ───────────────────────── The page grid */
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: var(--gutter);
+}
+.spread + .spread {
+  margin-top: calc(var(--line) * 2.5);
+}
+.spread > * {
+  min-width: 0;
+}
+/* side-head: the section heading, hung in the left margin on wide pages */
+.side {
+  font-size: var(--fs-side);
+  line-height: 1.2;
+  font-style: italic;
+  margin-bottom: calc(var(--line) * 0.5);
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.body > * {
+  min-width: 0;
+}
+.gap {
+  margin-top: calc(var(--line) * 0.5);
+}
+.gap1 {
+  margin-top: var(--line);
+}
+.gap2 {
+  margin-top: calc(var(--line) * 2);
+}
+
+/* book paragraphs: no space between, first line indented, none after a heading or a list */
+.prose > p ~ p {
+  text-indent: 1.5em;
+}
+.prose > :is(ul, ol, table, h3, div, .lead) + p,
+.prose > :is(ul, ol, table, h3, div, .lead) + .note + p {
+  text-indent: 0;
+  margin-top: calc(var(--line) * 0.5);
+}
+
+@media (min-width: 44rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+  .spread {
+    padding-inline: clamp(4.5rem, 15vw, 9rem) clamp(2.5rem, 7vw, 5rem);
+  }
+  .spread > * {
+    max-width: var(--col-b);
+  }
+}
+@media (min-width: 62rem) {
+  .spread {
+    padding-inline: clamp(2.5rem, 6vw, 5rem);
+  }
+  .spread > * {
+    max-width: none;
+  }
+  .side {
+    max-width: var(--col-b);
+  }
+  .body {
+    grid-template-columns: minmax(0, var(--col-b)) var(--col-c);
+    column-gap: var(--gap);
+  }
+  .body > * {
+    grid-column: 1;
+  }
+  .body > .note {
+    grid-column: 2;
+  }
+  .body > .wide {
+    grid-column: 1 / -1;
+  }
+  .prose > p {
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+}
+@media (min-width: 76rem) {
+  .spread {
+    grid-template-columns: var(--col-a) minmax(0, 1fr);
+    column-gap: var(--gap);
+    width: 100%;
+    max-width: calc(var(--page) + 4rem);
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+  .spread > * {
+    grid-column: 2;
+  }
+  .spread > .side {
+    grid-column: 1;
+    max-width: none;
+    margin-bottom: 0;
+    /* first baseline of the side-head sits on the first baseline of the text */
+    margin-top: -0.131em;
+  }
+  .spread > .all {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ───────────────────────── Margin notes */
+
+.note {
+  font-size: var(--fs-note);
+  line-height: 1.45;
+  color: var(--ink-2);
+  /* folded into the text on phones and tablets: an inset with a red rule */
+  margin-block: calc(var(--line) * 0.5);
+  padding-left: 0.875rem;
+  border-left: 1px solid var(--red);
+  text-indent: 0;
+  hyphens: manual;
+}
+.note b {
+  color: var(--red);
+  font-size: 0.86em;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 0.5em;
+}
+.note .sc {
+  font-size: 0.8em;
+}
+@media (min-width: 62rem) {
+  .note {
+    margin-block: 0;
+    padding-left: 0;
+    border-left: 0;
+    align-self: start;
+    /* first baseline level with the paragraph beside it */
+    padding-top: 0.303em;
+  }
+  .note b {
+    display: block;
+    margin: 0 0 0.1em;
+  }
+  .note.gap {
+    margin-top: calc(var(--line) * 0.5);
+  }
+  .note.gap1 {
+    margin-top: var(--line);
+  }
+}
+
+/* ───────────────────────── Lists */
+
+.dash > li {
+  position: relative;
+  padding-left: 1.4em;
+}
+.dash > li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+}
+.dash > li + li {
+  margin-top: calc(var(--line) * 0.25);
+}
+
+/* steps: the numerals hang outside the text block where there is a margin to hang in */
+.steps {
+  counter-reset: step;
+}
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 1.6em;
+}
+.steps > li + li {
+  margin-top: calc(var(--line) * 0.5);
+}
+.steps > li::before {
+  content: counter(step) '.';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 44rem) {
+  .steps > li {
+    padding-left: 0;
+  }
+  .steps > li::before {
+    left: -1.6em;
+  }
+}
+
+/* ───────────────────────── Tables (rules only where a rule says something) */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.table caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.5rem;
+  color: var(--ink-2);
+}
+.table thead th {
+  text-align: left;
+  padding: 0.5rem 0 0.4rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.table tbody th,
+.table td {
+  text-align: left;
+  vertical-align: baseline;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.table tbody tr:first-child > * {
+  border-top: 0;
+}
+.table .num,
+.table thead .num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 1.25rem;
+}
+.table .sub {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+  line-height: 1.4;
+}
+
+/* ───────────────────────── Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.25rem 1.5rem 0.2rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.25;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+}
+.btn:active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  transform: translateY(1px);
+}
+.btn.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .btn.quiet:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+}
+.btn.quiet:active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  background: var(--ink-3);
+  border-color: var(--ink-3);
+  color: #fff;
+  cursor: default;
+  transform: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  margin: 0;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.printonly {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ───────────────────────── Print: a practice page or a finder note as a clean memorandum */
+
+@page {
+  size: A4;
+  margin: 22mm 22mm 24mm 30mm;
+  @top-left {
+    content: 'Raizada Kidwai & Bhalla, Advocates & Solicitors';
+    font-family: Georgia, serif;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    color: #444;
+  }
+  @top-right {
+    content: 'General information, not legal advice';
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 8pt;
+    color: #444;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: Georgia, serif;
+    font-size: 9pt;
+  }
+}
+@media print {
+  :root {
+    --body: 10.5pt;
+    --fs-title: 26pt;
+    --fs-display: 26pt;
+    --fs-caps: 7.6pt;
+    --ink-2: #333;
+    --rule: #999;
+  }
+  html {
+    font-size: 10.5pt;
+  }
+  body {
+    -webkit-font-smoothing: auto;
+  }
+  .noprint,
+  .skip {
+    display: none !important;
+  }
+  html {
+    hanging-punctuation: none;
+  }
+  .hang {
+    text-indent: 0;
+  }
+  .printonly {
+    display: block;
+  }
+  a {
+    text-decoration: none;
+  }
+  .spread {
+    display: block;
+    padding: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .spread + .spread {
+    margin-top: calc(var(--line) * 1.25);
+  }
+  .spread > * {
+    max-width: none;
+  }
+  .side {
+    font-size: 13pt;
+    margin: 0 0 0.35em;
+    break-after: avoid;
+  }
+  /* text and margin notes side by side, as on the wide screen */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42mm;
+    column-gap: 7mm;
+  }
+  .body > * {
+    grid-column: 1;
+  }
+  .body > .note {
+    grid-column: 2;
+    margin: 0;
+    padding: 0.2em 0 0;
+    border: 0;
+    font-size: 8pt;
+  }
+  .body > .wide {
+    grid-column: 1 / -1;
+  }
+  .note b {
+    display: block;
+    color: var(--red);
+  }
+  .steps > li {
+    padding-left: 1.6em;
+  }
+  .steps > li::before {
+    left: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  tr,
+  li,
+  .keep {
+    break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

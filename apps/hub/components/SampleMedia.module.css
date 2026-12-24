@@ -1,0 +1,32 @@
+.media { display: grid; gap: 1.5rem; align-items: end; }
+.desk, .hand { margin: 0; min-width: 0; }
+.hand { width: min(56%, 15rem); }
+.screen, .phone { position: relative; overflow: hidden; background: var(--dusk-900); border: 5px solid var(--ink); }
+.screen { border-radius: 10px; }
+.phone { aspect-ratio: 9 / 19.5; border-radius: 22px; }
+.screen picture, .phone picture { display: block; width: 100%; height: 100%; }
+.fill { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.cap { margin-top: 0.6rem; color: var(--muted); font-size: var(--small); max-width: 46ch; }
+
+/* no capture yet: the shop itself, standing in the dusk */
+.screen[data-fallback] { background: var(--dusk-800); }
+.shop { position: absolute; top: 0; bottom: 0; left: 50%; height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%); }
+.shop picture { display: block; width: 100%; height: 100%; }
+.shopImg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+
+.toggle {
+  position: absolute; right: 0.6rem; bottom: 0.6rem; z-index: 1;
+  display: inline-flex; align-items: center; gap: 0.4rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.8rem 0 0.6rem;
+  background: var(--ink); color: var(--paper); border: 0; border-radius: var(--radius);
+  font-weight: 700; font-size: 0.9375rem;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.toggle:hover, .toggle:active { background: var(--lamp); color: var(--ink); }
+.toggle svg, .bigPlay svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.bigPlay { position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%); }
+.bigPlay:active { transform: translate(-50%, calc(-50% + 1px)); }
+
+@media (min-width: 700px) {
+  .media[data-phone] { grid-template-columns: minmax(0, 1fr) clamp(9.5rem, 19%, 14.5rem); gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .hand { width: auto; }
+}

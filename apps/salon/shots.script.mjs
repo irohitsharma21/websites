@@ -1,0 +1,55 @@
+// Walk the booking: add a service, choose a stylist, choose a time, review, confirm (demo).
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+export default async function ({ page, shot, path }) {
+  if (path !== '/') return
+  const into = async (sel) => {
+    await page.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: 'center', behavior: 'instant' }), sel)
+    await wait(250)
+  }
+  await into('[data-svc="hairspa"]')
+  await page.click('[data-svc="hairspa"]')
+  await wait(220)
+  await shot('add-mid')
+  await wait(1300)
+  await shot('add-settled')
+  await into('[data-stylist="jasleen"]')
+  await page.click('[data-stylist="kabir"]', { force: true })
+  await wait(500)
+  await shot('who-cannot')
+  await page.click('[data-stylist="jasleen"]')
+  await wait(260)
+  await shot('who-mid')
+  await wait(1400)
+  await shot('who-settled')
+  await into('[data-slot="840"]')
+  const free = await page.$$('[data-slot][data-state="free"]')
+  if (free.length) {
+    await free[Math.min(5, free.length - 1)].click()
+    await wait(260)
+    await shot('when-mid')
+    await wait(1400)
+    await shot('when-settled')
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await wait(500)
+    await shot('linked-top')
+  }
+  const cta = await page.$('button[data-ready]')
+  if (cta) {
+    await cta.click()
+    await wait(700)
+    await shot('review')
+    await page.click('dialog button[type="submit"]')
+    await wait(400)
+    await shot('review-errors')
+    await page.fill('#bk-name', 'Anmol Gill')
+    await page.fill('#bk-phone', '98765 43210')
+    await page.click('dialog button[type="submit"]')
+    await wait(1500)
+    await shot('review-done')
+    await page.click('dialog button:has-text("Close")')
+    await wait(400)
+    await page.click('[data-svc="root"]')
+    await wait(1500)
+    await shot('linked-more')
+  }
+}

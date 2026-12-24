@@ -1,0 +1,14 @@
+{
+  "ring/poster": {
+    "src": "/img/ring/poster",
+    "w": 1080,
+    "h": 1080,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUABQAPu1srVCppaQiqAqpMB2JZQC7ABEcryCfL0tQEAD+8L1OjZQpBm5KOoad6ipA+dYGaRYL/mVB+rFrCLj/jtx3jPL4Tdl75+DkHLM9yNJqAAAAAA==",
+    "color": "#361719"
+  }
+}

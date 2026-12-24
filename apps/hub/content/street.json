@@ -1,0 +1,146 @@
+{
+ "px": 120,
+ "height": 1296,
+ "ground": 164,
+ "spill": 180,
+ "cap": 720,
+ "tiles": [
+  {
+   "slug": "restaurant",
+   "w": 720,
+   "m": 6
+  },
+  {
+   "slug": "store",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "lawfirm",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "cafe",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "realestate",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "clinic",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "jewellery",
+   "w": 720,
+   "m": 6
+  },
+  {
+   "slug": "gym",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "travel",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "salon",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "accountants",
+   "w": 576,
+   "m": 4.8
+  },
+  {
+   "slug": "hotel",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "garage",
+   "w": 720,
+   "m": 6
+  },
+  {
+   "slug": "interiors",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "school",
+   "w": 1080,
+   "m": 9
+  },
+  {
+   "slug": "weddings",
+   "w": 720,
+   "m": 6
+  },
+  {
+   "slug": "company",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "portfolio",
+   "w": 576,
+   "m": 4.8
+  },
+  {
+   "slug": "saas",
+   "w": 648,
+   "m": 5.4
+  },
+  {
+   "slug": "industrial",
+   "w": 720,
+   "m": 6
+  },
+  {
+   "slug": "rohit",
+   "w": 648,
+   "m": 5.4
+  }
+ ],
+ "sprites": [
+  {
+   "name": "lamp",
+   "w": 216,
+   "h": 1296
+  },
+  {
+   "name": "tree",
+   "w": 672,
+   "h": 1296
+  },
+  {
+   "name": "pole",
+   "w": 312,
+   "h": 1296
+  },
+  {
+   "name": "cycle",
+   "w": 288,
+   "h": 1296
+  },
+  {
+   "name": "planters",
+   "w": 264,
+   "h": 1296
+  },
+  {
+   "name": "postbox",
+   "w": 144,
+   "h": 1296
+  }
+ ]
+}

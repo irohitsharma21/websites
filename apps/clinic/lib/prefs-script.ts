@@ -1,0 +1,2 @@
+/** Runs in <head> before first paint. Keep it tiny and dependency-free. */
+export const PREFS_SCRIPT = `(function(){var d=document.documentElement;try{var l=localStorage.getItem('tasalli-lang'),s=localStorage.getItem('tasalli-size');if(!l&&/^hi\\b/i.test(navigator.language||''))l='hi';if(l==='hi'){d.dataset.lang='hi';d.lang='hi-IN'}else{d.dataset.lang='en'}if(s==='lg'||s==='xl')d.dataset.size=s}catch(e){d.dataset.lang='en'}if(/[?&](p|dept|doc)=/.test(location.search))d.dataset.deep='1'})()`

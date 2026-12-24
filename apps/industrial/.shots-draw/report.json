@@ -1,0 +1,140 @@
+{
+  "slug": "industrial",
+  "base": "http://127.0.0.1:4120",
+  "when": "2026-12-24T20:20:07.060Z",
+  "runs": [
+    {
+      "width": 1440,
+      "path": "/products/vl-150-cs/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 309,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VL-150-CS Cast steel globe valve, Class 150 · Varpal Valves",
+      "pageHeight": 2579,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    },
+    {
+      "width": 1440,
+      "path": "/products/vs-150-cs/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 34,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VS-150-CS Cast steel swing check valve, Class 150 · Varpal Valves",
+      "pageHeight": 2800,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    },
+    {
+      "width": 1440,
+      "path": "/products/vc-800-fs/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 33,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VC-800-FS Forged steel lift check valve, Class 800 · Varpal Valves",
+      "pageHeight": 2489,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    },
+    {
+      "width": 1440,
+      "path": "/products/vq-150-cs/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 34,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VQ-150-CS Cast steel ball valve, floating, Class 150 · Varpal Valves",
+      "pageHeight": 2603,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    },
+    {
+      "width": 1440,
+      "path": "/products/vb-pn16-di/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 34,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VB-PN16-DI Ductile iron butterfly valve, PN 16 · Varpal Valves",
+      "pageHeight": 2824,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    },
+    {
+      "width": 1440,
+      "path": "/products/vy-pn16-ci/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 34,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VY-PN16-CI Cast iron Y-strainer, PN 16 · Varpal Valves",
+      "pageHeight": 2543,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    },
+    {
+      "width": 1440,
+      "path": "/products/vg-pn16-bz/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 34,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "VG-PN16-BZ Bronze gate valve, PN 16 · Varpal Valves",
+      "pageHeight": 2607,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.page { min-height: calc(100svh - var(--bar) - 220px); display: grid; align-items: center; gap: 28px; padding: clamp(40px, 9vw, 110px) 0 clamp(24px, 5vw, 56px); }
+.alt { font-size: clamp(112px, 34vw, 280px); font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: -0.03em; line-height: 0.78; color: var(--ink); animation: settle 0.9s var(--ease) both; }
+.unit { font-size: 0.32em; font-weight: 600; letter-spacing: -0.02em; color: var(--glacier); }
+.h1 { margin-top: clamp(22px, 4vw, 36px); font-size: clamp(30px, 6vw, 56px); letter-spacing: -0.035em; line-height: 1; animation: rise 0.7s var(--ease) 0.15s both; }
+.line { margin-top: 14px; max-width: 46ch; color: var(--ink-2); font-size: clamp(16.5px, 1.4vw, 19px); animation: rise 0.7s var(--ease) 0.25s both; }
+.go { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; animation: rise 0.7s var(--ease) 0.35s both; }
+.sketch { width: 100%; max-width: 560px; height: auto; overflow: visible; }
+.route { animation: walk 1.6s var(--ease) 0.5s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes walk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20px -20px -20px 0); } }
+@media (max-width: 420px) { .go :global(.btn) { width: 100%; } }
+@media (min-width: 900px) { .page { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; } .sketch { justify-self: end; } }

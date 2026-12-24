@@ -1,0 +1,5 @@
+.og { position: fixed; left: 0; top: 0; z-index: 100; width: 1200px; height: 630px; background: #3B2F4A; color: #F6ECDD; display: grid; grid-template-columns: 570px 630px; overflow: hidden; }
+.og img { width: 630px; height: 630px; object-fit: cover; }
+.text { display: grid; align-content: end; gap: 22px; padding: 0 30px 64px 64px; }
+.name { font-size: 118px; font-weight: 300; letter-spacing: -0.05em; line-height: .9; color: #FFC64A; }
+.line { font-size: 42px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 300; }

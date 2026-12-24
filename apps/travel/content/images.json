@@ -1,0 +1,16 @@
+{
+  "relief": {
+    "src": "/img/relief",
+    "w": 1700,
+    "h": 1062,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1700
+    ],
+    "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JYwC/OB7AxAZA6Y6OMsM3jAAA+KMTW8iQ3bhbmp15rsECYKI07Yx7GQiM+wCwL/sl6D9jKLJzjBfff+ehSj0XCcEI7MJHzEJm/F6EuYsoUk4v+AcVmBuwdmgNLDXsAAA=",
+    "color": "#9d9f96"
+  }
+}

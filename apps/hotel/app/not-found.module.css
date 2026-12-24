@@ -1,0 +1,76 @@
+.page {
+  --focus: var(--sun);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--on-night);
+}
+.bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0.62; }
+/* flat scrim, so the copy never depends on what the picture is doing behind it */
+.page::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--night); opacity: 0.42; }
+
+.top { padding: calc(18px + env(safe-area-inset-top)) var(--gutter) 0; }
+.mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-d);
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main { flex: 1; padding: clamp(56px, 13vh, 150px) var(--gutter) 48px; max-width: 760px; }
+.code { font-size: 15px; color: var(--on-night-2); font-variant-numeric: tabular-nums; }
+.h { margin-top: 10px; font-size: clamp(34px, 7vw, 72px); line-height: 1.04; }
+.p { margin-top: 18px; max-width: 44ch; font-size: clamp(17px, 1.6vw, 19px); color: var(--on-night-2); }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 34px; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.back:active { transform: translateY(1px); }
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(230, 236, 242, 0.45);
+  transition: text-decoration-color 0.3s var(--ease);
+}
+.book svg { transition: transform 0.5s var(--ease); }
+@media (hover: hover) {
+  .back:hover { background: #f7c36c; }
+  .book:hover { text-decoration-color: var(--sun); }
+  .book:hover svg { transform: translateX(4px); }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 18px var(--gutter) calc(22px + env(safe-area-inset-bottom));
+  /* leaves room for the assistant button at the bottom right */
+  padding-right: calc(var(--gutter) + 76px);
+  border-top: 1px solid rgba(230, 236, 242, 0.16);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-night-2);
+}
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-night); text-underline-offset: 4px; }
+.foot span { align-self: center; max-width: 62ch; }

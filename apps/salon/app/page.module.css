@@ -1,0 +1,164 @@
+.intro {
+  display: grid;
+  gap: 14px;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: clamp(18px, 3.4vw, 44px) var(--gutter) clamp(26px, 3.6vw, 48px);
+}
+.intro h1 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.3rem, 1.55rem + 3.3vw, 4rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+.intro p {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  line-height: 1.45;
+}
+@media (min-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: end;
+    gap: 48px;
+  }
+  .intro p {
+    padding-bottom: 0.5em;
+  }
+}
+
+.care {
+  margin-top: clamp(64px, 9vw, 128px);
+  background: var(--paper);
+}
+.careIn {
+  display: grid;
+  gap: 26px;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: clamp(44px, 7vw, 96px) var(--gutter);
+}
+.care h2,
+.visit h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.care h2 {
+  max-width: 12em;
+}
+.careList {
+  margin: 0;
+}
+.careList div {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.careList div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.careList dt {
+  font-weight: 800;
+}
+.careList dd {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--ink-2);
+}
+@media (min-width: 900px) {
+  .careIn {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(48px, 8vw, 140px);
+    align-items: start;
+  }
+  .care h2 {
+    position: sticky;
+    top: 32px;
+  }
+  .careList div {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+  }
+}
+
+.visit {
+  display: grid;
+  gap: 30px;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 104px) var(--gutter) 0;
+  scroll-margin-top: 0;
+}
+.visitText p {
+  max-width: 46ch;
+  margin: 14px 0 0;
+  color: var(--ink-2);
+}
+.visitText .addr {
+  margin-top: 18px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.num {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hours {
+  width: 100%;
+  max-width: 30rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.hours caption {
+  padding-bottom: 10px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  text-align: left;
+}
+.hours th,
+.hours td {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  text-align: left;
+}
+.hours tr:last-child th,
+.hours tr:last-child td {
+  border-bottom: 1px solid var(--line);
+}
+.hours td {
+  font-weight: 700;
+  text-align: right;
+}
+.hours tr[data-shut] th,
+.hours tr[data-shut] td {
+  color: var(--ink-3);
+}
+@media (min-width: 900px) {
+  .visit {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(48px, 8vw, 140px);
+    align-items: start;
+  }
+}
+
+.noscript {
+  max-width: 1640px;
+  margin: 0 auto 24px;
+  padding: 0 var(--gutter);
+  font-weight: 700;
+}

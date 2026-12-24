@@ -1,4 +1,68 @@
+:root {
+  --oxblood: #2a0a10;
+  --oxblood-deep: #1b0509;
+  --oxblood-soft: #3a121a;
+  --ivory: #f4e9e1;
+  --ivory-2: rgba(244, 233, 225, 0.74);
+  --ivory-3: rgba(244, 233, 225, 0.56);
+  --line: rgba(244, 233, 225, 0.14);
+  --line-2: rgba(244, 233, 225, 0.3);
+  --metal: #dcb672;
+  --paper: #f3ece4;
+  --ink: #2a0a10;
+  --ink-2: rgba(42, 10, 16, 0.72);
+  --ink-line: rgba(42, 10, 16, 0.18);
+  --error: #ffb4a6;
+  --gutter: clamp(20px, 4vw, 56px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --display: var(--font-display), 'Bodoni 72', Didot, Georgia, serif;
+  --text: var(--font-text), 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+}
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--oxblood); color-scheme: dark; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--oxblood);
+  color: var(--ivory);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
 img, picture, video, canvas, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; letter-spacing: -0.015em; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--metal); color: var(--oxblood); }
+:focus-visible { outline: 1px solid var(--metal); outline-offset: 4px; }
+.skip {
+  position: absolute; left: var(--gutter); top: -80px; z-index: 50; padding: 12px 18px;
+  background: var(--ivory); color: var(--ink); text-decoration: none; transition: top 0.3s var(--ease);
+}
+.skip:focus { top: 12px; }
+.num { font-family: var(--display); font-variant-numeric: lining-nums tabular-nums; }
+/* the one link style of the house: a hairline that the metal colour draws over */
+.go {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0;
+  font-size: 17px; text-decoration: none; color: var(--ivory);
+  background: linear-gradient(var(--metal), var(--metal)) 0 calc(100% - 9px) / 0 1px no-repeat, linear-gradient(var(--line-2), var(--line-2)) 0 calc(100% - 9px) / 100% 1px no-repeat;
+  transition: background-size 0.6s var(--ease), color 0.3s var(--ease);
+}
+.go svg { transition: transform 0.5s var(--ease); }
+.go:active { color: var(--metal); }
+@media (hover: hover) {
+  .go:hover { background-size: 100% 1px, 100% 1px; color: var(--metal); }
+  .go:hover svg { transform: translateX(6px); }
+}
+.go.onPaper { color: var(--ink); background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink-line), var(--ink-line)); }
+@media (hover: hover) { .go.onPaper:hover { color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.2s !important; animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+}

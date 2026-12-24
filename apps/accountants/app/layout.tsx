@@ -1,11 +1,25 @@
 import type { ReactNode } from 'react'
+import { IBM_Plex_Sans } from 'next/font/google'
+import { buildMetadata, buildViewport } from '@rohit/kit/seo'
+import { SITE_URL } from '@/site'
+import { firm } from '@/content/firm'
 import './globals.css'
 
-export const metadata = { title: 'accountants' }
+const plex = IBM_Plex_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-plex', adjustFontFallback: true })
+
+export const metadata = buildMetadata({
+  siteName: firm.name,
+  title: `${firm.name}, Chartered Accountants · ${firm.locality}`,
+  description:
+    'Chartered accountants in Sector 34, Chandigarh: GST, income tax, audit, bookkeeping and company filings. With GST, EMI and SIP calculators and a compliance calendar that counts from today.',
+  url: SITE_URL,
+  ogImageAlt: `${firm.name}, Chartered Accountants, Chandigarh`,
+})
+export const viewport = buildViewport('#DCEBDD')
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={plex.variable}>
       <body>{children}</body>
     </html>
   )

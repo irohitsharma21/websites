@@ -1,0 +1,10 @@
+.wrap { max-width: var(--max); margin: 0 auto; padding: clamp(2.5rem, 8vw, 6rem) var(--gutter) 0; display: grid; gap: 1rem; }
+.code { font-size: clamp(4rem, 2rem + 14vw, 11rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 400; color: var(--ink); border-bottom: 3px double var(--ink); padding-bottom: 0.12em; }
+.lede { color: var(--ink-2); max-width: 52ch; font-size: 1.125rem; }
+.list { margin-top: 1rem; border-top: 1px solid var(--ink); max-width: 48rem; }
+.list a { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; min-height: 56px; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: background-color 0.2s var(--ease); }
+.list a:hover { background: rgba(20, 40, 29, 0.05); }
+.list a:hover svg { transform: translateX(4px); }
+.name { font-weight: 600; }
+.text { color: var(--ink-2); }
+@media (max-width: 560px) { .list a { grid-template-columns: 1fr auto; } .text { grid-column: 1; grid-row: 2; } }

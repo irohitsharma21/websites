@@ -1,0 +1,82 @@
+'use client'
+// The button that opens the website assistant. The panel, the answering engine and the knowledge base are
+// only downloaded when someone first opens it.
+import dynamic from 'next/dynamic'
+import { usePathname } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import s from './assistant.module.css'
+
+const Panel = dynamic(() => import('./Panel').then((m) => m.Panel), { ssr: false })
+
+export function AssistantLauncher() {
+  const pathname = usePathname() ?? '/'
+  const [wanted, setWanted] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [away, setAway] = useState(false)
+  const [small, setSmall] = useState(false)
+  const btn = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    // tuck the launcher away while someone is typing in a form on a small screen, and shorten it once they scroll
+    const onFocus = () => {
+      const el = document.activeElement
+      const typing = el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !el.closest('[data-assistant]') && (el as HTMLInputElement).type !== 'range' && (el as HTMLInputElement).type !== 'checkbox' && (el as HTMLInputElement).type !== 'radio'
+      setAway(typing && window.matchMedia('(max-width: 760px)').matches)
+    }
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        setSmall(window.scrollY > 240)
+      })
+    }
+    document.addEventListener('focusin', onFocus)
+    document.addEventListener('focusout', onFocus)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      document.removeEventListener('focusin', onFocus)
+      document.removeEventListener('focusout', onFocus)
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  const close = useCallback(() => setOpen(false), [])
+  // following one of the assistant's links closes the panel so the page it opened can be seen
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  if (pathname.startsWith('/og')) return null
+
+  return (
+    <>
+      <button
+        ref={btn}
+        type="button"
+        className={s.launcher}
+        data-open={open}
+        data-away={away}
+        data-small={small || pathname.startsWith('/visit')}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label="Ask about Surmai"
+        onClick={() => {
+          setWanted(true)
+          setOpen(true)
+        }}
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M1.5 2.5h15v10h-8l-4 3.5v-3.5h-3z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" />
+        </svg>
+        <span className={s.launcherFull}>Ask about Surmai</span>
+        <span className={s.launcherShort} aria-hidden="true">
+          Ask
+        </span>
+      </button>
+      {wanted && <Panel open={open} onClose={close} />}
+    </>
+  )
+}

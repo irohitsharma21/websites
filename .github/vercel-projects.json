@@ -1,6 +1,19 @@
 {
   "orgId": "team_58rpuonz68dVnrrQ1vZUeDLQ",
   "projects": {
-    "industrial": "prj_H87FfYeIdOiZxfeDLdfFTM3h3NxY"
+    "industrial": "prj_H87FfYeIdOiZxfeDLdfFTM3h3NxY",
+    "lawfirm": "prj_xMf99S6BV3Oai0vc9QBnGOmc5j9s",
+    "saas": "prj_8FkYqQbWaM41QJwoWwQY3lq5ESiK",
+    "accountants": "prj_gny61nSN9KEwYOHzSp8qCkia83lQ",
+    "company": "prj_djMrN7YGzu0zWwoz1El8aDXMw1g6",
+    "salon": "prj_wuVZIbx7qoH7mPS0aoe8L911iOkW",
+    "school": "prj_NjQqvwJAXOlKaBNKIYJ3EQ9LzACH",
+    "cafe": "prj_eTnENIzPd4LZv9ghaHbyWA1G3LFF",
+    "clinic": "prj_HGyFuyEq9GlJJlq4EjogjTfmFH3N",
+    "restaurant": "prj_j2EaKqH4Mux0muvS0TfSrEgVkTNt",
+    "hub": "prj_YC8L8gFAvkHFiCC8l3Ij0f0H0o2s",
+    "gym": "prj_N1B0pfxjyTnvzPAGgqSNUJDChV56",
+    "weddings": "prj_6lmzif8AJO8YS3CyDiyHk37bmwW3",
+    "store": "prj_aAqXMteVe6FpyagoSBlp0G82kCTp"
   }
 }

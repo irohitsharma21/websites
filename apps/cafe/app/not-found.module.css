@@ -1,0 +1,26 @@
+.page {
+  min-height: 62svh;
+  padding: clamp(24px, 6vw, 72px) var(--gutter) 0;
+}
+.tray {
+  width: min(320px, 70vw);
+  margin-bottom: 22px;
+}
+.page h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 11vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+}
+.page p {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: 1.125rem;
+  color: var(--ink-2);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}

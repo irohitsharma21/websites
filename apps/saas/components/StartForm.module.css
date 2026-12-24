@@ -1,0 +1,29 @@
+.form { display: grid; gap: 16px; }
+.fieldRow { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.fieldRow label { font-weight: 600; font-size: 14.5px; }
+.fieldRow input, .fieldRow select {
+  width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper);
+  font-size: 16px; transition: border-color 0.2s var(--ease);
+}
+.fieldRow input::placeholder { color: var(--ink-3); opacity: 1; }
+.fieldRow input:hover, .fieldRow select:hover { border-color: var(--ink); }
+.fieldRow input[aria-invalid='true'], .fieldRow select[aria-invalid='true'] { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.fieldRow select { appearance: none; -webkit-appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%230d1117' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+.error { color: #a3221b; font-size: 14px; font-weight: 500; }
+.submit { margin-top: 4px; min-height: 50px; }
+.demo { font-size: 13.5px; color: var(--ink-3); }
+.done h2 { font-size: 26px; letter-spacing: -0.03em; }
+.done p { margin-top: 12px; color: var(--ink-2); }
+.done strong { color: var(--ink); background: var(--lime); padding: 0 4px; border-radius: 3px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+.page { padding-top: clamp(28px, 5vw, 72px); display: grid; gap: 32px 64px; }
+.page h1 { font-size: clamp(32px, 5.2vw, 56px); letter-spacing: -0.04em; line-height: 1.02; max-width: 12ch; }
+.lede { margin-top: 14px; color: var(--ink-2); max-width: 42ch; }
+.next { margin-top: 28px; border-top: 1px solid var(--line-2); }
+.next li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.next span { font-weight: 600; }
+.next p { color: var(--ink-2); }
+.panel { background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px; padding: clamp(18px, 2.6vw, 32px); align-self: start; }
+@media (min-width: 900px) { .page { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }

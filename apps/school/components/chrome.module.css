@@ -1,0 +1,230 @@
+.header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 5;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'brand enquire'
+    'nav nav';
+  align-items: center;
+  column-gap: 12px;
+  padding-top: 10px;
+}
+.brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-height: 48px;
+  min-width: 0;
+}
+.mark {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.brandText {
+  display: grid;
+  line-height: 1.15;
+  min-width: 0;
+}
+.brandName {
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.brandPlace {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.enquire {
+  grid-area: enquire;
+  min-height: 44px;
+  padding: 8px 16px;
+}
+.nav {
+  grid-area: nav;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: calc(var(--gutter) - 10px);
+}
+.nav ul {
+  display: flex;
+  justify-content: space-between;
+}
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 10px;
+  font-weight: 550;
+  font-size: 15.5px;
+  text-decoration: none;
+  position: relative;
+  color: var(--ink-2);
+  transition: color 0.22s var(--ease);
+}
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.26s var(--ease);
+}
+.navLink:hover,
+.navLink[aria-current='page'] {
+  color: var(--navy);
+}
+.navLink:hover::after,
+.navLink[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+@media (min-width: 860px) {
+  .bar {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand nav enquire';
+    column-gap: 28px;
+    padding-top: 0;
+    min-height: 76px;
+  }
+  .nav {
+    margin: 0;
+    padding: 0;
+    justify-self: end;
+    align-self: stretch;
+  }
+  .nav ul {
+    gap: 8px;
+    height: 100%;
+  }
+  .navLink {
+    height: 100%;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+  .navLink::after {
+    left: 14px;
+    right: 14px;
+  }
+  .brandName {
+    font-size: 18px;
+  }
+  .mark {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Footer */
+.footer {
+  background: var(--navy);
+  color: #fff;
+  padding-block: clamp(36px, 5vw, 64px) 22px;
+}
+.footer :focus-visible {
+  outline-color: var(--sun);
+}
+.footGrid {
+  display: grid;
+  gap: 28px;
+}
+.footName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+}
+.footLeaf {
+  width: 22px;
+  height: 24px;
+  transform: rotate(-24deg);
+}
+.footLine {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.78);
+}
+.footFacts {
+  display: grid;
+  gap: 14px;
+}
+.footFacts dt {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.footFacts dd {
+  font-weight: 500;
+}
+.footLinks {
+  display: grid;
+  align-content: start;
+}
+.footLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  transition: text-decoration-color 0.22s var(--ease);
+}
+.footLinks a:hover {
+  text-decoration-color: #fff;
+}
+.footEnd {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.footEnd p {
+  max-width: 78ch;
+}
+.concept {
+  color: #fff;
+  font-weight: 600;
+  display: inline-block;
+  padding-block: 10px;
+}
+@media (min-width: 860px) {
+  .footGrid {
+    grid-template-columns: 1.2fr 1.2fr 0.8fr;
+    gap: 48px;
+  }
+}
+
+/* Inner page head */
+.pageHead {
+  position: relative;
+  overflow: hidden;
+}
+.pageHead > :global(.wrap) {
+  position: relative;
+}
+.headSprig {
+  display: none;
+}
+@media (min-width: 700px) {
+  .headSprig {
+    display: block;
+    position: absolute;
+    right: -12px;
+    top: -14px;
+    width: clamp(200px, 27vw, 340px);
+    height: auto;
+    pointer-events: none;
+  }
+}

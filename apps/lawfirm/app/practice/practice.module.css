@@ -1,0 +1,137 @@
+.lead {
+  margin-top: calc(var(--line) * 0.75);
+}
+@media (min-width: 62rem) {
+  .leadNote {
+    margin-top: calc(var(--line) * 0.75);
+    padding-top: 0.42em;
+  }
+}
+@media (min-width: 76rem) {
+  .head > :global(.body) {
+    grid-column: 2;
+  }
+}
+.area {
+  padding-top: calc(var(--line) * 1.25);
+  position: relative;
+}
+.area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  border-top: 1px solid var(--ink);
+}
+@media (min-width: 44rem) {
+  .area::before {
+    left: clamp(4.5rem, 15vw, 9rem);
+    right: clamp(2.5rem, 7vw, 5rem);
+  }
+}
+@media (min-width: 62rem) {
+  .area::before {
+    left: clamp(2.5rem, 6vw, 5rem);
+    right: clamp(2.5rem, 6vw, 5rem);
+  }
+}
+@media (min-width: 76rem) {
+  .area::before {
+    left: 2rem;
+    right: 2rem;
+  }
+}
+.areaLink {
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .areaLink:hover {
+    text-decoration-color: var(--red);
+  }
+}
+.said {
+  margin-top: calc(var(--line) * 0.5);
+  font-style: italic;
+}
+.said a {
+  display: inline-block;
+  padding-block: 0.28rem;
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .said a:hover {
+    text-decoration-color: var(--red);
+  }
+}
+
+/* ── a chapter */
+.crumb.crumb {
+  font-style: normal;
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin: 0 0 calc(var(--line) * 0.5);
+}
+.crumb a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+@media (min-width: 76rem) {
+  .crumb.crumb {
+    margin-top: calc(var(--fs-title) * 0.32);
+  }
+  .crumb a {
+    padding-block: 0;
+  }
+}
+.summary {
+  margin-top: calc(var(--line) * 0.5);
+  font-style: italic;
+  color: var(--ink-2);
+}
+/* a rubricated initial opens the chapter, where the browser can set one */
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .opening::first-letter {
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    color: var(--red);
+    margin-right: 0.09em;
+    font-variation-settings: 'opsz' 72;
+  }
+}
+.feeText {
+  margin-top: calc(var(--line) * 0.75);
+}
+.turn {
+  display: grid;
+  gap: 0.5rem 2rem;
+  border-top: 1px solid var(--ink);
+  padding-top: calc(var(--line) * 0.5);
+  font-size: var(--fs-small);
+}
+.turn a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+.turn span {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+}
+@media (min-width: 44rem) {
+  .turn {
+    grid-template-columns: 1fr 1fr;
+  }
+  .turn > :last-child {
+    text-align: right;
+  }
+}
+@media print {
+  .area::before {
+    left: 0;
+    right: 0;
+  }
+}

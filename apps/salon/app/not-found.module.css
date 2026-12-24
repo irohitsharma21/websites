@@ -1,0 +1,59 @@
+.main {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.art {
+  width: 100%;
+  height: clamp(150px, 26vw, 300px);
+  fill: none;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.art path {
+  vector-effect: non-scaling-stroke;
+}
+.main h1 {
+  margin: 8px 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 1.2rem + 6vw, 5.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+.main p {
+  max-width: 40ch;
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 26px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+.links .primary {
+  padding: 0 24px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease);
+}
+.links .primary:focus-visible {
+  outline-color: var(--tomato);
+}
+@media (hover: hover) {
+  .links .primary:hover {
+    background: #2e2139;
+  }
+}

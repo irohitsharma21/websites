@@ -1,0 +1,46 @@
+.og {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--sky);
+  padding: 48px 72px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.sprig {
+  position: absolute;
+  right: -48px;
+  top: -30px;
+  width: 590px;
+  height: auto;
+}
+.mark {
+  position: absolute;
+  left: 72px;
+  top: 44px;
+  width: 68px;
+  height: 68px;
+}
+.og h1 {
+  font-size: 98px;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  text-wrap: nowrap;
+}
+.line {
+  margin-top: 24px;
+  font-size: 36px;
+  font-weight: 550;
+}
+.tag {
+  margin-top: 20px;
+  align-self: flex-start;
+  background: var(--red);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 650;
+  padding: 10px 22px;
+  border-radius: 12px;
+}

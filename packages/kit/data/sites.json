@@ -2,8 +2,8 @@
   "hub": {
     "slug": "hub",
     "project": "rohit-studio",
-    "url": "https://rohit-studio.vercel.app",
-    "live": false,
+    "url": "https://rohit-studio-azure.vercel.app",
+    "live": true,
     "devPort": 3100,
     "servePort": 4100
   },
@@ -48,7 +48,7 @@
       "category": "websites",
       "project": "rohit-jewellery",
       "url": "https://rohit-jewellery.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3104,
       "servePort": 4104
     },
@@ -80,8 +80,8 @@
       "tier": "crafted",
       "category": "websites",
       "project": "rohit-portfolio",
-      "url": "https://rohit-portfolio.vercel.app",
-      "live": false,
+      "url": "https://rohit-portfolio-gold-kappa.vercel.app",
+      "live": true,
       "devPort": 3107,
       "servePort": 4107
     },
@@ -92,7 +92,7 @@
       "category": "websites",
       "project": "rohit-restaurant",
       "url": "https://rohit-restaurant.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3108,
       "servePort": 4108
     },
@@ -103,7 +103,7 @@
       "category": "websites",
       "project": "rohit-store",
       "url": "https://rohit-store.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3109,
       "servePort": 4109
     },
@@ -114,7 +114,7 @@
       "category": "websites",
       "project": "rohit-gym",
       "url": "https://rohit-gym.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3110,
       "servePort": 4110
     },
@@ -125,7 +125,7 @@
       "category": "websites",
       "project": "rohit-cafe",
       "url": "https://rohit-cafe.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3111,
       "servePort": 4111
     },
@@ -136,7 +136,7 @@
       "category": "websites",
       "project": "rohit-salon",
       "url": "https://rohit-salon.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3112,
       "servePort": 4112
     },
@@ -147,7 +147,7 @@
       "category": "websites",
       "project": "rohit-weddings",
       "url": "https://rohit-weddings.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3113,
       "servePort": 4113
     },
@@ -158,7 +158,7 @@
       "category": "websites",
       "project": "rohit-company",
       "url": "https://rohit-company.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3114,
       "servePort": 4114
     },
@@ -169,7 +169,7 @@
       "category": "websites",
       "project": "rohit-clinic",
       "url": "https://rohit-clinic.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3115,
       "servePort": 4115
     },
@@ -180,7 +180,7 @@
       "category": "websites",
       "project": "rohit-lawfirm",
       "url": "https://rohit-lawfirm.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3116,
       "servePort": 4116
     },
@@ -191,7 +191,7 @@
       "category": "websites",
       "project": "rohit-accountants",
       "url": "https://rohit-accountants.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3117,
       "servePort": 4117
     },
@@ -202,7 +202,7 @@
       "category": "websites",
       "project": "rohit-school",
       "url": "https://rohit-school.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3118,
       "servePort": 4118
     },
@@ -213,7 +213,7 @@
       "category": "websites",
       "project": "rohit-saas",
       "url": "https://rohit-saas.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3119,
       "servePort": 4119
     },

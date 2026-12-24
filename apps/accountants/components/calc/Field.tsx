@@ -1,0 +1,170 @@
+'use client'
+import { useId, useState, type ReactNode } from 'react'
+import { grp } from '@/lib/format'
+import s from './calc.module.css'
+
+interface NumProps {
+  label: string
+  value: number | null
+  onChange: (v: number | null) => void
+  prefix?: string
+  suffix?: string
+  max: number
+  decimals?: number
+  hint?: ReactNode
+  slider?: { min: number; max: number; step: number }
+  size?: 'lg' | 'md'
+}
+
+/** A figure you type. Shows Indian grouping when you leave the field; never rejects a keystroke silently. */
+export function NumField({ label, value, onChange, prefix, suffix, max, decimals = 0, hint, slider, size = 'md' }: NumProps) {
+  const id = useId()
+  const [focused, setFocused] = useState(false)
+  const [text, setText] = useState('')
+  const shown = focused ? text : value === null ? '' : grp(value, Number.isInteger(value) ? 0 : Math.min(decimals, String(value).split('.')[1]?.length ?? 0))
+  return (
+    <div className={s.field}>
+      <label htmlFor={id} className={s.label}>
+        {label}
+      </label>
+      <div className={s.inputWrap} data-size={size}>
+        {prefix && (
+          <span className={s.affix} aria-hidden="true">
+            {prefix}
+          </span>
+        )}
+        <input
+          id={id}
+          className={s.input}
+          type="text"
+          inputMode={decimals ? 'decimal' : 'numeric'}
+          autoComplete="off"
+          value={shown}
+          aria-describedby={hint ? `${id}-h` : undefined}
+          onFocus={(e) => {
+            setText(value === null ? '' : String(value))
+            setFocused(true)
+            const el = e.currentTarget
+            requestAnimationFrame(() => el.select())
+          }}
+          onBlur={() => setFocused(false)}
+          onChange={(e) => {
+            let t = e.target.value.replace(/[^\d.]/g, '')
+            if (!decimals) t = t.replace(/\./g, '')
+            const dot = t.indexOf('.')
+            if (dot !== -1) t = t.slice(0, dot + 1) + t.slice(dot + 1).replace(/\./g, '').slice(0, decimals)
+            if (t === '' || t === '.') {
+              setText(t)
+              onChange(null)
+              return
+            }
+            let n = Number(t)
+            if (n > max) {
+              n = max
+              t = String(max)
+            }
+            setText(t)
+            onChange(n)
+          }}
+        />
+        {suffix && (
+          <span className={s.affix} aria-hidden="true">
+            {suffix}
+          </span>
+        )}
+      </div>
+      {slider && (
+        <input
+          className={s.range}
+          type="range"
+          aria-label={`${label}: slider`}
+          min={slider.min}
+          max={slider.max}
+          step={slider.step}
+          value={Math.min(slider.max, Math.max(slider.min, value ?? slider.min))}
+          onChange={(e) => onChange(Number(e.target.value))}
+          data-noprint
+        />
+      )}
+      {hint && (
+        <p id={`${id}-h`} className={s.hint}>
+          {hint}
+        </p>
+      )}
+    </div>
+  )
+}
+
+interface SegProps<T extends string> {
+  legend: string
+  name: string
+  value: T
+  options: { value: T; label: string; sub?: string }[]
+  onChange: (v: T) => void
+  compact?: boolean
+}
+/** A choice between a few options: real radio buttons, drawn as ledger tabs. */
+export function Seg<T extends string>({ legend, name, value, options, onChange, compact }: SegProps<T>) {
+  return (
+    <fieldset className={s.field}>
+      <legend className={s.label}>{legend}</legend>
+      <div className={s.seg} data-compact={compact || undefined}>
+        {options.map((o) => (
+          <label key={o.value} className={s.segOpt}>
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
+            <span>
+              {o.label}
+              {o.sub && <small>{o.sub}</small>}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+/** Copy the link to this working, or print it. */
+export function Tools() {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  return (
+    <div className={s.tools} data-noprint>
+      <button
+        type="button"
+        className={s.tool}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href)
+            setState('copied')
+          } catch {
+            setState('failed')
+          }
+          window.setTimeout(() => setState('idle'), 2600)
+        }}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.9 2.9 0 014.1 4.1L11 8.7M9 11.5l-1.2 1.2a2.9 2.9 0 01-4.1-4.1L5 7.3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+        {state === 'copied' ? 'Link copied' : 'Copy link to this working'}
+      </button>
+      <button type="button" className={s.tool} onClick={() => window.print()}>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M4 6V1.5h8V6M4 11.5H1.5V6h13v5.5H12M4 9.5h8v5H4z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+        Print
+      </button>
+      <p className={s.toolNote} role="status">
+        {state === 'copied' && 'The link carries the figures you entered, nothing else.'}
+        {state === 'failed' && 'Could not copy. Copy the address from your browser’s address bar instead.'}
+      </p>
+    </div>
+  )
+}
+
+export function Assumptions({ children, title = 'What this assumes' }: { children: ReactNode; title?: string }) {
+  return (
+    <section className={s.assume} aria-label={title}>
+      <h2 className={s.assumeTitle}>{title}</h2>
+      <ul>{children}</ul>
+    </section>
+  )
+}

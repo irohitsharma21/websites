@@ -1,0 +1,489 @@
+# Girari Garage: one wheel corner, exploded along the axle. One camera, a scroll sequence,
+# and every part's screen position per frame written to content/corner.json.
+#   node scripts/blender.mjs apps/garage/blender/corner.py -- --scale 0.2 --samples 16 --frames 0,15,31
+import bpy, bmesh, sys, os, json, math
+from mathutils import Vector, Matrix
+from bpy_extras.object_utils import world_to_camera_view
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+def arg(name, default):
+    return argv[argv.index(name) + 1] if name in argv else default
+
+SCALE = float(arg('--scale', '1'))
+SAMPLES = int(arg('--samples', '48'))
+NF = 32
+fr = arg('--frames', 'all')
+if fr == 'all':
+    FRAMES = list(range(NF))
+elif fr == 'none':
+    FRAMES = []
+elif '-' in fr:
+    a, b = fr.split('-'); FRAMES = list(range(int(a), int(b) + 1))
+else:
+    FRAMES = [int(x) for x in fr.split(',')]
+SIZE = 1000
+HERE = os.path.dirname(os.path.abspath(__file__))
+APP = os.path.dirname(HERE)
+OUT = os.path.join(APP, 'assets-src', 'seq')
+os.makedirs(OUT, exist_ok=True)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.render.engine = 'CYCLES'
+prefs = bpy.context.preferences.addons['cycles'].preferences
+prefs.compute_device_type = 'METAL'; prefs.get_devices()
+for d in prefs.devices: d.use = (d.type == 'METAL')
+scene.cycles.device = 'GPU'
+scene.cycles.samples = SAMPLES
+scene.cycles.use_denoising = True
+scene.cycles.use_adaptive_sampling = True
+scene.cycles.adaptive_threshold = 0.02
+scene.cycles.max_bounces = 6
+scene.render.resolution_x = SIZE; scene.render.resolution_y = SIZE
+scene.render.resolution_percentage = int(SCALE * 100)
+scene.render.film_transparent = True
+scene.render.image_settings.file_format = 'PNG'
+scene.render.image_settings.color_mode = 'RGBA'
+scene.render.use_persistent_data = True
+try:
+    scene.view_settings.view_transform = 'Standard'
+    scene.view_settings.look = 'None'
+except Exception as e:
+    print('view', e)
+
+R = 0.33  # tyre radius; wheel centre sits at (0, 0, R). Axle = X, outboard = -X.
+C = Vector((0, 0, R))
+
+# ---------- materials ----------
+def mat(name, color, metallic=0.0, rough=0.5, coat=0.0, spec=0.5):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    def s(k, v):
+        if k in b.inputs: b.inputs[k].default_value = v
+    s('Base Color', (*color, 1)); s('Metallic', metallic); s('Roughness', rough)
+    s('Coat Weight', coat); s('Coat Roughness', 0.06); s('Specular IOR Level', spec)
+    return m
+
+def add_bump(m, scale, strength, kind='NOISE', dist=0.002):
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    if kind == 'NOISE':
+        t = nt.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale
+        t.inputs['Detail'].default_value = 4
+    else:
+        t = nt.nodes.new('ShaderNodeTexWave'); t.wave_type = 'RINGS'; t.rings_direction = 'X'
+        t.inputs['Scale'].default_value = scale; t.inputs['Distortion'].default_value = 0.4
+    nt.links.new(tc.outputs['Object'], t.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = strength
+    bp.inputs['Distance'].default_value = dist
+    nt.links.new(t.outputs[0], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return t
+
+M_RUBBER = mat('rubber', (0.011, 0.011, 0.012), 0, 0.58, 0, 0.26); add_bump(M_RUBBER, 900, 0.25, 'NOISE', 0.0006)
+M_ALLOY = mat('alloy', (0.50, 0.51, 0.53), 1, 0.30, 0.25)
+M_DISC = mat('disc', (0.46, 0.47, 0.48), 1, 0.32); add_bump(M_DISC, 260, 0.35, 'RINGS', 0.0004)
+M_HAT = mat('hat', (0.20, 0.21, 0.22), 1, 0.48)
+M_RED = mat('red', (0.75, 0.016, 0.012), 0.0, 0.28, 1.0)
+M_IRON = mat('iron', (0.16, 0.16, 0.165), 0.85, 0.58); add_bump(M_IRON, 420, 0.5, 'NOISE', 0.0012)
+M_CHROME = mat('chrome', (0.9, 0.9, 0.9), 1, 0.08)
+M_BLACK = mat('black', (0.03, 0.03, 0.032), 0.3, 0.36, 0.3)
+M_ZINC = mat('zinc', (0.50, 0.50, 0.48), 1, 0.38)
+M_NUT = mat('nut', (0.10, 0.10, 0.11), 1, 0.3)
+M_DAMPER = mat('damper', (0.42, 0.44, 0.46), 1, 0.33)
+
+# ---------- helpers ----------
+roots = {}
+def root(pid):
+    e = bpy.data.objects.new('root_' + pid, None); scene.collection.objects.link(e); roots[pid] = e; return e
+
+def finish(name, bm, material, parent, bevel=0.0, sharp=40):
+    me = bpy.data.meshes.new(name)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    try:
+        me.set_sharp_from_angle(angle=math.radians(sharp))
+    except Exception as e:
+        print('sharp', e)
+    ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob)
+    me.materials.append(material)
+    ob.parent = parent
+    if bevel > 0:
+        md = ob.modifiers.new('bev', 'BEVEL'); md.width = bevel; md.segments = 3
+        md.limit_method = 'ANGLE'; md.angle_limit = math.radians(35)
+        try: md.harden_normals = True
+        except Exception: pass
+    return ob
+
+def align(p0, p1):
+    p0 = Vector(p0); p1 = Vector(p1); d = p1 - p0
+    q = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    return Matrix.Translation((p0 + p1) / 2) @ q.to_matrix().to_4x4(), d.length
+
+def cyl(bm, r, p0, p1, segs=48, r2=None):
+    m, L = align(p0, p1)
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r,
+                          radius2=r if r2 is None else r2, depth=L, matrix=m)
+
+def beam(bm, p0, p1, w, h, roll=0.0):
+    m, L = align(p0, p1)
+    m = m @ Matrix.Rotation(roll, 4, 'Z') @ Matrix.Diagonal((w, h, L, 1))
+    bmesh.ops.create_cube(bm, size=1.0, matrix=m)
+
+def box(bm, size, loc, rot=None):
+    m = Matrix.Translation(Vector(loc))
+    if rot is not None: m = m @ rot
+    bmesh.ops.create_cube(bm, size=1.0, matrix=m @ Matrix.Diagonal((*size, 1)))
+
+def W(x, y, z):  # wheel-centre coordinates -> world
+    return (x, y, z + R)
+
+def polar(x, r, a):  # around the axle
+    return W(x, r * math.cos(a), r * math.sin(a))
+
+def revolve(name, fn, nprof, steps, material, parent, closed_profile=False, sharp=40):
+    """fn(i, a) -> (x, r) for profile index i at angle a."""
+    bm = bmesh.new(); rings = []
+    for s in range(steps):
+        a = 2 * math.pi * s / steps
+        ring = []
+        for i in range(nprof):
+            x, r = fn(i, a)
+            ring.append(bm.verts.new(polar(x, r, a)))
+        rings.append(ring)
+    n = nprof if closed_profile else nprof - 1
+    for s in range(steps):
+        r0 = rings[s]; r1 = rings[(s + 1) % steps]
+        for i in range(n):
+            j = (i + 1) % nprof
+            bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+    return finish(name, bm, material, parent, 0, sharp)
+
+# ---------- 1 tyre ----------
+r_tyre = root('tyre')
+HALF = 0.113
+side = [(0.102, 0.232), (0.108, 0.238), (0.112, 0.246), (0.114, 0.252), (0.1165, 0.262), (0.1185, 0.275),
+        (0.1185, 0.288), (0.1165, 0.300), (0.1130, 0.310), (0.108, 0.318), (0.101, 0.3245), (0.094, 0.3285)]
+NT = 49
+tread = [(-0.092 + 0.184 * i / (NT - 1)) for i in range(NT)]
+inner = [(0.098, 0.228), (0.09, 0.238), (0.0, 0.244), (-0.09, 0.238), (-0.098, 0.228)]
+prof = [(-x, r) for (x, r) in side] + [(x, None) for x in tread] + [(x, r) for (x, r) in reversed(side)] + inner
+NB = 72
+def tyre_fn(i, a):
+    x, r = prof[i]
+    if r is None:
+        ax = abs(x)
+        r = 0.330 - 0.0016 * (ax / 0.092) ** 2
+        g = 0.0
+        for gx, gw in ((0.0, 0.0055), (0.034, 0.0055), (0.066, 0.0045)):
+            if abs(ax - gx) < gw: g = 0.0075
+        u = (a * NB / (2 * math.pi) + (ax * 9.0 if x > 0 else -ax * 9.0)) % 1.0
+        if ax > 0.074 and u < 0.2: g = max(g, 0.0055)
+        if 0.040 < ax < 0.061 and (u + 0.5) % 1.0 < 0.13: g = max(g, 0.004)
+        return x, r - g
+    # sidewall ribs near the shoulder
+    if 0.296 < r < 0.312 and abs(x) > 0.1:
+        sgn = 1 if x > 0 else -1
+        x += sgn * 0.0009 * (1 if (a * 150 / math.pi) % 2 < 1 else -1)
+    return x, r
+revolve('tyre', tyre_fn, len(prof), 720, M_RUBBER, r_tyre, True, 50)
+
+# ---------- 2 alloy ----------
+r_alloy = root('alloy')
+barrel = [(-0.106, 0.2440), (-0.1075, 0.2470), (-0.103, 0.2500), (-0.097, 0.2400), (-0.094, 0.2305), (-0.070, 0.2290),
+          (-0.060, 0.2120), (-0.020, 0.2080), (0.060, 0.2180), (0.090, 0.2290), (0.095, 0.2305), (0.098, 0.2400),
+          (0.104, 0.2500), (0.1075, 0.2470), (0.106, 0.2420), (0.100, 0.2330), (0.093, 0.2240), (0.060, 0.2110),
+          (-0.020, 0.2010), (-0.058, 0.2045), (-0.066, 0.2180), (-0.084, 0.2230), (-0.099, 0.2330)]
+revolve('alloy_barrel', lambda i, a: barrel[i], len(barrel), 128, M_ALLOY, r_alloy, True, 35)
+bm = bmesh.new()
+for k in range(5):
+    for off in (-0.215, 0.215):
+        a = math.pi / 2 + k * 2 * math.pi / 5 + off
+        a_in = math.pi / 2 + k * 2 * math.pi / 5 + off * 0.42
+        p0 = polar(-0.052, 0.052, a_in); p1 = polar(-0.088, 0.226, a)
+        m, L = align(p0, p1)
+        # tapered spoke: wide and deep at the hub, slim at the rim
+        vs = []
+        for zz, w, h in ((-L / 2, 0.036, 0.034), (L / 2, 0.021, 0.02)):
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                vs.append(bm.verts.new(m @ Vector((sx * w / 2, sy * h / 2, zz))))
+        for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
+            bm.faces.new([vs[i] for i in f])
+finish('alloy_spokes', bm, M_ALLOY, r_alloy, 0.005)
+bm = bmesh.new()
+cyl(bm, 0.074, W(-0.070, 0, 0), W(-0.034, 0, 0), 64, 0.082)
+finish('alloy_centre', bm, M_ALLOY, r_alloy, 0.004)
+bm = bmesh.new()
+cyl(bm, 0.027, W(-0.078, 0, 0), W(-0.069, 0, 0), 48, 0.031)
+finish('alloy_cap', bm, M_BLACK, r_alloy, 0.003)
+bm = bmesh.new()
+for k in range(5):
+    a = math.pi / 2 + k * 2 * math.pi / 5 + math.pi / 5
+    cyl(bm, 0.0105, polar(-0.080, 0.054, a), polar(-0.066, 0.054, a), 6)
+finish('alloy_nuts', bm, M_NUT, r_alloy, 0.0012)
+
+# ---------- 3 disc ----------
+r_disc = root('disc')
+ring = [(-0.004, 0.094), (-0.004, 0.168), (0.005, 0.168), (0.005, 0.094)]
+revolve('disc_outer', lambda i, a: ring[i], 4, 128, M_DISC, r_disc, True, 30)
+ring2 = [(0.015, 0.094), (0.015, 0.168), (0.024, 0.168), (0.024, 0.094)]
+revolve('disc_inner', lambda i, a: ring2[i], 4, 128, M_DISC, r_disc, True, 30)
+bm = bmesh.new()
+for k in range(40):
+    a = 2 * math.pi * k / 40
+    rot = Matrix.Rotation(a, 4, 'X') @ Matrix.Rotation(0.35, 4, 'X')
+    m = Matrix.Translation(Vector(polar(0.010, 0.132, a))) @ rot @ Matrix.Diagonal((0.011, 0.066, 0.005, 1))
+    bmesh.ops.create_cube(bm, size=1.0, matrix=m)
+finish('disc_vanes', bm, M_HAT, r_disc)
+hat = [(-0.035, 0.034), (-0.035, 0.076), (-0.031, 0.080), (-0.004, 0.082), (-0.004, 0.096), (0.004, 0.096),
+       (0.002, 0.076), (-0.029, 0.074), (-0.029, 0.034)]
+revolve('disc_hat', lambda i, a: hat[i], len(hat), 96, M_HAT, r_disc, True, 35)
+
+# ---------- 4 caliper ----------
+r_cal = root('caliper')
+CAL_A = math.radians(198)   # front, a little above the axle: seen through the spokes
+cprof = [(-0.054, 0.108), (-0.054, 0.176), (-0.040, 0.192), (0.052, 0.192), (0.064, 0.178), (0.064, 0.124),
+         (0.034, 0.124), (0.034, 0.174), (-0.014, 0.174), (-0.014, 0.108)]
+bm = bmesh.new(); span = math.radians(64); st = 20; rings = []
+for s in range(st + 1):
+    a = CAL_A - span / 2 + span * s / st
+    rings.append([bm.verts.new(polar(x, r, a)) for (x, r) in cprof])
+for s in range(st):
+    for i in range(len(cprof)):
+        j = (i + 1) % len(cprof)
+        bm.faces.new((rings[s][i], rings[s][j], rings[s + 1][j], rings[s + 1][i]))
+bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[-1])))
+finish('caliper_body', bm, M_RED, r_cal, 0.0035, 30)
+bm = bmesh.new()
+for off in (-0.26, 0.26):
+    a = CAL_A + off
+    cyl(bm, 0.023, polar(-0.061, 0.142, a), polar(-0.050, 0.142, a), 40, 0.026)
+finish('caliper_pistons', bm, M_RED, r_cal, 0.002)
+bm = bmesh.new()
+for off in (-0.5, 0.5):
+    a = CAL_A + off
+    cyl(bm, 0.007, polar(-0.058, 0.165, a), polar(0.066, 0.165, a), 6)
+cyl(bm, 0.004, polar(0.0, 0.192, CAL_A + 0.3), polar(0.0, 0.207, CAL_A + 0.3), 12)
+finish('caliper_bolts', bm, M_ZINC, r_cal, 0.001)
+bm = bmesh.new()   # pads, seen in the gap
+for xx in (-0.0085, 0.0295):
+    rs = []
+    for s in range(9):
+        a = CAL_A - 0.42 + 0.84 * s / 8
+        rs.append([bm.verts.new(polar(x, r, a)) for (x, r) in ((xx - 0.0045, 0.112), (xx - 0.0045, 0.170), (xx + 0.0045, 0.170), (xx + 0.0045, 0.112))])
+    for s in range(8):
+        for i in range(4):
+            j = (i + 1) % 4
+            bm.faces.new((rs[s][i], rs[s][j], rs[s + 1][j], rs[s + 1][i]))
+    bm.faces.new(rs[0]); bm.faces.new(list(reversed(rs[-1])))
+finish('caliper_pads', bm, M_HAT, r_cal)
+
+# ---------- 5 hub and bearing ----------
+r_hub = root('hub')
+hubp = [(-0.052, 0.0), (-0.052, 0.024), (-0.048, 0.028), (-0.029, 0.028), (-0.029, 0.066), (-0.026, 0.069), (-0.019, 0.069),
+        (-0.017, 0.066), (-0.017, 0.046), (0.046, 0.046), (0.048, 0.043), (0.048, 0.0)]
+revolve('hub_body', lambda i, a: hubp[i], len(hubp), 96, M_ZINC, r_hub, False, 30)
+bm = bmesh.new()
+for k in range(5):
+    a = math.pi / 2 + k * 2 * math.pi / 5 + math.pi / 5
+    cyl(bm, 0.0062, polar(-0.073, 0.054, a), polar(-0.029, 0.054, a), 16)
+finish('hub_studs', bm, M_CHROME, r_hub, 0.0008)
+seal = [(0.020, 0.0465), (0.020, 0.049), (0.034, 0.049), (0.034, 0.0465)]
+revolve('hub_seal', lambda i, a: seal[i], 4, 64, M_BLACK, r_hub, True, 30)
+
+# ---------- 6 knuckle ----------
+r_kn = root('knuckle')
+bm = bmesh.new()
+kb = [(0.050, 0.047), (0.050, 0.064), (0.054, 0.068), (0.082, 0.068), (0.086, 0.064), (0.086, 0.047)]
+cyl(bm, 0.068, W(0.050, 0, 0), W(0.086, 0, 0), 64)
+beam(bm, W(0.068, 0, 0.045), W(0.082, 0, 0.215), 0.050, 0.060)
+cyl(bm, 0.040, W(0.080, 0, 0.170), W(0.090, 0, 0.250), 40)
+beam(bm, W(0.068, 0, -0.045), W(0.060, 0, -0.140), 0.046, 0.056)
+cyl(bm, 0.027, W(0.060, 0, -0.165), W(0.060, 0, -0.125), 32)
+beam(bm, W(0.068, 0.04, -0.035), W(0.060, 0.165, -0.055), 0.034, 0.030)
+cyl(bm, 0.019, W(0.060, 0.172, -0.073), W(0.060, 0.172, -0.037), 24)
+for off in (-0.42, 0.42):   # caliper bracket ears
+    a = CAL_A + off
+    beam(bm, polar(0.068, 0.05, a), polar(0.070, 0.128, a), 0.022, 0.030)
+finish('knuckle', bm, M_IRON, r_kn, 0.006)
+
+# ---------- 7 coilover strut ----------
+r_st = root('strut')
+tilt = bpy.data.objects.new('strut_tilt', None); scene.collection.objects.link(tilt); tilt.parent = r_st
+SB = Vector(W(0.086, 0, 0.175))
+tilt.location = SB; tilt.rotation_euler = (0, math.radians(9), 0)
+def S(z, x=0.0, y=0.0): return (x, y, z)
+bm = bmesh.new(); cyl(bm, 0.0275, S(-0.02), S(0.275), 48); cyl(bm, 0.031, S(0.268), S(0.282), 48)
+finish('strut_body', bm, M_DAMPER, tilt, 0.002)
+bm = bmesh.new(); cyl(bm, 0.0105, S(0.28), S(0.475), 32)
+for k in range(3):
+    a = k * 2 * math.pi / 3
+    cyl(bm, 0.004, S(0.445, 0.05 * math.cos(a), 0.05 * math.sin(a)), S(0.478, 0.05 * math.cos(a), 0.05 * math.sin(a)), 12)
+finish('strut_rod', bm, M_CHROME, tilt)
+bm = bmesh.new()
+cyl(bm, 0.036, S(0.10), S(0.135), 48); cyl(bm, 0.064, S(0.135), S(0.143), 64)
+cyl(bm, 0.066, S(0.428), S(0.437), 64, 0.060); cyl(bm, 0.070, S(0.437), S(0.449), 64)
+cyl(bm, 0.022, S(0.282), S(0.33), 32, 0.018)
+finish('strut_perches', bm, M_BLACK, tilt, 0.002)
+cu = bpy.data.curves.new('spring', 'CURVE'); cu.dimensions = '3D'
+sp = cu.splines.new('POLY'); TURNS = 6.0; NP = int(TURNS * 40)
+sp.points.add(NP)
+for i in range(NP + 1):
+    t = i / NP; a = t * TURNS * 2 * math.pi
+    sp.points[i].co = (0.052 * math.cos(a), 0.052 * math.sin(a), 0.151 + (0.421 - 0.151) * t, 1)
+cu.bevel_depth = 0.0078; cu.bevel_resolution = 5; cu.use_fill_caps = True
+spring = bpy.data.objects.new('strut_spring', cu); scene.collection.objects.link(spring)
+spring.parent = tilt; cu.materials.append(M_RED)
+
+# ---------- 8 lower arm ----------
+r_arm = root('arm')
+bm = bmesh.new()
+J = W(0.060, 0, -0.178)
+B1 = W(0.400, -0.135, -0.150); B2 = W(0.400, 0.160, -0.150)
+beam(bm, J, B1, 0.050, 0.026); beam(bm, J, B2, 0.050, 0.026)
+beam(bm, W(0.30, -0.105, -0.157), W(0.30, 0.125, -0.157), 0.040, 0.022)
+cyl(bm, 0.033, W(0.060, 0, -0.192), W(0.060, 0, -0.164), 32)
+cyl(bm, 0.030, W(0.400, -0.170, -0.150), W(0.400, -0.100, -0.150), 32)
+cyl(bm, 0.030, W(0.400, 0.125, -0.150), W(0.400, 0.195, -0.150), 32)
+finish('arm', bm, M_BLACK, r_arm, 0.005)
+bm = bmesh.new()
+cyl(bm, 0.012, W(0.060, 0, -0.164), W(0.060, 0, -0.128), 20, 0.008)
+cyl(bm, 0.014, W(0.400, -0.178, -0.150), W(0.400, -0.092, -0.150), 20)
+cyl(bm, 0.014, W(0.400, 0.117, -0.150), W(0.400, 0.203, -0.150), 20)
+finish('arm_pins', bm, M_ZINC, r_arm)
+
+# ---------- floor, light, world ----------
+bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=30)
+floor = finish('floor', bm, mat('floor', (0.79, 0.80, 0.80), 0, 0.6), None)
+floor.is_shadow_catcher = True
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.6; sun.angle = math.radians(2.5)
+so = bpy.data.objects.new('sun', sun); scene.collection.objects.link(so)
+so.rotation_euler = (math.radians(38), math.radians(-12), math.radians(-28))
+world = bpy.data.worlds.new('w'); scene.world = world; world.use_nodes = True
+nt = world.node_tree; bg = nt.nodes['Background']
+env = nt.nodes.new('ShaderNodeTexEnvironment')
+env.image = bpy.data.images.load(os.path.join(APP, 'assets-src', 'hdri', 'studio.hdr'))
+mp = nt.nodes.new('ShaderNodeMapping'); tc = nt.nodes.new('ShaderNodeTexCoord')
+mp.inputs['Rotation'].default_value = (0, 0, math.radians(200))
+nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
+nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.85
+
+cam_d = bpy.data.cameras.new('cam'); cam_d.lens = 80; cam_d.sensor_width = 36
+cam_d.clip_start = 0.05; cam_d.clip_end = 60
+cam = bpy.data.objects.new('cam', cam_d); scene.collection.objects.link(cam); scene.camera = cam
+
+# ---------- the move ----------
+CD = Vector((0, math.cos(CAL_A), math.sin(CAL_A)))
+PARTS = [  # id, offset when fully apart, start delay, anchor (wheel-centre coords, part-local)
+    ('tyre',    Vector((-1.02, 0, 0)),             0.00, (-0.116, -0.165, 0.215)),
+    ('alloy',   Vector((-0.56, 0, 0)),             0.05, (-0.085, -0.02, 0.150)),
+    ('disc',    Vector((-0.13, 0, 0)),             0.10, (-0.004, -0.02, 0.135)),
+    ('caliper', Vector((-0.02, 0, 0)) + CD * 0.24, 0.14, (-0.056, 0.150 * math.cos(CAL_A), 0.150 * math.sin(CAL_A))),
+    ('hub',     Vector((0.15, 0, 0)),              0.14, (-0.030, -0.03, 0.03)),
+    ('knuckle', Vector((0.40, 0, 0)),              0.10, (0.050, -0.03, 0.0)),
+    ('strut',   Vector((0.58, 0, 0.14)),           0.05, (0.105, -0.05, 0.47)),
+    ('arm',     Vector((0.84, 0, -0.03)),          0.00, (0.250, -0.07, -0.150)),
+]
+DMAX = 0.14
+def ease(t):
+    t = max(0.0, min(1.0, t)); return t * t * t * (t * (6 * t - 15) + 10)
+
+anchors = {}
+for pid, off, dl, an in PARTS:
+    e = bpy.data.objects.new('anchor_' + pid, None); scene.collection.objects.link(e)
+    e.parent = roots[pid]; e.location = W(*an); anchors[pid] = e
+
+def members(pid):
+    out = []
+    def walk(o):
+        for c in o.children:
+            if c.type in ('MESH', 'CURVE'): out.append(c)
+            walk(c)
+    walk(roots[pid]); return out
+MEMB = {p[0]: members(p[0]) for p in PARTS}
+
+def corners(pid):
+    pts = []
+    for o in MEMB[pid]:
+        for c in o.bound_box: pts.append(o.matrix_world @ Vector(c))
+    return pts
+
+def place(u):
+    for pid, off, dl, an in PARTS:
+        roots[pid].location = off * ease((u - dl) / (1 - DMAX))
+    bpy.context.view_layer.update()
+
+def look(pos, target):
+    q = (Vector(target) - Vector(pos)).to_track_quat('-Z', 'Y')
+    cam.matrix_world = Matrix.Translation(pos) @ q.to_matrix().to_4x4()
+    bpy.context.view_layer.update()
+
+def fit(u, margin):
+    yaw = math.radians(46 - 1 * ease(u)); el = math.radians(11 + 15 * ease(u))
+    d = Vector((-math.cos(el) * math.cos(yaw), -math.cos(el) * math.sin(yaw), math.sin(el)))
+    pts = [p for pr in PARTS for p in corners(pr[0])]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    target = (lo + hi) / 2
+    dist = 3.0
+    for it in range(4):
+        a, b = 0.6, 30.0
+        for _ in range(26):
+            mid = (a + b) / 2; look(target + d * mid, target)
+            ok = True
+            for p in pts:
+                v = world_to_camera_view(scene, cam, p)
+                if not (margin < v.x < 1 - margin and margin < v.y < 1 - margin): ok = False; break
+            if ok: b = mid
+            else: a = mid
+        dist = b; look(target + d * dist, target)
+        vs = [world_to_camera_view(scene, cam, p) for p in pts]
+        cx = (min(v.x for v in vs) + max(v.x for v in vs)) / 2 - 0.5
+        cy = (min(v.y for v in vs) + max(v.y for v in vs)) / 2 - 0.5
+        wv = dist * cam_d.sensor_width / cam_d.lens
+        mw = cam.matrix_world.to_3x3()
+        target = target + mw @ Vector((cx * wv, cy * wv, 0))
+    look(target + d * dist, target)
+    return dist
+
+data = {'frames': NF, 'size': SIZE, 'parts': {p[0]: {'at': [], 'box': []} for p in PARTS}}
+cams = []
+for i in range(NF):
+    u = i / (NF - 1); place(u); fit(u, 0.04 - 0.012 * ease(u))
+    cams.append(cam.matrix_world.copy())
+    for pid, off, dl, an in PARTS:
+        v = world_to_camera_view(scene, cam, anchors[pid].matrix_world.translation)
+        vs = [world_to_camera_view(scene, cam, p) for p in corners(pid)]
+        data['parts'][pid]['at'].append([round(v.x, 4), round(1 - v.y, 4)])
+        data['parts'][pid]['box'].append([round(min(q.x for q in vs), 4), round(1 - max(q.y for q in vs), 4),
+                                          round(max(q.x for q in vs), 4), round(1 - min(q.y for q in vs), 4)])
+os.makedirs(os.path.join(APP, 'content'), exist_ok=True)
+with open(os.path.join(APP, 'content', 'corner.json'), 'w') as f:
+    json.dump(data, f, separators=(',', ':'))
+print('positions written')
+
+for i in FRAMES:
+    u = i / (NF - 1); place(u); cam.matrix_world = cams[i]; bpy.context.view_layer.update()
+    scene.render.filepath = os.path.join(OUT, ('t_%03d.png' if SCALE < 0.9 else 'f_%03d.png') % i)
+    bpy.ops.render.render(write_still=True)
+    print('frame', i, 'done')
+
+# ---------- one close still for the detailing section: the wheel back together, dressed and coated ----------
+if arg('--still', '') == 'detail':
+    place(0.0)
+    scene.render.resolution_x = 1400; scene.render.resolution_y = 1120
+    cam_d.lens = 72
+    b = M_RUBBER.node_tree.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = 0.4; b.inputs['Specular IOR Level'].default_value = 0.5
+    b = M_ALLOY.node_tree.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = 0.2; b.inputs['Coat Weight'].default_value = 0.8
+    target = Vector(W(-0.09, -0.05, -0.03))
+    yaw = math.radians(30); el = math.radians(7)
+    d = Vector((-math.cos(el) * math.cos(yaw), -math.cos(el) * math.sin(yaw), math.sin(el)))
+    look(target + d * 1.08, target)
+    cam_d.dof.use_dof = True; cam_d.dof.focus_distance = 1.0; cam_d.dof.aperture_fstop = 5.6
+    os.makedirs(os.path.join(APP, 'assets-src', 'img', 'detail'), exist_ok=True)
+    scene.render.filepath = os.path.join(APP, 'assets-src', 'img', 'detail', 'alloy.png')
+    bpy.ops.render.render(write_still=True)
+    print('still done')

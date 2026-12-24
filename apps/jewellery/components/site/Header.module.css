@@ -1,0 +1,20 @@
+.header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; padding: 0 var(--gutter);
+  pointer-events: none;
+}
+.header > * { pointer-events: auto; }
+.mark {
+  font-family: var(--display); font-size: 22px; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap;
+  min-height: 44px; display: inline-flex; align-items: center; gap: 0.28em;
+}
+.mark span { color: var(--metal); }
+.nav { display: flex; gap: clamp(18px, 3vw, 40px); }
+.nav a {
+  min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 16px; color: var(--ivory);
+  background: linear-gradient(var(--metal), var(--metal)) 0 calc(100% - 10px) / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease), color 0.3s var(--ease);
+}
+.nav a:active { color: var(--metal); }
+@media (hover: hover) { .nav a:hover { background-size: 100% 1px; color: var(--metal); } }

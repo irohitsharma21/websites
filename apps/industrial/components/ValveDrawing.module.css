@@ -1,0 +1,130 @@
+/* Datasheet drawing language: ink on paper. Dimensions and balloons in the site's blue ink. */
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 440;
+  color: var(--ink, #14202b);
+  font-family: var(--font-cond), 'Arial Narrow', sans-serif;
+}
+
+.outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.thin {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cut {
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.cutThumb {
+  fill: currentColor;
+  fill-opacity: 0.18;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.hatch {
+  stroke: currentColor;
+  stroke-width: 0.6;
+}
+.centre {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.6;
+  stroke-dasharray: 14 3 2 3;
+  opacity: 0.75;
+}
+.hidden {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.7;
+  stroke-dasharray: 5 3;
+}
+.phantom {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-dasharray: 9 3 2 3 2 3;
+  opacity: 0.7;
+}
+.perf {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 1.5 3;
+}
+/* after .outline / .thin on purpose: closed parts are filled with paper */
+.paper {
+  fill: var(--paper, #fff);
+}
+.soft {
+  fill: currentColor;
+  fill-opacity: 0.25;
+  stroke: currentColor;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.solid {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.dim,
+.leader {
+  fill: none;
+  stroke: var(--blue-ink, #00587f);
+  stroke-width: 0.7;
+}
+.dimArrow,
+.leaderDot {
+  fill: var(--blue-ink, #00587f);
+  stroke: none;
+}
+.dimText {
+  fill: var(--blue-ink, #00587f);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.balloon {
+  fill: var(--paper, #fff);
+  stroke: var(--blue-ink, #00587f);
+  stroke-width: 1;
+}
+.balloonText {
+  fill: var(--blue-ink, #00587f);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thumbnail: heavier ink so the outline still reads at 56 px wide */
+.thumb .outline {
+  stroke-width: 3;
+}
+.thumb .thin {
+  stroke-width: 2;
+}
+.thumb .soft,
+.thumb .solid {
+  stroke-width: 1.4;
+}
+.thumb .phantom {
+  stroke-width: 1.6;
+}
+.thumb .perf {
+  stroke-width: 2.2;
+}

@@ -1,0 +1,119 @@
+.section {
+  padding-block: clamp(4rem, 9vw, 8rem);
+  background: var(--paper-2);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4rem);
+}
+
+.head {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.lede {
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+/* The line: a resting rule with a lamp-coloured one drawn over it as the list is read. */
+.steps {
+  --node: 0.875rem;
+  --rail: 2px;
+  position: relative;
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-left: calc(var(--node) + clamp(1.1rem, 3vw, 2rem));
+  view-timeline-name: --steps;
+  view-timeline-axis: block;
+}
+.steps::before,
+.steps::after {
+  content: '';
+  position: absolute;
+  left: calc((var(--node) - var(--rail)) / 2);
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: var(--rail);
+}
+.steps::before {
+  background: var(--line);
+}
+.steps::after {
+  background: var(--lamp);
+  transform-origin: top;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 60ch;
+}
+/* square node, like a junction box on the wire */
+.step::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * (var(--node) + clamp(1.1rem, 3vw, 2rem)));
+  top: 0.42rem;
+  width: var(--node);
+  height: var(--node);
+  background: var(--lamp);
+  outline: 4px solid var(--paper-2);
+  z-index: 1;
+}
+
+.title {
+  font-size: clamp(1.3rem, 1.2vw + 1rem, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.body {
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .head {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps::after {
+      animation: fill linear both;
+      animation-timeline: --steps;
+      animation-range: entry 35% exit 45%;
+    }
+    .step::before {
+      animation: light linear both;
+      animation-timeline: view();
+      animation-range: entry 60% entry 130%;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes light {
+  from {
+    background: var(--line);
+  }
+  to {
+    background: var(--lamp);
+  }
+}

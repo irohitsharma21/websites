@@ -1,0 +1,132 @@
+.imprint.imprint {
+  font-size: var(--fs-small);
+  font-style: normal;
+  line-height: 1.45;
+  margin: 0 0 calc(var(--line) * 0.75);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75em;
+  align-items: baseline;
+}
+.place {
+  color: var(--ink-2);
+  font-style: italic;
+}
+.opening {
+  max-width: 15.5em;
+}
+.lead {
+  margin-top: calc(var(--line) * 1.25);
+}
+.cta {
+  margin-top: calc(var(--line) * 1.25);
+}
+@media (min-width: 62rem) {
+  .leadNote {
+    margin-top: calc(var(--line) * 1.25);
+    padding-top: 0.42em;
+  }
+  .cta {
+    grid-row: 3;
+  }
+}
+@media (min-width: 76rem) {
+  .imprint.imprint {
+    display: block;
+    /* level with the first line of the opening sentence */
+    margin-top: calc(var(--fs-display) * 0.27);
+  }
+  .imprint.imprint > span {
+    display: block;
+  }
+}
+
+/* ── contents */
+.contentsSec {
+  margin-top: calc(var(--line) * 3) !important;
+}
+.contents {
+  border-bottom: 1px solid var(--ink);
+}
+.contents > li {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  padding-block: 0.8rem 0.85rem;
+  transition: background-color 0.3s var(--ease);
+}
+.contents > li:first-child {
+  border-top: 1px solid var(--ink);
+}
+.cName {
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+  text-decoration-color: transparent;
+}
+/* the whole row is the link */
+.cName::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.cSum {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.cAt {
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+  font-style: italic;
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+@media (hover: hover) {
+  .contents > li:hover .cName {
+    color: var(--red);
+    text-decoration-color: var(--red);
+  }
+}
+@media (min-width: 62rem) {
+  .contents > li {
+    display: grid;
+    grid-template-columns: minmax(0, var(--col-b)) var(--col-c);
+    column-gap: var(--gap);
+    align-items: baseline;
+  }
+  .cAt {
+    margin-top: 0;
+  }
+}
+
+/* ── what clients say, in their own words */
+.said {
+  margin-top: calc(var(--line) * 0.75);
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  font-style: italic;
+}
+.said li + li {
+  margin-top: 0.1rem;
+}
+.said a {
+  display: inline-block;
+  padding-block: 0.32rem;
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .said a:hover {
+    text-decoration-color: var(--red);
+  }
+}
+
+.chambers {
+  display: grid;
+  gap: var(--line);
+}
+@media (min-width: 44rem) {
+  .chambers {
+    grid-template-columns: 1fr 1.25fr;
+    gap: var(--gap);
+    align-items: start;
+  }
+}

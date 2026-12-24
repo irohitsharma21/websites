@@ -1,0 +1,371 @@
+/* Running head, colophon and the notice slip. */
+
+.head {
+  padding-inline: var(--gutter);
+}
+.headIn {
+  border-bottom: 1px solid var(--ink);
+}
+.name {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-top: 0.25rem;
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.amp {
+  color: var(--red);
+  margin-inline: 0.28em;
+}
+.nav ul {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--fs-small);
+  text-decoration-color: transparent;
+}
+.nav li:first-child a {
+  padding-right: 0.5rem;
+}
+.nav li:last-child a {
+  padding-left: 0.5rem;
+}
+.nav a[aria-current='page'] {
+  color: var(--red);
+  font-style: italic;
+}
+@media (hover: hover) {
+  .nav a:hover {
+    text-decoration-color: var(--red);
+  }
+}
+.long {
+  display: none;
+}
+
+@media (min-width: 44rem) {
+  .headIn {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 0.75rem;
+  }
+  .name {
+    min-height: 3.5rem;
+    padding-top: 0;
+  }
+  .nav ul {
+    border-top: 0;
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+  .nav a {
+    min-height: 3.5rem;
+    padding-inline: 0 !important;
+  }
+}
+@media (min-width: 56rem) {
+  .long {
+    display: inline;
+  }
+  .short {
+    display: none;
+  }
+}
+@media (min-width: 62rem) {
+  .head {
+    padding-inline: clamp(2.5rem, 6vw, 5rem);
+  }
+}
+@media (min-width: 76rem) {
+  .head {
+    padding-inline: 2rem;
+  }
+  .headIn {
+    max-width: var(--page);
+    margin-inline: auto;
+  }
+}
+
+.main {
+  display: block;
+  padding-block: calc(var(--line) * 2) calc(var(--line) * 4);
+}
+.main:focus {
+  outline: none;
+}
+@media (min-width: 62rem) {
+  .main {
+    padding-block: calc(var(--line) * 3) calc(var(--line) * 5);
+  }
+}
+
+/* ── colophon */
+.foot {
+  padding-inline: var(--gutter);
+  padding-bottom: calc(var(--line) * 1.5);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.footIn {
+  display: grid;
+  gap: calc(var(--line) * 1.5) var(--gap);
+  padding-top: calc(var(--line) * 1.5);
+  /* a thick-and-thin rule, the one flourish on the page */
+  border-top: 3px solid var(--ink);
+  position: relative;
+}
+.footIn::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0 auto;
+  border-top: 1px solid var(--ink);
+}
+.fHead {
+  font-size: var(--fs-caps);
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.5rem;
+}
+.fHead2 {
+  margin-top: var(--line);
+}
+.fCol p + p,
+.fCol dl + p {
+  margin-top: 0.75rem;
+}
+.fList a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .fList a:hover {
+    text-decoration-color: var(--red);
+  }
+}
+.fSub {
+  padding-left: 1.25em;
+  color: var(--ink-2);
+}
+.fSub a {
+  padding-block: 0.22rem;
+}
+.fHours {
+  margin: 0.75rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+.fHours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.fHours dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fDim {
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+}
+.concept {
+  margin-top: calc(var(--line) * 1.5);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-note);
+  color: var(--ink-2);
+}
+.concept a {
+  color: var(--ink);
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+@media (min-width: 44rem) {
+  .footIn {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footIn > :first-child {
+    grid-row: span 2;
+  }
+}
+@media (min-width: 62rem) {
+  .foot {
+    padding-inline: clamp(2.5rem, 6vw, 5rem);
+  }
+  .footIn {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+  .footIn > :first-child {
+    grid-row: auto;
+  }
+}
+@media (min-width: 76rem) {
+  .foot {
+    padding-inline: 2rem;
+  }
+  .footIn,
+  .concept {
+    max-width: var(--page);
+    margin-inline: auto;
+  }
+  .footIn {
+    grid-template-columns: calc(var(--col-a) + var(--col-b) * 0.3) 1fr 1fr;
+  }
+  .concept {
+    margin-top: calc(var(--line) * 1.5);
+  }
+}
+
+/* ── the notice slip: a footnote at the foot of the window, on the page grid */
+.slip {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 3px solid var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+:global(html[data-notice='read']) .slip {
+  display: none;
+}
+.slipIn {
+  display: grid;
+  gap: 0.15rem 2rem;
+}
+.slipHead {
+  font-size: 0.75rem;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.slipText {
+  max-width: 36rem;
+}
+.slipActions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.4rem;
+  white-space: nowrap;
+}
+.slipBtn {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-variation-settings: 'opsz' 6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .slipBtn:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+}
+.slipBtn:active {
+  background: var(--red);
+  border-color: var(--red);
+}
+.slipMore {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+@media (min-width: 44rem) {
+  .slipIn {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .slipHead,
+  .slipText {
+    grid-column: 1;
+  }
+  .slipActions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+}
+@media (min-width: 62rem) {
+  .slip {
+    padding-inline: clamp(2.5rem, 6vw, 5rem);
+  }
+}
+@media (min-width: 76rem) {
+  .slip {
+    padding-inline: 2rem;
+  }
+  .slipIn {
+    max-width: var(--page);
+    margin-inline: auto;
+    grid-template-columns: var(--col-a) minmax(0, 1fr) auto;
+    column-gap: var(--gap);
+    align-items: center;
+  }
+  .slipHead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .slipText {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .slipActions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.printHead {
+  font-size: 8.5pt;
+  letter-spacing: 0.04em;
+  padding-bottom: 3mm;
+  margin-bottom: 7mm;
+  border-bottom: 0.5pt solid #000;
+}
+@media print {
+  .foot {
+    padding: 0;
+    margin-top: 8mm;
+  }
+  .concept {
+    border-top: 0.5pt solid #000;
+    font-size: 7.5pt;
+    max-width: none;
+    margin: 0;
+  }
+  .main {
+    padding: 0;
+  }
+}

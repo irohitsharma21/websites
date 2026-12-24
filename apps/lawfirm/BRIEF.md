@@ -45,14 +45,15 @@ axis 6–72. Subset by hand to 59 KB + 65 KB so the rupee sign is in the same fi
 **390 px.** Two-row running head (name in small capitals with a burgundy ampersand; four destinations as plain
 words, 44 px tall). Then the opening sentence of the book in the display cut, about six lines: "Most legal
 trouble is ordinary: a cheque that bounced, a tenant who will not leave, a will that was never made." A lead
-paragraph in the 14-point size says who the firm is and for whom it acts, then two plain links (describe your
-matter, request a consultation). The Bar Council notice is a slim slip at the foot of the screen, read once.
+paragraph in the 14-point size says who the firm is and for whom it acts, then one ink button (find where your
+matter belongs) and one plain link (request a consultation). The Bar Council notice is a slim slip at the foot of the screen, read once.
 
 **1440 px.** A three-column page: left margin 13 rem (imprint and side-heads), text 36 rem, right margin
 15 rem (margin notes). The opening sentence spans text + right margin at 68 px over four lines; the imprint
 (Advocates & Solicitors, Nizamuddin East) hangs in the left margin on its first baseline; the lead paragraph
 sits in the text column with chambers hours as a margin note. The first rows of the contents list show above
-the fold. The notice slip sits in the right margin at the foot of the window.
+the fold. The notice is a footnote strip at the foot of the window, set on the same three columns as the page
+(label in the left margin, text in the text column, the two actions on the right).
 
 ## Motion
 
@@ -70,7 +71,7 @@ clean memorandum. A colophon instead of a footer.
 ## Working features and pages
 
 - `/find/` practice finder: type the situation in your own words (English or Hinglish) or choose a sentence;
-  matched in the browser against 26 written situations. `/find/<situation>/` is the clerk's note: practice
+  matched in the browser against 31 written situations. `/find/<situation>/` is the clerk's note: practice
   area, how the firm reads it, usual first steps, time limits, papers to bring, print, and a button into the
   consultation form with the matter pre-filled. Marked as general information, not legal advice.
 - `/consult/` consultation request: matter, description, mode, day and time window (chambers hours enforced),
