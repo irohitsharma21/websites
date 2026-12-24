@@ -149,5 +149,5 @@ export function loadCaption(plates: number[]): string {
   if (plates.every((p) => p === 20)) return ['A plate a side.', 'Two plates a side.', 'Three plates a side.', 'Four plates a side.', 'Five plates a side. Call a spotter.'][n - 1]
   if (plates.every((p) => p === 25)) return ['One 25 a side.', 'Two 25s a side.', 'Three 25s a side.', 'Four 25s a side.', 'The bar is full. So are you.'][n - 1]
   if (n === MAX_SIDE) return 'No room left on the sleeve.'
-  return `${plates.join(' + ')} a side, plus the bar.`
+  return `${plates.join(', ')} a side, plus the bar.`
 }

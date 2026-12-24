@@ -1,0 +1,8 @@
+/* The wall timer: the housing is a render, the figures are drawn live behind its glass. */
+.clock { position: relative; container-type: inline-size; }
+.pic, .pic img { display: block; width: 100%; height: auto; }
+.face { position: absolute; left: 9%; width: 82%; top: 62%; height: 30%; overflow: visible; }
+.on { fill: var(--signal); }
+.sec { fill: var(--chalk); }
+.off { fill: #17171b; }
+.face text { font-weight: 850; font-stretch: 100%; font-size: 26px; }

@@ -3,7 +3,7 @@
 .rev { animation-direction: reverse; animation-duration: 42s; }
 .set { display: flex; flex: none; }
 .item { display: inline-flex; align-items: center; gap: 0.22em; padding-right: 0.22em; font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: clamp(72px, 15vw, 230px); line-height: 0.92; white-space: nowrap; }
-.outline .item { color: transparent; -webkit-text-stroke: max(2px, 0.03em) var(--chalk); paint-order: stroke fill; font-stretch: 112%; font-weight: 800; }
+.outline .item { color: var(--ink); -webkit-text-stroke: max(4px, 0.05em) var(--chalk); paint-order: stroke fill; font-stretch: 112%; font-weight: 800; }
 .plate { width: 0.56em; height: 0.56em; flex: none; color: var(--cobalt); }
 .outline .plate { color: var(--signal); }
 @keyframes run { to { transform: translateX(-50%); } }

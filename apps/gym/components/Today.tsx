@@ -34,7 +34,7 @@ export default function Today() {
                   <span className={`${s.time} num`}>{clock(x.start)}</span>
                   <strong className={s.name}>{classes[x.cls].name}</strong>
                   <span className={s.meta}>
-                    {coachName(x.coach).split(' ')[0]} · {classes[x.cls].level} · {x.mins} min
+                    {coachName(x.coach).split(' ')[0]} · {classes[x.cls].level} · {`${x.mins}\u00a0min`}
                   </span>
                   {st && <span className={s.tag}>{st === 'now' ? 'On now' : st === 'next' ? 'Next' : 'Done'}</span>}
                 </Link>

@@ -94,8 +94,10 @@ function pick(cls: ClassId[], days: number) {
   if (!cls.length) return []
   const out: typeof sessions = []
   const used = new Set<number>()
+  // Up to three days: Monday, Wednesday and Friday first, so there is a day to recover in between.
+  const order = days <= 3 ? [...sessions].sort((a, b) => (a.day % 2) - (b.day % 2) || a.day - b.day || a.start - b.start) : sessions
   for (const prefer of [true, false]) {
-    for (const x of sessions) {
+    for (const x of order) {
       if (out.length >= days) break
       if (used.has(x.day) || !cls.includes(x.cls)) continue
       if (prefer && x.cls !== cls[0]) continue

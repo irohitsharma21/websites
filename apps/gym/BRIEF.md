@@ -29,15 +29,21 @@ the word and out of the top, and the letters spring back tall and light; scroll 
 No WebGL / `?q=low`: the same physics with a flat bar and plates. Reduced motion: one still render of the
 settled state, no pin, and buttons that change the load without animation.
 
-**Below.** A two-row marquee of the lifts (solid and outline, plates between the words) · today's classes as
-heavy blocks that slam down one after another, now/next from the real clock · prices as 300 px numerals on
-cobalt · the kit as a sideways run of huge numbers · house rules as full-width type on chalk · coaches · call.
+**Below.** Made objects carry the content, one idea of movement each. A two-row marquee of the lifts · the gym's
+LED wall timer hangs in on chains with the visitor's own time, over today's classes as heavy blocks · prices are
+painted on five kettlebells on a black platform (the dearer the plan, the bigger the bell); they are dropped one
+after another and throw chalk · the kit as painted panels with the rack, platform, bench, bars and plates rising
+into them · house rules on chalk, each with its object: the bowl tips level, a plate rolls in along the line, a taped
+phone stands up, a loaded bar slides onto the safety arm, a kettlebell comes down on a phone · coaches on signal
+yellow: no faces, only what each one hangs on the steel rail, swinging as you scroll or brush past · the last bell
+says ₹0 and floats.
 
 **Working feature.** `/timetable/` week grid (desktop) and day view (phone), filters for class, level and
 coach, now/next from the real clock. `/plans/` plan finder: goal, experience, days, budget → plan, price,
 first month, which classes. `/trial/` trial booking (demo, validated, sends nothing).
 
-**Pictures.** The barbell is modelled in code; reflections from one Poly Haven studio HDRI. No photographs.
+**Pictures.** The hero barbell is modelled in code and drawn live in a worker, so the page's own thread stays free.
+Everything below it is one Blender scene file (`blender/kit.py`), same light, same plates. No photographs, no people.
 
 **Different from neighbours.** The only site whose hero is a physics toy made of its own name; the only
 single-typeface site; cobalt + black, square and heavy where salon, cafe and weddings are soft.

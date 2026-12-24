@@ -2,12 +2,14 @@
 // a soft shadow on the wall of letters behind it, and chalk dust. The canvas is transparent and sits over
 // the DOM letters; the camera's frustum is built so that the plane of the bar maps exactly onto the stage,
 // which is why the bar can rest on real text.
+// Nothing here touches the document: it runs in a worker (lib/bar.worker.ts) so the page's own thread stays free,
+// and on the page itself in browsers that cannot draw WebGL from a worker.
 import * as THREE from 'three'
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { BAR, PLATE, type Geom } from './load'
 
 export interface PlateState {
-  key: object
+  key: number
   kg: number
   off: number
   slideL: number
@@ -17,19 +19,25 @@ export interface BarView {
   setGeom(g: Geom, w: number, h: number): void
   render(yc: number, D: number, T: number, plates: PlateState[], dt: number): void
   puff(x: number, y: number, n: number, power: number): void
+  /** Nothing is moving but the dust: whoever draws can keep the last state going by itself. */
+  rest?(on: boolean): void
   dispose(): void
 }
 
 const DIST = 88
 /** Setting up is split into short steps with a breath between them, so the page never stalls while it happens. */
 const breath = () => new Promise<void>((r) => setTimeout(r, 0))
-const CHALK = '#f3f1ea'
+type Sheet = HTMLCanvasElement | OffscreenCanvas
+type Pen = CanvasRenderingContext2D
+function sheet(w: number, h: number): [HTMLCanvasElement, Pen] {
+  const c: Sheet = typeof document === 'undefined' ? new OffscreenCanvas(w, h) : document.createElement('canvas')
+  c.width = w
+  c.height = h
+  return [c as HTMLCanvasElement, c.getContext('2d') as Pen]
+}
 
 function knurlTexture(): THREE.CanvasTexture {
-  const c = document.createElement('canvas')
-  c.width = 64
-  c.height = 2048
-  const x = c.getContext('2d')!
+  const [c, x] = sheet(64, 2048)
   const yOf = (l: number) => ((l + BAR.half) / (2 * BAR.half)) * c.height
   x.fillStyle = 'rgb(46,46,46)' // sleeves: polished
   x.fillRect(0, 0, 64, c.height)
@@ -63,33 +71,9 @@ function knurlTexture(): THREE.CanvasTexture {
   return t
 }
 
-function faceTexture(kg: number, family: string): THREE.CanvasTexture {
-  const c = document.createElement('canvas')
-  c.width = c.height = 512
-  const x = c.getContext('2d')!
-  x.fillStyle = CHALK
-  x.textAlign = 'center'
-  x.textBaseline = 'middle'
-  x.font = `900 60px ${family}`
-  const text = `BHAAR  ${kg} KG  BHAAR  ${kg} KG  `
-  const widths = [...text].map((ch) => x.measureText(ch).width + 3)
-  const total = widths.reduce((a, b) => a + b, 0)
-  const R = 204
-  let ang = -Math.PI / 2
-  ;[...text].forEach((ch, i) => {
-    const w = (widths[i] / total) * Math.PI * 2
-    x.save()
-    x.translate(256, 256)
-    x.rotate(ang + w / 2 + Math.PI / 2)
-    x.fillText(ch, 0, -R)
-    x.restore()
-    ang += w
-  })
-  x.strokeStyle = CHALK
-  x.lineWidth = 5
-  x.beginPath()
-  x.arc(256, 256, 250, 0, Math.PI * 2)
-  x.stroke()
+function faceTexture(face: CanvasImageSource | undefined): THREE.CanvasTexture {
+  const [c, x] = sheet(512, 512)
+  if (face) x.drawImage(face, 0, 0)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = 8
@@ -97,9 +81,7 @@ function faceTexture(kg: number, family: string): THREE.CanvasTexture {
 }
 
 function dot(): THREE.CanvasTexture {
-  const c = document.createElement('canvas')
-  c.width = c.height = 64
-  const x = c.getContext('2d')!
+  const [c, x] = sheet(64, 64)
   const g = x.createRadialGradient(32, 32, 0, 32, 32, 32)
   g.addColorStop(0, 'rgba(255,255,255,1)')
   g.addColorStop(0.45, 'rgba(255,255,255,0.55)')
@@ -109,7 +91,14 @@ function dot(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c)
 }
 
-export async function createBarView(canvas: HTMLCanvasElement, opts: { family: string; dpr: number; mapSize: number; warm: number[] }): Promise<BarView> {
+export interface BarOpts {
+  env: string
+  dpr: number
+  mapSize: number
+  warm: number[]
+  faces: Record<number, CanvasImageSource>
+}
+export async function createBarView(canvas: Sheet, opts: BarOpts): Promise<BarView> {
   await breath()
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   renderer.debug.checkShaderErrors = false
@@ -118,7 +107,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.08
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = THREE.PCFShadowMap
   const scene = new THREE.Scene()
   const cam = new THREE.PerspectiveCamera()
   cam.matrixAutoUpdate = true
@@ -126,7 +115,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   // Reflections: a small studio HDRI (Poly Haven, CC0). If it fails, plain lights still give a decent bar.
   await breath()
   try {
-    const hdr = await new HDRLoader().loadAsync('/env/studio.hdr')
+    const hdr = await new HDRLoader().loadAsync(opts.env)
     hdr.mapping = THREE.EquirectangularReflectionMapping
     await breath()
     const pm = new THREE.PMREMGenerator(renderer)
@@ -196,7 +185,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
     const hub = new THREE.LatheGeometry([new THREE.Vector2(1.26, -0.7 * h), v(4.5, -0.7 * h), v(4.5, 0.7 * h), new THREE.Vector2(1.26, 0.7 * h), new THREE.Vector2(1.26, -0.7 * h)], 40)
     hub.rotateZ(-Math.PI / 2)
     const ring = new THREE.RingGeometry(4.9 * k, 8.3 * k, 72)
-    const face = new THREE.MeshStandardMaterial({ map: faceTexture(kg, opts.family), transparent: true, roughness: 0.75, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2 })
+    const face = new THREE.MeshStandardMaterial({ map: faceTexture(opts.faces[kg]), transparent: true, roughness: 0.75, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2 })
     p = { body, hub, ring, face }
     cache.set(kg, p)
     return p
@@ -218,7 +207,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
     scene.add(g)
     return g
   }
-  const meshes = new Map<object, { L: THREE.Group; R: THREE.Group }>()
+  const meshes = new Map<number, { L: THREE.Group; R: THREE.Group }>()
 
   // Chalk: slow motes in the air all the time, and a puff wherever something lands. Matt white, never glowing.
   const N_AIR = 110
@@ -311,7 +300,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
       key.position.set(26, yc + 78, 96)
       key.target.position.set(0, yc - 4, 0)
 
-      const seen = new Set<object>()
+      const seen = new Set<number>()
       for (const p of plates) {
         seen.add(p.key)
         let m = meshes.get(p.key)

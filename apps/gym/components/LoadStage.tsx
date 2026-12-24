@@ -12,6 +12,7 @@ const START = [20, 20]
 const SLIDE = 46 // how far off the bar a plate starts, in stage units
 
 interface PlateAnim {
+  id: number
   kg: number
   L: HTMLElement
   R: HTMLElement
@@ -69,6 +70,7 @@ class Engine {
   fonts: LetterFont[] = []
   fontKey = ''
   plates: PlateAnim[] = []
+  made = 0
   view: BarView | null = null
   viewTried = false
   raf = 0
@@ -205,7 +207,7 @@ class Engine {
       this.d.plates.appendChild(el)
       return el
     }
-    this.plates.push({ kg, L: mk(), R: mk(), mode: 'in', pL: 0, pR: -0.24, landedL: false, landedR: false })
+    this.plates.push({ id: ++this.made, kg, L: mk(), R: mk(), mode: 'in', pL: 0, pR: -0.24, landedL: false, landedR: false })
     this.wake()
   }
   strip() {
@@ -274,7 +276,7 @@ class Engine {
   frame = (now: number) => {
     this.raf = 0
     // A device that cannot draw the 3D bar at a decent rate gets the flat one instead.
-    if (this.view && this.probe < 30) {
+    if (this.view && !this.view.rest && this.probe < 30) {
       this.probe++
       if (this.probe > 3 && now - this.last > 50 && ++this.slow >= 8) this.dropView()
     }
@@ -389,13 +391,14 @@ class Engine {
       Math.abs(this.vT) < 0.03 && Math.abs(this.T) < 0.006 &&
       Math.abs(this.t - this.tf) < 0.0006 && Math.abs(tc - this.cf) < 0.002 && Math.abs(this.landed - this.shown) < 0.4
     this.idle = still ? this.idle + 1 : 0
-    if (!this.visible) return
-    if (this.idle > 12 && !this.view) {
+    if (!this.visible) return this.view?.rest?.(false)
+    if (this.idle > 12 && (!this.view || this.view.rest)) {
       this.tf = this.t
       this.cf = tc
       this.shown = this.landed
       this.syncFonts(true)
       this.render(0)
+      this.view?.rest?.(true) // the worker keeps the chalk drifting; the page's own thread goes quiet
       return
     }
     this.raf = requestAnimationFrame(this.frame)
@@ -425,7 +428,7 @@ class Engine {
     const offs = stackOffsets(this.plates.map((p) => p.kg), g.kt)
     const sl = (p: PlateAnim, x: number) => (p.mode === 'in' ? (1 - Math.max(0, x) ** 2) * SLIDE : p.mode === 'out' ? Math.min(1, x) ** 2 * SLIDE : 0)
     if (this.view) {
-      this.view.render(yc, this.D, this.T, this.plates.map((p, i) => ({ key: p, kg: p.kg, off: offs[i], slideL: sl(p, p.pL), slideR: sl(p, p.pR) })), dt)
+      this.view.render(yc, this.D, this.T, this.plates.map((p, i) => ({ key: p.id, kg: p.kg, off: offs[i], slideL: sl(p, p.pL), slideR: sl(p, p.pR) })), dt)
       return
     }
     d.path.setAttribute('d', barPath(yc, this.D, this.T))
@@ -486,6 +489,7 @@ export default function LoadStage({ intro, outro }: { intro: ReactNode; outro: R
     const io = new IntersectionObserver(([en]) => {
       e.visible = en.isIntersecting
       if (en.isIntersecting) e.wake()
+      else e.view?.rest?.(false)
     })
     io.observe(el)
     const onScroll = () => e.visible && e.wake()
@@ -502,32 +506,21 @@ export default function LoadStage({ intro, outro }: { intro: ReactNode; outro: R
         if (!touched.current && e.visible && window.scrollY < 60) add(20, true)
       }, 1250)
     }
-    {
-      // The 3D bar loads after first paint; until it is ready (or if WebGL is missing) the flat bar stands in.
-      // With reduced motion it is drawn once, as a still.
-      let ok = false
-      try {
-        const gl = document.createElement('canvas').getContext('webgl2')
-        if (gl) {
-          const info = gl.getExtension('WEBGL_debug_renderer_info')
-          const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : ''
-          // A software renderer would draw the bar on the CPU and stall the page: those machines get the flat bar.
-          ok = !/swiftshader|llvmpipe|software|basic render/i.test(name)
-          gl.getExtension('WEBGL_lose_context')?.loseContext()
-        }
-      } catch {
-        ok = false
-      }
-      if (!ok || new URLSearchParams(location.search).get('q') === 'low') e.viewTried = true
-      else {
-        const coarse = matchMedia('(pointer: coarse)').matches
-        Promise.all([import('@/lib/barbell3d'), document.fonts?.ready])
-          .then(([m]) => m.createBarView(canvas.current!, { family: getComputedStyle(document.body).fontFamily, dpr: Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2), mapSize: coarse ? 1024 : 2048, warm: [...new Set(e.kgs())] }))
-          .then((v) => (dead ? v.dispose() : e.setView(v)))
-          .catch(() => {
-            e.viewTried = true
-          })
-      }
+    // The 3D bar loads after first paint, off the page's own thread; until it is ready (or if WebGL is missing)
+    // the flat bar stands in. With reduced motion it is drawn once, as a still.
+    if (new URLSearchParams(location.search).get('q') === 'low') e.viewTried = true
+    else {
+      const coarse = matchMedia('(pointer: coarse)').matches
+      Promise.all([import('@/lib/barHost'), document.fonts?.ready])
+        .then(([m]) => m.startBar(canvas.current!, { family: getComputedStyle(document.body).fontFamily, dpr: Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2), mapSize: coarse ? 1024 : 2048, warm: [...new Set(e.kgs())], onLost: () => e.dropView() }))
+        .then((v) => {
+          if (dead) v?.dispose()
+          else if (v) e.setView(v)
+          else e.viewTried = true
+        })
+        .catch(() => {
+          e.viewTried = true
+        })
     }
     return () => {
       dead = true

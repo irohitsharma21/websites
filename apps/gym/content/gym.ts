@@ -12,20 +12,20 @@ export const gym = {
 }
 
 export const kit = [
-  { n: '8', what: 'power racks', note: 'Each with its own bar, bench and plate tree. Nobody waits for a squat.' },
-  { n: '4', what: 'deadlift platforms', note: 'Rubber and ply, so you can put the bar down like you mean it.' },
-  { n: '2', what: 'competition benches', note: 'Combo racks set to federation height, with a spotter step.' },
-  { n: '20', what: 'barbells', note: 'Power bars, two deadlift bars, a squat bar and six 15 kg bars.' },
-  { n: '1,400', what: 'kg of plates', note: 'Calibrated steel in kilos. A 20 here weighs 20.' },
-]
+  { n: '8', pic: 'rack', alt: 'A cobalt blue power rack with a loaded bar at squat height, a bench inside and plates on the back', what: 'power racks', note: 'Each with its own bar, bench and plate tree. Nobody waits for a squat.' },
+  { n: '4', pic: 'platform', alt: 'A deadlift platform: plywood in the middle, black rubber each side, a loaded bar on it', what: 'deadlift platforms', note: 'Rubber and ply, so you can put the bar down like you mean it.' },
+  { n: '2', pic: 'bench', alt: 'A competition bench with a loaded bar in the uprights', what: 'competition benches', note: 'Combo racks set to federation height, with a spotter step.' },
+  { n: '20', pic: 'bars', alt: 'Nine barbells stored on end', what: 'barbells', note: 'Power bars, two deadlift bars, a squat bar and six 15 kg bars.' },
+  { n: '1,400', pic: 'plates', alt: 'A row of Bhaar bumper plates in black, yellow and white', what: 'kg of plates', note: 'Rubber bumpers, checked on a scale. A 20 here weighs 20.' },
+] as const
 
 export const rules = [
-  'Chalk is free. Use it.',
-  'Put your plates back.',
-  'Ask before you film anyone.',
-  'Spot when you are asked.',
-  'Loud lifts, quiet phones.',
-]
+  { text: 'Chalk is free. Use it.', pic: 'chalk', alt: 'A black bowl of chalk blocks on a stand' },
+  { text: 'Put your plates back.', pic: 'plate', alt: 'A black 20 kg Bhaar plate' },
+  { text: 'Ask before you film anyone.', pic: 'phone', alt: 'A phone with yellow tape crossed over its cameras' },
+  { text: 'Spot when you are asked.', pic: 'spot', alt: 'A loaded bar resting on the padded safety arm of a rack' },
+  { text: 'Loud lifts, quiet phones.', pic: 'quiet', alt: 'A kettlebell standing on a phone' },
+] as const
 
 export type ClassId = 'foundations' | 'barbell' | 'power' | 'oly' | 'women' | 'mobility'
 export type Level = 'Beginner' | 'All levels' | 'Intermediate' | 'Advanced'
@@ -40,10 +40,10 @@ export const classes: Record<ClassId, { name: string; level: Level; blurb: strin
 }
 
 export const coaches = [
-  { id: 'gurleen', name: 'Gurleen Sandhu', role: 'Head coach', line: 'Runs Foundations and Women’s Barbell. Will find the one cue that fixes your squat.' },
-  { id: 'harman', name: 'Harman Gill', role: 'Powerlifting', line: 'Writes the team programmes and handles lifters on meet day.' },
-  { id: 'kabir', name: 'Kabir Bhatia', role: 'Olympic lifting', line: 'Coaches the snatch and the clean & jerk, and the patience both need.' },
-  { id: 'tanvi', name: 'Tanvi Arora', role: 'Barbell Club', line: 'On the floor most evenings. Also takes Sunday mobility.' },
+  { id: 'gurleen', pic: 'watch', alt: 'A yellow stopwatch on a blue cord', name: 'Gurleen Sandhu', role: 'Head coach', line: 'Runs Foundations and Women’s Barbell. Will find the one cue that fixes your squat.' },
+  { id: 'harman', pic: 'belt', alt: 'A black leather lifting belt with a steel lever buckle', name: 'Harman Gill', role: 'Powerlifting', line: 'Writes the team programmes and handles lifters on meet day.' },
+  { id: 'kabir', pic: 'tape', alt: 'Two rolls of finger tape, white and blue', name: 'Kabir Bhatia', role: 'Olympic lifting', line: 'Coaches the snatch and the clean & jerk, and the patience both need.' },
+  { id: 'tanvi', pic: 'bands', alt: 'Three resistance bands, blue, black and white', name: 'Tanvi Arora', role: 'Barbell Club', line: 'On the floor most evenings. Also takes Sunday mobility.' },
 ] as const
 export type CoachId = (typeof coaches)[number]['id']
 export const coachName = (id: CoachId) => coaches.find((c) => c.id === id)!.name
@@ -127,7 +127,7 @@ export const plans: Plan[] = [
   { id: 'floor', name: 'Open Floor', price: 2200, per: 'a month', line: 'The racks, platforms and bars, any hour we are open. No coaching.', includes: ['All opening hours', 'Chalk, belts and collars to borrow', 'One form check a month'] },
   { id: 'coached', name: 'Coached 3', price: 3800, per: 'a month', line: 'Any three coached classes a week, plus the open floor.', includes: ['3 classes a week', 'Open floor on other days', 'A written programme, updated monthly'] },
   { id: 'unlimited', name: 'Coached Unlimited', price: 4900, per: 'a month', line: 'Every class on the timetable and a programme written for you.', includes: ['Unlimited classes', 'Individual programme, reviewed every 4 weeks', 'Video review of your heavy sets'] },
-  { id: 'team', name: 'Powerlifting Team', price: 6500, per: 'a month', line: 'Three team sessions a week, a meet plan and a coach in your corner on the day.', includes: ['3 team sessions + open floor', 'Peaking plan for your meet', 'Meet-day handling within Tricity'] },
+  { id: 'team', name: 'Powerlifting Team', price: 6500, per: 'a month', line: 'Three team sessions a week, a meet plan and a coach in your corner on the day.', includes: ['3 team sessions, plus the open floor', 'Peaking plan for your meet', 'Meet-day handling within Tricity'] },
   { id: 'foundations', name: 'Foundations course', price: 4500, per: 'once, for 4 weeks', line: 'Twelve sessions that take you from an empty bar to training on your own.', includes: ['12 coached sessions, 6 people a group', 'Your starting weights and a 12-week plan', 'Counts as your first month'] },
 ]
 export const planById = (id: PlanId) => plans.find((p) => p.id === id)!

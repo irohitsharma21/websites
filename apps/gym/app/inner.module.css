@@ -20,3 +20,21 @@
 .all .p small { font-size: 15px; font-weight: 600; font-stretch: 100%; color: var(--ink-2); }
 .all ul { color: var(--ink-2); font-size: 16px; }
 @media (min-width: 860px) { .all li { grid-template-columns: 1fr 1.3fr auto; gap: 32px; align-items: start; } .all .p { text-align: right; } }
+
+/* One piece of kit stands on the edge of every page head. */
+.head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(112px, 34vw, 170px); column-gap: 12px; padding-bottom: 0 !important; }
+.head h1 { grid-column: 1 / -1; }
+.head p { padding-bottom: clamp(28px, 5vw, 56px); }
+.headPic { align-self: end; animation: land 0.9s cubic-bezier(0.3, 0, 0.7, 1) backwards; }
+.headPic img { width: 100%; height: auto; }
+.plans { margin-bottom: -9%; }
+.trial { margin-bottom: -5%; }
+.timetable { align-self: start; margin-top: -40px; margin-bottom: 14px; animation-name: hang; animation-duration: 2.4s; animation-timing-function: ease-in-out; transform-origin: 50% 4%; }
+@keyframes land { 0% { transform: translateY(-60%); opacity: 0; } 30% { transform: none; opacity: 1; } 42% { transform: translateY(-4%); } 54%, 100% { transform: none; } }
+@keyframes hang { 0% { transform: rotate(13deg); } 25% { transform: rotate(-9deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } 100% { transform: none; } }
+@media (min-width: 860px) {
+  .head { grid-template-columns: minmax(0, 1fr) clamp(260px, 25vw, 360px); grid-template-rows: auto 1fr; }
+  .head h1 { grid-column: 1; }
+  .headPic { grid-area: 1 / 2 / span 2; }
+  .timetable { margin-top: calc(-1 * clamp(28px, 6vw, 72px)); max-width: 250px; justify-self: center; }
+}

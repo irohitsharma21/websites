@@ -61,7 +61,7 @@ export default function Timetable() {
         </span>
         <span className={s.name}>{classes[x.cls].name}</span>
         <span className={s.meta}>
-          {coachName(x.coach).split(' ')[0]} · {classes[x.cls].level} · {x.mins} min
+          {coachName(x.coach).split(' ')[0]} · {classes[x.cls].level} · {`${x.mins}\u00a0min`}
         </span>
         {st && <span className={s.tag}>{st === 'now' ? 'On now' : 'Next'}</span>}
         {compact ? <span className="sr">. Book a trial in this class</span> : <span className={s.go}>Trial<span className="sr"> in this class</span></span>}
@@ -138,9 +138,20 @@ export default function Timetable() {
 
       {/* Phone and tablet: one day at a time */}
       <div className={s.dayView}>
-        <div className={s.days} role="tablist" aria-label="Day">
+        <div
+          className={s.days}
+          role="tablist"
+          aria-label="Day"
+          onKeyDown={(e) => {
+            const to = { ArrowRight: (day + 1) % 7, ArrowLeft: (day + 6) % 7, Home: 0, End: 6 }[e.key]
+            if (to === undefined) return
+            e.preventDefault()
+            setDay(to)
+            ;(e.currentTarget.children[to] as HTMLElement).focus()
+          }}
+        >
           {DAYS.map((d, i) => (
-            <button key={d} type="button" role="tab" aria-selected={day === i} className={s.dayTab} data-today={today === i ? '' : undefined} onClick={() => setDay(i)}>
+            <button key={d} type="button" role="tab" aria-selected={day === i} tabIndex={day === i ? 0 : -1} className={s.dayTab} data-today={today === i ? '' : undefined} onClick={() => setDay(i)}>
               {d}
               <span className="sr">{today === i ? ', today' : ''}</span>
             </button>

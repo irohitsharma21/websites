@@ -1,0 +1,41 @@
+/* Five kettlebells on a black platform. The price is painted on the belly; the width of each bell follows the price. */
+.bells { display: grid; gap: 34px; }
+.item { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; position: relative; }
+.stand { position: relative; display: block; width: calc(var(--w) * min(56vw, 330px)); text-decoration: none; margin-bottom: calc(var(--w) * min(56vw, 330px) * -0.09); z-index: 1; -webkit-tap-highlight-color: transparent; }
+.stand:focus-visible { outline: none; }
+.stand:focus-visible .rock { outline: 3px solid var(--signal); outline-offset: 2px; border-radius: 2px; }
+.bell { display: block; transform-origin: 50% 90%; will-change: transform; }
+.rock { position: relative; display: block; container-type: inline-size; transform-origin: 30% 90%; transition: transform 0.55s cubic-bezier(0.3, 1.9, 0.5, 1); }
+.rock img { width: 100%; height: auto; }
+.price { position: absolute; left: 0; right: 0; top: 63%; transform: translateY(-50%); display: flex; justify-content: center; align-items: flex-start; color: var(--chalk); font-weight: 900; font-stretch: 60%; font-size: 25cqw; line-height: 0.8; letter-spacing: -0.01em; white-space: nowrap; }
+.rs { font-size: 0.5em; font-stretch: 90%; line-height: 0.9; margin-right: 0.08em; color: var(--signal); }
+.stand[data-c='chalk'] .price, .stand[data-c='chalk'] .rs { color: var(--cobalt); }
+.stand[data-c='yellow'] .price, .stand[data-c='yellow'] .rs { color: var(--ink); }
+/* Chalk thrown up when it lands */
+.dust { position: absolute; left: -24%; right: -24%; bottom: 0; height: 34%; z-index: 2; opacity: 0; transform-origin: 50% 82%; pointer-events: none; background:
+  radial-gradient(closest-side, rgba(243, 241, 234, 0.85), rgba(243, 241, 234, 0)) 2% 100% / 34% 62% no-repeat,
+  radial-gradient(closest-side, rgba(243, 241, 234, 0.7), rgba(243, 241, 234, 0)) 22% 64% / 26% 58% no-repeat,
+  radial-gradient(closest-side, rgba(243, 241, 234, 0.8), rgba(243, 241, 234, 0)) 50% 100% / 60% 34% no-repeat,
+  radial-gradient(closest-side, rgba(243, 241, 234, 0.7), rgba(243, 241, 234, 0)) 80% 58% / 24% 60% no-repeat,
+  radial-gradient(closest-side, rgba(243, 241, 234, 0.85), rgba(243, 241, 234, 0)) 99% 100% / 36% 66% no-repeat; }
+.text { display: contents; }
+.name { grid-area: 1 / 2; align-self: end; display: grid; gap: 5px; padding-bottom: 14px; }
+.name h3 { font-size: clamp(25px, 7vw, 44px); }
+.per { font-weight: 800; line-height: 1.2; }
+.line { grid-column: 1 / -1; border-top: 12px solid var(--ink); padding-top: 12px; max-width: none; color: var(--chalk-2); }
+@media (max-width: 899px) {
+  .item:nth-child(2n) { grid-template-columns: minmax(0, 1fr) auto; }
+  .item:nth-child(2n) .stand { grid-area: 1 / 2; }
+  .item:nth-child(2n) .name { grid-area: 1 / 1; }
+}
+@media (min-width: 900px) {
+  .bells { grid-template-columns: 0.7fr 0.81fr 0.89fr 1fr 0.86fr; grid-template-rows: auto auto; gap: 0; }
+  .item { grid-row: 1 / span 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; }
+  .stand { width: 98%; align-self: end; margin-bottom: -8.6%; }
+  .text { display: grid; align-content: start; gap: 6px; border-top: 16px solid var(--ink); padding: 18px 22px 0 0; }
+  .name { grid-area: auto; padding: 0; }
+  .name h3 { font-size: clamp(26px, 2.35vw, 38px); }
+  .line { grid-column: auto; border: 0; padding: 0; font-size: 16px; line-height: 1.45; }
+}
+@media (hover: hover) { .stand:hover .rock { transform: rotate(-5deg); } }
+.stand:active .rock { transform: rotate(-3deg) scale(0.985); }
