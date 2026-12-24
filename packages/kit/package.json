@@ -1,0 +1,24 @@
+{
+  "name": "@rohit/kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./reduced-motion": "./src/reduced-motion.ts",
+    "./quality": "./src/quality.ts",
+    "./smooth-scroll": "./src/smooth-scroll.tsx",
+    "./seo": "./src/seo.ts",
+    "./concept": "./src/concept.ts",
+    "./form": "./src/form.ts",
+    "./assistant": "./src/assistant.ts",
+    "./whatsapp": "./src/whatsapp.ts",
+    "./inr": "./src/inr.ts",
+    "./storage": "./src/storage.ts",
+    "./in-view": "./src/in-view.ts",
+    "./picture": "./src/picture.tsx",
+    "./sites": "./src/sites.ts",
+    "./sites.json": "./data/sites.json",
+    "./owner": "./src/owner.ts"
+  }
+}

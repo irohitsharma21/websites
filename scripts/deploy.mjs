@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+// Build a site locally and publish the static files to its own Vercel project.
+//   node scripts/deploy.mjs <slug> [--no-build]
+// Uses the Build Output API + `vercel deploy --prebuilt --prod`, so nothing is built on Vercel and the
+// repository is never connected to it. One deployment at a time; a daily counter guards the free-plan limit.
+import { execFileSync, spawnSync } from 'node:child_process'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import { acquireLock, appDir, parseArgs, readSites, ROOT, siteInfo, SITES_FILE, sleep } from './lib.mjs'
+
+const args = parseArgs()
+const slug = args._[0]
+if (!slug) {
+  console.error('usage: node scripts/deploy.mjs <slug> [--no-build]')
+  process.exit(2)
+}
+const info = siteInfo(slug)
+const dir = appDir(slug)
+const vercel = path.join(ROOT, 'node_modules/.bin/vercel')
+const run = (cmd, argv, opts = {}) => spawnSync(cmd, argv, { cwd: dir, encoding: 'utf8', ...opts })
+
+const who = run(vercel, ['whoami'])
+if (who.status !== 0) {
+  console.error('NOT LOGGED IN to Vercel. The owner has to run `npx vercel login` once. Nothing was deployed.')
+  process.exit(3)
+}
+const account = who.stdout.trim().split('\n').pop()
+
+if (!args['no-build']) {
+  console.log(`Building apps/${slug} …`)
+  const b = spawnSync('npm', ['run', 'build', '-w', `apps/${slug}`], { cwd: ROOT, stdio: 'inherit' })
+  if (b.status !== 0) process.exit(b.status ?? 1)
+}
+const out = path.join(dir, 'out')
+if (!fs.existsSync(path.join(out, 'index.html'))) {
+  console.error(`No export at apps/${slug}/out`)
+  process.exit(1)
+}
+
+const release = await acquireLock('deploy')
+// daily counter (free plan: 100 deployments a day)
+const counterFile = path.join(ROOT, '.locks/deploys.json')
+const today = new Date().toISOString().slice(0, 10)
+const counter = fs.existsSync(counterFile) ? JSON.parse(fs.readFileSync(counterFile, 'utf8')) : {}
+if ((counter[today] ?? 0) >= 92) {
+  console.error(`Daily deployment budget reached (${counter[today]}/100). Try again tomorrow.`)
+  process.exit(4)
+}
+
+// Build Output API v3
+const vout = path.join(dir, '.vercel/output')
+fs.rmSync(vout, { recursive: true, force: true })
+fs.mkdirSync(vout, { recursive: true })
+fs.cpSync(out, path.join(vout, 'static'), { recursive: true })
+const buildId = crypto.randomBytes(8).toString('hex')
+fs.writeFileSync(path.join(vout, 'static/build-id.txt'), buildId)
+const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0)
+const mb = size(path.join(vout, 'static')) / 1048576
+if (mb > 95) {
+  console.error(`Export is ${mb.toFixed(1)} MB — over the 100 MB upload limit. Reduce assets.`)
+  process.exit(1)
+}
+fs.writeFileSync(
+  path.join(vout, 'config.json'),
+  JSON.stringify(
+    {
+      version: 3,
+      routes: [
+        { src: '^/_next/static/(.*)$', headers: { 'cache-control': 'public, max-age=31536000, immutable' }, continue: true },
+        { src: '^/(img|media|models|fonts|video)/(.*)$', headers: { 'cache-control': 'public, max-age=2592000' }, continue: true },
+        { src: '^/(.*)$', headers: { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' }, continue: true },
+        { handle: 'filesystem' },
+        { src: '^/(.*?)/?$', dest: '/$1/index.html', check: true },
+        { src: '^/(.*)$', dest: '/404.html', status: 404 },
+      ],
+    },
+    null,
+    2,
+  ),
+)
+
+// link (creates the project on first use)
+if (!fs.existsSync(path.join(dir, '.vercel/project.json'))) {
+  const link = run(vercel, ['link', '--yes', '--project', info.project])
+  if (link.status !== 0) {
+    console.error(link.stdout + link.stderr)
+    process.exit(1)
+  }
+}
+console.log(`Deploying ${mb.toFixed(1)} MB to project ${info.project} (${account}) …`)
+const dep = run(vercel, ['deploy', '--prebuilt', '--prod', '--yes'])
+counter[today] = (counter[today] ?? 0) + 1
+fs.writeFileSync(counterFile, JSON.stringify(counter))
+if (dep.status !== 0) {
+  console.error(dep.stdout + dep.stderr)
+  process.exit(1)
+}
+const deploymentUrl = (dep.stdout.match(/https:\/\/[^\s]+\.vercel\.app/g) ?? []).pop()
+console.log('Deployment:', deploymentUrl)
+
+// find the public address that serves this build
+const candidates = [`https://${info.project}.vercel.app`]
+const insp = run(vercel, ['inspect', deploymentUrl ?? ''])
+for (const m of (insp.stdout + insp.stderr).match(/https:\/\/[a-z0-9-]+\.vercel\.app/g) ?? []) if (!candidates.includes(m)) candidates.push(m)
+let liveUrl = null
+for (let attempt = 0; attempt < 8 && !liveUrl; attempt++) {
+  for (const c of candidates) {
+    try {
+      const r = await fetch(`${c}/build-id.txt`, { redirect: 'follow' })
+      if (r.ok && (await r.text()).trim() === buildId) {
+        if (!liveUrl || c.length < liveUrl.length) liveUrl = c
+      }
+    } catch {}
+  }
+  if (!liveUrl) await sleep(2500)
+}
+if (!liveUrl) {
+  console.error(`Deployed, but none of these serve the new build publicly: ${candidates.join(', ')}. Check the project's Deployment Protection setting.`)
+  release()
+  process.exit(5)
+}
+
+// smoke test every exported page as a logged-out visitor
+const pages = []
+const walk = (d, rel = '') => {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    if (e.isDirectory()) walk(path.join(d, e.name), `${rel}/${e.name}`)
+    else if (e.name === 'index.html') pages.push(rel + '/')
+  }
+}
+walk(out)
+let bad = 0
+for (const p of pages) {
+  const r = await fetch(liveUrl + p)
+  if (!r.ok) {
+    bad++
+    console.error(`  ${r.status} ${p}`)
+  }
+}
+const nf = await fetch(`${liveUrl}/this-page-does-not-exist-${buildId}/`)
+if (nf.status !== 404) {
+  bad++
+  console.error(`  missing page returned ${nf.status}, expected 404`)
+}
+
+const data = readSites()
+const entry = slug === 'hub' ? data.hub : data.samples.find((s) => s.slug === slug)
+const changed = entry.url !== liveUrl || !entry.live
+entry.url = liveUrl
+entry.live = true
+fs.writeFileSync(SITES_FILE, JSON.stringify(data, null, 2) + '\n')
+release()
+console.log(`${bad ? 'LIVE WITH PROBLEMS' : 'LIVE'}: ${liveUrl}  (${pages.length} pages checked, ${bad} failed; deployments today: ${counter[today]})`)
+if (changed && slug !== 'hub') console.log('URL data changed — the main site should be rebuilt so it links here.')
+process.exit(bad ? 6 : 0)
