@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Take the two views of a sample that the main site shows: desktop (1440x900) and phone (390x844), first screen.
-//   node scripts/capture.mjs <slug> [--url https://live-site] [--path /] [--wait 2500]
+//   node scripts/capture.mjs <slug> [--url https://live-site] [--path /] [--wait 2500] [--clock 10:40]
 // Writes apps/hub/assets-src/img/samples/<slug>/desktop.png and phone.png, then run: node scripts/img.mjs hub
 import fs from 'node:fs'
 import path from 'node:path'
 import { appDir, parseArgs, sleep } from './lib.mjs'
-import { launchChrome, VIEWPORTS } from './browser.mjs'
+import { launchChrome, shiftClock, VIEWPORTS } from './browser.mjs'
 import { serveSlug } from './serve.mjs'
 
 const args = parseArgs()
@@ -21,6 +21,7 @@ const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', 
 const browser = await launchChrome()
 for (const [name, vp] of [['desktop', VIEWPORTS[1440]], ['phone', VIEWPORTS[390]]]) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: Boolean(vp.isMobile), hasTouch: Boolean(vp.hasTouch), ...(vp.userAgent ? { userAgent: vp.userAgent } : {}), locale: 'en-IN', timezoneId: 'Asia/Kolkata' })
+  await shiftClock(context, args.clock)
   const page = await context.newPage()
   await page.goto(server.url + String(args.path ?? '/'), { waitUntil: 'load', timeout: 45000 })
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})

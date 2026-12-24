@@ -31,3 +31,18 @@ export function readWebGL() {
     return { supported: false, renderer: String(e), software: false }
   }
 }
+
+// Shift the page's clock so a sample that follows the time of day is pictured in opening hours. Time still runs.
+// --clock 10:40 means that time today, in India.
+export async function shiftClock(context, hhmm) {
+  if (!hhmm) return
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
+  const offset = Date.parse(`${today}T${hhmm}:00+05:30`) - Date.now()
+  await context.addInitScript((by) => {
+    const Real = Date
+    globalThis.Date = class extends Real {
+      constructor(...a) { if (a.length) super(...a); else super(Real.now() + by) }
+      static now() { return Real.now() + by }
+    }
+  }, offset)
+}

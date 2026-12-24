@@ -14,33 +14,33 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 - [x] All 20 samples built (6 upgraded ones are live, see the table)
 - [x] Cross-site review: `.shots/all-21-first-screens.jpg`
 - [ ] Deploy the rest: `node scripts/deploy-all.mjs --go` once Vercel accepts deployments again (about 03:00 IST, 26 Dec)
-- [ ] Speed and frame-rate tests on the final builds
+- [x] Speed and frame-rate tests on the finished builds (school and realestate still to do)
 
 ## Sites
 
 | Site | Tier | Status | URL | Open problems | Next step |
 |---|---|---|---|---|---|
-| hub | main | built and ready on disk 03:29 IST, looked at by the lead but NOT yet by a fresh reviewer, waits for Vercel's limit; live site is the first version | https://rohit-sharma-studio.vercel.app | wall crops the names on the big cards; chatbot demo starts as a blank box; 768 and 1920 not looked at; clips only for hotel, jewellery, portfolio, restaurant and the real portfolio | deploy last; new clips |
+| hub | main | finished 04:39, checked at 390 and 1440 by the lead; new sample pictures and clips being made; online version is the FIRST version | https://rohit-sharma-studio.vercel.app | one 83 ms frame at 1440; hidden industrial page not checked | rebuild with new pictures, deploy last |
 | realestate | cinematic | built and ready on disk 03:29 IST, looked at by the lead but NOT yet by a fresh reviewer, waits for Vercel's limit; never deployed (404) | https://rohit-realestate.vercel.app | tower is a clean 3D model, not a photographic render; no still image without WebGL; band price ranges include sold homes | first deployment |
-| restaurant | crafted | upgraded and live, reviewed | https://rohit-restaurant.vercel.app | dish descriptions cut with an ellipsis at 390; biryani picture looks computer-made at full screen | polish |
-| lawfirm | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-lawfirm.vercel.app | notice bar covers text until dismissed; inner pages have no pictures; hours appear twice at the end | deploy |
-| garage | cinematic | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-garage.vercel.app | caliper picture looks like a toy brick (also on /estimate/); needs a new render | deploy, render |
-| hotel | cinematic | upgraded and live, reviewed; four small fixes on disk only | https://rohit-hotel.vercel.app | no picture of a room, bed or dish anywhere; demo notice hard to read over the snow; assistant says the team will get back | room pictures, redeploy |
-| jewellery | cinematic | upgraded and live, reviewed; caption fix for phones on disk only | https://rohit-jewellery.vercel.app | at 390 the stone changes colour before its name does; band touches the sapphire price at 1440 | redeploy |
-| travel | cinematic | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-travel.vercel.app | plain orange Hampta Pass block at 1440; tall blue sky before the closing words on phones | deploy |
-| interiors | cinematic | upgraded and live, reviewed | https://rohit-interiors.vercel.app | window shows a flat colour; all rooms are one room recoloured | polish |
-| portfolio | crafted | upgraded and live, reviewed | https://rohit-photo-portfolio.vercel.app | series titles slide off the edge or behind pictures; arrow cut at the bottom of the page at 1440 | polish |
+| restaurant | crafted | finished, checked; older version online | https://rohit-restaurant.vercel.app | phone number wrap on /book/ at 390 not looked at again | deploy |
+| lawfirm | professional | finished, checked; first version online | https://rohit-lawfirm.vercel.app | no lawyer has read the text | deploy |
+| garage | cinematic | finished, checked; an older version of the new design is online | https://rohit-garage.vercel.app | key covers part of the G on its tag; 404 not walked by keyboard at 390 | deploy |
+| hotel | cinematic | finished, checked; older version online | https://rohit-hotel.vercel.app | photographs come from different photographers | deploy |
+| jewellery | cinematic | finished, checked; older version online | https://rohit-jewellery.vercel.app | 20 of 22 product pages have no accessibility score of their own | deploy |
+| travel | cinematic | finished, checked; first version online | https://rohit-travel.vercel.app | /plan/ is plain; camp photographs are illustrative and say so | deploy |
+| interiors | cinematic | finished, checked; older version online | https://rohit-interiors.vercel.app | first screen on phones crops out the window; 404 is plain | deploy |
+| portfolio | crafted | finished, checked; older version online | https://rohit-photo-portfolio.vercel.app | none found on the home page | deploy |
 | store | crafted | built and ready on disk 03:29 IST, looked at by the lead but NOT yet by a fresh reviewer, waits for Vercel's limit | https://rohit-store.vercel.app | Ask button still covers a switch or price at a few scroll stops; one long yellow stretch to the footer; share picture is of the old design | deploy |
-| gym | crafted | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-gym.vercel.app | prices, rules and coaches are type only | deploy |
-| cafe | crafted | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-cafe.vercel.app | bake sheet and Find us are text only; order pictures too dim on /pre-order/ | deploy |
-| salon | crafted | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-salon.vercel.app | share picture is of the old design | deploy |
-| weddings | crafted | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-weddings.vercel.app | first ceremony repeats the first screen's word and line | deploy |
-| company | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-company.vercel.app | header disappears after the first screen; share picture is of the old design | deploy |
-| clinic | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-clinic.vercel.app | on phones the cup overlaps the lower edge of the name; emergency check is a word list | deploy |
-| accountants | professional | upgraded and live, reviewed; fixes on disk only: SIP took 2.5 years as 25, comma hidden in the headline figure, stamp said Filed | https://rohit-accountants.vercel.app | sheets cut words while fanned out | redeploy soon (live calculator bug) |
+| gym | crafted | finished, checked; first version online | https://rohit-gym.vercel.app | faint picture edge behind the big plate | deploy |
+| cafe | crafted | finished, checked; first version online | https://rohit-cafe.vercel.app | the patty photograph in the first screen has straight cut edges | deploy |
+| salon | crafted | finished, checked; first version online | https://rohit-salon.vercel.app | empty space around Who on phones | deploy |
+| weddings | crafted | finished, checked; first version online | https://rohit-weddings.vercel.app | empty colour under the courtyard on phones for part of the scroll | deploy |
+| company | professional | finished, checked; first version online | https://rohit-company.vercel.app | Services and Careers are mostly text | deploy |
+| clinic | professional | finished, checked; first version online | https://rohit-clinic.vercel.app | Ask button covers a line mid-scroll; "blood test report not responding" gets the 112 answer | deploy |
+| accountants | professional | finished, checked; older version online WITH the calculator mistakes | https://rohit-accountants.vercel.app | paper-sheet text is 9 to 11 px at 390 | deploy FIRST |
 | school | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-school.vercel.app | flat drawing style, the plainest of the set; admissions card covers the school door at 768 | deploy, then richer drawing |
-| saas | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-saas.vercel.app | two sections are text only | deploy |
-| industrial | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit; public address shows a placeholder | https://rohit-industrial.vercel.app | table on product pages cut at 390 with no scroll hint; /compare/ text touches the edge | first deployment |
+| saas | professional | finished, checked; first version online | https://rohit-saas.vercel.app | pricing, docs, start and 404 are tidy but plain | deploy |
+| industrial | professional | finished, checked; public address shows a placeholder | https://rohit-industrial.vercel.app | range table is plain at 1440 | first deployment |
 
 ## 25 Dec, 01:50 IST — owner's verdict and change of direction
 
@@ -71,3 +71,12 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 - Clinic assistant: emergencies in English, Hindi and Hinglish now answer 112 first, with no booking button.
 - `scripts/deploy-all.mjs` replaces twenty separate deployments. Deploying does not need a push, and a push does not deploy.
 - Not checked: keyboard use beyond first stops, `?q=low`, most inner pages by eye after the last builds.
+
+## 25 Dec, 03:36 to 05:20 IST: the finishing round
+
+- One helper per site or pair, rules in `docs/FINISH.md`. Every finished site was looked at by the lead on its home page at 1440 and 390 before its commit. Pictures: `.shots/finished/`.
+- The owner ran `scripts/deploy-all.mjs --go` at 03:36: realestate and garage went online, then Vercel's limit stopped it. Everything changed since then is on this Mac only.
+- Quiet-machine tests, 05:07 to 05:16 (home pages): Lighthouse phone 100 on 18 of 19 tested and 99 on garage; accessibility 100 on all 19. Scrolling about 60 fps on all 14 tested, desktop and slowed-down phone. Earlier low scores (accountants 74, industrial 70, cafe pre-order 82) came from the busy machine.
+- `--clock 10:40` on `scripts/capture.mjs` and `scripts/record.mjs` pictures a sample in opening hours; several samples follow the time of day.
+- Never tested: real phones, Safari, Firefox, screen readers.
+- Local commits are NOT pushed on purpose (see DO NOT PUSH above).

@@ -15,7 +15,7 @@
       "category": "websites",
       "project": "rohit-realestate",
       "url": "https://rohit-realestate.vercel.app",
-      "live": false,
+      "live": true,
       "devPort": 3101,
       "servePort": 4101
     },

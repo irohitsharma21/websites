@@ -16,7 +16,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ffmpegPath from 'ffmpeg-static'
 import { appDir, parseArgs, sleep } from './lib.mjs'
-import { launchChrome } from './browser.mjs'
+import { launchChrome, shiftClock } from './browser.mjs'
 import { serveSlug } from './serve.mjs'
 
 const args = parseArgs()
@@ -40,6 +40,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `clip-${slug}-`))
 const __releaseChrome = await (await import('./lib.mjs')).acquireLock('chrome', { slots: 3, quiet: true })
 const browser = await launchChrome()
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, locale: 'en-IN', timezoneId: 'Asia/Kolkata' })
+await shiftClock(context, args.clock)
 const page = await context.newPage()
 await page.goto(server.url + String(args.path ?? '/'), { waitUntil: 'load', timeout: 45000 })
 await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
