@@ -6,7 +6,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 ## State of the whole job
 
 - [x] Tools checked (Node 26, uv + Blender 5.3 on Metal GPU, real Chrome with GPU, gh logged in)
-- [ ] Vercel login (owner must run `npx vercel login`) — deployments wait on this
+- [x] Vercel login done (account irohitsharma21); deploy pipeline tested end to end
 - [x] Monorepo, shared kit, scripts (img, shots, lh, fps, og, deploy, blender lock)
 - [x] Business names invented and web-checked (`docs/BRANDS.md`, `docs/brands.json`)
 - [ ] Standard-setters: realestate, restaurant, lawfirm

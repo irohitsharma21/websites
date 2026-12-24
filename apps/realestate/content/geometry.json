@@ -1,0 +1,42 @@
+{
+  "_note": "Single source for the building. Read by blender/*.py (model, drawing, hit boxes) and by the site (plans, section, finder). Metres. Origin at the centre of the tower plate, +x east, +y north, +z up.",
+  "floorToFloor": 3.3,
+  "podium": { "x0": -34, "x1": 30, "y0": -30, "y1": 16, "groundHeight": 6.0, "clubHeight": 4.5, "top": 10.5 },
+  "plate": { "x0": -20, "x1": 20, "y0": -12.5, "y1": 12.5, "slab": 0.3 },
+  "glass": { "west": -17.6, "east": 17.6, "south": -11.9, "north": 11.9 },
+  "gridX": [ { "id": "A", "x": -18 }, { "id": "B", "x": -9 }, { "id": "C", "x": 0 }, { "id": "D", "x": 9 }, { "id": "E", "x": 18 } ],
+  "gridY": [ { "id": "1", "y": -10.5 }, { "id": "2", "y": -3.5 }, { "id": "3", "y": 3.5 }, { "id": "4", "y": 10.5 } ],
+  "column": { "size": 0.8, "skip": ["C2", "C3"] },
+  "core": { "x0": -5, "x1": 5, "y0": -4, "y1": 4, "wall": 0.35, "lobby": { "y0": -1.1, "y1": 1.1 } },
+  "fins": [ -5, 5 ],
+  "loggias": [
+    { "face": "south", "x0": -14, "x1": -8, "depth": 2.0, "flat": "03" },
+    { "face": "south", "x0": 7, "x1": 13, "depth": 2.0, "flat": "02" },
+    { "face": "north", "x0": -14, "x1": -8, "depth": 2.0, "flat": "03" },
+    { "face": "north", "x0": 7, "x1": 13, "depth": 2.0, "flat": "01" }
+  ],
+  "flats": {
+    "01": { "type": "A", "facing": "north-east", "outline": [[-5, 4], [5, 4], [5, 0], [17.6, 0], [17.6, 11.9], [-5, 11.9]], "deck": [[17.6, 0], [20, 0], [20, 12.5], [17.6, 12.5]] },
+    "02": { "type": "A", "facing": "south-east", "outline": [[-5, -11.9], [17.6, -11.9], [17.6, 0], [5, 0], [5, -4], [-5, -4]], "deck": [[17.6, -12.5], [20, -12.5], [20, 0], [17.6, 0]] },
+    "03": { "type": "B", "facing": "west", "outline": [[-17.6, -11.9], [-5, -11.9], [-5, 11.9], [-17.6, 11.9]], "deck": [[-20, -12.5], [-17.6, -12.5], [-17.6, 12.5], [-20, 12.5]] }
+  },
+  "levels": {
+    "firstResidential": 2,
+    "lastTypical": 30,
+    "sky": [31, 32],
+    "lounge": 33,
+    "residentialBase": 10.5,
+    "roof": 112.8,
+    "loungeRoof": 117.3,
+    "top": 120.8
+  },
+  "bands": [
+    { "id": "podium", "name": "Arrival and club", "from": 0, "to": 1 },
+    { "id": "canopy", "name": "Canopy floors", "from": 2, "to": 8 },
+    { "id": "ridge", "name": "Ridge floors", "from": 9, "to": 16 },
+    { "id": "skyline", "name": "Skyline floors", "from": 17, "to": 24 },
+    { "id": "horizon", "name": "Horizon floors", "from": 25, "to": 30 },
+    { "id": "sky", "name": "Sky residences and lounge", "from": 31, "to": 33 }
+  ],
+  "bandGap": 5.4
+}
