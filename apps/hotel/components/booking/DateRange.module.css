@@ -9,6 +9,7 @@
 }
 .nav:active { transform: scale(0.94); }
 .nav[data-off] { opacity: 0.35; cursor: default; }
+.nav[data-off]:focus-visible { opacity: 0.8; }
 @media (hover: hover) { .nav:not([data-off]):hover { background: var(--ink); border-color: var(--ink); color: var(--mist); } }
 
 .months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-height: 386px; }

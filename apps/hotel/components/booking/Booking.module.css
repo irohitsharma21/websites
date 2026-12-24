@@ -22,9 +22,9 @@
 .room[data-on] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .room:has(input:focus-visible) { outline: 2px solid var(--ember); outline-offset: 3px; }
 .room:active { background: var(--mist-2); }
-.roomPic { display: block; aspect-ratio: 16 / 6.4; overflow: hidden; background: var(--mist-2); }
-.roomPic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; transform: scale(1.02); transition: transform 0.9s var(--ease), filter 0.5s var(--ease); filter: saturate(0.86); }
-.room[data-on] .roomPic img { transform: scale(1.08); filter: none; }
+.roomPic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--mist-2); }
+.roomPic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 0.9s var(--ease); }
+.room[data-on] .roomPic img { transform: scale(1.08); }
 .roomBody { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
 .roomTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .roomName { font-family: var(--font-d); font-size: 25px; line-height: 1.1; }
@@ -36,10 +36,10 @@
 .roomFoot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
 .roomPrice { font-size: 15px; color: var(--ink-2); }
 .roomPrice strong { font-family: var(--font-d); font-weight: 400; font-size: 22px; color: var(--ink); }
-.roomCap { font-size: 14px; color: var(--ink-2); }
+.photoNote { margin-top: 14px; max-width: 62ch; font-size: 14.5px; color: var(--ink-2); }
 @media (hover: hover) {
   .room:not([data-on]):hover { border-color: var(--ink); }
-  .room:not([data-on]):hover .roomPic img { transform: scale(1.06); filter: none; }
+  .room:not([data-on]):hover .roomPic img { transform: scale(1.06); }
 }
 @media (min-width: 620px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 
@@ -58,6 +58,7 @@
 }
 .stepper button:active:not([aria-disabled]) { transform: scale(0.92); }
 .stepper button[aria-disabled] { opacity: 0.35; cursor: not-allowed; }
+.stepper button[aria-disabled]:focus-visible { opacity: 0.8; }
 .stepper output { text-align: center; font-size: 19px; font-weight: 500; }
 @media (hover: hover) { .stepper button:not([aria-disabled]):hover { background: var(--ink); border-color: var(--ink); color: var(--mist); } }
 
@@ -88,6 +89,9 @@
 
 /* Summary */
 .summary { --focus: var(--sun); min-width: 0; background: var(--night); color: var(--on-night); border-radius: var(--radius); padding: clamp(20px, 3vw, 28px); scroll-margin-top: 16px; }
+.sumPic { display: block; height: clamp(120px, 17svh, 180px); margin: calc(clamp(20px, 3vw, 28px) * -1) calc(clamp(20px, 3vw, 28px) * -1) 20px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; animation: rise 0.6s var(--ease); }
+.sumPic img, .donePic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.donePic { display: block; margin-bottom: 26px; aspect-ratio: 16 / 8; overflow: hidden; border-radius: var(--radius); }
 .sumTitle { font-size: 17px; font-family: var(--font-t); font-weight: 500; letter-spacing: 0; color: var(--on-night-2); }
 .sumRoom { font-family: var(--font-d); font-size: clamp(28px, 3vw, 34px); line-height: 1.08; margin-top: 6px; }
 .sumMeta { margin-top: 8px; color: var(--on-night-2); font-size: 15px; line-height: 1.5; }
@@ -164,6 +168,8 @@
   transform: translateY(105%); visibility: hidden; transition: transform 0.45s var(--ease), visibility 0s linear 0.45s;
 }
 .bar[data-on] { transform: none; visibility: visible; transition: transform 0.45s var(--ease), visibility 0s; }
+/* the bar must never sit on the control the keyboard has just reached */
+@media (max-width: 959px) { :root:has(.bar[data-on]) { scroll-padding-bottom: 150px; } }
 .bar p { display: grid; line-height: 1.25; min-width: 0; }
 .bar strong { font-family: var(--font-d); font-weight: 400; font-size: 22px; color: var(--sun); }
 .bar span { font-size: 13px; color: var(--on-night-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

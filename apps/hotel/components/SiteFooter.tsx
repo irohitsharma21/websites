@@ -25,13 +25,14 @@ export default function SiteFooter() {
           <ul>
             <li><Link href="/#rooms">Rooms and tariffs</Link></li>
             <li><Link href="/#table">The table</Link></li>
+            <li><Link href="/#walks">Walks</Link></li>
             <li><Link href="/#reach">Getting here</Link></li>
             <li><Link href="/book/">Book a stay</Link></li>
           </ul>
         </nav>
       </div>
       <div className={s.base}>
-        <p>{c.disclosure}</p>
+        <p>{c.disclosure} The photographs are illustrative and do not show a real hotel.</p>
         <a href={c.href} title={c.title} rel="noopener" className={s.concept}>{c.label}<span aria-hidden="true"> ↗</span></a>
       </div>
     </footer>

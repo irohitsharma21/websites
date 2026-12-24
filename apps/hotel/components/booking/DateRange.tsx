@@ -334,6 +334,10 @@ export default function DateRange({ room, today, checkIn, checkOut, onChange, no
         })}
       </div>
 
+      <p className={styles.message} role="alert" data-show={shown ? '' : undefined}>
+        {shown}
+      </p>
+
       <div className={styles.foot}>
         <ul className={styles.legend}>
           <li><i className={styles.wk} aria-hidden="true" /> Friday and Saturday nights: weekend rate</li>
@@ -354,10 +358,6 @@ export default function DateRange({ room, today, checkIn, checkOut, onChange, no
           </button>
         ) : null}
       </div>
-
-      <p className={styles.message} role="alert" data-show={shown ? '' : undefined}>
-        {shown}
-      </p>
     </div>
   )
 }

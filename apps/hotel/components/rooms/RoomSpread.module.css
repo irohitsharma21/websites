@@ -1,0 +1,91 @@
+/* A spread, not a card: the room fills the screen, its name stands across the edge of the picture and the
+   field of colour its hour gives it, and a second picture hangs off the corner. Each room is laid out its own way. */
+.room { position: relative; overflow: clip; background: var(--ground); color: #f6f1e7; --focus: #ffd38a; padding-bottom: clamp(56px, 8vw, 120px); isolation: isolate; }
+.lead { position: relative; height: min(74svh, 680px); min-height: 400px; }
+.lead::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgba(8, 10, 24, 0.62), rgba(8, 10, 24, 0)); pointer-events: none; }
+.name { position: relative; z-index: 3; margin: -0.72em calc(var(--gutter) - 0.04em) 0; font-size: min(16.6vw, 128px); line-height: 0.9; letter-spacing: -0.03em; text-wrap: nowrap; }
+.name span { display: block; }
+.text { padding: 20px var(--gutter) 0; }
+.kind { font-size: clamp(15px, 1.2vw, 17px); font-weight: 600; }
+.blurb { margin-top: 10px; max-width: 27em; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.42; }
+.facts { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 0; font-size: 15.5px; font-weight: 500; }
+.facts li { padding-right: 14px; margin-right: 14px; border-right: 1px solid rgba(246, 241, 231, 0.42); line-height: 1.2; }
+.facts li:last-child { border: 0; margin: 0; padding: 0; }
+.side { position: relative; z-index: 1; margin: 34px 0 0 auto; width: 74vw; }
+.sidePic { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.sideImg { width: 100%; height: 100%; object-fit: cover; }
+.side figcaption { margin-top: 10px; padding-right: var(--gutter); font-size: 15px; line-height: 1.4; color: rgba(246, 241, 231, 0.9); }
+.himdarshan .side, .bagicha .side { margin-left: 0; }
+.himdarshan .side figcaption, .bagicha .side figcaption { padding: 0 0 0 var(--gutter); }
+.tariff { position: relative; z-index: 2; padding: 34px var(--gutter) 0; display: grid; gap: 20px; }
+.price { display: grid; gap: 8px; }
+.fig { font-family: var(--font-t); font-weight: 500; font-size: clamp(68px, 12vw, 190px); line-height: 0.84; letter-spacing: -0.05em; font-variant-numeric: tabular-nums lining-nums; color: var(--sun); }
+.per { font-size: clamp(15.5px, 1.2vw, 17px); line-height: 1.4; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+.dates { display: inline-flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 24px; background: var(--sun); color: #1a1405; text-decoration: none; font-weight: 600; font-size: 17px; border-radius: var(--radius); transition: background-color 0.35s var(--ease), transform 0.35s var(--ease); }
+.dates svg { transition: transform 0.5s var(--ease); }
+.dates:active { transform: translateY(1px) scale(0.98); }
+.look { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 16.5px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+@media (hover: hover) {
+  .dates:hover { background: #ffc766; transform: translateY(-2px); }
+  .dates:hover svg { transform: translateX(6px); }
+  .look:hover { text-decoration-thickness: 2px; }
+}
+
+@media (min-width: 640px) and (max-width: 899.98px) {
+  .name span { display: inline; }
+  .name { font-size: 12vw; margin-top: -0.62em; }
+  .side { width: 56vw; }
+  .text { padding-top: 26px; }
+}
+
+@media (min-width: 900px) {
+  .room { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-content: start; }
+  .lead { grid-row: 1; height: 100svh; min-height: 600px; max-height: 1200px; }
+  .name { grid-row: 1; grid-column: 1 / -1; align-self: end; margin: 0 calc(var(--gutter) - 0.05em) -0.4em; font-size: min(12.4vw, 250px); }
+  .name span { display: inline; }
+  .side { width: auto; margin: 0; align-self: start; grid-row: 1 / span 3; margin-top: calc(clamp(600px, 100svh, 1200px) - 11vw); }
+  .side figcaption { padding-left: 0; }
+  .tariff { padding-top: clamp(36px, 4vw, 64px); }
+  .fig { font-size: clamp(110px, 13vw, 230px); }
+
+  /* picture to one side, words beside it */
+  .split .text { grid-row: 1; align-self: start; padding-top: clamp(90px, 15svh, 160px); }
+  .split .tariff { grid-row: 2; padding-top: 11vw; }
+  .oak .lead { grid-column: 1 / span 8; }
+  .oak .text { grid-column: 9 / -1; padding-left: clamp(24px, 3vw, 48px); }
+  .oak .side { grid-column: 9 / -1; margin-right: var(--gutter); margin-left: clamp(24px, 3vw, 48px); }
+  .oak .tariff { grid-column: 1 / span 8; }
+  .himdarshan .lead { grid-column: 5 / -1; }
+  .himdarshan .text { grid-column: 1 / span 4; padding-right: clamp(24px, 3vw, 48px); }
+  .himdarshan .side { grid-column: 1 / span 4; margin-left: var(--gutter); }
+  .himdarshan .side figcaption, .bagicha .side figcaption { padding: 0; }
+  .himdarshan .tariff { grid-column: 5 / -1; padding-left: clamp(40px, 5vw, 80px); }
+
+  /* picture edge to edge */
+  .full .lead { grid-column: 1 / -1; }
+  .full .text { grid-row: 2; padding-top: 7.6vw; }
+  .full .tariff { grid-row: 3; }
+  .deodar .text, .deodar .tariff { grid-column: 1 / span 7; }
+  .deodar .side { grid-column: 8 / -1; margin-top: calc(clamp(600px, 100svh, 1200px) - 5vw); }
+  .deodar .sidePic { position: relative; }
+  .deodar .sidePic::after { content: ''; position: absolute; inset: 0 0 52%; background: linear-gradient(rgba(16, 46, 74, 0.86), rgba(16, 46, 74, 0.6) 45%, rgba(16, 46, 74, 0)); }
+  .deodar .side figcaption { padding-right: var(--gutter); }
+  .bagicha .text, .bagicha .tariff { grid-column: 6 / -1; }
+  .bagicha .side { grid-column: 1 / span 5; margin-right: clamp(24px, 4vw, 64px); }
+  .bagicha .side figcaption { padding-left: var(--gutter); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .name { animation: in linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    @keyframes in { from { transform: translate3d(var(--from, -7vw), 0, 0); } to { transform: none; } }
+    .himdarshan, .bagicha { --from: 4vw; }
+    @media (min-width: 900px) {
+      .side { animation: lift linear both; animation-timeline: view(); }
+      @keyframes lift { from { transform: translate3d(0, 6vh, 0); } to { transform: translate3d(0, -6vh, 0); } }
+    }
+    .side { view-timeline: --side block; }
+    .sideImg { animation: near linear both; animation-timeline: --side; }
+    @keyframes near { from { transform: scale(1.18); } to { transform: scale(1.02); } }
+  }
+}

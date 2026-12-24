@@ -44,6 +44,11 @@ export function nightRate(room: Room | RoomId, date: ISODate): number {
   return round50(base * seasonFor(date).factor)
 }
 
+/** Tariff for a kind of night in a season, before any date is chosen (the room pages' tariff table). */
+export function seasonRate(room: Room, factor: number, weekend: boolean): number {
+  return round50((weekend ? room.weekend : room.weekday) * factor)
+}
+
 /** Lowest tariff of the year for a room (monsoon weekday), for "from ₹x a night". */
 export function fromRate(room: Room | RoomId): number {
   const r = typeof room === 'string' ? getRoom(room) : room

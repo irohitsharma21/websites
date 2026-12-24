@@ -41,6 +41,9 @@ export const pehars: Pehar[] = [
     ink: '#DDE6F2', accent: '#F2B24A', sky: '#0C1426' },
 ]
 
+/** "at dusk", "in the morning": the words for a picture taken in that watch. */
+export const shownAt = (i: number) => (/^(morning|afternoon|evening)$/.test(pehars[i].id) ? `in the ${pehars[i].name.toLowerCase()}` : `at ${pehars[i].name.toLowerCase()}`)
+
 /** "6:00 am" style label for a fractional hour. */
 export function clockLabel(hour: number): string {
   const h24 = ((hour % 24) + 24) % 24

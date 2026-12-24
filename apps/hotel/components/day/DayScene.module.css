@@ -125,7 +125,7 @@
   .sun, .rise, .intro, .mist i, .grain { animation: none; }
   .sky, .type, .land { transform: none; }
   .day { height: auto; }
-  .stage { position: relative; height: auto; min-height: 0; overflow: visible; background: var(--night); }
+  .stage { position: relative; height: auto; min-height: 0; overflow: visible; overflow-x: clip; background: var(--night); }
   .layer, .mist, .grain { inset: 0 0 auto 0; height: 100svh; }
   .mist { top: 60svh; height: 22svh; }
   .grain { display: none; }

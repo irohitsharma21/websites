@@ -3,10 +3,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
+import { Picture } from '@rohit/kit/picture'
 import styles from './Booking.module.css'
 import DateRange from './DateRange'
 import { policies, pricing, resort, rooms, type Room, type RoomId } from '../../content/stay'
-import { pehars } from '../../content/pehars'
+import { img, looks, PHOTO_NOTE } from '../../content/photos'
 import { addDays, diffNights, formatLong, formatRange, isValidISO, todayISO, type ISODate } from '../../lib/dates'
 import { bookingRef, firstSoldOut, fromRate, getRoom, isRoomId, isSoldOut, quote, type PlanId, type Quote } from '../../lib/pricing'
 
@@ -74,6 +75,7 @@ function Summary({ room, q, checkIn, checkOut, adults, kids, tots, pet }: { room
   const blocked = q ? q.unavailable.length > 0 : false
   return (
     <>
+      <Picture key={room.id} img={img[looks[room.id].side.key]} alt="" sizes="(min-width: 960px) 392px, 100vw" className={styles.sumPic} />
       <h2 className={styles.sumTitle} id="summary-title">Your stay</h2>
       <p className={styles.sumRoom}>{room.name}</p>
       <p className={styles.sumMeta}>
@@ -309,6 +311,7 @@ export default function Booking() {
     return (
       <div className={styles.wrap}>
         <section className={styles.done} aria-labelledby="done-title">
+          <Picture img={img[looks[d.q.room.id].main.key]} alt={looks[d.q.room.id].main.alt} sizes="(min-width: 800px) 760px, 100vw" className={styles.donePic} />
           <p className={styles.doneRef}>Enquiry reference <strong className="num">{d.ref}</strong></p>
           <h1 className={styles.doneTitle} id="done-title" tabIndex={-1} ref={doneRef}>
             Thank you, {d.name.split(/\s+/)[0]}. That is how a booking would begin.
@@ -365,12 +368,12 @@ export default function Booking() {
           <div className={styles.rooms}>
             {rooms.map((r, i) => {
               const on = r.id === roomId
-              const at = pehars[r.viewAt]
+              const look = looks[r.id]
               return (
                 <label key={r.id} className={styles.room} data-on={on ? '' : undefined}>
                   <input type="radio" name="room" value={r.id} checked={on} onChange={() => chooseRoom(r.id)} className="vh" />
                   <span className={styles.roomPic}>
-                    <img src={`/valley/l-${r.viewAt}-640.webp`} width={640} height={400} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" alt={`The valley and snow line seen from the resort at ${at ? at.name.toLowerCase() : 'day'}`} />
+<Picture img={img[look.main.key]} alt={look.main.alt} sizes="(min-width: 960px) 340px, (min-width: 620px) 48vw, 94vw" priority={i === 0} style={{ objectPosition: look.wide }} />
                   </span>
                   <span className={styles.roomBody}>
                     <span className={styles.roomTop}>
@@ -384,13 +387,13 @@ export default function Booking() {
                     </span>
                     <span className={styles.roomFoot}>
                       <span className={styles.roomPrice}>from <strong className="num">{formatINR(fromRate(r))}</strong> a night</span>
-                      <span className={styles.roomCap}>The view at {at ? at.name.toLowerCase() : 'day'}</span>
                     </span>
                   </span>
                 </label>
               )
             })}
           </div>
+          <p className={styles.photoNote}>{PHOTO_NOTE}</p>
         </fieldset>
 
         <section className={styles.section} id="when" aria-labelledby="when-title">

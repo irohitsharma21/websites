@@ -20,8 +20,9 @@
   letter-spacing: 0.01em;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease), bottom 0.4s var(--ease);
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease), opacity 0.3s var(--ease), bottom 0.4s var(--ease);
 }
+.launcher[data-aside]:not(:focus-visible) { opacity: 0; transform: translateY(14px); pointer-events: none; }
 .launcher:focus-visible { outline: 2px solid var(--sun); outline-offset: -6px; }
 .launcher:active { transform: translateY(1px); }
 .icon { flex: none; }

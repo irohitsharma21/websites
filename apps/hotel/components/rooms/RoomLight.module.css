@@ -1,0 +1,17 @@
+/* overflow: clip, not hidden: a hidden box would become the scroller the view timeline listens to */
+.light { position: absolute; inset: 0; overflow: clip; background: #10182c; }
+.push, .frame { position: absolute; inset: 0; display: block; }
+.img { width: 100%; height: 100%; object-fit: cover; object-position: var(--tall); }
+@media (min-aspect-ratio: 1/1) { .img { object-position: var(--wide); } }
+@media (prefers-reduced-motion: no-preference) {
+  .load .hour { animation: hour 3.4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both; }
+  .load .push { animation: settle 5s var(--ease) both; }
+  @keyframes settle { from { transform: scale(1.08); } to { transform: none; } }
+  @supports (animation-timeline: view()) {
+    .scroll { view-timeline: --room block; }
+    .scroll .hour { animation: hour linear both; animation-timeline: --room; animation-range: cover 22% cover 50%; }
+    .scroll .push { animation: push linear both; animation-timeline: --room; animation-range: cover 0% cover 100%; }
+    @keyframes push { from { transform: scale(1.14); } to { transform: scale(1); } }
+  }
+}
+@keyframes hour { from { opacity: 0; } to { opacity: 1; } }

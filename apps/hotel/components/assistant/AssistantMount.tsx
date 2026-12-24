@@ -24,6 +24,32 @@ const Panel = dynamic(loadPanel, { ssr: false, loading: Opening })
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea, select, [tabindex]:not([tabindex="-1"])'
 
+const GAP = 6
+function coversSomething(btn: HTMLElement): boolean {
+  const b = btn.getBoundingClientRect()
+  const hit = (r: DOMRect) => r.width > 1 && r.right > b.left - GAP && r.left < b.right + GAP && r.bottom > b.top - GAP && r.top < b.bottom + GAP
+  const seen = new Set<Element>()
+  for (let i = 0; i <= 4; i++) {
+    for (let j = 0; j <= 4; j++) {
+      const x = b.left - GAP + ((b.width + 2 * GAP) * i) / 4
+      const y = b.top - GAP + ((b.height + 2 * GAP) * j) / 4
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (seen.has(el) || btn.contains(el)) continue
+        seen.add(el)
+        if (el.closest('[aria-hidden="true"]:not([data-read]), #assistant-panel')) continue
+        if (el.matches('a, button, input, textarea, select, summary, [data-clear]') && hit(el.getBoundingClientRect())) return true
+        for (const node of el.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          for (const r of range.getClientRects()) if (hit(r)) return true
+        }
+      }
+    }
+  }
+  return false
+}
+
 export default function AssistantMount() {
   const pathname = usePathname() ?? '/'
   const [open, setOpen] = useState(false)
@@ -79,6 +105,38 @@ export default function AssistantMount() {
     }
   }, [open])
 
+  // The button never sits on something a guest is reading: if words, a price or a control are under it,
+  // it steps aside, and comes back as soon as the space is clear (or when it gets keyboard focus).
+  const [aside, setAside] = useState(false)
+  useEffect(() => {
+    const btn = btnRef.current
+    if (!btn || pathname.startsWith('/og')) return
+    let last = 0
+    let timer = 0
+    const check = () => {
+      last = performance.now()
+      setAside(coversSomething(btn))
+    }
+    const later = () => {
+      window.clearTimeout(timer)
+      if (performance.now() - last > 160) check()
+      else timer = window.setTimeout(check, 170)
+    }
+    check()
+    // once more when fonts and late content have settled
+    const settle = window.setTimeout(check, 1200)
+    window.addEventListener('scroll', later, { passive: true })
+    window.addEventListener('resize', later)
+    document.addEventListener('click', later)
+    return () => {
+      window.clearTimeout(timer)
+      window.clearTimeout(settle)
+      window.removeEventListener('scroll', later)
+      window.removeEventListener('resize', later)
+      document.removeEventListener('click', later)
+    }
+  }, [pathname])
+
   const trap = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Tab') return
     const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null)
@@ -105,6 +163,7 @@ export default function AssistantMount() {
         type="button"
         className={`${s.launcher}${lift ? ` ${s.lift}` : ''}`}
         data-open={open}
+        data-aside={aside && !open ? '' : undefined}
         aria-expanded={open}
         aria-controls="assistant-panel"
         aria-label={open ? 'Close the website assistant' : 'Ask the website assistant'}

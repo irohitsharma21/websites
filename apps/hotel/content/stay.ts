@@ -32,7 +32,7 @@ export interface Room {
   pets: boolean
   blurb: string
   features: string[]
-  /** Which pehar's view illustrates the room (index into content/pehars). */
+  /** The pehar the room is shown at (index into content/pehars). */
   viewAt: number
 }
 
@@ -42,7 +42,7 @@ export const rooms: Room[] = [
     looksAt: 'Plum and apple trees, with the valley through them', maxAdults: 2, maxChildren: 1, count: 6,
     weekday: 6800, weekend: 7900, pets: true,
     blurb: 'The simplest room in the house: a queen bed, a writing desk and a door straight onto the orchard grass.',
-    features: ['Sit-out on the orchard', 'Oil-filled heater', 'Rain shower', 'Pets welcome'], viewAt: 3,
+    features: ['Sit-out on the orchard', 'Oil-filled heater', 'Rain shower', 'Pets welcome'], viewAt: 4,
   },
   {
     id: 'deodar', name: 'Deodar Room', kind: 'Valley room with balcony', sizeSqFt: 340, bed: 'King bed', floor: 'First floor',

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { createAssistant, type KbAction } from '@rohit/kit/assistant'
 import { prefersReducedMotion } from '@rohit/kit/reduced-motion'
-import { assistantOptions, kb } from '../../lib/kb'
+import { assistantOptions, IDENTITY, kb } from '../../lib/kb'
 import { enrichHref, parseStay, stayReply } from './parseStay'
 import s from './AssistantPanel.module.css'
 
@@ -37,6 +37,10 @@ function answer(text: string, chipId?: string): Omit<Msg, 'id' | 'from'> {
   if (/\b(things|what|anything|kya)\b.*\b(to do|karne)\b/i.test(text)) {
     const r = engine.answerById('walks')
     if (r) return { text: r.text, action: r.action, chips: r.suggestions }
+  }
+  // The kit's identity reply promises that a team will write back; nobody will from a concept site.
+  if (engine.reply(text).kind === 'identity') {
+    return { text: IDENTITY, action: assistantOptions.fallbackAction, chips: engine.starters() }
   }
   const stay = parseStay(text)
   const dated = stayReply(stay)

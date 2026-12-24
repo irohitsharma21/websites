@@ -7,64 +7,102 @@
 .dial { position: absolute; right: -14vw; top: 50%; width: min(78vw, 760px); margin-top: calc(min(78vw, 760px) / -2); color: #2a1f3d; opacity: 0.16; animation: turn 96s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
 
-/* ---------- rooms: each one is its view, full-bleed */
+.again .photoNote { margin-top: clamp(26px, 4vw, 52px); max-width: 40em; font-size: 15px; font-weight: 400; line-height: 1.5; }
+
+/* ---------- rooms: see components/rooms */
 .rooms { background: var(--night); }
-.room { position: relative; min-height: max(100svh, 620px); overflow: hidden; display: grid; grid-template-rows: 1fr auto; color: var(--ink); isolation: isolate; }
-.pic { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #1a2436; }
-.pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); }
-.pic::after { content: ''; position: absolute; inset: 42% 0 0; background: linear-gradient(to top, rgba(7, 10, 18, 0.9) 6%, rgba(7, 10, 18, 0.62) 44%, rgba(7, 10, 18, 0)); }
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .pic img { animation: push linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-    @keyframes push { from { transform: scale(var(--z, 1)); } to { transform: scale(calc(var(--z, 1) * 1.16)); } }
-    .roomTop h3 { animation: slideIn linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
-    @keyframes slideIn { from { transform: translate3d(-7vw, 0, 0); opacity: 0.2; } to { transform: none; opacity: 1; } }
     .road { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
     @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .plateImg { animation: serve linear both; animation-timeline: view(); }
+    @keyframes serve { from { transform: translate3d(9vw, 3vw, 0) rotate(16deg); } to { transform: translate3d(0, -2vw, 0) rotate(-6deg); } }
+    .dinnerImg, .villageImg { animation: near linear both; animation-timeline: view(); }
+    @keyframes near { from { transform: scale(1.16); } to { transform: scale(1.01); } }
+    /* three depths: hills, letters, pines */
+    .gate { view-timeline: --gate block; }
+    .gateBack { animation: far linear both; animation-timeline: --gate; }
+    @keyframes far { from { transform: translate3d(0, -3%, 0) scale(1.08); } to { transform: translate3d(0, 3%, 0) scale(1.08); } }
+    .gate h2 { animation: stand linear both; animation-timeline: --gate; animation-range: cover 12% cover 62%; }
+    @keyframes stand { from { transform: translate3d(0, 62%, 0); } to { transform: none; } }
+    .gateFront { animation: close linear both; animation-timeline: --gate; }
+    @keyframes close { from { transform: translate3d(0, 5%, 0) scale(1.12); } to { transform: translate3d(0, -1%, 0) scale(1.12); } }
+    @media (min-width: 900px) {
+      .forest { animation: rise linear both; animation-timeline: view(); }
+      @keyframes rise { from { transform: translate3d(0, 6vh, 0); } to { transform: translate3d(0, -5vh, 0); } }
+    }
   }
-}
-.roomTop { padding: clamp(84px, 11vh, 130px) var(--gutter) 0; }
-.kind { font-size: clamp(15px, 1.2vw, 17px); font-weight: 600; }
-.roomTop h3 { margin-top: 4px; font-size: clamp(52px, 11.5vw, 190px); line-height: 0.92; letter-spacing: -0.025em; margin-left: -0.04em; }
-.blurb { margin-top: clamp(12px, 1.6vw, 22px); max-width: 27em; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; font-weight: 500; }
-.roomFoot { padding: 0 var(--gutter) clamp(26px, 4vw, 48px); color: #f6f1e7; display: grid; gap: 16px; --focus: var(--sun); }
-.price { display: grid; gap: 4px; }
-.fig { font-family: var(--font-t); font-weight: 500; font-size: clamp(64px, 12.5vw, 200px); line-height: 0.86; letter-spacing: -0.045em; font-variant-numeric: tabular-nums lining-nums; color: var(--sun); }
-.per { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.4; color: rgba(246, 241, 231, 0.9); }
-.facts { display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 15.5px; font-weight: 500; }
-.facts li { padding-right: 14px; margin-right: 14px; border-right: 1px solid rgba(246, 241, 231, 0.35); line-height: 1.2; }
-.facts li:last-child { border: 0; margin: 0; padding: 0; }
-.bookRoom { justify-self: start; display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 24px; background: var(--sun); color: #1a1405; text-decoration: none; font-weight: 600; font-size: 17px; border-radius: var(--radius); transition: background-color 0.35s var(--ease), transform 0.35s var(--ease); }
-.bookRoom svg { transition: transform 0.5s var(--ease); }
-.bookRoom:active { transform: translateY(1px) scale(0.98); }
-@media (hover: hover) {
-  .bookRoom:hover { background: #ffc766; transform: translateY(-2px); }
-  .bookRoom:hover svg { transform: translateX(6px); }
-}
-@media (min-width: 900px) {
-  .roomFoot { grid-template-columns: 1fr auto; align-items: end; column-gap: 40px; }
-  .price { grid-template-columns: auto 1fr; align-items: end; column-gap: 22px; grid-column: 1; }
-  .per { padding-bottom: 0.9em; }
-  .facts { grid-column: 1; }
-  .bookRoom { grid-column: 2; grid-row: 1 / span 2; margin-right: 110px; align-self: end; }
 }
 
 /* ---------- the table: kitchen-garden green, dishes run past */
-.table { background: #11382b; color: #f1eadb; --focus: var(--sun); padding: clamp(72px, 10vw, 150px) 0; overflow: hidden; }
-.table h2, .reach h2 { font-size: clamp(46px, 9vw, 150px); line-height: 0.94; letter-spacing: -0.02em; }
+.table { background: #11382b; color: #f1eadb; --focus: var(--sun); overflow: clip; }
+.table h2 { font-size: clamp(46px, 9vw, 150px); line-height: 0.94; letter-spacing: -0.02em; }
 .lede { margin-top: clamp(16px, 2vw, 28px); max-width: 26em; font-size: clamp(19px, 2vw, 28px); line-height: 1.3; }
-.marquee { margin: clamp(40px, 6vw, 84px) 0; display: grid; gap: clamp(6px, 1vw, 14px); }
-.track { display: flex; width: max-content; gap: clamp(28px, 4vw, 64px); padding-right: clamp(28px, 4vw, 64px); font-family: var(--font-d); font-size: clamp(40px, 7.4vw, 118px); line-height: 1.1; white-space: nowrap; animation: run 46s linear infinite; will-change: transform; }
+.spread { position: relative; padding-top: clamp(64px, 8vw, 120px); }
+.tableIn { position: relative; z-index: 3; padding: 0 var(--gutter); }
+/* the dish names run past behind the plate */
+.marquee { position: relative; z-index: 1; margin-top: 106vw; display: grid; gap: clamp(2px, 0.6vw, 10px); }
+.plate { position: absolute; z-index: 2; right: -34vw; bottom: 2vw; width: 116vw; margin: 0; pointer-events: none; }
+.plateImg { position: relative; z-index: 1; width: 100%; height: auto; }
+.plateShade { position: absolute; inset: 6% -4% -9% 3%; border-radius: 50%; background: radial-gradient(closest-side, rgba(3, 14, 10, 0.72) 74%, rgba(3, 14, 10, 0)); }
+@media (min-width: 900px) {
+  .spread { min-height: 66vw; }
+  .tableIn { max-width: 44vw; }
+  .marquee { position: absolute; left: 0; bottom: 6vw; margin: 0; }
+  .plate { width: 58vw; right: -8vw; bottom: auto; top: 3vw; }
+}
+.track { display: flex; width: max-content; background: #11382b; gap: clamp(28px, 4vw, 64px); padding-right: clamp(28px, 4vw, 64px); font-family: var(--font-d); font-size: clamp(40px, 7.4vw, 118px); line-height: 1.1; white-space: nowrap; animation: run 46s linear infinite; will-change: transform; }
 .track span::after { content: ''; display: inline-block; width: 0.16em; height: 0.16em; margin-left: clamp(28px, 4vw, 64px); border-radius: 50%; background: var(--sun); vertical-align: middle; }
 .back { animation-direction: reverse; animation-duration: 58s; color: transparent; -webkit-text-stroke: 1px #f1eadb; }
 @keyframes run { to { transform: translate3d(-50%, 0, 0); } }
-.tableFacts { display: grid; gap: 22px; }
-.tableFacts p { font-size: 16.5px; line-height: 1.5; color: rgba(241, 234, 219, 0.88); max-width: 32em; }
-.tableFacts strong { display: block; font-family: var(--font-d); font-weight: 400; font-size: 24px; color: #f1eadb; margin-bottom: 4px; }
-@media (min-width: 900px) { .tableFacts { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+.dinner { position: relative; z-index: 3; margin-top: clamp(34px, 6vw, 90px); }
+.dinnerPic { display: block; overflow: clip; aspect-ratio: 5 / 4; }
+.dinnerImg { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.tableFacts { display: grid; gap: 24px; padding: 36px var(--gutter) clamp(72px, 9vw, 130px); }
+.tableFacts p { font-size: 16.5px; line-height: 1.5; color: rgba(241, 234, 219, 0.92); max-width: 32em; }
+.tableFacts strong { display: block; font-family: var(--font-d); font-weight: 400; font-size: clamp(25px, 2.2vw, 34px); line-height: 1.2; color: #f1eadb; margin-bottom: 4px; }
+@media (min-width: 900px) {
+  .dinner { display: grid; grid-template-columns: 60vw minmax(0, 1fr); align-items: end; }
+  .dinnerPic { aspect-ratio: auto; height: min(46vw, 100svh); }
+  .tableFacts { padding: 0 var(--gutter) clamp(28px, 3.4vw, 56px) clamp(32px, 4vw, 64px); }
+}
+
+/* ---------- the walks: type stands behind the pines, then a field of last light */
+.walks { background: #e2a04f; color: #22150a; --focus: #22150a; }
+.gate { position: relative; height: min(88svh, 760px); overflow: clip; background: #34406a; }
+.gateBack, .gateFront { position: absolute; inset: 0; }
+.gateBack::after { content: ''; position: absolute; inset: 0 0 38%; background: linear-gradient(rgba(38, 36, 84, 0.78), rgba(38, 36, 84, 0.5) 55%, rgba(38, 36, 84, 0)); }
+.gateFront { pointer-events: none; }
+.gateImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 50%; background: none !important; }
+.gate h2 { position: absolute; left: var(--gutter); right: var(--gutter); top: 26%; font-size: 21vw; line-height: 0.86; letter-spacing: -0.03em; color: #fff4e2; text-wrap: balance; }
+.trail { position: relative; display: grid; gap: 44px; padding: clamp(44px, 6vw, 96px) 0 clamp(64px, 8vw, 120px); }
+.walkList { padding: 0 var(--gutter); display: grid; gap: clamp(30px, 3.6vw, 52px); }
+.walkList h3 { font-size: clamp(34px, 4.6vw, 74px); line-height: 1; letter-spacing: -0.02em; }
+.walkLen { margin-top: 8px; font-weight: 600; font-size: clamp(17px, 1.5vw, 21px); }
+.walkNote { margin-top: 6px; max-width: 34em; }
+.forest { margin: 0 0 0 auto; width: 82vw; }
+.forestPic { display: block; aspect-ratio: 4 / 5; overflow: clip; }
+.forestImg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.forest figcaption { margin-top: 10px; padding-right: var(--gutter); font-size: 15px; }
+@media (min-width: 900px) {
+  .gate { height: 100svh; min-height: 600px; max-height: 1300px; }
+  .gateImg { object-position: 50% 70%; }
+  .gate h2 { top: auto; bottom: 44%; text-align: right; font-size: 13.6vw; white-space: nowrap; line-height: 0.8; }
+  .trail { grid-template-columns: minmax(0, 1fr) 38vw; gap: clamp(40px, 6vw, 110px); align-items: start; }
+  .walkList { padding-right: 0; }
+  .forest { width: 38vw; margin-top: calc(clamp(44px, 6vw, 96px) * -1 - 9vw); position: relative; z-index: 2; }
+  .forestPic { aspect-ratio: 4 / 5.2; }
+}
 
 /* ---------- getting here: the road drawn as a climb */
-.reach { background: var(--night); color: var(--on-night); --focus: var(--sun); padding: clamp(72px, 10vw, 150px) 0; }
+.reach { background: var(--night); color: var(--on-night); --focus: var(--sun); padding: 0 0 clamp(72px, 10vw, 150px); }
+.village { position: relative; height: min(86svh, 700px); overflow: clip; margin-bottom: clamp(30px, 4vw, 60px); }
+.villagePic { position: absolute; inset: 0; }
+.villageImg { width: 100%; height: 100%; object-fit: cover; object-position: 44% 40%; }
+.village::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(to top, var(--night), rgba(14, 23, 38, 0)); }
+.village h2 { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 4%; font-size: clamp(60px, 12.4vw, 230px); line-height: 0.88; letter-spacing: -0.03em; color: #fff4e2; }
+@media (min-width: 900px) { .village { height: 100svh; min-height: 600px; max-height: 1200px; } }
 .profile { position: relative; margin: clamp(36px, 5vw, 72px) 0 0; }
 .profile svg { display: block; width: 100%; height: clamp(220px, 30vw, 380px); overflow: visible; }
 .fill { fill: rgba(242, 178, 74, 0.09); }
@@ -76,6 +114,8 @@
 .stopLabel .num, .stopLabel span { display: block; font-weight: 400; color: var(--on-night-2); }
 .key .stopLabel { display: block; }
 .key:first-child .stopLabel { left: 0; transform: none; text-align: left; }
+/* the road climbs steeply just after Kathgodam, so on narrow charts its label hangs to the left of the dot */
+@media (max-width: 899.98px) { .key:nth-child(4) .stopLabel { left: auto; right: -5px; transform: none; text-align: right; } }
 .key:last-child .stopLabel { left: auto; right: -8px; transform: none; text-align: right; }
 .key:last-child .dot { background: var(--sun); transform: scale(1.5); }
 .profile figcaption { margin-top: 14px; font-size: 14.5px; color: var(--on-night-2); }
@@ -116,6 +156,14 @@
 .sunBtn { background: var(--sun); color: #1a1405; border: 1.5px solid var(--sun); }
 .ghostBtn { background: rgba(7, 12, 28, 0.6); color: var(--on-night); border: 1.5px solid rgba(230, 236, 242, 0.6); }
 .sunBtn:active, .ghostBtn:active { transform: translateY(1px) scale(0.98); }
-.demo { font-size: 14.5px !important; color: var(--on-night-2) !important; }
+.cta .demo { width: fit-content; margin-top: 22px; padding: 9px 14px; background: rgba(7, 12, 28, 0.86); border-radius: var(--radius); font-size: 15px; color: var(--on-night); }
 @media (hover: hover) { .sunBtn:hover { background: #ffc766; border-color: #ffc766; transform: translateY(-2px); } .ghostBtn:hover { border-color: var(--on-night); background: rgba(7, 12, 28, 0.85); } }
-@media (prefers-reduced-motion: reduce) { .dial, .track { animation: none; } .track { flex-wrap: wrap; width: auto; white-space: normal; padding: 0 var(--gutter); } }
+@media (prefers-reduced-motion: reduce) {
+  .dial, .track { animation: none; }
+  /* standing still, the two running rows become one menu, clear of the plate */
+  .marquee { margin-top: 28px; padding-bottom: 132vw; }
+  .track { display: block; width: auto; white-space: normal; padding: 0 var(--gutter); font-size: clamp(27px, 3.1vw, 46px); line-height: 1.3; }
+  .track span { display: block; }
+  .track span::after, .track span:nth-child(n + 7), .back { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 900px) { .marquee { position: relative; bottom: auto; margin: 3vw 0 0; padding: 0 0 5vw; width: 48vw; } }

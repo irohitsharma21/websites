@@ -383,6 +383,9 @@ const core: KbEntry[] = [
 
 export const kb: KbEntry[] = [...core, ...roomEntries, ...reachEntries, ...walkEntries, ...weatherEntries, ...peharEntries]
 
+/** Said when someone asks whether they are talking to a person. */
+export const IDENTITY = `No, I am a program: the automated assistant on the ${resort.name} concept website. I answer only from what is written on this site, and I can fill in dates and a room on the booking page. No person reads this chat, and nothing you type here is sent anywhere.`
+
 export const assistantOptions: AssistantOptions = {
   business: resort.name,
   greeting:
