@@ -25,13 +25,13 @@ const C: Record<string, RegExp> = {
   received: /\b(received|receive|got|getting|served|sent (to )?me|sent us|has sent|have been sent|aaya|aayi|mila|came|issued to me)\b/,
   isent: /\b(i|we) (have |had |already )?(sent|send|issued|gave|given|served)\b/,
   builder: /\b(builders?|developer|promoter|under construction|rera|booked (a |an |my )?(flat|apartment|unit))\b/,
-  possession: /\b(possession|handover|hand over|handed over|delay\w*|late|not (given|giving|delivered|ready|complete\w*|finished))\b/,
+  possession: /\b(possession|handover|hand over|handed over|delay\w*|stuck|stalled|not (delivered|ready|complete\w*|finished))\b/,
   flat: /\b(flats?|apartment|plot|villa|house|property|properties|makaa?n|ghar|zameen|jameen|zamin|land|shop|dukaa?n|floor|kothi)\b/,
   buy: /\b(buy|buying|purchas\w*|khareed\w*|kharid\w*|registry|sale deed|title (check|search|papers?)|papers? check\w*|check\w* (the )?papers|due diligence|agreement to sell|bayana|token money)\b/,
   encroach:
     /\b(encroach\w*|kabza|qabza|kabja|occupied|occupying|trespass\w*|illegal construction|unauthori[sz]ed construction|building on|built on|constructing on|boundary|blocking|blocked|grabb?\w*)\b/,
   neighbour: /\b(neighbou?rs?|padosi|next door|adjoining)\b/,
-  cheque: /\b(cheques?|checks?|chek|chq|138)\b/,
+  cheque: /\b(cheques?|chek|chq|138|checks? (bounc|dishon|return)\w*|(bounc|dishon)\w* checks?|check (got |has |was )?(bounc|dishon|return)\w*)\b/,
   bounce: /\b(bounc\w*|dishono?u?r\w*|returned|return memo|insufficient funds?|stopp?ed payment|stop payment)\b/,
   owed: /\b(owe[sd]?|udhaa?r|loan|lent|lend|borrow\w*|karza?|money back|return\w* (my |the |our )?(money|paise|amount)|not return\w*|wapas|vapas|repay\w*|paise nahi)\b/,
   friend: /\b(friends?|relatives?|brother in law|cousin|dost|rishtedaa?r|colleague|acquaintance|someone)\b/,
@@ -78,7 +78,7 @@ const C: Record<string, RegExp> = {
 
 /** Broad subject words, used only when no written situation fits: we can still name the practice area. */
 const AREA: [string, RegExp][] = [
-  ['family-succession', /\b(divorc\w*|marriage|married|maintenance|alimony|custody|will|succession|heirs?|inherit\w*|probate|adopt\w*|domestic violence|dowry|498a|talaa?q|vasiyat|husband|wife|shaadi)\b/],
+  ['family-succession', /\b(divorc\w*|marriage|married|maintenance|alimony|custody|(a|the|my|his|her) will|succession|heirs?|inherit\w*|probate|adopt\w*|domestic violence|dowry|498a|talaa?q|vasiyat|husband|wife|shaadi)\b/],
   ['property-tenancy', /\b(property|flat|plot|land|house|rent|lease|tenant|landlord|registry|mutation|sale deed|rera|partition|title|zameen|makaa?n|kabza|builder|society)\b/],
   ['employment', /\b(job|employer|employee|salary|terminat\w*|fired|resign\w*|gratuity|pf|harass\w*|posh|notice period|bond|appraisal|naukri|labour|workman|hr)\b/],
   ['cheque-bounce-recovery', /\b(cheques?|138|recover\w*|loan|debt|invoice|msme|insolven\w*|udhaa?r|money|paise|payment)\b/],

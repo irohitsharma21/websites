@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, str(arg('out', '../assets-src/renders'))))
 SCALE = float(arg('scale', 1.0))
 SAMPLES = int(arg('samples', 96))
-W, H = 1600, 1280
+W, H = 1800, 1440
 CM = 0.01
 os.makedirs(OUT, exist_ok=True)
 
@@ -152,9 +152,9 @@ def pbr(name, col, rough=0.5, metal=0.0, col2=None, s2=20, lo2=0.42, hi2=0.62, c
             sx = nt.nodes.new('ShaderNodeSeparateXYZ')
             nt.links.new(oc, sx.inputs[0])
             r = _math(nt, 'SQRT', _math(nt, 'ADD', _math(nt, 'MULTIPLY', sx.outputs[0], sx.outputs[0]), _math(nt, 'MULTIPLY', sx.outputs[1], sx.outputs[1])))
-            wob = _math(nt, 'MULTIPLY', _noise(nt, oc, 30, 2), 0.012)
+            wob = _math(nt, 'MULTIPLY', _noise(nt, oc, 22, 2), 0.02)
             s = _math(nt, 'SINE', _math(nt, 'MULTIPLY', _math(nt, 'ADD', r, wob), rings))
-            f2 = _math(nt, 'MAXIMUM', _math(nt, 'MULTIPLY', f2, 0.6), _ramp(nt, s, 0.1, 0.9))
+            f2 = _math(nt, 'MAXIMUM', _math(nt, 'MULTIPLY', f2, 0.75), _math(nt, 'MULTIPLY', _ramp(nt, s, -0.2, 1.0), 0.55))
         c = _mix(nt, c, col2, f2)
     if col3 is not None:
         f3 = _ramp(nt, _noise(nt, oc, s3, detail), lo3, hi3)
@@ -276,6 +276,8 @@ def M(key):
     """Named materials used all over."""
     if key == 'brass':  # lathe-turned
         return pbr('brass', (0.86, 0.60, 0.25), 0.2, 1.0, col2=(0.70, 0.46, 0.17), s2=9, rough2=0.36, aniso=0.75, grooves=0.25)
+    if key == 'brass_p':  # plain polished (cutlery)
+        return pbr('brass_p', (0.86, 0.62, 0.28), 0.24, 1.0, col2=(0.72, 0.48, 0.19), s2=40, rough2=0.34)
     if key == 'brass_h':  # hand-hammered
         return pbr('brass_h', (0.88, 0.62, 0.26), 0.17, 1.0, col2=(0.68, 0.44, 0.16), s2=14, rough2=0.3, vor=0.55, vor_scale=95)
     if key == 'kansa':
@@ -297,7 +299,7 @@ def M(key):
     if key == 'oil':
         return pbr('lampoil', (0.05, 0.02, 0.004), 0.12, 0, spec=0.5)
     if key == 'flame':
-        return pbr('flame', (1, 0.6, 0.2), 0.5, 0, emit=(1.0, 0.45, 0.10), emit_strength=14)
+        return pbr('flame', (1, 0.6, 0.2), 0.5, 0, emit=(1.0, 0.52, 0.14), emit_strength=30)
     if key == 'wick':
         return pbr('wick', (0.02, 0.015, 0.01), 0.9)
     if key == 'coriander':
@@ -331,7 +333,7 @@ def M(key):
     if key == 'varq':
         return pbr('varq', (0.93, 0.93, 0.92), 0.22, 1.0, bump=0.9, bump_scale=420)
     if key == 'petal':
-        return pbr('petal', (0.50, 0.02, 0.07), 0.5, 0, col2=(0.30, 0.01, 0.04), s2=70, sss=0.5, sss_col=(1, 0.2, 0.3), sheen=0.5)
+        return pbr('petal', (0.36, 0.012, 0.05), 0.55, 0, col2=(0.20, 0.006, 0.03), s2=110, sss=0.3, sss_col=(1, 0.2, 0.3), sheen=0.6, bump=0.3, bump_scale=200)
     if key == 'bone':
         return pbr('bone', (0.74, 0.64, 0.48), 0.4, 0, col2=(0.50, 0.33, 0.18), s2=120, sss=0.3, coat=0.3)
     if key == 'dough':
@@ -662,7 +664,7 @@ def lagan(x, y):
 
 def platter(x, y, rot=0):
     p = [(0, 0.35), (11.5, 0.35), (13, 0.7), (14.3, 1.5), (14.9, 1.7), (15.1, 1.5), (14.6, 1.1), (13, 0.15), (11, 0), (0, 0)]
-    return put(lathe('platter', p, pbr('tin_h', (0.40, 0.39, 0.37), 0.4, 1.0, col2=(0.25, 0.24, 0.23), s2=14, rough2=0.55, vor=0.35, vor_scale=70), M('copper'), split=4, seg=128, sxy=(1.0, 0.68)), x, y, 0, rot)
+    return put(lathe('platter', p, pbr('tin_h', (0.36, 0.355, 0.34), 0.3, 1.0, col2=(0.22, 0.215, 0.205), s2=7, rough2=0.5, bump=0.05, bump_scale=14, aniso=0.4), M('copper'), split=4, seg=128, sxy=(1.0, 0.68)), x, y, 0, rot)
 
 
 def katori(x, y, mat='brass', content=None, cz=3.2):
@@ -687,7 +689,7 @@ def diya(x, y):
     disc('lampoil', 3.05, 2.05, M('oil'), x, y, seg=48, rings=4)
     fx, fy = x + 1.9, y - 1.6
     tube('wick', [(fx - 1.2, fy + 1.0, 2.0), (fx - 0.4, fy + 0.35, 2.35), (fx, fy, 2.7)], 0.16, M('wick'))
-    fl = [(0, 0), (0.34, 0.3), (0.48, 0.8), (0.34, 1.5), (0.12, 2.1), (0, 2.4)]
+    fl = [(0, 0), (0.42, 0.3), (0.6, 0.9), (0.42, 1.7), (0.15, 2.4), (0, 2.8)]
     put(lathe('flame', fl, M('flame'), seg=24, sub=1), fx, fy, 2.7)
     return fx, fy
 
@@ -733,6 +735,7 @@ def sigri(x, y):
     li.energy = 0.55
     li.shadow_soft_size = 0.05
     ob = link(bpy.data.objects.new('ember', li))
+    ob.visible_camera = False
     put(ob, x, y, 9.5)
 
 
@@ -758,13 +761,13 @@ def napkin(x, y, rot=0, w=8.6, h=21.0, stripe=True):
     put(top, x, y, 0.72, rot)
     # brass band
     band = [(-w / 2 - 0.25, 0, 0.3), (-w / 2 - 0.1, 0, 1.05), (0, 0, 1.2), (w / 2 + 0.1, 0, 1.05), (w / 2 + 0.25, 0, 0.3)]
-    bt = tube('band', band, 0.55, M('brass'), flat=0.3)
+    bt = tube('band', band, 0.55, M('brass_p'), flat=0.3)
     bt.scale = (1, 1.7, 0.32)
     put(bt, x, y - 1.0, 0.95, rot)
     return ob
 
 
-def spoon(x, y, rot=0, mat='brass', length=19.0, serve=False):
+def spoon(x, y, rot=0, mat='brass_p', length=19.0, serve=False):
     k = 1.25 if serve else 1.0
     bowl = [(0, 0.12), (1.3 * k, 0.2), (2.0 * k, 0.5), (2.25 * k, 0.9), (2.35 * k, 0.95), (2.4 * k, 0.85), (2.1 * k, 0.35), (1.3 * k, 0.05), (0, 0.0)]
     hl = length - 6.0 * k
@@ -788,7 +791,7 @@ def spoon(x, y, rot=0, mat='brass', length=19.0, serve=False):
     return b
 
 
-def fork(x, y, rot=0, mat='brass', length=19.0):
+def fork(x, y, rot=0, mat='brass_p', length=19.0):
     # outline (cm), head up (+y)
     o = []
     hw, tine_l, head_l = 1.15, 4.6, 6.6
@@ -1027,17 +1030,19 @@ def jalebi(x, y, z, seed=1, R=3.3, mat=None):
         r = R * (1.0 - 1.75 * t)
         pts.append((x + r * math.cos(a_end + 0.7 * t), y + r * math.sin(a_end + 0.7 * t), z + 0.38 + 0.5 * math.sin(t * math.pi)))
         radii.append(0.9)
-    return tube('jalebi', pts, 0.36, mat, radii=radii, res=4)
+    return tube('jalebi', pts, 0.42, mat, radii=radii, res=4)
 
 
 def petal(x, y, z, rot, size=1.7, seed=0):
     rnd = random.Random(seed)
-    p = [(0, 0.0), (size * 0.5, 0.06), (size * 0.85, 0.22), (size, 0.42)]
+    p = [(0, 0.0), (size * 0.5, 0.03), (size * 0.85, 0.1), (size, 0.2)]
 
     def shape(px, py, pz):
-        return (px * 0.82 + 0.08 * py, py * (1.0 + 0.12 * math.sin(px * 2)), pz + 0.12 * mnoise.noise(Vector((px + seed, py, 0.0))))
+        a = math.atan2(py, px)
+        k = 1.0 + 0.16 * math.sin(a * 2 + seed) + 0.08 * math.sin(a * 5 + seed * 2)
+        return (px * 0.78 * k, py * 1.12 * k, pz + 0.1 * mnoise.noise(Vector((px * 0.8 + seed, py * 0.8, 0.0))))
 
-    ob = lathe('petal', p, M('petal'), seg=24, sub=1, shape=shape)
+    ob = lathe('petal', p, M('petal'), seg=32, sub=1, shape=shape)
     return put(ob, x, y, z, rot, (rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25)))
 
 
@@ -1122,7 +1127,9 @@ def build_static():
     flame = bpy.data.lights.new('flame', 'POINT')
     flame.color = (1.0, 0.50, 0.16)
     flame.shadow_soft_size = 0.012
+    flame.specular_factor = 0.25
     fo = link(bpy.data.objects.new('flamelight', flame))
+    fo.visible_camera = False
 
     fx, fy = diya(*DIYA)
     fo.location = (fx * CM, fy * CM, 9.0 * CM)
@@ -1189,14 +1196,14 @@ def kebab_setting(chutney=True, onions=True):
 @frame
 def galouti():
     L_ = kebab_setting()
-    par = pbr('ulta_paratha', (0.72, 0.46, 0.12), 0.6, 0, col2=(0.42, 0.20, 0.05), s2=45, lo2=0.4, hi2=0.62, col3=(0.2, 0.09, 0.03), s3=160, lo3=0.62, hi3=0.72, bump=0.5, bump_scale=200, coat=0.15)
+    par = pbr('ulta_paratha', (0.70, 0.44, 0.10), 0.55, 0, col2=(0.44, 0.21, 0.05), s2=60, lo2=0.4, hi2=0.62, col3=(0.2, 0.09, 0.03), s3=160, lo3=0.62, hi3=0.72, bump=0.5, bump_scale=200, coat=0.15)
     km = kebab_mat('galouti', (0.20, 0.07, 0.028), (0.085, 0.028, 0.014), (0.022, 0.01, 0.007), coat=0.22, rough=0.5, s2=24, s3=34, lo3=0.52, hi3=0.66, bump=1.0, bump_scale=520)
     pos = [(-8.3, 1.2), (-3.3, -2.3), (1.9, 1.6), (-2.6, 3.9)]
-    pos = [(-9.0, -0.4), (-3.2, 2.5), (2.4, -0.6), (-3.4, -3.9)]
+    pos = [(-9.3, -0.4), (-3.3, 2.3), (2.6, -0.4), (-3.4, -3.6)]
     for i, (dx, dy) in enumerate(pos):
-        bread(CX + dx, CY + dy, 0.4, 3.9, par, seed=i * 2.1, rot=i * 50, thick=0.2, puff=0.04)
-        patty(CX + dx + 0.15, CY + dy - 0.1, 0.56, 2.5, 0.95, km, seed=i * 3.7, rot=i * 77, wob=0.22)
-    herb(CX - 3, CY - 0.5, 1.9, 6.0, 10, 21, 0.26)
+        put(lathe('paratha', [(0, 0.16), (3.4, 0.16), (4.1, 0.1), (4.25, 0.03), (0, 0)], par, seg=48, sub=1, wobble=0.12, wob_scale=30, seed=i * 2.1), CX + dx, CY + dy, 0.42, i * 50)
+        patty(CX + dx + 0.35, CY + dy - 0.2, 0.58, 2.75, 0.9, km, seed=i * 3.7, rot=i * 77, wob=0.3)
+    herb(CX - 3, CY - 0.5, 1.75, 6.5, 14, 21, 0.3)
     return L_
 
 
@@ -1204,14 +1211,14 @@ def galouti():
 def kakori():
     L_ = kebab_setting()
     km = kebab_mat('kakori', (0.30, 0.12, 0.05), (0.16, 0.055, 0.025), (0.035, 0.014, 0.01), coat=0.4)
-    for i, (dx, dy, rt) in enumerate([(-4.6, 2.5, 8), (-3.6, -0.2, 4), (-4.4, -3.0, 10)]):
-        seekh(CX + dx, CY + dy, 0.45, rt, 15.5, 0.86, km, seed=i * 2.3)
+    for i, (dx, dy, rt) in enumerate([(-4.4, 3.0, 8), (-3.6, -0.1, 4), (-4.4, -3.3, 10)]):
+        seekh(CX + dx, CY + dy, 0.45, rt, 16.5, 1.0, km, seed=i * 2.3)
     juliennes(CX - 4, CY, 1.9, 6.5, 14, 5, length=1.3)
     herb(CX - 4, CY, 1.95, 6.5, 12, 22, 0.24)
     return L_
 
 
-def tikka(name, col, sear, char, n=6, size=1.75, lo2=0.45, hi2=0.62, lo3=0.62, hi3=0.74, coat=0.4, squash=(1.15, 1.0, 0.72), specks=None):
+def tikka(name, col, sear, char, n=6, size=2.0, lo2=0.45, hi2=0.62, lo3=0.62, hi3=0.74, coat=0.4, squash=(1.15, 1.0, 0.72), specks=None):
     km = kebab_mat(name, col, sear, char, lo2=lo2, hi2=hi2, lo3=lo3, hi3=hi3, coat=coat, bump=0.5, bump_scale=180, s2=38, s3=30)
     rnd = random.Random(len(name))
     pos = [(-9.3, 0.6), (-5.4, 2.9), (-1.4, 1.6), (2.2, 3.0), (-6.6, -2.7), (-2.5, -2.4), (1.6, -1.6)][:n]
@@ -1232,7 +1239,7 @@ def malai():
 @frame
 def macchi():
     L_ = kebab_setting()
-    tikka('macchi', (0.80, 0.50, 0.07), (0.60, 0.27, 0.04), (0.12, 0.05, 0.02), n=5, size=2.0, squash=(1.35, 0.95, 0.5), lo3=0.6, hi3=0.72)
+    tikka('macchi', (0.80, 0.50, 0.07), (0.60, 0.27, 0.04), (0.12, 0.05, 0.02), n=5, size=2.3, squash=(1.35, 0.95, 0.5), lo3=0.6, hi3=0.72)
     herb(CX - 3.5, CY, 1.9, 7.0, 12, 33, 0.24)
     return L_
 
@@ -1264,8 +1271,8 @@ def paneer():
 def dahi():
     L_ = kebab_setting()
     km = kebab_mat('dahi', (0.72, 0.44, 0.13), (0.52, 0.26, 0.07), (0.30, 0.13, 0.04), lo2=0.4, hi2=0.65, lo3=0.62, hi3=0.76, coat=0.12, rough=0.6, bump=1.0, bump_scale=700)
-    for i, (dx, dy) in enumerate([(-8.8, -0.4), (-4.0, 2.3), (1.2, -0.2), (-3.6, -3.4)]):
-        patty(CX + dx, CY + dy, 0.42, 2.5, 1.5, km, seed=i * 5.3, rot=i * 60)
+    for i, (dx, dy) in enumerate([(-9.2, -0.4), (-3.6, 2.6), (2.2, -0.2), (-3.4, -3.6)]):
+        patty(CX + dx, CY + dy, 0.42, 2.85, 1.5, km, seed=i * 5.3, rot=i * 60, wob=0.12)
     return L_
 
 
@@ -1283,7 +1290,7 @@ def handi_setting(sauce_mat, ladle_on=True, R=9.2, z=6.1):
     lemon_wedge(K1[0] - 1.6, K1[1] + 1.6, 3.2, 70)
     cutlery()
     if ladle_on:
-        spoon(-14.0, -20.6, 62, 'brass', 22.0, serve=True)
+        spoon(-14.0, -20.6, 62, 'brass_p', 22.0, serve=True)
     return dict(p=0.95, f=1.0, warm=0.15)
 
 
@@ -1374,7 +1381,7 @@ def daldum():  # the house black dal
     katori(K1[0], K1[1], 'brass')
     onion_rings(K1[0], K1[1] + 0.2, 2.6, 3, 9, 1.9)
     chilli(K1[0] + 0.3, K1[1] - 1.2, 3.3, 20, length=4.6)
-    spoon(-14.0, -20.6, 62, 'brass', 22.0, serve=True)
+    spoon(-14.0, -20.6, 62, 'brass_p', 22.0, serve=True)
     return L_
 
 
@@ -1438,7 +1445,7 @@ def naan():
 @frame
 def laccha():
     L_ = bread_setting()
-    m = bread_mat('laccha', (0.76, 0.58, 0.30), (0.46, 0.25, 0.08), (0.20, 0.09, 0.03), rings=420.0, coat=0.3, rough=0.55, lo3=0.66, hi3=0.76, bump=0.7)
+    m = bread_mat('laccha', (0.76, 0.58, 0.30), (0.46, 0.25, 0.08), (0.20, 0.09, 0.03), rings=900.0, coat=0.3, rough=0.55, lo3=0.64, hi3=0.76, bump=0.7)
     bread_stack(m, R=8.0, n=3, puff=0.1, thick=0.6)
     return L_
 
@@ -1480,7 +1487,7 @@ def rice_setting(palette, base_col, n=9000, seal=True, mound=2.4, L=0.95, raita=
         juliennes(K1[0], K1[1], 3.26, 3.2, 26, 71, length=0.3, w=0.12, pal=(0.25, 0.10, 0.03))
         herb(K1[0], K1[1], 3.26, 3.0, 6, 73, 0.22)
     cutlery()
-    spoon(-14.0, -20.6, 62, 'brass', 22.0, serve=True)
+    spoon(-14.0, -20.6, 62, 'brass_p', 22.0, serve=True)
     return dict(p=0.9, f=1.0, warm=0.25)
 
 
@@ -1536,19 +1543,20 @@ def raita():
 
 def sweet_setting(petals=True):
     if petals:
-        for i, (px, py, rt) in enumerate([(-15.5, 14.5, 20), (-12.0, 18.0, 140), (19.5, -16.5, 250), (23.0, -20.5, 60), (-17.5, -21.0, 310), (17.0, 14.5, 100)]):
-            petal(px, py, 0.1, rt, 1.7, i * 2.2)
-    spoon(29.0, -4.5, -2, 'brass', 15.5)
-    return dict(p=0.6, f=1.7, warm=0.6)
+        for i, (px, py, rt) in enumerate([(-15.0, 15.0, 20), (-11.6, 17.6, 140), (20.0, -17.0, 250), (-16.5, -20.5, 310)]):
+            petal(px, py, 0.08, rt, 1.9, i * 2.2)
+    spoon(29.0, -4.5, -2, 'brass_p', 15.5)
+    return dict(p=0.78, f=1.5, warm=0.5)
 
 
 @frame
 def jalebis():
     L_ = sweet_setting()
     kansa_plate(CX - 2.5, CY)
+    DYN[-1].scale = (1.12, 1.12, 1.0)
     jm = pbr('jalebi', (0.86, 0.36, 0.02), 0.16, 0, col2=(0.70, 0.22, 0.015), s2=60, sss=0.6, sss_col=(1, 0.5, 0.1), coat=0.8, coat_rough=0.05, bump=0.3, bump_scale=300)
-    for i, (dx, dy, zz) in enumerate([(-5.6, 1.6, 0.35), (0.0, 2.6, 0.5), (-2.8, -3.0, 0.45)]):
-        jalebi(CX - 2.5 + dx + 2.2, CY + dy, zz, seed=i + 2, R=3.0, mat=jm)
+    for i, (dx, dy, zz) in enumerate([(-6.2, 2.0, 0.35), (0.6, 3.2, 0.5), (-3.2, -3.4, 0.45), (3.4, -2.6, 0.62)]):
+        jalebi(CX - 2.5 + dx + 1.6, CY + dy, zz, seed=i + 2, R=3.4, mat=jm)
     katori(CX + 13.5, CY - 5.5, 'kansa', None)
     rab = pbr('rabri', (0.86, 0.78, 0.58), 0.35, 0, col2=(0.76, 0.62, 0.38), s2=70, bump=1.0, bump_scale=110, sss=0.4, sss_col=(1, 0.8, 0.6))
     disc('rabri', 4.02, 3.3, rab, CX + 13.5, CY - 5.5, seg=48, rings=8, amp=0.15, nscale=70, seed=4)
@@ -1592,7 +1600,7 @@ def kulfi():
     kansa_plate(CX, CY)
     km = pbr('kulfi', (0.88, 0.76, 0.50), 0.4, 0, col2=(0.82, 0.60, 0.26), s2=40, col3=(0.26, 0.40, 0.08), s3=260, lo3=0.66, hi3=0.72, sss=0.5, sss_col=(1, 0.8, 0.5), bump=0.3, bump_scale=500)
     for i, (dx, dy, tl) in enumerate([(-4.6, 1.8, (0.0, 0.0)), (-0.6, 3.2, (0.12, 0.0)), (3.4, 1.2, (0.0, 0.12)), (-2.6, -2.6, (0.0, -0.1)), (2.0, -3.0, (-0.1, 0.0))]):
-        patty(CX + dx, CY + dy, 0.4 + 0.15 * i, 2.35, 1.5, km, seed=i * 2.9, rot=i * 40, tilt=tl)
+        patty(CX + dx * 1.12, CY + dy * 1.12, 0.4 + 0.15 * i, 2.7, 1.5, km, seed=i * 2.9, rot=i * 40, tilt=tl)
     juliennes(CX, CY, 2.2, 5.6, 16, 99, length=0.9, w=0.05, pal=(0.60, 0.07, 0.01))
     petal(CX + 6.6, CY - 4.6, 0.6, 30, 1.5, 3)
     return L_
@@ -1627,29 +1635,42 @@ for name in names:
     scene.render.film_transparent = sprite
     scene.render.image_settings.color_mode = 'RGBA' if sprite else 'RGB'
     for o in scene.objects:
-        if sprite and o not in DYN and o.type != 'LIGHT' and o.type != 'CAMERA':
-            o.visible_camera = False
+        if o.type in ('MESH', 'CURVE'):
+            o.visible_camera = (not sprite) or (o in DYN)
     scene.render.filepath = os.path.join(OUT, name + '.png')
     bpy.ops.render.render(write_still=True)
-    for o in scene.objects:
-        o.visible_camera = True
     done.append(scene.render.filepath)
     for o in list(DYN):
         bpy.data.objects.remove(o, do_unlink=True)
     DYN.clear()
     print('RENDERED', name)
 
-# edge colour read-out + contact sheet
+# bloom on the flame and the hottest glints, then the read-out and contact sheets
 try:
-    from PIL import Image
+    from PIL import Image, ImageFilter
     tiles = []
+    GRADED = os.path.join(OUT, 'graded')
+    os.makedirs(GRADED, exist_ok=True)
     for f in done:
-        im = Image.open(f).convert('RGB')
-        a = np.asarray(im).astype(np.float64)
+        src = Image.open(f)
+        if src.mode == 'RGBA':
+            src.save(os.path.join(GRADED, os.path.basename(f)))
+            continue
+        im = src.convert('RGB')
+        a = np.asarray(im).astype(np.float32) / 255.0
         h, w = a.shape[:2]
+        lum = a.max(axis=2)
+        mask = np.clip((lum - 0.86) / 0.14, 0, 1)[..., None]
+        hi = Image.fromarray((a * mask * 255).astype(np.uint8))
+        b1 = np.asarray(hi.filter(ImageFilter.GaussianBlur(w * 0.006))).astype(np.float32) / 255.0
+        b2 = np.asarray(hi.filter(ImageFilter.GaussianBlur(w * 0.028))).astype(np.float32) / 255.0
+        out = 1.0 - (1.0 - a) * (1.0 - 0.45 * b1) * (1.0 - 0.6 * b2)
+        im = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
+        im.save(os.path.join(GRADED, os.path.basename(f)))
+        a = np.asarray(im).astype(np.float64)
         b = max(2, w // 40)
         edge = np.concatenate([a[:b].reshape(-1, 3), a[-b:].reshape(-1, 3), a[:, :b].reshape(-1, 3), a[:, -b:].reshape(-1, 3)])
-        print('EDGE', os.path.basename(f), [round(x) for x in edge.mean(axis=0)], 'CENTRE-CLOTH', [round(x) for x in a[int(h * 0.12):int(h * 0.2), int(w * 0.45):int(w * 0.55)].reshape(-1, 3).mean(axis=0)])
+        print('EDGE', os.path.basename(f), [round(x) for x in edge.mean(axis=0)])
         tiles.append(im)
     if arg('sheet') and tiles:
         tw = 800
@@ -1663,4 +1684,5 @@ try:
                 sheet.paste(im.resize((tw, th), Image.LANCZOS), ((i % cols) * tw, (i // cols) * th))
             sheet.save(os.path.join(OUT, 'sheet_%s_%d.jpg' % (str(arg('sheet')), page // 6)), quality=86)
 except Exception as e:  # noqa
-    print('sheet failed', e)
+    import traceback
+    traceback.print_exc()

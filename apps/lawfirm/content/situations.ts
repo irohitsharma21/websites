@@ -130,7 +130,7 @@ export const situations: Situation[] = [
     ],
     forum: 'the Real Estate Regulatory Authority of the State, or the consumer commission',
     need: ['builder', 'flat+possession'],
-    w: { builder: 5, possession: 3, flat: 2, tenant: -5, mylandlord: -5 },
+    w: { builder: 5, possession: 3, flat: 2, tenant: -5, mylandlord: -5, family: -4, inherit: -4 },
   },
   {
     id: 'buying-property',
@@ -455,7 +455,7 @@ export const situations: Situation[] = [
     ],
     forum: 'the Commercial Court, the Facilitation Council, or the NCLT',
     need: ['invoice+notpay', 'invoice+owed'],
-    w: { invoice: 4, notpay: 3, owed: 1, tenant: -6, rent: -4, salary: -4, job: -3, fraud: -4 },
+    w: { invoice: 4, notpay: 3, owed: 1, tenant: -6, rent: -4, salary: -4, job: -3, fraud: -4, insurance: -5 },
   },
   {
     id: 'loan-not-returned',

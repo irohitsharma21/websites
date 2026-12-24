@@ -93,8 +93,7 @@ export function HatchDefs({ id }: { id: string }) {
 const C = geometry.core
 
 /** Lifts, stairs and the lobby inside the core. Shared by the floor plate and the flat plans. */
-export function Core({ f, label = true }: { f: Frame; label?: boolean }) {
-  const w = C.wall
+export function Core({ f, label = { at: [0, 0], text: 'Lift lobby' } }: { f: Frame; label?: { at: Pt; text: string } | null }) {
   const lifts: [number, number, number, number][] = [
     [-4.4, 1.35, -2.35, 3.65],
     [-2.2, 1.35, -0.15, 3.65],
@@ -116,7 +115,7 @@ export function Core({ f, label = true }: { f: Frame; label?: boolean }) {
     out.push(<Seg key="mid" f={f} a={[r[0], (r[1] + r[3]) / 2]} b={[r[2], (r[1] + r[3]) / 2]} className={s.thin} />)
     return out
   }
-  const lc = f.T([0, 0])
+  const lc = f.T(label ? label.at : [0, 0])
   return (
     <g className={s.core} aria-hidden="true">
       <polygon points={rectPts(f, [C.x0, C.y0, C.x1, C.y1])} className={s.coreFill} />
@@ -139,10 +138,9 @@ export function Core({ f, label = true }: { f: Frame; label?: boolean }) {
           {treads(r)}
         </g>
       ))}
-      <polygon points={rectPts(f, [C.x0 + w / 2, C.y0 + w / 2, C.x1 - w / 2, C.y1 - w / 2])} className={s.coreWall} />
       {label && (
         <text x={lc[0]} y={lc[1]} className={`fig ${s.lobby}`} textAnchor="middle" dominantBaseline="central">
-          Lift lobby
+          {label.text}
         </text>
       )}
     </g>

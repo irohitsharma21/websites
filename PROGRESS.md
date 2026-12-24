@@ -18,24 +18,24 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 
 | Site | Tier | Status | URL | Open problems | Next step |
 |---|---|---|---|---|---|
-| hub | main | not started | | | after the three standard-setters |
+| hub | main | building | | | |
 | realestate | cinematic | building | | | |
 | restaurant | crafted | building | | | |
 | lawfirm | professional | building | | | |
-| garage | cinematic | not started | | | |
-| hotel | cinematic | not started | | | |
-| jewellery | cinematic | not started | | | |
-| travel | cinematic | not started | | | |
-| interiors | cinematic | not started | | | |
-| portfolio | crafted | not started | | | |
-| store | crafted | not started | | | |
-| gym | crafted | not started | | | |
-| cafe | crafted | not started | | | |
-| salon | crafted | not started | | | |
-| weddings | crafted | not started | | | |
-| company | professional | not started | | | |
-| clinic | professional | not started | | | |
-| accountants | professional | not started | | | |
-| school | professional | not started | | | |
-| saas | professional | not started | | | |
-| industrial | professional | not started | | | |
+| garage | cinematic | building | | | |
+| hotel | cinematic | building | | | |
+| jewellery | cinematic | building | | | |
+| travel | cinematic | building | | | |
+| interiors | cinematic | building | | | |
+| portfolio | crafted | building | | | |
+| store | crafted | building | | | |
+| gym | crafted | building | | | |
+| cafe | crafted | building | | | |
+| salon | crafted | building | | | |
+| weddings | crafted | building | | | |
+| company | professional | building | | | |
+| clinic | professional | building | | | |
+| accountants | professional | building | | | |
+| school | professional | building | | | |
+| saas | professional | building | | | |
+| industrial | professional | building | | | |
