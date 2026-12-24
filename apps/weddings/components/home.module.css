@@ -3,11 +3,9 @@
 /* ---------- first screen: the stage ---------- */
 .hero { position: relative; overflow-anchor: none; display: flex; flex-direction: column; height: calc(100svh - var(--bar)); min-height: 620px; overflow: hidden; --tabs: 70px; }
 .rail { position: relative; z-index: 3; flex: none; }
-.name { position: relative; z-index: 1; flex: none; margin: 8svh 0 0; padding: 0 4vw; font-size: min(calc(var(--fsm) * 1vw), calc(var(--fsm) * .52svh)); line-height: .8; letter-spacing: -.02em; white-space: nowrap; color: var(--name); animation: lightUp 1.5s var(--ease) .75s both; user-select: none; }
-/* on a phone the reception's name sits under the chandelier, not behind the flowers */
-:global(html[data-fn='reception']) .name { margin-top: 25svh; }
-.ln { display: block; }
-.ln + .ln { text-align: right; }
+.name { position: relative; z-index: 1; flex: none; margin: clamp(232px, 36svh, 340px) 0 0; text-align: center; font-size: calc(var(--fsm) * 1vw); line-height: .8; letter-spacing: -.02em; white-space: nowrap; color: var(--name); animation: lightUp 1.5s var(--ease) .75s both; user-select: none; }
+/* on a phone the ornaments hang above the name, which runs whole from edge to edge */
+.ln { display: inline; }
 .ln span { display: inline-block; animation: rise 1.05s var(--ease) both; animation-delay: calc(.1s + var(--i) * 65ms); }
 @keyframes rise { from { transform: translateY(42%) rotate(5deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes lightUp { from { color: var(--name-dim); } to { color: var(--name); } }
@@ -15,9 +13,7 @@
 .line { font-family: var(--font-display), Georgia, serif; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.06; letter-spacing: -.012em; max-width: 11.5em; text-wrap: balance; }
 @media (min-width: 768px) {
   .hero { --tabs: 88px; min-height: 660px; }
-  .name, :global(html[data-fn='reception']) .name { margin-top: 4svh; }
-  .name { padding: 0; text-align: center; font-size: min(calc(var(--fs) * 1vw), calc(var(--fs) * 1.42svh)); }
-  .ln, .ln + .ln { display: inline; text-align: inherit; }
+  .name { margin-top: 4svh; font-size: min(calc(var(--fs) * 1vw), calc(var(--fs) * 1.42svh)); }
   .pitch { padding-bottom: 30px; gap: 20px; }
 }
 
@@ -62,7 +58,7 @@
 .putUp li { position: relative; padding: 13px 0 13px 44px; border-bottom: 1px solid var(--line); font-size: clamp(16.5px, 1.35vw, 20px); line-height: 1.35; }
 .putUp li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 27px; height: 27px; background: var(--bullet) center / contain no-repeat; }
 .hours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
-.hours li { display: grid; gap: 2px; padding-top: 10px; border-top: 2px solid var(--ink); font-size: 14.5px; line-height: 1.35; color: var(--ink-2); }
+.hours li { display: grid; align-content: start; gap: 2px; padding-top: 10px; border-top: 2px solid var(--ink); font-size: 14.5px; line-height: 1.35; color: var(--ink-2); }
 .time { font-family: var(--font-display), Georgia, serif; font-size: clamp(21px, 2.2vw, 32px); line-height: 1.1; color: var(--accent); white-space: nowrap; }
 .sceneFoot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 28px; }
 .sceneFoot p { display: grid; gap: 4px; }
@@ -75,21 +71,6 @@
   .hours li { font-size: 15.5px; }
   .sceneFoot { grid-column: 1 / -1; }
 }
-/* every scene arrives its own way */
-:global(html.js) .scene .sceneName { opacity: 0; }
-:global(html.js) .scene[data-seen] .sceneName { opacity: 1; animation: sceneDrop 1s var(--ease) both; }
-:global(html.js) .scene[data-seen][data-fn='mehndi'] .sceneName { animation: sceneDraw 1.5s cubic-bezier(.4, .1, .2, 1) both; }
-:global(html.js) .scene[data-seen][data-fn='sangeet'] .sceneName { animation: sceneLight 1.7s var(--ease) .3s both; }
-:global(html.js) .scene[data-seen][data-fn='reception'] .sceneName { animation: sceneBloom 1.3s var(--ease) both; transform-origin: 0 100%; }
-@keyframes sceneDrop { from { transform: translateY(-46%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes sceneDraw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% -20% 0); } }
-@keyframes sceneLight { from { color: var(--name-dim); } to { color: var(--name); } }
-@keyframes sceneBloom { from { transform: scale(.72); opacity: 0; } to { transform: none; opacity: 1; } }
-:global(html.js) .scene .putUp li { opacity: 0; transform: translateX(-18px); }
-:global(html.js) .scene[data-seen] .putUp li { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: .35s; }
-:global(html.js) .scene[data-seen] .putUp li:nth-child(2) { transition-delay: .43s; }
-:global(html.js) .scene[data-seen] .putUp li:nth-child(3) { transition-delay: .51s; }
-:global(html.js) .scene[data-seen] .putUp li:nth-child(4) { transition-delay: .59s; }
 
 /* ---------- how we work: four beads on one thread ---------- */
 .how { position: relative; z-index: 6; background: var(--ground-2); }
@@ -98,8 +79,8 @@
 .steps::before { content: ''; position: absolute; left: 16px; top: 6px; bottom: 6px; width: 2px; background: var(--ink); transform-origin: 50% 0; }
 .steps li { position: relative; }
 .bead { position: absolute; left: -44px; top: -2px; width: 34px; height: 34px; background: var(--bullet) center / contain no-repeat; }
-.steps h3 { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.12; color: var(--accent); }
-.steps p { margin-top: 8px; max-width: 34em; color: var(--ink-2); font-size: 16px; }
+.steps h3 { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.12; color: #85093A; }
+.steps p { margin-top: 8px; max-width: 34em; color: rgba(var(--ink-rgb), .92); font-size: 16px; }
 @media (min-width: 900px) {
   .steps { grid-template-columns: repeat(4, 1fr); gap: 0 clamp(20px, 2.6vw, 40px); padding: 62px 0 0; }
   .steps::before { left: 0; right: 0; top: 24px; bottom: auto; width: auto; height: 2px; transform-origin: 0 50%; }
@@ -114,7 +95,7 @@
 
 /* ---------- what will it cost: a figure and three blocks ---------- */
 .cost { position: relative; z-index: 6; background: var(--ground); }
-.costIn { padding: clamp(48px, 7vw, 104px) var(--gutter) clamp(56px, 8vw, 112px); }
+.costIn { padding: clamp(172px, 17vw, 236px) var(--gutter) clamp(56px, 8vw, 112px); }
 .costSum { margin-top: clamp(10px, 1.4vw, 20px); font-family: var(--font-display), Georgia, serif; font-size: clamp(50px, 13.2vw, 210px); line-height: .92; letter-spacing: -.03em; color: var(--accent); white-space: nowrap; }
 .costNote { margin-top: 10px; color: var(--ink-2); }
 .blocks { display: grid; gap: 16px; margin-top: clamp(24px, 3.4vw, 48px); padding-right: 8px; }
@@ -147,7 +128,7 @@
 }
 
 /* ---------- contact ---------- */
-.contact { position: relative; z-index: 6; background: var(--ground); padding: clamp(56px, 8vw, 112px) var(--gutter) clamp(64px, 9vw, 128px); border-top: 2px solid var(--ink); }
+.contact { position: relative; z-index: 6; background: var(--ground); padding: clamp(56px, 8vw, 112px) var(--gutter) clamp(136px, 13vw, 184px); border-top: 2px solid var(--ink); }
 .contact h2 { max-width: 11em; }
 .contactGrid { display: grid; gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 52px); }
 .contact dl { margin: 0; border-top: 2px solid var(--ink); }
@@ -160,6 +141,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene { position: relative; top: auto !important; }
-  :global(html.js) .scene .sceneName, :global(html.js) .scene .putUp li, :global(html.js) .steps li h3, :global(html.js) .steps li p { opacity: 1 !important; transform: none !important; }
+  :global(html.js) .steps li h3, :global(html.js) .steps li p { opacity: 1 !important; transform: none !important; }
   :global(html.js) .steps::before, :global(html.js) .steps .bead { transform: none !important; }
 }

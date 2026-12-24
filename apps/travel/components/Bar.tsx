@@ -14,12 +14,12 @@ export function Mark({ size = 30 }: { size?: number }) {
 }
 
 export function Bar() {
-  // Over the full-bleed terrain the bar is clear; once the page below arrives it turns solid.
+  // Over the full-bleed terrain the bar is clear; once the pinned scene lets go and its words scroll up, it turns solid.
   const [solid, setSolid] = useState(false)
   useEffect(() => {
     const on = () => {
-      const hero = document.querySelector<HTMLElement>('[data-hero]')?.parentElement
-      setSolid(!hero || hero.getBoundingClientRect().bottom < 70)
+      const stage = document.querySelector<HTMLElement>('[data-hero]')
+      setSolid(!stage || stage.getBoundingClientRect().top < -60)
     }
     on()
     window.addEventListener('scroll', on, { passive: true })

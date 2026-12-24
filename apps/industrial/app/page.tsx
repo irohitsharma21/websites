@@ -32,8 +32,6 @@ export default function Home() {
         parts={stageParts}
         model={hero.model}
         slug={hero.slug}
-        caption={`${hero.model} · ${hero.name} · ${hero.rating}`}
-        facts={`${products.length} series · ${types.length} valve types · DN 15 to DN 600`}
       />
 
       <section className={`wrap ${s.hero}`}>
@@ -48,7 +46,7 @@ export default function Home() {
           </p>
         </div>
         <figure className={`sheet ${s.plate}`}>
-          <div className={`${s.plateDraw} plot`}>
+          <div className={s.plateDraw}>
             <ValveDrawing kind={hero.drawing} ends={hero.drawEnds} label="Half-section drawing of the VG-150-CS cast steel gate valve with dimension letters L, H and W and numbered parts" />
           </div>
           <figcaption className={s.block}>

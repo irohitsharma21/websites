@@ -1,7 +1,7 @@
 #!/bin/sh
 # Re-capture the first-screen pictures and re-record the silent clip of every LIVE sample, for the main site.
 #
-#   sh apps/hub/capture-all.sh                 every live sample in packages/kit/data/sites.json + the real portfolio
+#   sh apps/hub/capture-all.sh                 every live sample (its LOCAL build, on servePort) + the real portfolio
 #   sh apps/hub/capture-all.sh salon gym       only these
 #   ONLY=shots sh apps/hub/capture-all.sh      pictures only        ONLY=clips …   clips only
 #   FAST=1 sh apps/hub/capture-all.sh          .mp4 only (skips the slower .webm encode)
@@ -31,7 +31,7 @@ say "start (one browser slot held) ONLY=${ONLY:-all} FAST=${FAST:-0} $*"
 LIST=$(node -e '
 const d = require("./packages/kit/data/sites.json")
 const want = process.argv.slice(1)
-const rows = d.samples.filter((s) => s.live).map((s) => [s.slug, s.url])
+const rows = d.samples.filter((s) => s.live || want.includes(s.slug)).map((s) => [s.slug, "http://localhost:" + s.servePort])
 const src = require("fs").readFileSync("packages/kit/src/owner.ts", "utf8")
 const own = (src.match(/portfolio:\s*.(https:[^"\x27]+)/) || [])[1]
 if (own) rows.push(["rohit-sharma", own.replace(/\/$/, "")])

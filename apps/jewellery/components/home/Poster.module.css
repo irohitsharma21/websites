@@ -129,3 +129,12 @@
 @media (prefers-reduced-motion: reduce) {
   .name i, .cap0, .poster { animation: none; }
 }
+
+/* phones: the band passes behind these captions, so they stand on their own shade */
+@media (max-width: 899px), (orientation: portrait) {
+  .cap:not(.cap0):not(.cap4)::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    inset: -72px calc(var(--gutter) * -1) calc(max(26px, 5svh) * -1);
+    background: linear-gradient(rgba(26, 6, 10, 0), rgba(26, 6, 10, 0.9) 34%, rgba(26, 6, 10, 0.95));
+  }
+}

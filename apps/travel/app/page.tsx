@@ -94,7 +94,7 @@ export default function Home() {
 
       <section className={s.crew} aria-labelledby="crew-h">
         <Seen className={s.crewPic}>
-          {IMG['photos/night'] ? <Picture img={IMG['photos/night']} alt="A lit tent under the Milky Way at a high camp" sizes="(max-width: 899px) 100vw, 50vw" placeholder="color" /> : null}
+          {IMG['photos/night'] ? <Picture img={IMG['photos/night']} alt="A lit tent under the Milky Way at a high camp" sizes="(max-width: 899px) 100vw, 1400px" placeholder="color" /> : null}
         </Seen>
         <div className={s.crewTxt}>
           <h2 id="crew-h" className={s.h2}>How we run a trek</h2>
@@ -129,7 +129,7 @@ export default function Home() {
       </section>
 
       <section className={s.cta}>
-        <div className={s.ctaPic}>{IMG['photos/river'] ? <Picture img={IMG['photos/river']} alt="" sizes="100vw" placeholder="color" /> : null}</div>
+        <div className={s.ctaPic}>{IMG['photos/river'] ? <Picture img={IMG['photos/river']} alt="" sizes="(max-width: 899px) 220vw, 100vw" placeholder="color" /> : null}</div>
         <div className={`wrap ${s.ctaIn}`}>
           <h2 className={s.ctaH}>See you on the other side.</h2>
           <Link href="/plan/" className={`btn btn--tent ${s.ctaBtn}`}>Build your trek <Arrow /></Link>

@@ -52,7 +52,7 @@ export function SipCalc() {
         <form className={s.inputs} onSubmit={(ev) => ev.preventDefault()} aria-label="SIP inputs">
           <NumField label="Monthly investment" prefix="₹" value={m} onChange={setM} max={1e7} size="lg" slider={{ min: 500, max: 100000, step: 500 }} />
           <NumField label="Expected return, a year" suffix="%" value={r} onChange={setR} max={30} decimals={2} slider={{ min: 4, max: 20, step: 0.5 }} hint="An assumption, not a promise. Try 8, 10 and 12 to see the range." />
-          <NumField label="For how long" suffix="years" value={y} onChange={setY} max={40} slider={{ min: 1, max: 40, step: 1 }} />
+          <NumField label="For how long" suffix="years" value={y} onChange={setY} max={40} slider={{ min: 1, max: 40, step: 1 }} hint="Whole years only." />
           <NumField label="Raise the instalment every year by" suffix="%" value={up} onChange={setUp} max={50} decimals={1} hint="Optional. Leave at 0 for the same amount every month." />
         </form>
         <Assumptions>

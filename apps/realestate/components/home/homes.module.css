@@ -1,0 +1,177 @@
+/* Three posters. The plan is always drawn across the name. */
+.section {
+  overflow-x: clip;
+}
+.intro {
+  padding-top: var(--s6);
+}
+.intro h2 {
+  max-width: 15ch;
+}
+.band {
+  --name: calc(0.84 * (27vw));
+  position: relative;
+  padding-block: var(--s5) var(--s6);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.name {
+  font-size: var(--name);
+  font-stretch: var(--w-display);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+  white-space: nowrap;
+  color: var(--tone);
+}
+.plan {
+  position: relative;
+  min-width: 0;
+  margin-top: calc(var(--name) * -0.34);
+}
+.facts {
+  margin-top: var(--s4);
+  max-width: 34rem;
+}
+.three {
+  --tone: #6a8fae;
+}
+.four {
+  --tone: #4f7ca3;
+}
+.sky {
+  --tone: #f3f8fc;
+  --name: calc(0.84 * (17vw));
+}
+.sky .name {
+  white-space: normal;
+  max-width: 6em;
+  line-height: 0.86;
+}
+/* A whole floor, lit. */
+.sky .plan {
+  --bg: var(--lamp);
+  --fg: var(--prussian-deep);
+  --rule: rgb(7 29 53 / 0.2);
+  margin-inline: calc(var(--gutter) * -1);
+  margin-top: calc(var(--name) * 0.14);
+  padding: var(--s3) var(--gutter);
+  background: var(--lamp);
+  color: var(--fg);
+}
+
+.line {
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  max-width: 24ch;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-top: var(--s3);
+  color: var(--fg-2);
+}
+.price strong {
+  font-size: clamp(3rem, 5.4vw, 5rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.list {
+  margin-top: var(--s3);
+}
+.list > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--s2);
+  padding-block: 11px;
+  border-top: 1px solid var(--rule);
+}
+.list dt {
+  color: var(--fg-3);
+}
+.facing {
+  display: block;
+}
+.lit {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  margin-right: 10px;
+  border: 1px solid var(--fg);
+}
+.lit[data-on='true'] {
+  background: var(--lamp);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+@media (min-width: 900px) {
+  .band {
+    --name: calc(0.84 * (min(27vw, 25rem)));
+    padding-block: var(--s6);
+  }
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .name {
+    grid-area: 1 / 1 / 2 / 13;
+  }
+  .three .plan {
+    grid-area: 1 / 5 / 3 / 13;
+    margin-top: calc(var(--name) * 0.42);
+  }
+  .three .facts {
+    grid-area: 2 / 1 / 3 / 5;
+    align-self: end;
+  }
+  .four .name {
+    justify-self: end;
+    margin: 0 -0.03em 0 0;
+  }
+  .four .plan {
+    grid-area: 1 / 1 / 3 / 7;
+    margin-top: calc(var(--name) * 0.22);
+  }
+  .four .facts {
+    grid-area: 2 / 8 / 3 / 13;
+    align-self: end;
+  }
+  .sky {
+    --name: calc(0.84 * (min(15.5vw, 14rem)));
+  }
+  .sky .plan {
+    grid-area: 2 / 4 / 3 / 13;
+    margin: calc(var(--name) * 0.14) 0 0;
+    padding: var(--s4);
+  }
+  .sky .facts {
+    grid-area: 3 / 4 / 4 / 13;
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s5);
+  }
+  .sky .price {
+    grid-column: 1;
+  }
+  .sky .list {
+    grid-area: 1 / 2 / 4 / 3;
+    margin-top: 0;
+  }
+  .sky .links {
+    grid-column: 1;
+  }
+}

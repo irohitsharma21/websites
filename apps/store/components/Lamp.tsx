@@ -44,7 +44,7 @@ export function LampTile({ lamp, sizes = '(min-width: 1000px) 30vw, (min-width: 
         <Link href={`/lamp/${lamp.slug}/`} className={s.capText}>
           <span className={s.name}>{lamp.name}</span>
           <span className={s.kind}>{lamp.kind}</span>
-          <span className={`${s.price} num`}>{formatINR(lamp.price)}</span>
+          <span className={`${s.price} num`} data-clear>{formatINR(lamp.price)}</span>
         </Link>
         <Switch lamp={lamp} />
       </div>

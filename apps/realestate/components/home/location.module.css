@@ -1,0 +1,157 @@
+.section {
+  position: relative;
+  overflow: clip;
+  padding-block: var(--s6) var(--s5);
+}
+.head {
+  position: relative;
+  z-index: 1;
+}
+.title {
+  max-width: 9ch;
+  font-size: clamp(3rem, 8.4vw, 8rem);
+  font-stretch: var(--w-display);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+.lede {
+  max-width: 30ch;
+  margin-top: var(--s3);
+  font-size: var(--fs-lede);
+  color: var(--fg-2);
+}
+.map {
+  width: 100%;
+  height: auto;
+  margin-top: var(--s4);
+  overflow: visible;
+}
+.roads path,
+.metro,
+.route,
+.tower {
+  fill: none;
+}
+.roads path {
+  stroke: var(--line);
+  stroke-opacity: 0.42;
+  stroke-width: 3;
+}
+.metro {
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-dasharray: 4 12;
+}
+.route {
+  stroke: var(--lamp);
+  stroke-width: 8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.stops circle {
+  fill: var(--prussian);
+  stroke: var(--lamp);
+  stroke-width: 5;
+}
+.labels text,
+.site text {
+  fill: var(--fg);
+  font-size: 33px;
+  font-stretch: var(--w-figure);
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--prussian);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+}
+.site text {
+  font-size: 54px;
+  font-stretch: var(--w-display);
+  font-weight: 700;
+}
+.tower {
+  stroke: var(--line);
+  stroke-width: 3;
+}
+rect.tower {
+  fill: var(--prussian);
+}
+.window {
+  fill: var(--lamp);
+}
+.caption {
+  margin-top: var(--s4);
+  font-size: var(--fs-small);
+  color: var(--fg-2);
+}
+.times {
+  position: relative;
+  display: grid;
+  margin-top: var(--s4);
+}
+.times li {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: var(--s3);
+}
+.minutes {
+  font-size: clamp(8rem, 15vw, 14rem);
+  font-stretch: var(--w-figure);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+.where {
+  display: grid;
+  line-height: 1.3;
+  color: var(--fg-2);
+}
+.where strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Waiting below the fold, then the road reaches each place in turn. */
+.section[data-state='waiting'] .route {
+  stroke-dashoffset: 1;
+}
+.section[data-state='waiting'] .stops circle {
+  opacity: 0.16;
+}
+.section[data-state='drawing'] .route {
+  transition: stroke-dashoffset 2.8s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.section[data-state='drawing'] .stops circle {
+  transition: opacity var(--t-state) var(--ease);
+}
+
+@media (min-width: 900px) {
+  .title {
+    max-width: 13ch;
+  }
+  .figure {
+    margin-top: -21vw;
+  }
+  .map {
+    width: 62vw;
+    margin: 0 0 0 auto;
+  }
+  .labels text {
+    font-size: 21px;
+  }
+  .site text {
+    font-size: 40px;
+  }
+  .times {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s4);
+  }
+  .times li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--s2);
+  }
+}

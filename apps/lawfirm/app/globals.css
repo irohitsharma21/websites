@@ -139,6 +139,10 @@ textarea {
 }
 
 /* room for the notice slip at the foot of a phone screen, until it has been read */
+html:not([data-notice='read']) {
+  /* a focused button or link never comes to rest under the notice */
+  scroll-padding-bottom: 7rem;
+}
 html:not([data-notice='read']) body {
   padding-bottom: 6.5rem;
 }
@@ -217,10 +221,7 @@ a:active {
   text-transform: uppercase;
 }
 .caps {
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
   font-style: normal;
 }
 .title .sc,
@@ -441,10 +442,7 @@ a:active {
 }
 .note b {
   color: var(--red);
-  font-size: 0.86em;
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1em;
   margin-right: 0.5em;
 }
 .note .sc {
@@ -536,10 +534,7 @@ a:active {
   text-align: left;
   padding: 0.5rem 0 0.4rem;
   border-bottom: 1px solid var(--ink);
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
 }
 .table tbody th,
 .table td {
@@ -576,10 +571,7 @@ a:active {
   border-radius: 0;
   background: var(--ink);
   color: var(--paper);
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: max(1.0625rem, var(--fs-small));
   text-decoration: none;
   text-align: center;
   line-height: 1.25;

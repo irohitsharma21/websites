@@ -3,7 +3,7 @@
   position: relative;
   min-height: 112svh;
   margin-top: clamp(20px, 4vw, 48px);
-  padding: 30svh var(--gutter) 15svh;
+  padding: 30svh var(--gutter) 34svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -63,7 +63,7 @@
 }
 .c {
   left: 44%;
-  top: 71%;
+  top: 76%;
   width: 64vw;
 }
 .d {
@@ -71,14 +71,13 @@
   top: 22%;
   width: 70vw;
 }
+/* on phones there is no room for the plate beside the words */
 .e {
-  left: 72%;
-  top: 27%;
-  width: 40vw;
+  display: none;
 }
 .f {
   left: -10%;
-  top: 80%;
+  top: 83%;
   width: 56vw;
 }
 @media (min-width: 900px) {
@@ -88,6 +87,9 @@
   }
   .driftHead {
     font-size: clamp(7rem, 15.5vw, 17rem);
+  }
+  .driftNote {
+    max-width: min(34rem, 40vw);
   }
   .a {
     left: 3%;
@@ -110,13 +112,14 @@
     width: 31vw;
   }
   .e {
-    left: 58%;
-    top: 80%;
+    display: block;
+    left: 71%;
+    top: 78%;
     width: 17vw;
   }
   .f {
-    left: 22%;
-    top: 84%;
+    left: 4%;
+    top: 82%;
     width: 24vw;
   }
 }

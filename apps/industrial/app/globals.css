@@ -414,22 +414,3 @@ mark {
     margin: 14mm;
   }
 }
-
-/* drawings plot themselves when their sheet scrolls into view */
-@keyframes plot {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .plot {
-      animation: plot linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 42%;
-    }
-  }
-}

@@ -322,9 +322,9 @@ export function drawNight(f: Frame) {
       ctx.textAlign = c.label[2] === 'middle' ? 'center' : c.label[2]
       ctx.globalAlpha = a
       ctx.strokeStyle = 'rgba(4,19,15,0.88)'
-      ctx.lineWidth = 3.5
+      ctx.lineWidth = 4.5
       ctx.strokeText(c.name, x, y)
-      ctx.fillStyle = c.id === f.to ? '#ffcf73' : c.hub || chosen ? '#f3faf6' : 'rgba(214,232,224,0.82)'
+      ctx.fillStyle = c.id === f.to ? '#ffcf73' : c.hub || chosen ? '#f3faf6' : 'rgba(228,241,235,0.96)'
       ctx.fillText(c.name, x, y)
       ctx.globalAlpha = 1
     }

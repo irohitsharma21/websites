@@ -743,6 +743,14 @@
     font-size: 1rem;
   }
 }
+/* who and when stay beside the longer list, clear of the running total */
+@media (min-width: 900px) and (min-height: 660px) {
+  .stay {
+    position: sticky;
+    top: 28px;
+    scroll-margin-top: 28px;
+  }
+}
 @media (min-width: 1280px) {
   .group {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -8,8 +8,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'property-home',
     alsoFor: ['builder', 'developer', 'property dealer', 'plotted colony', 'villa project', 'commercial tower', 'co-working space'],
     place: 'Sector 65, Golf Course Extension Road, Gurugram',
-    pitch: 'A tower at dusk you can look inside: structure, floors and the plan of each flat.',
-    moment: 'Move the cursor or your finger over the building and the architect’s drawing shows through.',
+    pitch: 'A lit tower at dusk comes apart floor by floor, and every lit window is a home you can open.',
+    moment: 'Scroll until the floors come apart, then choose a level and open one of its homes.',
     does: [
       'Buyers can study the building on their own before the site visit, so the first call is already a serious one.',
       'Floor, size, facing and price are answered on the page instead of over repeated phone calls.',
@@ -17,12 +17,12 @@ export const copy: Record<string, SampleCopy> = {
       'Each enquiry can arrive naming the exact flat the buyer was looking at.',
     ],
     features: [
-      'A lens over the dusk render that reveals the architectural drawing underneath, by cursor or by finger',
-      'Scrolling separates the floors; clicking a floor opens its plan',
+      'A 3D tower whose windows light up for the homes still on sale',
+      'Scrolling separates the floors; a slider opens the plan of any level',
       'Flat finder by floor, size, facing and price, with availability',
       'A site assistant that answers from the site’s own content and can start an enquiry',
       'Demo enquiry form with validation; nothing is sent',
-      'A lighter version for slower phones and for visitors who prefer less motion',
+      'A still version for visitors who prefer less motion',
     ],
     addOns: [
       {
@@ -51,8 +51,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'shops',
     alsoFor: ['car service centre', 'bike workshop', 'car wash', 'detailing studio', 'tyre shop', 'denting and painting', 'car accessories shop'],
     place: 'Sector 63, Noida',
-    pitch: 'A wheel comes apart as you scroll, and every part shows its service and price.',
-    moment: 'Scroll slowly and watch the wheel corner separate into alloy, disc, caliper and suspension.',
+    pitch: 'A giant wheel on red comes apart as you scroll, and each part shows its job and price.',
+    moment: 'Scroll slowly and watch the wheel corner separate, from the tyre down to the lower arm.',
     does: [
       'Customers see what a service includes and what it costs before they call, so there is less haggling at the counter.',
       'The customer builds the estimate, which saves your staff from quoting the same jobs on the phone all day.',
@@ -93,8 +93,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'food-stay',
     alsoFor: ['resort', 'homestay', 'guest house', 'boutique hotel', 'camp site', 'farm stay', 'hostel'],
     place: 'Sitla, near Mukteshwar',
-    pitch: 'One valley view goes from dawn to night as you scroll, with a guest’s day beside it.',
-    moment: 'Scroll from top to bottom and watch the same valley pass from first light to night.',
+    pitch: 'One Kumaon valley passes from dawn to midnight as you scroll, with a guest’s day beside it.',
+    moment: 'Scroll from dawn and watch the same valley go through the day.',
     does: [
       'Guests can picture a full day at the property, which sells the stay better than a list of amenities.',
       'Rooms, dates and prices are on the page, so fewer people call only to ask the tariff.',
@@ -136,7 +136,7 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'shops',
     alsoFor: ['jeweller', 'gold and diamond showroom', 'bridal jewellery', 'silver shop', 'gemstone dealer', 'watch showroom', 'imitation jewellery'],
     place: 'C-Scheme, Jaipur',
-    pitch: 'A ring you turn by hand, in your choice of metal and stone, with the price.',
+    pitch: 'A gold ring stands through the shop’s name. Turn it, change metal and stone, see the price.',
     moment: 'Drag the ring to turn it, then change the metal and the stone.',
     does: [
       'A customer can design the piece at home and walk in knowing what they want.',
@@ -178,8 +178,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'food-stay',
     alsoFor: ['trek operator', 'tour operator', 'travel agent', 'adventure camp', 'taxi and tour service', 'pilgrimage tours', 'bike trip organiser'],
     place: 'Vashisht, Manali',
-    pitch: 'Fly over the real mountains along the trek route, stopping at every camp.',
-    moment: 'Scroll to fly the route and stop at each camp on the way up.',
+    pitch: 'The shop’s name rises behind a snow ridge, and scrolling flies you over the Hampta Pass route.',
+    moment: 'Scroll to fly the five-day route from Manali over the pass.',
     does: [
       'Trekkers see the actual route and camps, so they trust the trip before they pay.',
       'The cost for their days and group size is worked out on the page, which cuts the back-and-forth on WhatsApp.',
@@ -220,8 +220,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'property-home',
     alsoFor: ['interior designer', 'architect', 'modular kitchen', 'furniture showroom', 'home decor store', 'tiles and sanitaryware', 'paint contractor'],
     place: 'Gomti Nagar, Lucknow',
-    pitch: 'One room where you change the wall, floor, sofa and time of day.',
-    moment: 'Change the wall colour, the floor and the sofa, then switch from morning to evening.',
+    pitch: 'A drawing room fills the screen. Change its wall, floor, sofa and hour, and see the cost.',
+    moment: 'Change the wall and the sofa, then switch the hour from 8 am to 8 pm.',
     does: [
       'Clients try a room themselves and arrive at the first meeting with a taste you can see.',
       'It shows your eye for material and light better than a gallery of finished homes.',
@@ -262,8 +262,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'personal-events',
     alsoFor: ['photographer', 'wedding photographer', 'artist', 'designer', 'videographer', 'model', 'architect'],
     place: 'Landour, Mussoorie',
-    pitch: 'A grey site where only the photographs have colour, opening to full screen.',
-    moment: 'Tap any frame on the contact sheet and watch it open to full screen without a cut.',
+    pitch: 'Full-screen photographs with the photographer’s name behind the hills, and 32 frames in four series.',
+    moment: 'Open any picture full screen and move through the series with the arrow keys.',
     does: [
       'The pictures get all the attention, which is what a client is hiring you for.',
       'Work is sorted by series, so a wedding client and a magazine editor each find their kind quickly.',
@@ -271,7 +271,7 @@ export const copy: Record<string, SampleCopy> = {
       'Enquiries can arrive with the kind of shoot and the date already mentioned.',
     ],
     features: [
-      'A page in photographer’s grey, so only the pictures carry colour',
+      'Full-screen photographs with the photographer’s name set behind the hills',
       'Images open from a contact sheet to full screen without a cut',
       'Filter by series',
       'A gallery you can move through from the keyboard',
@@ -300,8 +300,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'food-stay',
     alsoFor: ['dhaba', 'cloud kitchen', 'banquet hall', 'sweet shop', 'family restaurant', 'bar and lounge', 'caterer'],
     place: 'Sunder Nagar, New Delhi',
-    pitch: 'The menu is the first screen. Each dish changes the table laid behind it.',
-    moment: 'Move through the dishes and watch the table setting change behind them.',
+    pitch: 'A brass thali on peacock green. Each dish you pick lays the table again beside the menu.',
+    moment: 'Move through the menu and watch the table change for each dish.',
     does: [
       'Guests see the food first, which is what decides where a family eats tonight.',
       'Veg, spice and allergen filters answer the questions your staff get on every call.',
@@ -341,7 +341,7 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'shops',
     alsoFor: ['boutique', 'handicraft shop', 'furniture shop', 'gift shop', 'electronics shop', 'home decor', 'saree shop'],
     place: 'Delhi Road, Moradabad',
-    pitch: 'Every lamp has a switch. Turn them on and the page itself lights up.',
+    pitch: 'Lamps hang over the shop’s name, each with a switch. Turn them on and the page is lit by them.',
     moment: 'Switch on a few lamps and watch the page around them get warmer.',
     does: [
       'Customers remember the shop, because the product does something on the page instead of sitting in a grid.',
@@ -383,8 +383,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'health-beauty',
     alsoFor: ['fitness studio', 'yoga studio', 'crossfit box', 'dance studio', 'martial arts academy', 'sports academy', 'zumba classes'],
     place: 'Phase 7, Mohali',
-    pitch: 'Huge type that loads, bends and settles like a barbell, then a clear timetable.',
-    moment: 'Scroll the first screen and watch the letters take the weight and settle.',
+    pitch: 'A loaded barbell bends over the name Bhaar. Add plates and watch the letters take the weight.',
+    moment: 'Add a pair of 25 kg plates and watch the bar and the letters react.',
     does: [
       'The site feels like the gym, which matters when a member is choosing between gyms nearby.',
       'The timetable and plans are clear, so fewer people call to ask timings and fees.',
@@ -392,7 +392,7 @@ export const copy: Record<string, SampleCopy> = {
       'Trial bookings can arrive with the day and class already chosen.',
     ],
     features: [
-      'Headline type that behaves like weight: it loads, bends and settles',
+      'A barbell you load by hand, over letters that take the weight',
       'Class timetable',
       'Plan finder that suggests a membership',
       'Trial booking as a demo, with validation; nothing is sent',
@@ -425,8 +425,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'food-stay',
     alsoFor: ['bakery', 'coffee shop', 'cake shop', 'tea shop', 'ice cream parlour', 'tiffin service', 'juice bar'],
     place: 'Rajpur Road, Dehradun',
-    pitch: 'The page follows the clock and shows what has just come out of the oven.',
-    moment: 'Open it at different times of day and see what is fresh right now.',
+    pitch: 'A giant clock and a basket of fresh pav: the page follows the real time and says what is hot.',
+    moment: 'Drag the day along the bottom to see what comes out of the oven at each hour.',
     does: [
       'Regulars can check what is fresh before they leave home, so they come at the right time.',
       'Pre-orders with a pickup time help you bake to demand and keep the counter moving.',
@@ -466,8 +466,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'health-beauty',
     alsoFor: ['beauty parlour', 'spa', 'barber shop', 'nail studio', 'makeup artist', 'bridal makeup', 'skin and laser clinic'],
     place: 'Sarabha Nagar, Ludhiana',
-    pitch: 'Pick services, stylist and time in one smooth flow, with total time and price.',
-    moment: 'Add two services and follow the ribbon as it links them to a stylist and a time.',
+    pitch: 'Strands of copper hair sweep across the name, then one ribbon books service, person and time.',
+    moment: 'Run your cursor or finger through the hair, then build a sitting of two services.',
     does: [
       'Clients book several services together and see the total time and price before they confirm.',
       'Fewer calls to the reception asking who is free and how long it will take.',
@@ -508,8 +508,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'personal-events',
     alsoFor: ['event planner', 'tent house', 'decorator', 'banquet hall', 'caterer', 'wedding photographer', 'mehndi artist'],
     place: 'Civil Lines, Jaipur',
-    pitch: 'Pick haldi, mehndi, sangeet or reception and the page redecorates for it.',
-    moment: 'Tap each function and watch the page change its colours and decor.',
+    pitch: 'Marigold strings hang over a huge “Haldi”. Pick another function and the whole page redecorates.',
+    moment: 'Tap mehndi, sangeet and reception, and watch the page change for each.',
     does: [
       'Families see your style for each function, not one mixed gallery.',
       'The budget planner gives an estimate by guests and city, so the first conversation starts from a realistic figure.',
@@ -550,20 +550,19 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'business',
     alsoFor: ['transport company', 'packers and movers', 'courier service', 'construction company', 'trading company', 'group of companies', 'warehouse'],
     place: 'Mathura Road (NH-19), Faridabad',
-    pitch: 'A clear corporate site: services, a precise network map, and careers.',
-    moment: 'Open the network map and follow the routes between the depots.',
+    pitch: 'Pick two cities on a glowing map of North India and see the route, distance and transit time.',
+    moment: 'Choose a from and a to city, and watch the road light up.',
     does: [
       'A buyer or a bank officer understands what the group does and where it operates in one visit.',
       'The network map answers “do you serve my city” without a phone call.',
       'Job openings with filters bring applicants who have read the role.',
-      'A calm, exact site helps a growing company look as organised as it is.',
+      'A clear, exact site helps a growing company look as organised as it is.',
     ],
     features: [
       'A precise network map of locations',
       'Services and locations pages on a strict grid',
       'Careers page with job filters',
       'Demo forms with validation; nothing is sent',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
     ],
     addOns: [
       {
@@ -592,8 +591,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'health-beauty',
     alsoFor: ['dentist', 'physiotherapy centre', 'diagnostic lab', 'eye clinic', 'nursing home', 'skin clinic', 'child specialist'],
     place: 'Indirapuram, Ghaziabad',
-    pitch: 'Find the right doctor by your problem and book a slot, in English or Hindi.',
-    moment: 'Choose a problem, such as knee pain, and see which doctor to meet and when.',
+    pitch: 'Ask “What is troubling you today?”, tap the problem, and get the right doctor and a time.',
+    moment: 'Tap knee, back or joint pain and see which doctor to meet and when. Then switch to Hindi.',
     does: [
       'Patients reach the right doctor by describing the problem, without knowing the name of the speciality.',
       'Slots are booked on the page, so the reception phone is free for people who need to talk.',
@@ -605,8 +604,7 @@ export const copy: Record<string, SampleCopy> = {
       'Slot booking as a demo, with validation and a clear confirmation',
       'English and Hindi, switched in one tap',
       'A site assistant that answers from the site’s own content and can start a booking',
-      'Calm layout with large text, easy for older patients',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
+      'Large text that can be made larger, easy for older patients',
     ],
     addOns: [
       {
@@ -635,19 +633,17 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'professional',
     alsoFor: ['advocate', 'legal consultant', 'notary', 'company secretary', 'property lawyer', 'tax lawyer', 'arbitration chamber'],
     place: 'Nizamuddin East, New Delhi',
-    pitch: 'Pure typography that reads like a fine printed book, with a practice finder.',
-    moment: 'Use the practice finder to see which practice handles a matter like yours.',
+    pitch: 'Files tied in red tape on burgundy. Describe the trouble in plain words to find the practice area.',
+    moment: 'Type what happened, in English or Hinglish, and see which practice area fits.',
     does: [
       'A client in trouble finds the right practice area in plain words, without legal terms.',
-      'The restraint of the page signals seriousness, which is what people look for in a lawyer.',
+      'A dark, exact page signals seriousness, which is what people look for in a lawyer.',
       'Consultation requests can arrive with the kind of matter already stated, so the first call is shorter.',
-      'It is light and quick, even on a weak mobile network.',
+      'Each practice area lists the first steps, the time limits and the papers to bring.',
     ],
     features: [
-      'Typography set like a printed book, with no pictures needed',
       'Practice finder',
       'Consultation request as a demo, with validation; nothing is sent',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
       'Full keyboard use and readable contrast',
     ],
     addOns: [
@@ -668,7 +664,7 @@ export const copy: Record<string, SampleCopy> = {
         detail: 'Publish a note on a new judgment or rule yourself, without touching code.',
       },
     ],
-    kind: 'Typography, practice finder',
+    kind: 'Matter finder, consultation',
   },
 
   accountants: {
@@ -677,8 +673,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'professional',
     alsoFor: ['tax consultant', 'gst practitioner', 'company secretary', 'bookkeeping service', 'insurance advisor', 'loan consultant', 'financial planner'],
     place: 'Sector 34, Chandigarh',
-    pitch: 'GST, EMI and SIP calculators, a compliance calendar, and services in plain words.',
-    moment: 'Try the GST calculator, then look up this month’s due dates.',
+    pitch: 'Type your sales and the GST you owe rolls up in giant figures, with the days left to pay.',
+    moment: 'Change the sales figure or the rate and watch the amount roll.',
     does: [
       'Useful calculators give people a reason to come back, and your name stays in front of them.',
       'The compliance calendar answers “when is it due” before the client calls.',
@@ -691,7 +687,6 @@ export const copy: Record<string, SampleCopy> = {
       'Each calculator states the rates and the date it assumes',
       'Compliance calendar of due dates',
       'Services explained in plain language',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
     ],
     addOns: [
       {
@@ -720,8 +715,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'education',
     alsoFor: ['coaching centre', 'play school', 'tuition classes', 'computer institute', 'college', 'music academy', 'spoken english classes'],
     place: 'Shastri Nagar, Meerut',
-    pitch: 'Answers a parent’s questions first: admission steps, fees and the timetable.',
-    moment: 'Open the fee estimate and see the figure a parent would otherwise call to ask.',
+    pitch: 'A painted school under a blue sky. Scroll through one school day and get a parent’s five answers.',
+    moment: 'Scroll from the first bell to the evening lamps.',
     does: [
       'Parents get admission steps, fees and timings without visiting the office or calling twice.',
       'The office answers fewer repeat questions in admission season.',
@@ -733,7 +728,6 @@ export const copy: Record<string, SampleCopy> = {
       'Fee estimate',
       'Timetable',
       'Demo forms with validation; nothing is sent',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
     ],
     addOns: [
       {
@@ -762,8 +756,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'business',
     alsoFor: ['app', 'saas product', 'software company', 'it company', 'digital agency', 'fintech', 'edtech'],
     place: 'Sector 44, Gurugram',
-    pitch: 'The first screen is a small working version of the product. Try it, then read.',
-    moment: 'Use the small product in the hero before you read anything else.',
+    pitch: 'A small town on lime green is the real route planner. Drop a stop and the round rewrites itself.',
+    moment: 'Tap a crossing to add a stop, then drag it and see the round change.',
     does: [
       'Visitors use the product before they read a word, which explains it faster than any headline.',
       'Pricing is on the page and can be switched, so fewer leads are lost to “contact us for price”.',
@@ -775,7 +769,6 @@ export const copy: Record<string, SampleCopy> = {
       'Interactive demo that runs in the browser',
       'Pricing toggle',
       'Docs page',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
     ],
     addOns: [
       {
@@ -804,8 +797,8 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'business',
     alsoFor: ['exporter', 'factory', 'wholesaler', 'machinery dealer', 'hardware and tools', 'pipe and fittings', 'auto parts maker'],
     place: 'Focal Point Industrial Area, Jalandhar',
-    pitch: 'A dense product range made easy: filter, compare specs, build a quote list.',
-    moment: 'Filter the range, pick two products and compare their specifications side by side.',
+    pitch: 'A steel gate valve splits the name and comes apart in eight parts, above a catalogue you can filter.',
+    moment: 'Scroll to take the valve apart, then compare two models side by side.',
     does: [
       'A purchase manager finds the exact size, rating and material without waiting for a catalogue PDF.',
       'Side-by-side comparison answers the technical questions that usually take several emails.',
@@ -817,7 +810,6 @@ export const copy: Record<string, SampleCopy> = {
       'Specification comparison, side by side',
       'A quote request list you add products to',
       'Demo quote request with validation; nothing is sent',
-      'Fast and plain: no 3D, no scroll effects, no loading screen',
     ],
     addOns: [
       {

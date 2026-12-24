@@ -79,6 +79,9 @@
   height: 100%;
   will-change: transform;
 }
+.labels {
+  pointer-events: none;
+}
 .shut {
   position: absolute;
   top: 0;
@@ -106,6 +109,9 @@
   position: absolute;
   top: 78px;
   translate: -50% 0;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--tape);
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--ink-2);
@@ -130,6 +136,7 @@
 }
 .mark b {
   position: absolute;
+  z-index: 1;
   left: 0;
   top: 6px;
   translate: -50% 0;
@@ -147,7 +154,7 @@
   top: 30px;
 }
 .mark[data-out='false'] b {
-  background: transparent;
+  background: var(--tape);
   color: var(--ink);
   box-shadow: inset 0 0 0 2px var(--ink);
 }
@@ -178,7 +185,7 @@
   background: var(--ink);
 }
 .mark[data-note] b {
-  background: transparent;
+  background: var(--tape);
   color: var(--ink-2);
   box-shadow: inset 0 0 0 2px var(--line);
   font-weight: 600;
@@ -193,11 +200,11 @@
 }
 .mark[data-row='2'] b {
   top: 98px;
-  background: transparent;
+  background: var(--tape);
   color: var(--ink-2);
   box-shadow: none;
   font-weight: 600;
-  padding: 0;
+  padding: 0 5px;
 }
 .mark[data-row='2']::before {
   display: none;

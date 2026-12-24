@@ -1,0 +1,35 @@
+.scene { height: 420vh; position: relative; background: var(--prussian); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sky { position: absolute; inset: -4% 0; background: linear-gradient(rgb(11 42 74 / 0.35), rgb(11 42 74 / 0) 45%, rgb(7 29 53 / 0.95) 96%), url(/img/sky.avif) center 70% / cover #26395a; opacity: calc(1 - var(--p, 0) * 1.6); }
+.name { position: absolute; inset: calc(var(--header-h) + 3svh) 0 auto; transform: translateY(calc(var(--p, 0) * -160svh)); }
+.name svg { width: 100%; overflow: visible; animation: rise 900ms var(--ease) both; }
+.name text { font-size: 262px; font-weight: 800; font-stretch: 125%; fill: #f6ead9; }
+@keyframes rise { from { transform: translateY(40%); opacity: 0; } }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.copy { position: absolute; isolation: isolate; left: var(--gutter); bottom: 7svh; display: grid; gap: 18px; justify-items: start; opacity: calc(1 - var(--p, 0) * 9); }
+.copy p { font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-stretch: 112%; font-weight: 600; line-height: 1.08; max-width: 13ch; }
+.scene[data-open='true'] .copy { visibility: hidden; }
+.bands { position: absolute; right: var(--gutter); top: 14svh; bottom: 10svh; width: min(44vw, 400px); display: grid; align-content: space-between; opacity: 0; transition: opacity var(--t-move) var(--ease); }
+.scene[data-open='true'] .bands { opacity: 1; }
+.bands li { display: grid; gap: 2px; border-top: 1px solid var(--rule-strong); padding-top: 8px; font-size: 0.9375rem; line-height: 1.3; }
+.bands strong { font-size: clamp(1.0625rem, 2vw, 1.625rem); font-stretch: 112%; line-height: 1.1; }
+.picker { padding: var(--s6) 0; }
+.grid { display: grid; gap: var(--s5); }
+.grid > * { min-width: 0; }
+.sub { margin: 16px 0 24px; color: var(--fg-2); max-width: 44ch; }
+.level { font-size: 1.25rem; font-weight: 600; }
+.level output { font-size: 4rem; line-height: 1; color: var(--lamp); }
+.step { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
+.step input { flex: 1; min-width: 0; height: 44px; accent-color: var(--lamp); }
+.sheet { padding: clamp(10px, 2vw, 28px); }
+@media (min-width: 960px) { .grid { grid-template-columns: 5fr 7fr; align-items: center; } }
+@media (max-width: 640px) { .copy::before { content: ''; position: absolute; z-index: -1; inset: -130px calc(var(--gutter) * -1) -100px; background: linear-gradient(rgb(7 29 53 / 0), rgb(7 29 53 / 0.94) 34%); } .copy p { max-width: none; } .copy { right: var(--gutter); bottom: 88px; } .bands { width: 45vw; } }
+/* Still version: the closed tower on its own screen, then the bands as a plain list under it. */
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .stage { position: relative; height: auto; overflow: visible; padding-top: 100svh; }
+  .sky { inset: 0 0 auto; height: 100svh; }
+  .canvas { height: 100svh; }
+  .copy { bottom: auto; top: calc(100svh - 230px); }
+  .bands { position: static; width: auto; opacity: 1; gap: 16px; padding: 24px var(--gutter) 48px; }
+}

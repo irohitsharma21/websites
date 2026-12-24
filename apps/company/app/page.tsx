@@ -69,9 +69,9 @@ export default function Home() {
           <p>One contract, one tracking link, one person to call.</p>
         </div>
         <div className={s.panels}>
-          {services.map((v, i) => (
-            <article key={v.id} className={s.panel}>
-              <i id={`slot-${v.id}`} className={s.slot} style={{ top: `${i * 100}svh` }} aria-hidden="true" />
+          {services.map((v) => (
+            <article key={v.id} className={s.panel} data-film={film[v.id]}>
+              <i id={`slot-${v.id}`} className={s.slot} aria-hidden="true" />
               <LoopVideo name={film[v.id]} watch={`slot-${v.id}`} className={s.film} />
               <div className={`${ui.frame} ${s.panelText}`}>
                 <h3>{v.name}</h3>

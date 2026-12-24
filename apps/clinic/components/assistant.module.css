@@ -27,7 +27,9 @@
   .launchOff {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(1rem);
+    transition-duration: 90ms;
   }
   .launch:hover {
     background: var(--navy-deep);

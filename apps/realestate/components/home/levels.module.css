@@ -1,0 +1,146 @@
+/* One section drawing. Rows touch, so the slices read as a single tower. */
+.section {
+  padding-block: var(--s6);
+  overflow-x: clip;
+}
+.title {
+  font-size: clamp(3rem, 10.5vw, 9.5rem);
+  font-stretch: var(--w-display);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-block: var(--s4) var(--s5);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.key {
+  width: 26px;
+  height: 15px;
+  border: 1px solid transparent;
+}
+.key[data-status='available'] {
+  background: var(--lamp);
+}
+.key[data-status='hold'] {
+  border-color: var(--lamp);
+}
+.key[data-status='sold'] {
+  background: var(--prussian-deep);
+  border-color: var(--rule-strong);
+}
+
+.row {
+  --floors: 0;
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  column-gap: 16px;
+  min-height: calc(var(--floors) * 26px);
+}
+.slice {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+.text {
+  padding-block: 14px 26px;
+  border-top: 1px solid var(--rule-strong);
+}
+.text h3 {
+  font-size: clamp(1.375rem, 3.2vw, 2.75rem);
+  line-height: 1.02;
+}
+.level {
+  margin-top: 6px;
+  color: var(--fg-2);
+}
+.range {
+  margin-top: 12px;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+}
+.count,
+.items {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+.items li + li {
+  margin-top: 4px;
+}
+
+.body {
+  fill: var(--prussian-deep);
+}
+.core {
+  fill: var(--prussian-soft);
+}
+.slab,
+.outline,
+.thin {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.outline {
+  stroke-width: 1.75px;
+}
+.thin {
+  stroke-opacity: 0.45;
+}
+.window {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 700ms var(--ease),
+    stroke 700ms var(--ease);
+}
+.window[data-status='available'] {
+  fill: var(--lamp);
+}
+.window[data-status='hold'] {
+  stroke: var(--lamp);
+}
+.window[data-status='sold'] {
+  stroke: rgb(207 224 238 / 0.2);
+}
+.window:nth-of-type(2) {
+  transition-delay: 90ms;
+}
+.window:nth-of-type(3) {
+  transition-delay: 180ms;
+}
+g[data-off] > .window {
+  fill: transparent;
+  stroke: rgb(207 224 238 / 0.2);
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 46% minmax(0, 1fr);
+    column-gap: 56px;
+    min-height: calc(var(--floors) * 34px);
+  }
+  .text {
+    padding-block: 18px 34px;
+  }
+  .items {
+    columns: 2;
+    column-gap: 32px;
+    font-size: 1rem;
+  }
+  .items li {
+    break-inside: avoid;
+  }
+}

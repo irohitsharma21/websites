@@ -14,6 +14,7 @@ export function AssistantLauncher() {
   const [open, setOpen] = useState(false)
   const [away, setAway] = useState(false)
   const [small, setSmall] = useState(false)
+  const [passing, setPassing] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -24,11 +25,18 @@ export function AssistantLauncher() {
       setAway(typing && window.matchMedia('(max-width: 760px)').matches)
     }
     let raf = 0
+    let last = window.scrollY
     const onScroll = () => {
       if (raf) return
       raf = requestAnimationFrame(() => {
         raf = 0
-        setSmall(window.scrollY > 240)
+        const y = window.scrollY
+        setSmall(y > 240)
+        // on a phone it steps aside while you read down the page, and returns on the way back up
+        if (Math.abs(y - last) > 6) {
+          setPassing(y > last && y > 240 && window.matchMedia('(max-width: 760px)').matches)
+          last = y
+        }
       })
     }
     document.addEventListener('focusin', onFocus)
@@ -58,7 +66,7 @@ export function AssistantLauncher() {
         type="button"
         className={s.launcher}
         data-open={open}
-        data-away={away}
+        data-away={away || passing}
         data-small={small || pathname.startsWith('/visit')}
         aria-haspopup="dialog"
         aria-expanded={open}

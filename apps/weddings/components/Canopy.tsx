@@ -9,7 +9,7 @@ const v = (o: Record<string, string | number>) => o as CSSProperties
 const EDGE = [12, 11, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3]
 const FRINGE = [3, 4, 3, 2]
 const LEN = [...EDGE, ...Array.from({ length: 30 }, (_, i) => FRINGE[i % 4])]
-const LEN_PHONE = [9, 8, 6, 5, 4, 3, 3, 2, 3, 2, 2, 3]
+const LEN_PHONE = [9, 8, 7, 8, 6, 7, 5, 6, 5, 4, 5, 4]
 const upper = (n: number) => (n >= 4 ? Math.ceil(n / 2) : n)
 
 function Strings({ side }: { side: 'l' | 'r' }) {
@@ -142,7 +142,7 @@ function Sangeet({ stage }: { stage: boolean }) {
       ))}
       <div className={c.latkans}>
         {LATKAN.map((n, i) => (
-          <span key={i} className={c.latkan} style={v({ '--n': n, '--m': LATKAN_PHONE[i], '--i': i })} data-swing="">
+          <span key={i} className={c.latkan} style={v({ '--n': n, '--m': LATKAN_PHONE[i] + (stage ? 1 : 0), '--i': i })} data-swing="">
             <i />
           </span>
         ))}
@@ -296,7 +296,7 @@ function Reception({ stage }: { stage: boolean }) {
     <div className={c.reception}>
       {stage && <div className={c.pool} />}
       {LIGHTS.map((t, i) => (
-        <span key={i} className={`${c.tealight} ${t.m ? '' : c.far}`} style={v({ '--x': t.x, '--l': t.l, '--m': t.m || t.l, '--i': i })} data-swing="">
+        <span key={i} className={`${c.tealight} ${t.m ? '' : c.far}`} style={v({ '--x': t.x, '--l': stage ? t.l : Math.round(t.l * 0.6), '--m': stage ? t.m || t.l : Math.round((t.m || t.l) * 0.7), '--i': i })} data-swing="">
           <i className={c.thread} />
           <i className={c.halo} />
           <i className={c.orb} />
@@ -326,13 +326,49 @@ const SETS: Record<FnId, (p: { stage: boolean }) => React.JSX.Element> = { haldi
 
 /**
  * The ornaments that hang over a scene. `stage` is the full first-screen dressing; without it, a corner set.
- * `late` waits for the change-over cloth to pass; `live` means a script is swinging the hanging pieces.
+ * `late` waits for the change-over cloth to pass; `live` means a script is swinging the hanging pieces;
+ * `dressed` means everything is already up and lit, and only keeps moving.
  */
-export function Canopy({ fn, stage = false, leaving = false, late = false, still = false, live = false }: { fn: FnId; stage?: boolean; leaving?: boolean; late?: boolean; still?: boolean; live?: boolean }) {
+export function Canopy({ fn, stage = false, leaving = false, late = false, still = false, live = false, dressed = false }: { fn: FnId; stage?: boolean; leaving?: boolean; late?: boolean; still?: boolean; live?: boolean; dressed?: boolean }) {
   const Set = SETS[fn]
   return (
-    <div className={`${c.canopy} ${stage ? c.stage : c.side} ${leaving ? c.leaving : ''} ${late ? c.late : ''} ${still ? c.still : ''} ${live ? c.live : ''}`} aria-hidden="true">
+    <div className={`${c.canopy} ${stage ? c.stage : c.side} ${leaving ? c.leaving : ''} ${late ? c.late : ''} ${still ? c.still : ''} ${live ? c.live : ''} ${dressed ? c.dressed : ''}`} aria-hidden="true">
       <Set stage={stage} />
+    </div>
+  )
+}
+
+// ---- the same garlands and lamps, for the plain sections: they hang or stand in padding kept clear of text ----
+const VALANCE = [4, 3, 4, 2, 3, 2, 4, 3, 2, 3]
+export function Valance() {
+  return (
+    <div className={`${c.canopy} ${c.dressed} ${c.valance}`} aria-hidden="true">
+      <div className={`${c.strings} ${c.right}`}>
+        {Array.from({ length: 56 }, (_, i) => {
+          const n = VALANCE[i % VALANCE.length]
+          return (
+            <span key={i} className={c.string} style={v({ '--n': n, '--m': n, '--un': upper(n), '--um': upper(n), '--i': i })}>
+              <i className={i % 3 === 1 ? c.gb : undefined} data-swing="">
+                <b />
+              </i>
+            </span>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+export function DiyaRow() {
+  return (
+    <div className={`${c.canopy} ${c.dressed} ${c.shelf}`} aria-hidden="true">
+      <div className={c.diyas}>
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <span key={i} className={c.diya} style={v({ '--i': i })}>
+            <i className={c.halo} />
+            <i className={c.flame} />
+          </span>
+        ))}
+      </div>
     </div>
   )
 }

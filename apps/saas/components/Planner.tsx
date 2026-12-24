@@ -34,6 +34,7 @@ export default function Planner() {
   const [note, setNote] = useState('')
   const [focusId, setFocusId] = useState<number | null>(null)
   const [mode3d, setMode3d] = useState(false)
+  const [narrow, setNarrow] = useState(false)
   const argsRef = useRef<{ routes: TownRoute[]; stops: TownStop[] } | undefined>(undefined)
   const nextId = useRef(INITIAL_STOPS.length + 1)
   const added = useRef(0)
@@ -71,7 +72,9 @@ export default function Planner() {
 
   const t = Math.min(tab, groups.length - 1)
   const text = riderMessage(groups[t] ?? [], m.per[t], t + 1, groups.length)
-  const shownText = text.replace(/\*/g, '')
+  // on a phone the card shows one line a stop, so the whole round fits; the message that is sent keeps the streets
+  const short = mode3d && narrow
+  const shownText = (short ? (groups[t] ?? []).reduce((a, st) => a.replace(`, ${crossing(st)} — `, ' — '), text) : text).replace(/\*/g, '')
 
   // ── the 3D town: loaded after first paint; the flat plan below is the still and the fallback ──
   useEffect(() => {
@@ -172,7 +175,7 @@ export default function Planner() {
         el.style.visibility = o < 0.02 ? 'hidden' : 'visible'
         el.style.transform = `translate3d(0,${((1 - o) * 28).toFixed(1)}px,0)`
       })
-      if (kmRef.current) kmRef.current.textContent = fmtKm(mW.km + (mS.km - mW.km) * smooth(0.33, 0.6, p))
+      if (kmRef.current) kmRef.current.textContent = fmtKm(mW.km + (mS.km - mW.km) * smooth(0.335, 0.4, p))
       const n = Math.floor(shownText.length * smooth(0.67, 0.88, p))
       if (typedRef.current && n !== lastN) {
         lastN = n
@@ -188,6 +191,13 @@ export default function Planner() {
     }
   }, [mode3d, shownText, mS.km, mW.km])
 
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 759px)')
+    const set = () => setNarrow(mq.matches)
+    set()
+    mq.addEventListener('change', set)
+    return () => mq.removeEventListener('change', set)
+  }, [])
   useEffect(() => {
     if (focusId == null) return
     btns.current.get(focusId)?.focus()
@@ -290,8 +300,8 @@ export default function Planner() {
 
   const selected = stops.find((st) => st.id === sel)
   const dKm = mW.km - mS.km
-  const dMin = mW.minutes - mS.minutes
-  const dRs = mW.rupees - mS.rupees
+  const dMin = Math.round(mW.minutes) - Math.round(mS.minutes)
+  const dRs = Math.round(mW.rupees) - Math.round(mS.rupees)
   const summary = `Pheri’s order: ${fmtKm(mS.km)}, ${fmtMin(mS.minutes)}, fuel ${fmtRs(mS.rupees)}. As written: ${fmtKm(mW.km)}.`
   const copy = async () => {
     try {
@@ -501,7 +511,7 @@ export default function Planner() {
               <i className={s.avatar} style={{ background: SWATCH[t] }} />
               <p>
                 <strong>{groups.length > 1 ? `Rider ${t + 1}` : 'Rider'}</strong>
-                <span>What the rider gets</span>
+                <span>{short ? 'The list you send has the streets too' : 'What the rider gets'}</span>
               </p>
               {groups.length > 1 && (
                 <div className={s.tabs} role="group" aria-label="Choose a rider">
@@ -516,7 +526,10 @@ export default function Planner() {
             </div>
             <div className={s.chat}>
               <div className={s.bubble}>
-                <p ref={typedRef} className={s.typed} dangerouslySetInnerHTML={{ __html: escapeHtml(shownText) }} />
+                <div className={s.typing}>
+                  {mode3d && <p className={s.typed} aria-hidden="true">{shownText}</p>}
+                  <p ref={typedRef} className={s.typed} dangerouslySetInnerHTML={{ __html: escapeHtml(shownText) }} />
+                </div>
                 <p className={s.bMeta}>
                   7:33 am
                   <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">

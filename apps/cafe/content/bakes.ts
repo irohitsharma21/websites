@@ -157,7 +157,7 @@ export const NOTES = [
   { t: 5 * 60 + 42, label: 'Pav goes in', row: 1 },
   { t: 19 * 60, label: 'Last chai orders 8:30', row: 0 },
   { t: 21 * 60 + 25, label: 'Bread sliced for rusk', row: 0 },
-  { t: 22 * 60 + 45, label: 'Dough mixed for morning', row: 0 },
+  { t: 22 * 60 + 45, label: 'Dough mixed for morning', row: 1 },
 ]
 
 export const CAFE = [

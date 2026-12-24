@@ -2,6 +2,8 @@
 .backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; --d0: .2s; }
 .leaving { opacity: 0; transform: translateY(-26px); }
 .late { --d0: .38s; }
+/* every entrance is long over: the piece is up and lit from its first frame, and the endless motion carries on */
+.dressed { --d0: -30s; }
 .still *, .still *::before, .still *::after { animation: none !important; }
 @media (min-width: 768px) { .canopy { --k: 1; --k2: 1.05; } }
 @media (min-width: 1800px) { .canopy { --k: 1.15; --k2: 1.25; } }
@@ -115,7 +117,7 @@
 .stage .tealight { display: none; }
 @media (min-width: 1100px) { .stage .tealight { display: block; } }
 
-.chandDrop { position: absolute; top: 0; left: 50%; width: min(80vw, calc(580px * var(--k))); transform: translateX(-50%); }
+.chandDrop { position: absolute; top: 0; left: 50%; width: min(86vw, calc(580px * var(--k))); transform: translateX(-50%); }
 .chand { width: 100%; height: auto; overflow: visible; transform-origin: 50% 0; animation: lower 1.3s cubic-bezier(.3, 1.15, .4, 1) both; animation-delay: var(--d0); }
 .live .chand { animation: none; }
 .live .chandDrop { animation: lowerWrap 1.3s cubic-bezier(.3, 1.15, .4, 1) both; animation-delay: var(--d0); }
@@ -129,3 +131,20 @@
   .mandala, .spots { animation-name: none; opacity: 1; }
   .spots { opacity: .6; }
 }
+
+.shelf .diyas { left: var(--gutter); right: var(--gutter); bottom: 16px; justify-content: space-between; gap: 0; }
+.shelf .diya:nth-child(n+4) { display: block; }
+
+/* a phone with room to spare: a full row of diyas between the name and the words */
+@media (max-width: 767px) {
+  .stage .mandalaB { top: 58%; --k2: .66; }
+}
+@media (max-width: 767px) and (max-height: 779px) {
+  .stage .string { --len: min(var(--m), 7); --up: min(var(--um), 4); }
+}
+@media (max-width: 767px) and (min-height: 780px) {
+  .stage { --k2: .82; }
+  .stage .diyas { left: var(--gutter); bottom: calc(var(--tabs) + 158px); justify-content: space-between; gap: 0; }
+  .stage .diya:nth-child(n+4) { display: block; }
+}
+@media (max-width: 359px) { .stage .diya:nth-child(n+3) { display: none; } }

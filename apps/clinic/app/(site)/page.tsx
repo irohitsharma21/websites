@@ -96,7 +96,7 @@ export default function Home() {
       <section className={s.promiseBand} aria-labelledby="promise-h">
         <div className={`wrap ${s.promise}`}>
           <h2 id="promise-h" className={s.quote}>
-            <T en="“Doctor ne tasalli se dekha.”" hi="“डॉक्टर ने तसल्ली से देखा।”" />
+            <T en="Tasalli means ease, not hurry." hi="तसल्ली यानी इत्मीनान, जल्दबाज़ी नहीं।" />
           </h2>
           <ul className={s.promises}>
             {PROMISES.map((p) => (

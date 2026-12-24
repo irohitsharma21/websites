@@ -1,5 +1,8 @@
-.poster { position: relative; height: 100svh; min-height: 620px; margin-top: calc(var(--bar-h) * -1); overflow: clip; isolation: isolate; contain: paint; }
-.wall, .reveal { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.poster {
+  --bg: #2E2340; --ink: #FFF3DC; --ink2: #EBDCC6; --title: #8C7AA3; --line2: rgba(255, 243, 220, .5);
+  --btn: #FFC82E; --btn-ink: #2B2136; --vig: 1; --cord: #B07A12;
+  --pool-a: rgba(255, 158, 44, .82); --pool-b: rgba(222, 96, 24, .46); --gold-a: #FFF4B4; --gold-b: #FFCB2B;
+  background: #2E2340; color: var(--ink); position: relative; height: 100svh; min-height: 620px; margin-top: calc(var(--bar-h) * -1); overflow: clip; isolation: isolate; contain: paint; }
 .wall { position: absolute; inset: 0; z-index: 0; opacity: var(--vig); transition: opacity .9s var(--ease);
   background: radial-gradient(115% 85% at 50% 42%, rgba(18, 9, 26, 0) 38%, rgba(18, 9, 26, .62) 100%), linear-gradient(180deg, rgba(18, 9, 26, .35), rgba(18, 9, 26, 0) 30%); }
 
@@ -24,7 +27,7 @@
 .title { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 6svh;
   font-weight: 700; font-size: 34.5vw; line-height: .8; letter-spacing: -0.035em; text-align: center; white-space: nowrap; user-select: none; }
 .title > span { display: block; }
-.paint { z-index: 1; color: var(--title); transition: color .9s var(--ease); }
+.paint { z-index: 2; color: var(--title); transition: color .9s var(--ease); }
 .title i { display: inline-block; font-style: normal; }
 .paint i { animation: letter 1.1s var(--ease) both; }
 @keyframes letter { from { opacity: 0; transform: translateY(.28em) scaleY(1.12); } }
@@ -34,12 +37,23 @@
 
 .reveal { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; --cy: calc(var(--d) + var(--w) * .6); }
 .reveal[data-on='true'] { opacity: 1; }
-.pool { position: absolute; inset: 0; background: radial-gradient(circle at var(--x) var(--cy), var(--pool-a) 0, var(--pool-b) calc(var(--w) * .8 + 60px), transparent calc(var(--w) * 1.6 + 170px)); }
+.pool { position: absolute; inset: 0; background: radial-gradient(circle at var(--x) var(--cy), var(--pool-a) 0, var(--pool-b) calc(var(--w) * .8 + 60px), transparent calc(var(--w) * 1.9 + 260px)); }
 .lit { color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: radial-gradient(circle at var(--x) var(--cy), var(--gold-a) 0, var(--gold-b) calc(var(--w) * .7 + 40px), transparent calc(var(--w) * 1.5 + 150px)); }
+  background-image: radial-gradient(circle at var(--x) var(--cy), var(--gold-a) 0, var(--gold-b) calc(var(--w) * .8 + 60px), transparent calc(var(--w) * 1.9 + 260px)); }
 
-.drop { position: absolute; top: 0; left: var(--x); z-index: 3; width: var(--w); margin-left: calc(var(--w) / -2); animation: lower 1.5s var(--ease) both; pointer-events: none; }
-@keyframes lower { from { transform: translateY(-105%); } }
+.paint { transition: color .8s var(--ease), text-shadow .8s var(--ease); }
+.poster[data-glow='1'] .paint { color: #A8855F; }
+.poster[data-glow='2'] .paint { color: #C99A45; }
+.poster[data-glow='3'] .paint { color: #EDB62F; text-shadow: 0 0 .16em rgba(255, 176, 40, .4); }
+.poster[data-glow='4'] .paint { color: #FFCB2B; text-shadow: 0 0 .2em rgba(255, 176, 40, .6); }
+/* cane throws its own ribs of shadow on the wall */
+.rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at var(--x) var(--cy), rgba(58, 20, 34, .55) 0deg 1.4deg, rgba(58, 20, 34, 0) 3.4deg 7deg, rgba(58, 20, 34, .55) 9deg);
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--cy), transparent calc(var(--w) * .42), #000 calc(var(--w) * .6), transparent calc(var(--w) * 1.35 + 90px)); mask-image: radial-gradient(circle at var(--x) var(--cy), transparent calc(var(--w) * .42), #000 calc(var(--w) * .6), transparent calc(var(--w) * 1.35 + 90px)); }
+/* the lower wall stays in shadow so the small text is always readable */
+.shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(0deg, rgba(30, 16, 38, .94) 0, rgba(30, 16, 38, .8) 15%, rgba(30, 16, 38, 0) 34%), linear-gradient(180deg, rgba(30, 16, 38, .82) 0, rgba(30, 16, 38, 0) 19%); }
+.pull { position: absolute; left: 50%; bottom: 62%; width: 44px; margin-left: -22px; height: calc(var(--d) + 40px); }
+.drop { position: absolute; top: 0; left: var(--x); z-index: 3; width: var(--w); margin-left: calc(var(--w) / -2); animation: lower 1.1s var(--ease) both; pointer-events: none; }
+@keyframes lower { from { transform: translateY(-9%); } }
 .arm { position: relative; height: calc(var(--d) + var(--w)); transform-origin: 50% 0; will-change: transform; }
 .cord { position: absolute; left: 50%; top: -30px; width: max(2px, calc(var(--w) * .0105)); transform: translateX(-50%); height: calc(var(--d) + 32px); background: #7A4B09; }
 .bob { position: absolute; left: 0; top: var(--d); width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 50%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

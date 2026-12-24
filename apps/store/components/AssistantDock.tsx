@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import s from './assistant.module.css'
 
@@ -10,12 +10,43 @@ export function AssistantDock() {
   const [open, setOpen] = useState(false)
   const [used, setUsed] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
+  const [tuck, setTuck] = useState(false)
+  useEffect(() => {
+    let raf = 0
+    const check = () => {
+      raf = 0
+      const b = btn.current
+      if (!b) return
+      const w = b.offsetWidth, h = b.offsetHeight, pad = 10
+      const right = document.documentElement.clientWidth - 14 + pad, bottom = window.innerHeight - 14 + pad
+      const left = right - w - pad * 2, top = bottom - h - pad * 2
+      let hit = false
+      document.querySelectorAll('main [role=switch], main [data-clear], main button[type=submit]').forEach((el) => {
+        const r = el.getBoundingClientRect()
+        if (r.width && r.right > left && r.left < right && r.bottom > top && r.top < bottom) hit = true
+      })
+      setTuck(hit)
+    }
+    const ask = () => { if (!raf) raf = requestAnimationFrame(check) }
+    ask()
+    window.addEventListener('scroll', ask, { passive: true })
+    window.addEventListener('resize', ask)
+    const mo = new MutationObserver(ask)
+    const main = document.getElementById('main')
+    if (main) mo.observe(main, { childList: true, subtree: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      mo.disconnect()
+      window.removeEventListener('scroll', ask)
+      window.removeEventListener('resize', ask)
+    }
+  }, [])
   const close = () => {
     setOpen(false)
     btn.current?.focus()
   }
   return (
-    <div className={s.dock}>
+    <div className={s.dock} data-tuck={tuck && !open}>
       {used && (
         <div className={s.holder} data-open={open}>
           <Panel open={open} onClose={close} />

@@ -39,7 +39,7 @@ export function Tree({ className, seed = 7, night = false }: { className?: strin
     })
   }
   return (
-    <svg className={className} viewBox="0 0 420 640" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="-6 0 432 640" overflow="visible" aria-hidden="true" focusable="false">
       <path d="M192 640C198 560 184 500 202 420C210 380 204 330 208 280H234C232 340 242 390 238 430C230 510 246 570 244 640Z" fill={night ? '#0b1338' : '#7a5230'} />
       <path d="M214 410C180 366 150 344 116 326M228 392C262 346 292 336 326 306" fill="none" stroke={night ? '#0b1338' : '#7a5230'} strokeWidth="15" strokeLinecap="round" />
       <g>

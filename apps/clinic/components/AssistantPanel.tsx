@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { createAssistant, type KbEntry } from '@rohit/kit/assistant'
-import { entries, MEDICAL_RE, STARTERS, TEXT, type Entry } from '@/content/kb'
+import { entries, isEmergency, isOtherService, MEDICAL_RE, STARTERS, TEXT, type Entry } from '@/content/kb'
 import type { L } from '@/content/data'
 import { T, TL } from './T'
 import { ArrowRight, Close } from './Icons'
@@ -51,6 +51,11 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
   }, [msgs])
 
   function answer(q: string): Msg {
+    // First, before every other rule: no booking button and no suggestions on this answer.
+    if (isEmergency(q)) return { from: 'bot', text: TEXT.emergency }
+    if (isOtherService(q) && !MEDICAL_RE.test(q.replace(/\b(treat|treatment|ilaj|ilaaj)\b|इलाज/gi, ' '))) {
+      return { from: 'bot', text: TEXT.otherService, action: byId.get('book')!.action, chips: ['departments', 'contact', 'tests'] }
+    }
     if (MEDICAL_RE.test(q.replace(/(general|family) medicine|medicine (doctor|department)|medical store|जनरल मेडिसिन|दवा (की )?दुकान/gi, ' '))) {
       return { from: 'bot', text: TEXT.medical, action: byId.get('book')!.action, chips: ['departments', 'emergency'] }
     }

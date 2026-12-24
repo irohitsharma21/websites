@@ -165,12 +165,13 @@
 .board {
   position: absolute;
   z-index: 3;
-  left: 0;
-  bottom: 5%;
+  right: 1.5rem;
+  /* on a phone it is slim and sits above the word, clear of the token and of the Hindi vowel sign */
+  top: -2.6vw;
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.35rem 0.8rem 0.35rem 0.9rem;
+  padding: 0.05rem 0.6rem 0.05rem 0.75rem;
   background: var(--ink-field);
   color: #fff;
   border-radius: 0.7rem;
@@ -189,7 +190,7 @@
 }
 .boardNum {
   min-width: 1.4em;
-  font-size: 1.9rem;
+  font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -314,19 +315,27 @@
     top: calc(var(--g) * 0.34);
   }
   .stage {
+    /* the still life starts where the giant word ends, so the name always reads whole */
+    --w: min(46vw, 38rem);
     position: absolute;
-    right: -4vw;
-    top: -3.75rem;
-    width: min(56vw, 52rem);
+    left: calc(var(--gutter) + var(--g) * 2.7 - var(--w) * 0.1);
+    top: calc(var(--g) * 0.05);
+    width: var(--w);
     height: auto;
     aspect-ratio: 94 / 76;
     margin: 0;
   }
+  /* the steam thins out before the edge of its picture */
+  .canvas {
+    mask-image: linear-gradient(to bottom, transparent, #000 16%);
+  }
   .board {
-    left: auto;
     right: 9%;
-    bottom: auto;
-    top: 5rem;
+    top: 1rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.9rem;
+  }
+  .boardNum {
+    font-size: 1.9rem;
   }
   .ask {
     margin-top: 0;

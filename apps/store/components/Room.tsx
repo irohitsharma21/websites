@@ -10,8 +10,23 @@ import s from '@/app/home.module.css'
 
 const images = imagesJson as unknown as Record<string, ImgEntry>
 
+let reached = false // once per page load
+
 export function Room() {
-  const { lit, allOn, allOff } = useShop()
+  const { lit, allOn, allOff, ready } = useShop()
+  const stage = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = stage.current
+    if (!el || !ready || reached) return
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      reached = true
+      io.disconnect()
+      allOn()
+    }, { threshold: 0.45 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ready, allOn])
   const pan = useRef<HTMLDivElement>(null)
   const off = images['room/room-off']
   const on = images['room/room-on']
@@ -29,7 +44,7 @@ export function Room() {
         <h2 id="room">All twelve, in one room.</h2>
         <p>{n === 0 ? 'Nobody has switched anything on yet.' : all ? 'Every lamp in the shop is on.' : `${n} of ${lamps.length} on. The room follows the page.`}</p>
       </div>
-      <div className={s.roomStage}>
+      <div className={s.roomStage} ref={stage}>
         <div className={s.roomPan} ref={pan} tabIndex={0} role="img" aria-label="A long console with five table lamps, two floor lamps, three pendants and two wall lights, in a plum room">
           <div className={s.roomPic}>
             <Picture img={off} alt="" sizes={sizes} placeholder="none" imgClassName={s.roomImg} draggable={false} />

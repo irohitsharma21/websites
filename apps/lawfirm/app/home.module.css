@@ -76,7 +76,7 @@
 .stageWrap {
   position: relative;
   z-index: 2;
-  margin: -34vw -13vw 0;
+  margin: -23vw -8vw 0;
   aspect-ratio: 1;
   animation: lift 1.2s var(--ease) 0.1s both;
 }
@@ -134,10 +134,7 @@
   background: var(--warm);
   color: #2c060b !important;
   text-decoration: none;
-  font-size: 0.875rem;
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 1.125rem;
   box-shadow: 0 0.5rem 0 -0.25rem rgba(0, 0, 0, 0.35);
   transition:
     transform 0.3s var(--ease),

@@ -48,10 +48,9 @@ export default function Home() {
                   <Land kind="stretch" as="span" className={`${s.fig} num`}>{groupIN(p.price)}</Land>
                 </p>
                 <div className={s.planText}>
+                  <p className={s.per}>{p.per}</p>
                   <h3 className="display2">{p.name}</h3>
-                  <p>
-                    <strong>{p.per}.</strong> {p.line}
-                  </p>
+                  <p>{p.line}</p>
                 </div>
               </li>
             ))}
@@ -70,9 +69,12 @@ export default function Home() {
       </section>
 
       <section className={`${s.sec} ${s.dark}`}>
-        <div className="wrap">
-          <div className={s.head}>
+        <div className={s.floor}>
+          <div className={`wrap ${s.floorH}`}>
             <Land as="h2" className="display">What is on the floor</Land>
+          </div>
+          <img className={s.floorBar} src="/floor-bar.webp" width={1920} height={660} loading="lazy" decoding="async" alt="A steel barbell loaded with black 20 kg Bhaar plates" />
+          <div className={`wrap ${s.floorP}`}>
             <p className="lede">No treadmills facing a television, no machines with a queue. This is everything we own.</p>
           </div>
         </div>

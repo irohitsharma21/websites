@@ -4,10 +4,7 @@
 }
 .label {
   display: block;
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
   margin-bottom: 0.4rem;
 }
 .row {
@@ -48,10 +45,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
   color: var(--ink-2);
 }
 .clear:hover,
@@ -98,10 +92,7 @@
 }
 .count {
   margin-top: var(--line);
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
   color: var(--red);
 }
 .results {

@@ -306,10 +306,82 @@ export const TEXT = {
     `I do not know that: it is not written on this website. Please call the front desk on ${clinic.phone} (${clinic.deskHours.en}). I can also help you book a time.`,
     `यह मुझे नहीं पता: यह इस वेबसाइट पर लिखा नहीं है। फ़्रंट डेस्क पर ${clinic.phone} पर फ़ोन करें (${clinic.deskHours.hi})। मैं समय बुक करने में भी मदद कर सकता हूँ।`,
   ),
+  emergency: l(
+    'Call 112 or go to the nearest hospital now. This clinic does not handle emergencies.',
+    'अभी 112 पर फ़ोन करें या सबसे नज़दीकी अस्पताल जाएँ। इस क्लिनिक में इमरजेंसी का इलाज नहीं होता।',
+  ),
+  otherService: l(
+    `That is not among the services on this website, so I cannot say the clinic offers it. The departments here are: ${departments.map((d) => d.name.en).join(', ')}. To check, call the front desk on ${clinic.phone} (${clinic.deskHours.en}), or book a time to ask a doctor.`,
+    `यह इस वेबसाइट पर लिखी सेवाओं में नहीं है, इसलिए मैं नहीं कह सकता कि यह यहाँ होता है। यहाँ के विभाग हैं: ${departments.map((d) => d.name.hi).join(', ')}। पक्का करने के लिए फ़्रंट डेस्क पर ${clinic.phone} पर फ़ोन करें (${clinic.deskHours.hi}), या डॉक्टर से पूछने के लिए समय बुक करें।`,
+  ),
   medical: l(
     'I am sorry, I cannot give medical advice or suggest medicines, doses or treatment. Only a doctor who examines you can do that. I can help you find the right doctor and a free time. If it is an emergency, call 112 or go to the nearest hospital now.',
     'माफ़ कीजिए, मैं इलाज की सलाह नहीं दे सकता और न दवा, ख़ुराक या इलाज बता सकता हूँ। यह सिर्फ़ वही डॉक्टर कर सकते हैं जो आपको देखें। मैं सही डॉक्टर और खाली समय खोजने में मदद कर सकता हूँ। इमरजेंसी हो तो अभी 112 पर फ़ोन करें या सबसे पास के अस्पताल जाएँ।',
   ),
+}
+
+/**
+ * Anything that sounds like an emergency, in English, Hinglish and Hindi. Checked before every other rule.
+ * It is wide on purpose: sending somebody to hospital once too often is the safe mistake.
+ */
+const EMERGENCY_LATIN = [
+  '(chest|heart).{0,24}(pain|ache|aching|tight|pressure|heavy|heaviness|hurt|burning|squeez|dard|jakad)',
+  '(pain|ache|tightness|pressure|heaviness|dard).{0,24}(chest|heart|seen[ae]|chh?aa?ti)',
+  'heart ?attack|cardiac arrest|heart (has )?stopped',
+  '(cant|wont|cannot|can not|unable to|not able to|difficulty|difficult|trouble|hard|struggling|problem|not|stopped|isnt|no).{0,14}breath',
+  'breath.{0,16}(problem|difficult|trouble|short|less|stopped|heavy)|short(ness)? of breath|breathless|gasping|suffocat|chok(e|ing)',
+  '(heavy|heavily|severe|badly|lots? of|too much|profuse|non ?stop|wont stop|not stopping).{0,16}(bleed|blood)',
+  '(bleed|blood).{0,24}(heavy|heavily|badly|a lot|too much|wont stop|not stop|doesnt stop|non ?stop|everywhere)',
+  '(vomit|cough|throw)\\w*( up)? blood|blood (in|while) (vomit|cough)',
+  'faint(ed|ing|s)?\\b|passed out|passing out|blacked out|unconscious|collapsed|lost consciousness|unresponsive',
+  '(not|wont|isnt|doesnt|cant|stopped|no).{0,12}(respon|waking|wake up|moving)',
+  'stroke|paralys|(face|mouth).{0,12}(droop|twist|crooked)|slurr|(one side|arm|face).{0,20}(numb|weak)',
+  'poison|overdose|swallow.{0,24}(bleach|acid|phenyl|battery|coin|tablets|pills|kerosene)|snake ?bit|bitten by a snake',
+  'seizure|convuls|(having|had|got|getting|has) fits|suicid|kill (my|him|her)self|electric shock|serious accident|severe burn',
+  '(seen[ae]|sine|sina|chh?aa?ti|dil).{0,24}(dard|pain|jakd|bhari|jalan|dabav|takleef|taklif)',
+  '(saa?ns|saa?s|swas).{0,30}(nah?i|nhi|phool|phul|fool|ful|ruk|dikkat|taklee?f|takleef|problem|mushkil|atak|pareshani)|dam ghut',
+  '(khoo?n|blood).{0,30}(ruk|beh|bah rah|band na?h|ulti|bahut nikal|nikal raha)|(bahut|zyada) (khoo?n|blood|bleeding)|bleeding.{0,20}(ruk|bahut|zyada|band)',
+  'behosh|hosh (me|mein|mai|nah?i|nhi)|lakwa|laqwa|(muh|munh|mooh|chehra).{0,12}t[ei]dh|dil ka daur|mirgi|daura (pad|aa)',
+  'z[ae]ha?r|jah[ae]r|saa?np ne|(bacch?a|bachh?a|bacch?i|bachh?i|baby|shishu).{0,24}(hil|jawab|response|uth|hosh|reply).{0,8}(nah?i|nhi)',
+]
+// written without nukta and with anusvara only: the question is put in the same form before it is compared
+const EMERGENCY_HI = [
+  '(सीने|सीना|छाती|दिल|हार्ट|चेस्ट).{0,24}(दर्द|जकड़|जकड|भारी|दबाव|जलन|पेन|तकलीफ)',
+  'हार्ट ?अटैक|दिल का दौरा|(दौरा|दौरे) (पड|आ)|मिर्गी',
+  '(सांस|सास|श्वास).{0,30}(नही|फूल|रुक|रूक|तकलीफ|दिक्कत|मुश्किल|परेशानी|अटक|उखड)|दम घुट',
+  '(खून|रक्त|ब्लड|ब्लीडिंग).{0,30}(बह|रुक|रूक|बंद नही|उल्टी|निकल रहा|ज्यादा)|(बहुत|ज्यादा) (खून|ब्लीडिंग)|रक्तस्राव|खून की उल्टी',
+  'बेहोश|होश (मे|नही)|लकवा|फालिज|पक्षाघात|स्ट्रोक|(मुंह|चेहरा).{0,12}टेढ',
+  'जहर|पॉइजन|प्वाइजन|ओवरडोज|सांप ने|आत्महत्या|करंट लग',
+  '(बच्चा|बच्ची|बच्चे|बेबी|शिशु).{0,30}(हिल|जवाब|होश|उठ|प्रतिक्रिया|रिस्पॉन्स|रेस्पॉन्स).{0,10}नही',
+]
+const EMERGENCY_RE = new RegExp([...EMERGENCY_LATIN, ...EMERGENCY_HI].join('|'))
+const plain = (q: string) =>
+  q
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f\u093c'\u2019`]/g, '')
+    .replace(/\u0901/g, '\u0902')
+    .replace(/नहीं/g, 'नही')
+    .replace(/में/g, 'मे')
+    .replace(/[^a-z0-9\u0900-\u097f]+/g, ' ')
+    .trim()
+
+export function isEmergency(q: string) {
+  // physiotherapy after a stroke that is over is an ordinary question
+  const p = plain(q)
+    .replace(/(blood|khoo?n|खून|ब्लड) (ki |ka |की |का )?(test|report|sample|jaa?nch|जांच|टेस्ट|रिपोर्ट)\S*|(phone|desk|website|site|page|nobody|call) (\w+ ){0,2}not respond\w*/g, ' ')
+    .replace(/(exercise|physio\w*|therapy|rehab\w*|recovery) (for |after |from |post )?(a |an |my |his |her )?(old )?(stroke|paralysis)|(after|post) (a |an |my |his |her )?stroke (exercise|physio\w*|therapy|rehab\w*|recovery)|(लकवे|लकवा|स्ट्रोक) के बाद (की )?(कसरत|फिजियो\S*)/g, ' ')
+  return EMERGENCY_RE.test(p)
+}
+
+/** Services people ask any clinic about that are not on this website. "After an operation" is physiotherapy; an operation is not. */
+const OTHER_SERVICE_RE =
+  /surger|surgeon|surgical|operation|operate|transplant|bypass|angioplast|cardiolog|\bheart\b|neuro|\bbrain\b|dialysis|nephrolog|urolog|\bkidney|cancer|oncolog|chemo|cataract|\beyes?\b|ophthalm|\bent (doctor|specialist)|psychiat|\bivf\b|c section|caesarean|cesarean|childbirth|normal delivery|endoscop|liposuction|botox|सर्जरी|सर्जन|ऑपरेशन|आपरेशन|ट्रांसप्लांट|डायलिसिस|कैंसर|मोतियाबिंद|(दिल|हार्ट|आंख\S*|दिमाग|किडनी) (का|की|के)/
+export function isOtherService(q: string) {
+  const p = plain(q)
+    .replace(/(after|post|following) (\w+ ){0,4}(surgery|operation)|(surgery|operation) ke baa?d|(सर्जरी|ऑपरेशन) के बाद|hours of operation|operation (hours|timings?)|operating hours/g, ' ')
+  if (/\becg\b|ईसीजी|exercise|physio|rehab|kasrat|कसरत|फिजियो/.test(p)) return false
+  return OTHER_SERVICE_RE.test(p)
 }
 
 /** Questions that ask for advice rather than information. Checked before the knowledge base. */

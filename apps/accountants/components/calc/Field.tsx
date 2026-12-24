@@ -22,6 +22,7 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
   const id = useId()
   const [focused, setFocused] = useState(false)
   const [text, setText] = useState('')
+  const [capped, setCapped] = useState(false)
   const shown = focused ? text : value === null ? '' : grp(value, Number.isInteger(value) ? 0 : Math.min(decimals, String(value).split('.')[1]?.length ?? 0))
   return (
     <div className={s.field}>
@@ -41,7 +42,7 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
           inputMode={decimals ? 'decimal' : 'numeric'}
           autoComplete="off"
           value={shown}
-          aria-describedby={hint ? `${id}-h` : undefined}
+          aria-describedby={hint || capped ? `${id}-h` : undefined}
           onFocus={(e) => {
             setText(value === null ? '' : String(value))
             setFocused(true)
@@ -51,15 +52,17 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
           onBlur={() => setFocused(false)}
           onChange={(e) => {
             let t = e.target.value.replace(/[^\d.]/g, '')
-            if (!decimals) t = t.replace(/\./g, '')
             const dot = t.indexOf('.')
-            if (dot !== -1) t = t.slice(0, dot + 1) + t.slice(dot + 1).replace(/\./g, '').slice(0, decimals)
+            // a whole-number field keeps the point on screen while you type: dropping it would turn 2.5 into 25
+            if (dot !== -1) t = t.slice(0, dot + 1) + t.slice(dot + 1).replace(/\./g, '').slice(0, decimals || 2)
             if (t === '' || t === '.') {
               setText(t)
+              setCapped(false)
               onChange(null)
               return
             }
-            let n = Number(t)
+            let n = decimals ? Number(t) : Math.trunc(Number(t))
+            setCapped(n > max)
             if (n > max) {
               n = max
               t = String(max)
@@ -87,9 +90,9 @@ export function NumField({ label, value, onChange, prefix, suffix, max, decimals
           data-noprint
         />
       )}
-      {hint && (
+      {(hint || capped) && (
         <p id={`${id}-h`} className={s.hint}>
-          {hint}
+          {capped ? `This works up to ${prefix ?? ''}${grp(max, 0)}${suffix ? (suffix === '%' ? '%' : ` ${suffix}`) : ''}, so that is what is used.` : hint}
         </p>
       )}
     </div>

@@ -20,8 +20,8 @@
 }
 :root[data-lit='1'] { --bg: #47344B; --panel: #543E58; --title: #5E4860; }
 :root[data-lit='2'] { --bg: #57394A; --panel: #664557; --glow: rgba(255, 184, 92, .4); --title: #714C5C; }
-:root[data-lit='3'] { --bg: #E9BF82; --panel: #F3D4A3; --ink: #2B2136; --btn: #3B2F4A; --btn-ink: #FFE7B0; --glow: rgba(255, 247, 224, .85); --err: #8E1F0B; color-scheme: light; --title: #3B2F4A; --vig: 0; --cord: #B07A12; --pool-a: rgba(255, 250, 232, .85); --pool-b: rgba(255, 240, 205, .35); --gold-a: #6B2E12; --gold-b: #4A2A3C; }
-:root[data-lit='4'] { --bg: #F6DDAE; --panel: #FCEBCB; --ink: #2B2136; --btn: #3B2F4A; --btn-ink: #FFE7B0; --glow: rgba(255, 252, 240, .9); --err: #8E1F0B; color-scheme: light; --title: #3B2F4A; --vig: 0; --cord: #B07A12; --pool-a: rgba(255, 252, 240, .9); --pool-b: rgba(255, 244, 214, .4); --gold-a: #6B2E12; --gold-b: #4A2A3C; }
+:root[data-lit='3'] { --bg: #FFBE2E; --panel: #FFD672; --ink: #2B2136; --btn: #3B2F4A; --btn-ink: #FFE7B0; --glow: rgba(255, 247, 224, .85); --err: #8E1F0B; color-scheme: light; --title: #3B2F4A; --vig: 0; --cord: #B07A12; --pool-a: rgba(255, 250, 232, .85); --pool-b: rgba(255, 240, 205, .35); --gold-a: #6B2E12; --gold-b: #4A2A3C; }
+:root[data-lit='4'] { --bg: #FFC93F; --panel: #FFDC84; --ink: #2B2136; --btn: #3B2F4A; --btn-ink: #FFE7B0; --glow: rgba(255, 252, 240, .9); --err: #8E1F0B; color-scheme: light; --title: #3B2F4A; --vig: 0; --cord: #B07A12; --pool-a: rgba(255, 252, 240, .9); --pool-b: rgba(255, 244, 214, .4); --gold-a: #6B2E12; --gold-b: #4A2A3C; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 24px; }
 body {
@@ -48,3 +48,6 @@ html { overflow-x: clip; }
   :root { transition-duration: .2s; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
 }
+
+/* over the poster the header sits on the dark top of the wall, whatever the page below is doing */
+body:has([data-poster]) > header { --ink: #FFF3DC; --ink2: #EBDCC6; color: #FFF3DC; }

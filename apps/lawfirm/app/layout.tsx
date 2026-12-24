@@ -38,8 +38,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: noticeScript }} />
       </head>
       <body>
-        {children}
         <NoticeSlip />
+        {children}
       </body>
     </html>
   )

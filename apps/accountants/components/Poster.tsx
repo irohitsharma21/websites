@@ -167,8 +167,8 @@ export function Poster({ asOn }: { asOn: string }) {
               </span>
             </p>
             <span className={s.stamp} aria-hidden="true">
-              FILED
-              <small>ON TIME</small>
+              READY
+              <small>TO FILE</small>
             </span>
             <svg className={s.pen} viewBox="0 0 320 36" aria-hidden="true" focusable="false">
               <path d="M0 18 L40 9 V27 Z" fill="#C9A24B" />

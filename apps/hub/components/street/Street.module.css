@@ -47,7 +47,7 @@
 .wa:active { transform: translateY(1px); box-shadow: none; }
 
 /* the line, behind the rooftops */
-.poster { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: calc(var(--sh) - 0.2em); font-size: var(--fs); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.5s var(--ease); }
+.poster { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: calc(var(--sh) - 0.02em); font-size: var(--fs); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.5s var(--ease); }
 .poster[data-away] { opacity: 0; transform: translateY(0.3em); }
 .line { margin: 0; font-family: var(--font-d); font-weight: 700; font-size: 1em; line-height: 0.95; letter-spacing: -0.04em; color: #fff3da; white-space: nowrap; }
 .row { display: block; }

@@ -8,7 +8,6 @@ export interface Stop {
   id: string
   time: string
   ampm: string
-  scene: string
   q: string
   a: string
   more: string
@@ -186,7 +185,7 @@ export function DayJourney({ stops }: { stops: Stop[] }) {
       (entries) => {
         for (const e of entries) if (e.isIntersecting) e.target.setAttribute('data-in', '')
       },
-      { threshold: 0.3 },
+      { threshold: 0.12 },
     )
     el.querySelectorAll('[data-stop]').forEach((n) => io.observe(n))
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -216,7 +215,7 @@ export function DayJourney({ stops }: { stops: Stop[] }) {
         </header>
         {stops.map((st) => (
           <article key={st.id} className={`wrap ${s.stop}`} data-stop data-art={st.art}>
-            <p className={s.big} aria-hidden="true">
+            <p className={s.big}>
               {st.time}
               <small>{st.ampm}</small>
             </p>
@@ -226,9 +225,6 @@ export function DayJourney({ stops }: { stops: Stop[] }) {
                 {st.art === 'bus' ? <Bus className={s.artBus} /> : null}
               </div>
               <div className={s.text}>
-                <p className={s.when}>
-                  {st.time} {st.ampm} · {st.scene}
-                </p>
                 <h3>{st.q}</h3>
                 <p className={s.answer}>{st.a}</p>
                 <p className={s.more}>{st.more}</p>

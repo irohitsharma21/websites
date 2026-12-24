@@ -7,6 +7,8 @@
 }
 .cafe {
   margin-top: clamp(90px, 14vw, 170px);
+  /* the tilted picture may stick out above, never sideways */
+  overflow-x: clip;
   background: var(--ink);
   color: var(--bg);
   transition: background-color 0.7s var(--ease), color 0.7s var(--ease);

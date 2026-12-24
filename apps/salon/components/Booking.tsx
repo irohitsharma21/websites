@@ -240,7 +240,27 @@ export default function Booking() {
     const ro = new ResizeObserver(() => measureRef.current())
     ro.observe(board)
     document.fonts?.ready.then(() => measureRef.current()).catch(() => {})
-    return () => ro.disconnect()
+    // who and when are sticky on wide screens: when they move against the board, the ribbon follows
+    let raf = 0
+    let seen = -1
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const tiles = tilesRef.current
+        if (!tiles) return
+        const y = Math.round(tiles.getBoundingClientRect().top - board.getBoundingClientRect().top)
+        if (y === seen) return
+        seen = y
+        measureRef.current()
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   useEffect(() => {
@@ -304,7 +324,7 @@ export default function Booking() {
           <div className={s.head}>
             <h3 id="what-h">What</h3>
             <p>
-              <span>Add as many as you like.</span>
+              <span>{picked === DEFAULT_PICK ? 'Two are picked as an example. Tap any to change.' : 'Add as many as you like.'}</span>
             </p>
           </div>
           {groups.map((g) => (
@@ -339,7 +359,7 @@ export default function Booking() {
           ))}
         </section>
 
-        <section className={s.col} id="who" aria-labelledby="who-h">
+        <section className={`${s.col} ${s.stay}`} id="who" aria-labelledby="who-h">
           <div className={s.head}>
             <h3 id="who-h">Who</h3>
             <p aria-live="polite" data-tone={why || eligible.length === 0 ? 'warn' : undefined}>
@@ -374,7 +394,7 @@ export default function Booking() {
           </div>
         </section>
 
-        <section className={s.col} id="when" aria-labelledby="when-h">
+        <section className={`${s.col} ${s.stay}`} id="when" aria-labelledby="when-h">
           <div className={s.band2} ref={band2Ref} aria-hidden="true" />
           <div className={s.head}>
             <h3 id="when-h">When</h3>

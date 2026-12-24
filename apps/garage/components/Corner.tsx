@@ -18,7 +18,8 @@ import s from './Corner.module.css'
 
 const NF = corner.frames
 const LAST = NF - 1
-const T = { hero: 0.045, apart: 0.36, parts: 0.86, back: 0.965 }
+const T = { hero: 0.045, apart: 0.35, parts: 0.83, back: 0.935 }
+const CLOSED = 11 // from this frame down the corner reads as closed, so "Back together" is true
 const AT = parts.map((p) => (corner.parts as Record<string, { at: number[][] }>)[p.id].at)
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
@@ -213,7 +214,7 @@ export function Corner() {
         tally.current.style.opacity = String(so)
         tally.current.style.visibility = so < 0.02 ? 'hidden' : 'visible'
       }
-      const ph = p < 0.15 ? -1 : p >= T.parts ? 8 : clamp(Math.floor(((p - T.apart) / (T.parts - T.apart)) * 8), 0, 7)
+      const ph = p < 0.15 ? -1 : p >= T.parts && f <= CLOSED ? 8 : clamp(Math.floor(((p - T.apart) / (T.parts - T.apart)) * 8), 0, 7)
       if (ph !== activeRef.current) {
         activeRef.current = ph
         setActive(ph)

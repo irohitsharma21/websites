@@ -46,7 +46,7 @@ export function Product({ slug }: { slug: string }) {
           <p className={s.kind}>{lamp.kind}</p>
           <p className={s.line}>{lamp.line}</p>
           <p className={s.priceRow}>
-            <span className={`${s.price} num`} aria-live="polite">{formatINR(price * qty)}</span>
+            <span className={`${s.price} num`} aria-live="polite" data-clear>{formatINR(price * qty)}</span>
             <span className={s.tax}>{qty > 1 ? `${qty} × ${formatINR(price)} · ` : ''}GST included{price * qty >= shop.freeShippingFrom ? ' · free delivery' : ` · delivery ${formatINR(shop.shipping)}`}</span>
           </p>
 
@@ -82,6 +82,7 @@ export function Product({ slug }: { slug: string }) {
             </div>
             <button
               type="button"
+              data-clear
               className={`${ui.btn} ${s.grow}`}
               disabled={av.state === 'out'}
               onClick={() => { add(lamp.slug, choice, qty); setAdded((n) => n + qty) }}

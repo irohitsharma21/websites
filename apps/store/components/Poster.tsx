@@ -1,12 +1,12 @@
 'use client'
 // The first screen: four pendants hang from the top edge, swaying, in front of the name painted on the wall.
 // Tap a lamp (or pull it with the pointer) and it clicks on: a pool of light finds the letters behind it.
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { usePrefersReducedMotion } from '@rohit/kit/reduced-motion'
 import imagesJson from '@/content/images.json'
-import { bySlug, lamps } from '@/content/lamps'
+import { bySlug } from '@/content/lamps'
 import { useShop } from '@/lib/shop'
 import { Arrow } from './icons'
 import s from './poster.module.css'
@@ -19,14 +19,37 @@ const HANG = [
   { slug: 'jharokha', sizes: '(min-width: 900px) 11vw, 26vw' },
 ]
 const WORDS = ['PEELI', 'BATTI']
+const ORDER = [2, 0, 3, 1] // globes, bell, lantern, then the big cane dome
+let opened = false // the opening show plays once per page load
 
 export function Poster() {
-  const { isLit, toggle, lit, allOff, ready } = useShop()
+  const { isLit: isOn, toggle, lit, allOff, turnOn, ready } = useShop()
   const reduced = usePrefersReducedMotion()
+  const [arrived, setArrived] = useState(() => HANG.map(() => false))
+  const isLit = (slug: string) => isOn(slug) && arrived[HANG.findIndex((h) => h.slug === slug)]
   const root = useRef<HTMLElement>(null)
   const arms = useRef<(HTMLDivElement | null)[]>([])
   const sim = useRef(HANG.map((_, i) => ({ a: (i % 2 ? 1 : -1) * (2.4 + (3 - i) * 0.5), v: 0, push: 0 })))
 
+  // The opening: the shop's four hanging lamps come on by themselves, one after another.
+  useEffect(() => {
+    if (!ready) return
+    if (opened || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!opened) turnOn(HANG.map((h) => h.slug))
+      opened = true
+      setArrived(HANG.map(() => true))
+      return
+    }
+    opened = true
+    turnOn(HANG.map((h) => h.slug))
+    const timers = ORDER.map((lamp, k) =>
+      window.setTimeout(() => {
+        setArrived((p) => p.map((v, i) => v || i === lamp))
+        sim.current[lamp].v += (lamp % 2 ? 1 : -1) * 9
+      }, 120 + k * 210),
+    )
+    return () => timers.forEach(clearTimeout)
+  }, [ready, turnOn])
   useEffect(() => {
     const el = root.current
     if (!el || reduced) return
@@ -89,14 +112,16 @@ export function Poster() {
     sim.current[i].v += (sim.current[i].a >= 0 ? -1 : 1) * 15
   }
   const n = lit.length
-  const line = n === 0 ? 'Dusk. Tap a lamp.' : n < 3 ? `${n} on. Keep going.` : n >= lamps.length ? 'All twelve on.' : `${n} on. The shop is lit.`
+  const here = HANG.filter((h) => isLit(h.slug)).length
+  const line = here === 0 ? 'All dark. Tap a lamp.' : here < 4 ? `${here} of 4 on. Tap a lamp or its cord.` : 'Lit. Tap a lamp to switch it off.'
 
   return (
-    <section ref={root} className={s.poster} aria-label="Peeli Batti">
+    <section ref={root} className={s.poster} data-poster data-glow={HANG.filter((h) => isLit(h.slug)).length} aria-label="Peeli Batti">
       <div className={s.wall} aria-hidden="true" />
       {HANG.map((h, i) => (
         <div key={h.slug} className={`${s.reveal} ${s[`i${i}`]}`} data-on={isLit(h.slug)} aria-hidden="true">
           <span className={s.pool} />
+          {(i === 1 || i === 3) && <span className={s.rays} />}
           <span className={`${s.title} ${s.lit}`}>
             {WORDS.map((w) => (
               <span key={w}>{w.split('').map((c, ci) => <i key={ci}>{c}</i>)}</span>
@@ -104,6 +129,7 @@ export function Poster() {
           </span>
         </div>
       ))}
+      <div className={s.shade} aria-hidden="true" />
       <h1 className={`${s.title} ${s.paint}`}>
         {WORDS.map((w, wi) => (
           <span key={w} aria-hidden="true">
@@ -125,6 +151,7 @@ export function Poster() {
             <div className={s.arm} ref={(el) => { arms.current[i] = el }}>
               <span className={s.cord} aria-hidden="true" />
               <button type="button" role="switch" aria-checked={on} aria-label={`${lamp.name}, ${lamp.kind.toLowerCase()}: light`} className={s.bob} data-on={on} onClick={() => flick(i, h.slug)}>
+                <span className={s.pull} aria-hidden="true" />
                 <span className={s.halo} aria-hidden="true" />
                 {h.slug === 'ghanti' && <span className={s.beam} aria-hidden="true" />}
                 <Picture img={off} alt="" sizes={h.sizes} priority={i === 1 || i === 2} placeholder="none" imgClassName={s.cut} draggable={false} />

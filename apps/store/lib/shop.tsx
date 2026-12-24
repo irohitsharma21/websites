@@ -20,6 +20,7 @@ interface ShopState {
   toggle: (slug: string) => void
   allOff: () => void
   allOn: () => void
+  turnOn: (slugs: string[]) => void
   cart: Line[]
   count: number
   subtotal: number
@@ -45,6 +46,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback((slug: string) => setLit((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : [...p, slug])), [setLit])
   const allOff = useCallback(() => setLit([]), [setLit])
   const allOn = useCallback(() => setLit(lamps.map((l) => l.slug)), [setLit])
+  const turnOn = useCallback((slugs: string[]) => setLit((p) => [...p, ...slugs.filter((s) => !p.includes(s))]), [setLit])
   const add = useCallback(
     (slug: string, choice?: Choice, qty = 1) => {
       const lamp = bySlug(slug)
@@ -73,12 +75,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     const subtotal = lines.reduce((s, l) => s + priceOf(bySlug(l.slug)!, l.choice) * l.qty, 0)
     return {
       ready: litReady && cartReady,
-      lit, isLit: (slug) => lit.includes(slug), toggle, allOff, allOn,
+      lit, isLit: (slug) => lit.includes(slug), toggle, allOff, allOn, turnOn,
       cart: lines, count: lines.reduce((s, l) => s + l.qty, 0), subtotal,
       shipping: subtotal === 0 || subtotal >= shop.freeShippingFrom ? 0 : shop.shipping,
       add, setQty, remove, clear, order, setOrder,
     }
-  }, [lit, cart, order, litReady, cartReady, toggle, allOff, allOn, add, setQty, remove, clear, setOrder])
+  }, [lit, cart, order, litReady, cartReady, toggle, allOff, allOn, turnOn, add, setQty, remove, clear, setOrder])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 export function useShop() {

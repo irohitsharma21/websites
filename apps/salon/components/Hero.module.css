@@ -201,6 +201,17 @@
     display: block;
   }
 }
+/* upright screens: the strands run out into the dark before the words start */
+@media (max-width: 899px) and (orientation: portrait) {
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: -112px calc(var(--gutter) * -1) -60px;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(23, 10, 29, 0) 0, rgba(23, 10, 29, 0.32) 32px, rgba(23, 10, 29, 0.78) 70px, rgba(23, 10, 29, 0.97) 104px, #170a1d 124px);
+    pointer-events: none;
+  }
+}
 @media (min-width: 900px) {
   .copy {
     right: var(--gutter);

@@ -21,7 +21,7 @@
 .giant { margin-top: 0.9rem; padding: 0 var(--gutter); height: calc(min((100vw - 2 * var(--gutter)) / 3.64, 42svh) * 0.8); display: flex; align-items: flex-end; font-size: min(calc((100vw - 2 * var(--gutter)) / var(--u)), 42svh); font-weight: 600; font-stretch: 75%; line-height: 0.8; transition: font-size 0.6s var(--ease); }
 
 /* the ledger: two sheets of ruled paper lying in perspective across the figure */
-.desk { --w: 236px; position: relative; z-index: 2; height: 232px; margin-top: -0.15rem; pointer-events: none; perspective: 1100px; perspective-origin: 50% 20%; animation: float 8s ease-in-out infinite alternate; }
+.desk { --w: 236px; position: relative; z-index: 2; height: 232px; margin-top: 2.1rem; pointer-events: none; perspective: 1100px; perspective-origin: 50% 20%; animation: float 8s ease-in-out infinite alternate; }
 .stack { position: absolute; left: 56%; top: 46%; width: var(--w); height: calc(var(--w) * 1.22); margin: calc(var(--w) * -0.61) 0 0 calc(var(--w) * -0.5); transform-style: preserve-3d; transform: rotateX(calc(50deg + var(--ty, 0deg))) rotateZ(calc(-22deg + var(--tx, 0deg))); transition: transform 0.6s var(--ease); }
 .sheet { position: absolute; inset: 0; transform-style: preserve-3d; border-radius: 2px; color: var(--ink); font-size: calc(var(--w) * 0.046); line-height: 2.3em; font-weight: 500; background-color: #F6EFDD; background-image: linear-gradient(to right, transparent 0 calc(72% - 1px), rgba(194, 43, 25, 0.6) calc(72% - 1px) 72%, transparent 72% calc(72% + 2px), rgba(194, 43, 25, 0.6) calc(72% + 2px) calc(72% + 3px), transparent calc(72% + 3px)), repeating-linear-gradient(to bottom, transparent 0 calc(2.3em - 1px), rgba(16, 36, 27, 0.17) calc(2.3em - 1px) 2.3em); box-shadow: 1px 1px 0 #ddd2b7, 2px 2px 0 #d2c7ab, 3px 3px 0 #c8bda1, 4px 5px 0 #beb397, 26px 44px 50px rgba(0, 0, 0, 0.42); }
 .back { transform: translate3d(-40%, -20%, 0) rotateZ(11deg); animation: inBack 1.2s var(--roll) 0.05s backwards; }
@@ -80,7 +80,7 @@
   .ask { justify-content: flex-end; padding-bottom: 0.25rem; }
   .askText { font-size: 1.0625rem; }
   .giant { margin-top: 1.2rem; }
-  .desk { --w: clamp(340px, 30vw, 500px); position: absolute; right: 1vw; top: 24%; width: 52vw; height: 74%; margin: 0; }
+  .desk { --w: clamp(340px, 30vw, 500px); position: absolute; right: -1vw; top: 31%; width: 52vw; height: 74%; margin: 0; }
   .stack { left: 54%; top: 50%; }
   .red { flex: 1; margin-top: 1.4rem; padding: 1.5rem var(--gutter) 1.6rem; display: grid; grid-template-columns: minmax(0, 44%); align-content: start; }
   .pitch { margin-top: 0.9rem; padding-top: 0.85rem; }

@@ -511,6 +511,96 @@ elif MODE == 'group':
         bpy.ops.render.render(write_still=True)
         print('RENDERED room', state)
         c.clear()
+elif MODE == 'cut':
+    # Every lamp as a transparent cut-out, off (dusk light) and on (its own bulb plus the warm shop around it).
+    # Prints one JSON line per lamp: where its bulb and its outline sit in the frame, as fractions.
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+
+    def cut_seedha(c):
+        seedha(c)
+        return 'floor', 0.5, 0.79, 0.86
+
+    # name: builder, target z, half height of the frame, aspect (w / h), camera elevation in degrees, bulb point
+    CUT = {
+        'kansa': (kansa, 0.247, 0.262, 0.72, 3, (0, 0, 0.385)),
+        'surahi': (surahi, 0.262, 0.278, 0.76, 3, (0, 0, 0.41)),
+        'moti': (moti, 0.140, 0.152, 0.90, 4, (0, 0, 0.165)),
+        'tokri': (tokri, 0.186, 0.200, 0.86, 4, (0, 0, 0.165)),
+        'chhatri': (chhatri, 0.212, 0.226, 0.80, 4, (0, 0, 0.315)),
+        'seedha': (seedha, 0.780, 0.812, 0.34, 1, (0, 0, 1.41)),
+        'chaand': (chaand, 0.750, 0.785, 0.50, 1, (0.34, 0, 1.18)),
+        'taak': (taak, 0.108, 0.180, 0.62, 2, (0, 0, 0.185)),
+        'chatai': (hero_chatai, -0.050, 0.310, 1.0, -9, (0, 0, -0.07)),
+        'ghanti': (hero_ghanti, 0.070, 0.210, 1.0, -15, (0, 0, -0.012)),
+        'teen': (hero_teen, 0.120, 0.370, 1.0, -3, (0, 0, -0.10)),
+        'jharokha': (hero_jharokha, 0.050, 0.200, 1.0, -7, (0, 0, 0.07)),
+    }
+    VIEW = arg('view', 'AgX')
+    scene.render.film_transparent = True
+    scene.render.image_settings.color_mode = 'RGBA'
+    # extra warm lights that only exist when the lamp is on: the other lamps of the shop
+    rim_d = bpy.data.lights.new('rim', 'AREA')
+    rim = bpy.data.objects.new('rim', rim_d)
+    bpy.context.collection.objects.link(rim)
+    fil_d = bpy.data.lights.new('fill', 'AREA')
+    fil = bpy.data.objects.new('fill', fil_d)
+    bpy.context.collection.objects.link(fil)
+    for name in (ONLY.split(',') if ONLY else list(CUT)):
+        fn, tz, half, aspect, elev, bulb = CUT[name]
+        if aspect <= 1:
+            scene.render.resolution_y = SIZE
+            scene.render.resolution_x = round(SIZE * aspect)
+        cx = 0.13 if name == 'chaand' else 0.0
+        for state in STATES:
+            for m in list(bpy.data.materials):
+                bpy.data.materials.remove(m)
+            on = state == 'on'
+            c = Ctx(on)
+            fn(c)
+            # keep pendants' cord, drop nothing else; long lens so verticals stay vertical
+            cam_data.sensor_fit = 'VERTICAL'
+            cam_data.sensor_height = 24
+            cam_data.lens = 85
+            dist = half / math.tan(math.atan(12 / 85))
+            e = math.radians(elev)
+            cam.location = (cx, -dist * math.cos(e), tz + dist * math.sin(e))
+            look_at(cam, (cx, 0, tz))
+            k = half * 2.2
+            if on:
+                mix.inputs[2].default_value = (1.0, 0.78, 0.50, 1)
+                bg.inputs[1].default_value = float(arg('env', 0.42))
+                key_data.color = (1.0, 0.86, 0.66)
+                key_data.energy = float(arg('key', 34)) * k ** 2
+                rim_d.energy = float(arg('rim', 60)) * k ** 2
+                fil_d.energy = float(arg('fill', 9)) * k ** 2
+            else:
+                mix.inputs[2].default_value = (0.74, 0.45, 0.76, 1)
+                bg.inputs[1].default_value = 0.13 * AMBIENT
+                key_data.color = (0.86, 0.50, 0.92)
+                key_data.energy = 30 * k ** 2 * AMBIENT
+                rim_d.energy = 0
+                fil_d.energy = 0
+            key.location = (cx - 1.6 * k, -2.2 * k, tz + 1.5 * k)
+            key_data.size = 1.6 * k
+            look_at(key, (cx, 0, tz))
+            rim.location = (cx + 1.7 * k, 1.5 * k, tz + 0.9 * k)
+            rim_d.size = 0.9 * k
+            rim_d.color = (1.0, 0.72, 0.34)
+            look_at(rim, (cx, 0, tz))
+            fil.location = (cx + 1.8 * k, -1.8 * k, tz - 0.2 * k)
+            fil_d.size = 2.0 * k
+            fil_d.color = (1.0, 0.70, 0.42)
+            look_at(fil, (cx, 0, tz))
+            if VIEW != 'AgX':
+                scene.view_settings.view_transform = VIEW
+                scene.view_settings.look = 'None'
+            bpy.context.view_layer.update()
+            scene.render.filepath = os.path.join(OUT, f'{name}-{state}.png')
+            bpy.ops.render.render(write_still=True)
+            bx, by, _ = world_to_camera_view(scene, cam, Vector(bulb))
+            print('CUT', json.dumps({'name': name, 'state': state, 'w': scene.render.resolution_x, 'h': scene.render.resolution_y, 'bulb': [round(bx, 4), round(1 - by, 4)]}))
+            c.clear()
 else:
     names = ONLY.split(',') if ONLY else list(LAMPS)
     for name in names:

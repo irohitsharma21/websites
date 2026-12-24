@@ -27,11 +27,11 @@
   .viewport { overflow-x: auto; scrollbar-width: none; display: grid; align-items: end; }
   .viewport::-webkit-scrollbar { display: none; }
   .track { display: flex; width: max-content; align-items: flex-end; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); will-change: transform; }
-  .step { flex: none; width: 27rem; grid-template-columns: 8.2rem minmax(0, 1fr); column-gap: 0.4rem; min-height: 21rem; }
-  .lamp { width: 8.2rem; height: 21rem; }
+  .step { flex: none; width: max(31rem, 34vw); grid-template-columns: calc(var(--lh) * 0.389) minmax(0, 1fr); column-gap: 0.4rem; min-height: var(--lh); --lh: clamp(21rem, 57svh, 40rem); }
+  .lamp { width: calc(var(--lh) * 0.389); height: var(--lh); }
   .txt { padding-bottom: 2rem; }
-  .title { font-size: 2.3rem; }
-  .body { font-size: 1.0625rem; max-width: 24ch; }
+  .title { font-size: clamp(2.6rem, 3.4vw, 4rem); }
+  .body { font-size: 1.25rem; max-width: 23ch; }
   .section[data-pin] { height: calc(100svh + var(--travel, 0px)); }
   .section[data-pin] .pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
   .section[data-pin] .viewport { overflow: hidden; }

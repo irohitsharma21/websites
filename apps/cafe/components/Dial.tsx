@@ -167,6 +167,22 @@ export function DayDial() {
           <span className={s.shut} style={{ left: CLOSE * ppm, width: (1440 - CLOSE) * ppm + 1600 }} />
           <span className={s.heat} style={{ left: OVEN_ON * ppm, width: (17 * 60 + 30 - OVEN_ON) * ppm }} />
           <span className={s.rail} style={{ backgroundSize: `${15 * ppm}px 100%` }} />
+        </div>
+        <div
+          className={s.needle}
+          role="slider"
+          tabIndex={0}
+          aria-label="Time of day shown on this page. Arrow keys move five minutes, Home returns to now."
+          aria-valuemin={0}
+          aria-valuemax={1439}
+          aria-valuenow={t}
+          aria-valuetext={`${fmtClock(t)}, ${say}`}
+          onKeyDown={onKey}
+        >
+          <span className={s.bubble}>{fmtClock(t)}</span>
+        </div>
+        {/* labels sit above the marker line, so it never crosses a word */}
+        <div className={`${s.tape} ${s.labels}`} style={{ width: 1440 * ppm, transform: `translate3d(${-t * ppm}px,0,0)` }} aria-hidden="true">
           {HOURS.map((h) => (
             <span key={h} className={s.hour} style={{ left: h * 60 * ppm }}>
               {hourLabel(h)}
@@ -189,19 +205,6 @@ export function DayDial() {
               <i />
             </span>
           ))}
-        </div>
-        <div
-          className={s.needle}
-          role="slider"
-          tabIndex={0}
-          aria-label="Time of day shown on this page. Arrow keys move five minutes, Home returns to now."
-          aria-valuemin={0}
-          aria-valuemax={1439}
-          aria-valuenow={t}
-          aria-valuetext={`${fmtClock(t)}, ${say}`}
-          onKeyDown={onKey}
-        >
-          <span className={s.bubble}>{fmtClock(t)}</span>
         </div>
       </div>
     </div>

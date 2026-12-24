@@ -1,9 +1,6 @@
 .crumb.crumb {
   font-style: normal;
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--red);
   margin: 0 0 calc(var(--line) * 0.5);
@@ -220,10 +217,7 @@ textarea.control {
     color 0.3s var(--ease);
 }
 .day small {
-  font-size: 0.75rem;
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--ink-2);
 }
 .day b {
@@ -337,10 +331,7 @@ textarea.control {
 .demo b,
 .failed b {
   color: var(--red);
-  font-size: 0.86em;
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1em;
   margin-right: 0.5em;
 }
 .failed {

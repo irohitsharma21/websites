@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className={s.sheetGrid}>
         <div className={s.col}>
           <figure className={`sheet ${s.fig}`}>
-            <div className={`${s.figDraw} plot`}>
+            <div className={s.figDraw}>
               <ValveDrawing kind={p.drawing} ends={p.drawEnds} label={`Sectional drawing of ${p.model}, ${p.name}, with dimension letters and numbered parts`} />
             </div>
             <dl className={s.legend}>

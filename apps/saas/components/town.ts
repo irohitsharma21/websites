@@ -398,14 +398,15 @@ export async function createTown(
       const z = (cw * 1.02) / 690
       hero = { az: -0.26, el: 0.9, zoom: z, cx: cw * 0.5, cy: ch * 0.445 }
       s1 = { az: 0.7, el: 0.56, zoom: z * 0.92, cx: cw * 0.5, cy: ch * 0.4 }
-      s2 = { az: 1.75, el: 0.5, zoom: z * 1.35, cx: cw * 0.5, cy: ch * 0.38 }
-      s3 = { az: 2.5, el: 0.95, zoom: z * 0.62, cx: cw * 0.5, cy: ch * 0.2 }
+      s2 = { az: 1.75, el: 0.7, zoom: z * 1.17, cx: cw * 0.5, cy: ch * 0.36 }
+      // a short phone has little room above the list, so the town sits higher and the top edge cuts it off
+      s3 = { az: 2.5, el: 0.95, zoom: z * 0.62, cx: cw * 0.5, cy: ch < 780 ? Math.max(20, ch * 0.2 - (780 - ch) * 0.9) : ch * 0.2 }
     } else {
       const z = Math.min((cw * 0.64) / 812, (ch * 0.84) / 560)
       hero = { az: 0.7, el: 0.7, zoom: z, cx: cw * 0.61, cy: ch * 0.53 }
-      s1 = { az: 1.5, el: 0.52, zoom: z * 1.12, cx: cw * 0.66, cy: ch * 0.56 }
-      s2 = { az: 2.5, el: 0.46, zoom: z * 1.2, cx: cw * 0.72, cy: ch * 0.58 }
-      s3 = { az: 3.3, el: 0.98, zoom: z * 0.7, cx: cw * 0.34, cy: ch * 0.67 }
+      s1 = { az: 1.5, el: 0.62, zoom: z * 1.5, cx: cw * 0.8, cy: ch * 0.62 }
+      s2 = { az: 2.1, el: 0.74, zoom: z * 1.34, cx: cw * 0.71, cy: ch * 0.5 }
+      s3 = { az: 3.3, el: 0.98, zoom: z * 0.94, cx: cw * 0.35, cy: ch * 0.78 }
     }
   }
   const dir = new THREE.Vector3()
@@ -450,9 +451,9 @@ export async function createTown(
     const e = ease(intro)
     let pose = mix(flatPose, hero, e)
     if (p > 0) {
-      pose = mix(pose, s1, smooth(0.02, 0.26, p))
-      pose = mix(pose, s2, smooth(0.3, 0.58, p))
-      pose = mix(pose, s3, smooth(0.62, 0.86, p))
+      pose = mix(pose, s1, smooth(0.02, 0.2, p))
+      pose = mix(pose, s2, smooth(0.3, 0.46, p))
+      pose = mix(pose, s3, smooth(0.62, 0.78, p))
     }
     pose.az += Math.sin(now * 0.00022) * 0.05 * e * (1 - smooth(0, 0.08, p))
     apply(pose)

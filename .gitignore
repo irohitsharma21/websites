@@ -13,3 +13,4 @@ assets-src/
 __pycache__/
 next-env.d.ts
 tsconfig.tsbuildinfo
+.*.tmp.mjs

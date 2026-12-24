@@ -7,7 +7,7 @@ export const gym = {
   phone: '+91 172 555 0111',
   hours: [
     { days: 'Monday to Saturday', time: '5:30 am – 10:30 pm' },
-    { days: 'Sunday', time: '7:00 am – 1:00 pm, open floor only' },
+    { days: 'Sunday', time: '7:00 am – 1:00 pm' },
   ],
 }
 

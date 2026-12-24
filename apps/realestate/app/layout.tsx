@@ -22,7 +22,7 @@ export const metadata = buildMetadata({
   siteName: 'Surmai',
   title: 'Surmai by Dehleez Estates · 89 homes on Golf Course Extension Road, Gurugram',
   description:
-    'One tower of 89 homes in Sector 65, Gurugram: three to a floor, 3 and 4 BHK and two full-floor sky residences. See the drawing under the photograph, open any floor plan and check which homes are available.',
+    'One tower of 89 homes in Sector 65, Gurugram: three to a floor, 3 and 4 BHK and two full-floor sky residences. Pull the tower apart floor by floor, open any floor plan and check which homes are available.',
   url: SITE_URL,
   ogImageAlt: 'Surmai, a residential tower in Gurugram, at dusk',
 })

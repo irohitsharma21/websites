@@ -68,10 +68,7 @@
 /* ── a chapter */
 .crumb.crumb {
   font-style: normal;
-  font-size: var(--fs-caps);
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
   line-height: 1.4;
   margin: 0 0 calc(var(--line) * 0.5);
 }

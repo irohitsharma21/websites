@@ -6,13 +6,6 @@
     "h": 600,
     "seconds": 10.2
   },
-  "garage": {
-    "mp4": "/clips/garage.mp4",
-    "poster": "samples/garage/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
   "hotel": {
     "mp4": "/clips/hotel.mp4",
     "poster": "samples/hotel/desktop",
@@ -27,103 +20,12 @@
     "h": 600,
     "seconds": 12.1
   },
-  "travel": {
-    "mp4": "/clips/travel.mp4",
-    "poster": "samples/travel/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "interiors": {
-    "mp4": "/clips/interiors.mp4",
-    "poster": "samples/interiors/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
   "portfolio": {
     "mp4": "/clips/portfolio.mp4",
     "poster": "samples/portfolio/desktop",
     "w": 960,
     "h": 600,
     "seconds": 12
-  },
-  "store": {
-    "mp4": "/clips/store.mp4",
-    "poster": "samples/store/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "gym": {
-    "mp4": "/clips/gym.mp4",
-    "poster": "samples/gym/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "cafe": {
-    "mp4": "/clips/cafe.mp4",
-    "poster": "samples/cafe/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "salon": {
-    "mp4": "/clips/salon.mp4",
-    "poster": "samples/salon/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "weddings": {
-    "mp4": "/clips/weddings.mp4",
-    "poster": "samples/weddings/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "company": {
-    "mp4": "/clips/company.mp4",
-    "poster": "samples/company/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "clinic": {
-    "mp4": "/clips/clinic.mp4",
-    "poster": "samples/clinic/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "lawfirm": {
-    "mp4": "/clips/lawfirm.mp4",
-    "poster": "samples/lawfirm/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "accountants": {
-    "mp4": "/clips/accountants.mp4",
-    "poster": "samples/accountants/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "school": {
-    "mp4": "/clips/school.mp4",
-    "poster": "samples/school/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
-  "saas": {
-    "mp4": "/clips/saas.mp4",
-    "poster": "samples/saas/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
   },
   "rohit-sharma": {
     "mp4": "/clips/rohit-sharma.mp4",

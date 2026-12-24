@@ -23,9 +23,12 @@ export function Proceeds({ stops }: { stops: DeskStop[] }) {
       const r = el.getBoundingClientRect()
       const run = r.height - window.innerHeight
       const t = Math.min(1, Math.max(0, -r.top / run))
-      el.style.setProperty('--p', t.toFixed(4))
+      // each desk holds still for a full quarter of the scroll; the change itself is a short CSS transition
+      const last = stops.length - 1
+      const at = Math.min(last, Math.floor(t * stops.length))
+      el.style.setProperty('--p', (at / last).toFixed(4))
       const near = r.top < window.innerHeight * 0.45
-      el.dataset.step = String(near ? Math.min(stops.length, Math.floor(t * (stops.length - 1) + 0.42) + 1) : 0)
+      el.dataset.step = String(near ? at + 1 : 0)
     }
     const on = () => {
       if (!raf) raf = requestAnimationFrame(read)

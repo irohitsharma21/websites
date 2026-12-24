@@ -15,7 +15,7 @@ export function Menu() {
         const on = est.jobs.includes(j.id)
         return (
           <li key={p.id} className={s.card} data-tone={k % 3} data-on={on}>
-            <img className={s.art} src={`/parts/${p.id}.webp`} width={560} height={560} alt="" loading="lazy" decoding="async" />
+            <img className={s.art} data-part={p.id} src={`/parts/${p.id}.webp`} width={560} height={560} alt="" loading="lazy" decoding="async" />
             <h3 className={`display ${s.name}`}>{p.name}</h3>
             <p className={s.job}>{j.name}</p>
             <p className={`display ${s.price}`}>{formatINR(jobPrice(j, est.size))}</p>

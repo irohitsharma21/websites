@@ -66,10 +66,7 @@
   background: #6b0f1a;
   color: #fff !important;
   text-decoration: none;
-  font-size: 0.8125rem;
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 1.0625rem;
   transition: background-color 0.3s var(--ease);
 }
 @media (hover: hover) {
@@ -240,10 +237,7 @@
   letter-spacing: -0.012em;
 }
 .askA {
-  font-size: 0.8125rem;
-  font-variation-settings: 'opsz' 6;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 1.0625rem;
 }
 @media (hover: hover) {
   .askIn:hover {

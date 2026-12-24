@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { prefersReducedMotion } from '@rohit/kit/reduced-motion'
 import { FN_BY_ID, FUNCTIONS, STEPS, STUDIO, type Fn, type FnId } from '@/content/functions'
 import { CITIES, DEFAULT_PLAN, encodePlan, estimate, FN_ORDER, GUESTS_MAX, GUESTS_MIN, group, moneyRange, type CityId, type Plan } from '@/lib/estimate'
-import { Backdrop, Canopy } from './Canopy'
+import { Backdrop, Canopy, DiyaRow, Valance } from './Canopy'
 import { Arrow, Footer, Glyph, Header, Money } from './Chrome'
 import { useSeen, useSwing, useTween } from './motion'
 import s from './home.module.css'
@@ -20,9 +20,9 @@ const SOLO = Object.fromEntries(
 const CLOTH_MS = 860
 const css = (o: Record<string, string | number>) => o as CSSProperties
 
-/** One ceremony as a full-screen scene: it slides over the one before, and its ornaments arrive as you get there. */
+/** One ceremony as a full-screen scene: it slides over the one before, already dressed. */
 function Scene({ x, index }: { x: Fn; index: number }) {
-  const [ref, seen] = useSeen<HTMLElement>('0px 0px -35% 0px')
+  const ref = useRef<HTMLElement>(null)
   const [top, setTop] = useState(0)
   useEffect(() => {
     const el = ref.current
@@ -40,9 +40,9 @@ function Scene({ x, index }: { x: Fn; index: number }) {
   }, [ref])
   const lower = x.name.toLowerCase()
   return (
-    <section ref={ref} className={s.scene} data-fn={x.id} data-seen={seen || undefined} style={css({ top: `${top}px`, zIndex: index + 1, '--fs': x.fs })} aria-labelledby={`scene-${x.id}`}>
+    <section ref={ref} className={s.scene} data-fn={x.id} style={css({ top: `${top}px`, zIndex: index + 1, '--fs': x.fs })} aria-labelledby={`scene-${x.id}`}>
       <div className="trim" />
-      {seen && <Canopy fn={x.id} />}
+      <Canopy fn={x.id} dressed />
       <div className={s.sceneIn}>
         <div className={s.sceneHead}>
           <p className={s.sceneWhen}>
@@ -237,6 +237,7 @@ export default function Home() {
 
         <section className={s.cost} id="cost">
           <div className="trim" />
+          <Valance />
           <div className={s.costIn}>
             <h2>What will it cost?</h2>
             <p className={s.costSum}>
@@ -281,6 +282,7 @@ export default function Home() {
         </section>
 
         <section className={s.contact} id="contact">
+          <DiyaRow />
           <h2>Come by the studio, or start with a number.</h2>
           <div className={s.contactGrid}>
             <dl>

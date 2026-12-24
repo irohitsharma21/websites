@@ -157,15 +157,15 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
     root.add(s)
   }
 
-  // token slip leaning on the cup
+  // token slip standing in front of the saucer, its top edge resting near the rim: it must clear both
   const css = getComputedStyle(document.documentElement)
   const family = css.getPropertyValue('--font-latin').trim() || 'sans-serif'
   const familyHi = css.getPropertyValue('--font-deva').trim() || 'sans-serif'
   const paper = new MeshStandardMaterial({ map: tokenTexture(family, familyHi), roughness: 0.9, side: DoubleSide })
-  const slip = new Mesh(new PlaneGeometry(0.74, 1.02), paper)
+  const slip = new Mesh(new PlaneGeometry(0.66, 0.91), paper)
   slip.rotation.order = 'YXZ'
-  slip.rotation.set(-0.46, 0.3, -0.06)
-  slip.position.set(-0.6, 0.48, 0.6)
+  slip.rotation.set(-0.33, 0, -0.05)
+  slip.position.set(-0.54, 0.46, 0.74)
 
   // stethoscope
   const curve = new CatmullRomCurve3(
@@ -229,7 +229,7 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
       paper.map?.dispose()
       paper.map = tokenTexture(family, familyHi)
       paper.needsUpdate = true
-      if (!running) draw(4)
+      if (!running) draw(STILL_AT)
     })
     .catch(() => {})
 
@@ -237,7 +237,10 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
   const cur = new Vector2()
   let running = false
   let raf = 0
-  const t0 = performance.now()
+  // the clock starts at the moment the still picture shows, so the two line up when one fades into the other
+  const STILL_AT = 4
+  let clock = STILL_AT
+  let t0 = 0
 
   function draw(t: number) {
     cur.lerp(aim, 0.06)
@@ -265,12 +268,13 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
       if (frames > 10) spent += now - last
       if (frames === 50 && spent / 40 > 42) {
         running = false
-        draw(4)
+        draw(STILL_AT)
         return
       }
     }
     last = now
-    draw((now - t0) / 1000)
+    clock = (now - t0) / 1000
+    draw(clock)
     if (running) raf = requestAnimationFrame(loop)
   }
   function resize() {
@@ -283,7 +287,7 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
     camera.position.set(0, d * 0.44, d * 0.9)
     camera.lookAt(look)
     camera.updateProjectionMatrix()
-    if (!running) draw(4)
+    if (!running) draw(clock)
   }
   resize()
 
@@ -292,6 +296,7 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
       if (running || opts.still) return
       running = true
       last = 0
+      t0 = performance.now() - clock * 1000
       raf = requestAnimationFrame(loop)
     },
     stop() {
@@ -305,7 +310,7 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
     snapshot() {
       aim.set(0, 0)
       cur.set(0, 0)
-      draw(4)
+      draw(STILL_AT)
       return canvas.toDataURL('image/png')
     },
     dispose() {

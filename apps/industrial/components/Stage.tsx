@@ -16,7 +16,7 @@ export interface StagePart {
   side: 'l' | 'r'
 }
 
-export function Stage({ parts, model, slug, caption, facts }: { parts: StagePart[]; model: string; slug: string; caption: string; facts: string }) {
+export function Stage({ parts, model, slug }: { parts: StagePart[]; model: string; slug: string }) {
   const stage = useRef<HTMLElement>(null)
   const pin = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -24,7 +24,6 @@ export function Stage({ parts, model, slug, caption, facts }: { parts: StagePart
   const copy = useRef<HTMLDivElement>(null)
   const title = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLDivElement>(null)
-  const tag = useRef<HTMLDivElement>(null)
   const count = useRef<HTMLDivElement>(null)
   const countN = useRef<HTMLElement>(null)
   const labels = useRef<(HTMLLIElement | null)[]>([])
@@ -86,14 +85,13 @@ export function Stage({ parts, model, slug, caption, facts }: { parts: StagePart
               copy.current.style.visibility = o < 0.02 ? 'hidden' : 'visible'
               copy.current.style.transform = `translate3d(0, ${-p * 240}px, 0)`
             }
-            if (tag.current) tag.current.style.opacity = String(1 - Math.min(1, p / 0.07))
             if (title.current) {
               const o = Math.min(1, Math.max(0, (p - 0.1) / 0.06)) * (1 - Math.min(1, Math.max(0, (p - 0.84) / 0.06)))
               title.current.style.opacity = String(o)
               title.current.style.visibility = o < 0.02 ? 'hidden' : 'visible'
             }
             if (count.current && countN.current) {
-              const o = Math.min(1, Math.max(0, (p - 0.1) / 0.06)) * (1 - Math.min(1, Math.max(0, (p - 0.9) / 0.06)))
+              const o = Math.min(1, Math.max(0, (p - 0.1) / 0.06)) * (1 - Math.min(1, Math.max(0, (p - 0.84) / 0.06)))
               count.current.style.opacity = String(o)
               const n = String(f.labels.reduce((a, l) => a + (l.out > 0.5 ? 1 : 0), 0))
               if (countN.current.textContent !== n) countN.current.textContent = n
@@ -104,13 +102,16 @@ export function Stage({ parts, model, slug, caption, facts }: { parts: StagePart
               end.current.style.visibility = o < 0.02 ? 'hidden' : 'visible'
             }
             const gap = w < 700 ? 22 : Math.min(150, Math.max(96, w * 0.09))
+            // the part names leave before the closing lines arrive
+            const leave = 1 - Math.min(1, Math.max(0, (p - 0.84) / 0.06))
             for (const l of f.labels) {
               const i = parts.findIndex((x) => x.key === l.key)
               const node = labels.current[i]
               if (!node) continue
               const side = parts[i].side
-              node.style.opacity = String(l.out)
-              node.style.visibility = l.out < 0.02 ? 'hidden' : 'visible'
+              const o = l.out * leave
+              node.style.opacity = String(o)
+              node.style.visibility = o < 0.02 ? 'hidden' : 'visible'
               node.style.transform = `translate3d(${l.x.toFixed(1)}px, ${l.y.toFixed(1)}px, 0)`
               const room = side === 'r' ? w - l.x - gap - 20 : l.x - gap - 20
               node.style.setProperty('--room', `${Math.max(70, Math.min(w < 1200 ? 280 : 340, room))}px`)
@@ -161,14 +162,6 @@ export function Stage({ parts, model, slug, caption, facts }: { parts: StagePart
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={s.poster} data-hide={ready} src="/valve-poster.webp" width={900} height={1800} alt={`The ${model} cast steel gate valve with a yellow handwheel`} fetchPriority="high" decoding="async" />
         <canvas ref={canvas} className={s.canvas} data-on={ready} aria-hidden="true" />
-
-        <div ref={tag} className={`wrap ${s.tag}`}>
-          <p>
-            <b>Fig. 01</b>
-            {caption}
-          </p>
-          <p>{facts}</p>
-        </div>
 
         <div ref={copy} className={`wrap ${s.copy}`}>
           <div>

@@ -29,6 +29,10 @@
   opacity: 0;
   pointer-events: none;
 }
+.launcher[data-open='false'][data-away='true']:focus-visible {
+  transform: none;
+  opacity: 1;
+}
 .launcher:active {
   transform: translateY(1px);
 }
