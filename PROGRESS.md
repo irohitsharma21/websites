@@ -21,7 +21,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 | Site | Tier | Status | URL | Open problems | Next step |
 |---|---|---|---|---|---|
 | hub | main | finished 04:39, checked at 390 and 1440 by the lead; new sample pictures and clips being made; online version is the FIRST version | https://rohit-sharma-studio.vercel.app | one 83 ms frame at 1440; hidden industrial page not checked | rebuild with new pictures, deploy last |
-| realestate | cinematic | built and ready on disk 03:29 IST, looked at by the lead but NOT yet by a fresh reviewer, waits for Vercel's limit; never deployed (404) | https://rohit-realestate.vercel.app | tower is a clean 3D model, not a photographic render; no still image without WebGL; band price ranges include sold homes | first deployment |
+| realestate | cinematic | finished, checked, six pages at four widths; an older version with the plain tower is online | https://rohit-realestate.vercel.app | city windows in the renders look blocky up close | deploy |
 | restaurant | crafted | finished, checked; older version online | https://rohit-restaurant.vercel.app | phone number wrap on /book/ at 390 not looked at again | deploy |
 | lawfirm | professional | finished, checked; first version online | https://rohit-lawfirm.vercel.app | no lawyer has read the text | deploy |
 | garage | cinematic | finished, checked; an older version of the new design is online | https://rohit-garage.vercel.app | key covers part of the G on its tag; 404 not walked by keyboard at 390 | deploy |
@@ -30,9 +30,9 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 | travel | cinematic | finished, checked; first version online | https://rohit-travel.vercel.app | /plan/ is plain; camp photographs are illustrative and say so | deploy |
 | interiors | cinematic | finished, checked; older version online | https://rohit-interiors.vercel.app | first screen on phones crops out the window; 404 is plain | deploy |
 | portfolio | crafted | finished, checked; older version online | https://rohit-photo-portfolio.vercel.app | none found on the home page | deploy |
-| store | crafted | built and ready on disk 03:29 IST, looked at by the lead but NOT yet by a fresh reviewer, waits for Vercel's limit | https://rohit-store.vercel.app | Ask button still covers a switch or price at a few scroll stops; one long yellow stretch to the footer; share picture is of the old design | deploy |
+| store | crafted | finished, checked; first version online | https://rohit-store.vercel.app | first screen on phones is a little crowded at the bottom | deploy |
 | gym | crafted | finished, checked; first version online | https://rohit-gym.vercel.app | faint picture edge behind the big plate | deploy |
-| cafe | crafted | finished, checked; first version online | https://rohit-cafe.vercel.app | the patty photograph in the first screen has straight cut edges | deploy |
+| cafe | crafted | finished, checked; first version online | https://rohit-cafe.vercel.app | none found on the home page after the patty photograph was rounded off (05:21) | deploy |
 | salon | crafted | finished, checked; first version online | https://rohit-salon.vercel.app | empty space around Who on phones | deploy |
 | weddings | crafted | finished, checked; first version online | https://rohit-weddings.vercel.app | empty colour under the courtyard on phones for part of the scroll | deploy |
 | company | professional | finished, checked; first version online | https://rohit-company.vercel.app | Services and Careers are mostly text | deploy |

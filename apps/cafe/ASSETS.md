@@ -15,7 +15,7 @@ graded as a set with sharp (warm recomb, +6% saturation, +3% brightness). Source
 | cut/milk-bread | Sliced white loaf | https://unsplash.com/photos/sliced-white-bread-on-wooden-board-w2ZFjDnUL3w | @color0911 | Unsplash |
 | cut/bun | Glazed pull-apart buns | https://unsplash.com/photos/golden-brown-dinner-rolls-baking-nrrsSrwKg8M | Margaret V. | Unsplash |
 | cut/puff | Two puffs | https://unsplash.com/photos/two-pieces-of-bread-sitting-on-top-of-a-wooden-plate-OJp2Z_Yhqyw | Gennady Zakharin | Unsplash |
-| cut/patties | Three seeded patties | https://unsplash.com/photos/three-pastries-in-a-pink-box-with-black-sprinkles-MwzeGFdaQYw | @ninjason | Unsplash |
+| cut/patties | Three seeded patties; the two outer ones were cut off by the edge of the photograph and are rounded off by hand | https://unsplash.com/photos/three-pastries-in-a-pink-box-with-black-sprinkles-MwzeGFdaQYw | @ninjason | Unsplash |
 | cut/fruit-cake | Fruit cake slices | https://unsplash.com/photos/sliced-cakes-on-plate-75chao-zJa4 | Prince Abid | Unsplash |
 | cut/nankhatai | Nankhatai on a plate | https://unsplash.com/photos/a-white-plate-topped-with-three-cookies-on-top-of-a-table-pSIyX4rNwxc | VD Photography | Unsplash |
 | cut/rusk | Rusk | https://unsplash.com/photos/a-plate-of-food-that-includes-bread-and-a-drink-7-PQGUrIGOc | Ananthan Chithiraikani | Unsplash |
