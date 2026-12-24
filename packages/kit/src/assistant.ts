@@ -61,7 +61,7 @@ const STOP = new Set(
 const BASE_SYN: Record<string, string[]> = {
   price: ['cost', 'rate', 'rates', 'charge', 'charges', 'fee', 'fees', 'kitna', 'kitne', 'kitni', 'paisa', 'paise', 'rupees', 'rs', 'tariff', 'pricing', 'daam', 'kimat', 'keemat', 'budget', 'expensive', 'cheap'],
   time: ['timing', 'timings', 'hours', 'open', 'opening', 'close', 'closing', 'kab', 'baje', 'samay', 'schedule'],
-  location: ['address', 'where', 'kahan', 'kaha', 'located', 'directions', 'reach', 'map', 'route', 'far', 'distance', 'near', 'nearby', 'pata'],
+  location: ['address', 'where', 'kahan', 'kaha', 'located', 'directions', 'reach', 'map', 'route', 'far', 'distance', 'near', 'nearby', 'pata', 'door', 'dur', 'doori', 'rasta'],
   book: ['booking', 'reserve', 'reservation', 'appointment', 'slot', 'schedule', 'visit', 'buk', 'karna', 'karwana'],
   contact: ['phone', 'call', 'number', 'email', 'whatsapp', 'talk', 'speak', 'baat', 'sampark'],
   payment: ['pay', 'upi', 'card', 'cash', 'emi', 'instalment', 'installment', 'loan', 'refund', 'cancel', 'cancellation'],
