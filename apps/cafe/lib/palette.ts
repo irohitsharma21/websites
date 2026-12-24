@@ -47,8 +47,11 @@ export function applyPalette(m: number) {
   var el = document.documentElement
   var s = el.style
   s.setProperty('--bg', rgb(r, g, bl))
-  s.setProperty('--ink', dark ? '#ffe9a6' : '#3a1d12')
-  s.setProperty('--ink-2', dark ? 'rgba(255,233,166,0.86)' : 'rgba(58,29,18,0.9)')
+  // in the few minutes when the colour is half way, both inks go to their limit so small text still reads
+  var mid = lum > 0.1 && lum < 0.3
+  var ink = dark ? (mid ? '#fffbe8' : '#ffe9a6') : mid ? '#190803' : '#3a1d12'
+  s.setProperty('--ink', ink)
+  s.setProperty('--ink-2', mid ? ink : dark ? 'rgba(255,233,166,0.86)' : 'rgba(58,29,18,0.9)')
   s.setProperty('--line', dark ? 'rgba(255,233,166,0.26)' : 'rgba(58,29,18,0.22)')
   s.setProperty('--surface', dark ? rgb(mix(r, 255, 0.1), mix(g, 255, 0.1), mix(bl, 255, 0.1)) : rgb(mix(r, 255, 0.66), mix(g, 250, 0.66), mix(bl, 232, 0.66)))
   s.setProperty('--tape', dark ? rgb(mix(r, 0, 0.3), mix(g, 0, 0.3), mix(bl, 0, 0.3)) : rgb(mix(r, 58, 0.08), mix(g, 29, 0.08), mix(bl, 18, 0.08)))

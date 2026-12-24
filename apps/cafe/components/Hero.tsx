@@ -32,12 +32,12 @@ interface Copy {
 function copyFor(t: number): Copy {
   const o = ovenState(t)
   const bakingLine = o.baking
-    ? { nextLabel: 'In the oven now', nextValue: `${o.baking.bake.name} · out at ${fmtClock(o.baking.out)}`, progress: o.progress, togo: `${o.baking.out - t} min to go` }
+    ? { nextLabel: 'In the oven now', nextValue: `${o.baking.bake.name} · out at ${fmtClock(o.baking.out)}`, progress: o.progress, togo: `${o.baking.out - t}\u00a0min to go` }
     : null
   if (o.phase === 'asleep')
     return {
       key: 'asleep', lines: ['Oven’s low.', 'Dough’s', 'rising.'], subject: PAV, tag: 'First out · 6:00 am', warm: false,
-      sub: `The pehli khep, ladi pav, comes out at 6:00 am. That is ${fmtSpan(o.until)} from now.`,
+      sub: `The pehli khep, ladi pav, comes out at 6:00\u00a0am. That is ${fmtSpan(o.until)} from now.`,
       nextLabel: 'Oven is stoked at', nextValue: `${fmtClock(OVEN_ON)} · shutter up ${fmtClock(OPEN)}`, progress: null, togo: '',
     }
   if (o.phase === 'lit')
@@ -48,8 +48,8 @@ function copyFor(t: number): Copy {
     }
   if (o.phase === 'closed')
     return {
-      key: 'closed', lines: ['Shutter’s', 'down.', 'Back at 6.'], subject: PAV, tag: 'First out · 6:00 am', warm: false,
-      sub: `Tomorrow’s pehli khep, ladi pav, comes out at 6:00 am, ${fmtSpan(o.until)} from now. Pre-orders stay open all night.`,
+      key: 'closed', lines: ['Shutter’s', 'down.', 'Back at 7.'], subject: PAV, tag: 'First out · 6:00 am', warm: false,
+      sub: `Tomorrow’s pehli khep, ladi pav, comes out at 6:00\u00a0am, ${fmtSpan(o.until)} from now. Pre-orders stay open all night.`,
       nextLabel: 'Oven is stoked at', nextValue: `${fmtClock(OVEN_ON)} · shutter up ${fmtClock(OPEN)}`, progress: null, togo: '',
     }
   const nextLine =
@@ -107,7 +107,8 @@ function Countdown({ to }: { to: number }) {
   const m = Math.floor((left % 3600) / 60)
   return (
     <span className={s.count}>
-      {h} h {String(m).padStart(2, '0')} min {String(left % 60).padStart(2, '0')} s
+      {h > 0 ? `${h} h ` : ''}
+      {String(m).padStart(2, '0')} min {String(left % 60).padStart(2, '0')} s
     </span>
   )
 }
@@ -128,7 +129,7 @@ export function Hero() {
   const c = copyFor(t)
   const night = t < 360 || t >= CLOSE
   const ovenGlow = night || c.key === 'lit'
-  const [clock, half] = fmtClock(t).split(' ')
+  const [clock, half] = fmtClock(t).split('\u00a0')
   const subject = cut(c.subject)
 
   // The stage keeps the last bake under the new one, so a change of bake is a turn, not a blink.
@@ -257,7 +258,7 @@ export function Hero() {
         <p className={s.sub}>{c.sub}</p>
         <div className={s.actions}>
           <Link className="btn" href="/pre-order/">
-            {night ? 'Book tomorrow’s first batch' : 'Pre-order for pickup'}
+            {t >= CLOSE ? 'Book tomorrow’s first batch' : night ? 'Book the first batch' : 'Pre-order for pickup'}
           </Link>
         </div>
       </div>

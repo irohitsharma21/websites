@@ -21,7 +21,8 @@
 /* the stage: giant numerals, and the bake in front of them */
 .stage {
   position: relative;
-  height: min(86vw, 40svh);
+  /* what is left after the words, the facts and the tape, whose heights never change with the hour */
+  height: clamp(236px, calc(100svh - var(--header-h) - 464px), min(86vw, 40svh));
   margin: 0 calc(var(--gutter) * -1);
 }
 .clock {
@@ -280,6 +281,7 @@
 }
 .line {
   display: block;
+  white-space: nowrap;
   overflow: hidden;
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
@@ -306,8 +308,10 @@
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
   gap: 6px 14px;
+  height: 70px;
 }
 .tag {
   display: inline-flex;
@@ -360,14 +364,17 @@
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.bake[data-off='true'] {
+.bake > span:last-child {
   display: none;
+}
+.bake[data-off='true'] {
+  visibility: hidden;
 }
 .bar {
   position: relative;
   flex: 1;
   max-width: 22rem;
-  height: 8px;
+  height: 6px;
   border-radius: 4px;
   background: var(--line);
   overflow: hidden;
@@ -426,14 +433,12 @@
     font-size: clamp(2.5rem, min(4vw, 8svh), 4.8rem);
     line-height: 0.93;
   }
-  .line {
-    white-space: nowrap;
-  }
   .live {
     margin-bottom: 12px;
     font-size: 0.9375rem;
   }
   .facts {
+    height: auto;
     align-self: end;
     justify-self: end;
     flex-direction: column;
@@ -451,13 +456,12 @@
     min-height: 3em;
     align-content: flex-end;
   }
+  .bake > span:last-child {
+    display: inline;
+  }
   .bake {
     width: 100%;
     min-height: 1.4em;
-  }
-  .bake[data-off='true'] {
-    display: flex;
-    visibility: hidden;
   }
   .sub {
     display: block;

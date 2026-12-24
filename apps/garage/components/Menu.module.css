@@ -46,15 +46,6 @@
   transition: transform 0.7s var(--ease);
   pointer-events: none;
 }
-/* these renders carry a loose scrap of floor shadow under the part: fade it out */
-.art:is([data-part='hub'], [data-part='caliper'], [data-part='alloy']) {
-  -webkit-mask-image: linear-gradient(#000 83%, transparent 86.5%);
-  mask-image: linear-gradient(#000 83%, transparent 86.5%);
-}
-.art[data-part='strut'] {
-  -webkit-mask-image: linear-gradient(#000 90.5%, transparent 94%);
-  mask-image: linear-gradient(#000 90.5%, transparent 94%);
-}
 .card:nth-child(odd) .art {
   rotate: -6deg;
 }

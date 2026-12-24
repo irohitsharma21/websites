@@ -18,8 +18,8 @@ import s from './Corner.module.css'
 
 const NF = corner.frames
 const LAST = NF - 1
-const T = { hero: 0.045, apart: 0.35, parts: 0.83, back: 0.935 }
-const CLOSED = 11 // from this frame down the corner reads as closed, so "Back together" is true
+const T = { hero: 0.045, apart: 0.35, parts: 0.82, back: 0.91 }
+const CLOSED = 0.6 // "Back together" appears only when the tyre is home on its hub
 const AT = parts.map((p) => (corner.parts as Record<string, { at: number[][] }>)[p.id].at)
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
@@ -359,6 +359,7 @@ export function Corner() {
                   data-on={active === k}
                   data-done={active > k}
                   data-flip={k >= 3}
+                  data-part={p.id}
                   onClick={() => go(k)}
                   aria-label={`${p.name}: ${p.service}, from ${formatINR(lead(k, est.size))}`}
                   aria-current={active === k ? 'true' : undefined}
@@ -381,9 +382,9 @@ export function Corner() {
             has a price.
           </p>
           <p className={s.lede}>Car garage and detailing, Sector 63, Noida. Scroll and this corner comes apart. Each part shows its job and what it costs for your car.</p>
-          <span className={s.cue}>
+          <button type="button" className={s.cue} onClick={() => go(0)}>
             <Down /> Scroll. It comes apart.
-          </span>
+          </button>
           <Link href="/estimate/" className={`btn ink ${s.cta}`}>
             Build an estimate <Arrow />
           </Link>

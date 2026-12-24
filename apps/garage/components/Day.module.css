@@ -1,0 +1,440 @@
+.day {
+  position: relative;
+  height: calc(100svh + 340vh);
+  background: var(--red);
+  color: #fff;
+}
+.stage {
+  --t: 0.5;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background:
+    radial-gradient(110% 80% at 60% 46%, rgb(255 96 72 / 0.4) 0%, rgb(255 96 72 / 0) 55%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0) 60%, rgb(70 4 0 / 0.42) 100%);
+}
+.h {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  top: calc(var(--header) + 1.1rem);
+  font-size: clamp(2.1rem, 9vw, 3.6rem);
+}
+.beats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.beat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- the time, as big as the wall allows, behind the object ---------- */
+.time {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--gutter) - 0.03em);
+  top: calc(var(--header) + 4.1rem);
+  font-size: min(57vw, 40svh);
+  line-height: 0.84;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.time > span {
+  display: block;
+  transition: transform 0.75s var(--ease);
+}
+.beat[data-s='next'] .time > span {
+  transform: translateY(105%);
+}
+.beat[data-s='past'] .time > span {
+  transform: translateY(-105%);
+}
+
+/* ---------- the object ---------- */
+.thing {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  bottom: 11.2rem;
+  width: min(104vw, 50svh);
+  aspect-ratio: 1;
+  transition: transform 0.85s var(--ease), opacity 0.35s var(--ease);
+}
+.thing img {
+  width: 100%;
+  height: 100%;
+}
+.drift {
+  width: 100%;
+  height: 100%;
+  transform: translateY(calc((0.5 - var(--t)) * 5%));
+}
+.beat[data-s='next'] .thing {
+  opacity: 0;
+  transform: translateX(70%);
+}
+.beat[data-s='past'] .thing {
+  opacity: 0;
+  transform: translateX(-70%);
+}
+.beat[data-b='in'] .thing {
+  width: min(122vw, 58svh);
+  bottom: 9.4rem;
+  margin-inline: calc((100vw - min(122vw, 58svh)) / 2 + 8vw) 0;
+}
+.beat[data-b='apart'] .thing {
+  width: min(100vw, 56svh);
+  bottom: 10rem;
+}
+/* taken apart: it opens out of the wheel that stood there a moment ago */
+.beat[data-b='apart'][data-s='next'] .thing {
+  transform: scale(0.62);
+}
+.beat[data-b='yes'][data-s='next'] .thing {
+  transform: translateY(80%) rotate(9deg);
+}
+.beat[data-b='yes'][data-s='past'] .thing {
+  transform: translateY(-40%) rotate(-8deg);
+}
+/* the box is set down hard */
+.beat[data-b='box'] .thing {
+  transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.55, 1), opacity 0.2s linear;
+}
+.beat[data-b='box'][data-s='next'] .thing {
+  transform: translateY(-60%) rotate(-5deg);
+}
+/* the key swings on its ring */
+.beat[data-b='key'] .thing {
+  transform-origin: 50% 0;
+}
+.beat[data-b='key'][data-s='next'] .thing {
+  transform: translateY(-50%) rotate(28deg);
+}
+.beat[data-b='key'][data-s='on'] .thing {
+  animation: swing 2.6s ease-out both;
+}
+@keyframes swing {
+  0% {
+    transform: translateY(-50%) rotate(28deg);
+  }
+  28% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+  86% {
+    transform: rotate(1.6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ---------- the slip ---------- */
+.beat[data-b='yes'] .thing {
+  width: min(84vw, 25rem);
+  aspect-ratio: auto;
+  bottom: 12rem;
+}
+.slip {
+  rotate: -3deg;
+  padding: 1rem 1.1rem 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 14px solid;
+  border-image: var(--hazard) 14;
+  box-shadow: 0 26px 40px rgb(60 0 0 / 0.45), 0 3px 6px rgb(60 0 0 / 0.3);
+}
+.slipHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.slipHead span {
+  font-weight: 500;
+}
+.slip ul {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--ink);
+}
+.slip li {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.slip small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--grey);
+}
+.slip li[data-yes='false'] .slipJob,
+.slip li[data-yes='false'] > :last-child {
+  color: var(--grey);
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--ink);
+}
+.tick svg {
+  width: 26px;
+  height: 26px;
+  color: var(--red-deep);
+  scale: 0;
+  transition: scale 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.beat[data-s='on'] .tick svg {
+  scale: 1;
+  transition-delay: 0.55s;
+}
+.beat[data-s='on'] li:nth-child(2) .tick svg {
+  transition-delay: 0.85s;
+}
+.slipSum {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+}
+.slipSum b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* ---------- the line that says what happens ---------- */
+.text {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 7.7rem;
+  margin: 0;
+  max-width: 24rem;
+  text-wrap: balance;
+  min-height: 2.6em;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: opacity 0.4s var(--ease) 0.12s, transform 0.6s var(--ease) 0.12s;
+}
+.beat[data-s='next'] .text {
+  opacity: 0;
+  transform: translateY(1.2rem);
+}
+.beat[data-s='past'] .text {
+  opacity: 0;
+  transform: translateY(-1.2rem);
+  transition-delay: 0s;
+}
+
+/* ---------- five stops ---------- */
+.rail {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.stop {
+  position: relative;
+  min-height: 48px;
+  padding: 0.5rem 0 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.stop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: rgb(60 0 0 / 0.5);
+  transition: background 0.3s var(--ease);
+}
+.stop[data-s='past']::before,
+.stop:hover::before {
+  background: #fff;
+}
+.stop[data-s='on'] {
+  color: var(--yellow);
+}
+.stop[data-s='on']::before {
+  height: 6px;
+  background: var(--yellow);
+}
+.foot {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 1.1rem;
+  margin: 0;
+  font-size: clamp(0.8rem, 3.5vw, 0.95rem);
+  font-weight: 600;
+}
+
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  .h {
+    font-size: clamp(2.6rem, 4vw, 4.4rem);
+    top: calc(var(--header) + 3.4svh);
+  }
+  .time {
+    top: auto;
+    bottom: calc(6.2rem + 13svh);
+    font-size: min(37vw, 66svh);
+  }
+  .thing,
+  .beat[data-b='in'] .thing,
+  .beat[data-b='apart'] .thing {
+    left: auto;
+    right: 2vw;
+    margin: 0;
+    bottom: 5.4rem;
+    width: min(50vw, calc(100svh - var(--header) - 6rem));
+  }
+  .beat[data-b='in'] .thing,
+  .beat[data-b='apart'] .thing {
+    right: 0;
+    bottom: 4.6rem;
+    width: min(56vw, calc(100svh - var(--header) - 5.4rem));
+  }
+  .beat[data-b='yes'] .thing {
+    right: 7vw;
+    bottom: 20svh;
+    width: min(36vw, 31rem);
+  }
+  .slip {
+    padding: 1.4rem 1.6rem 1.2rem;
+    font-size: 1.12rem;
+  }
+  .text {
+    bottom: calc(5.6rem + 3svh);
+    max-width: 27rem;
+    font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+  }
+  .rail {
+    right: 50%;
+    bottom: 3rem;
+  }
+  .foot {
+    bottom: 1.1rem;
+  }
+}
+
+/* ---------- reduced motion: the five moments one under the other, everything visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .day {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    height: auto;
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  }
+  .h {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+  .rail {
+    display: none;
+  }
+  .beats {
+    display: grid;
+    gap: 14px;
+  }
+  .stage .beat {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem 0 1.5rem;
+    border-top: 3px solid #fff;
+  }
+  .stage .beat .time,
+  .stage .beat .text,
+  .stage .beat .thing {
+    position: static;
+    margin: 0;
+    min-height: 0;
+    /* the resting state wins over every arrival and exit above */
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .stage .beat .time > span {
+    transform: none !important;
+  }
+  .stage .beat .time {
+    font-size: clamp(5rem, 26vw, 11rem);
+  }
+  .stage .beat .thing {
+    width: min(100%, 26rem);
+    padding-block: 0.75rem; /* the tilted slip stays off the words */
+  }
+  .stage .beat .tick svg {
+    scale: 1;
+  }
+  .drift {
+    transform: none;
+  }
+  .foot {
+    position: static;
+    margin-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1000px) {
+  .stage .beat {
+    grid-template-columns: 34% 1fr 26rem;
+    align-items: center;
+    gap: 2rem;
+  }
+  .stage .beat .thing {
+    grid-column: 3;
+  }
+  .stage .beat .text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -6,7 +6,6 @@
   object-fit: cover;
 }
 .cafe {
-  margin-top: clamp(90px, 14vw, 170px);
   /* the tilted picture may stick out above, never sideways */
   overflow-x: clip;
   background: var(--ink);
@@ -97,6 +96,7 @@
   letter-spacing: -0.012em;
 }
 .cakeText p {
+  text-wrap: pretty;
   margin: 0 0 22px;
   max-width: 44ch;
   font-size: 1.0625rem;
@@ -113,72 +113,5 @@
   .cakePic {
     width: 100%;
     margin: 0;
-  }
-}
-
-.visit {
-  padding: clamp(56px, 9vw, 120px) var(--gutter) 0;
-}
-.visit h2 {
-  margin: 0 0 clamp(20px, 3vw, 40px);
-  font-size: clamp(2.3rem, 7.2vw, 5.4rem);
-  line-height: 0.96;
-  letter-spacing: -0.01em;
-}
-.visitGrid {
-  display: grid;
-  gap: clamp(28px, 4vw, 64px);
-}
-.hours {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-.hours caption {
-  text-align: left;
-  padding-bottom: 10px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.hours th,
-.hours td {
-  padding: 12px 0;
-  border-top: 2px solid var(--line);
-  text-align: left;
-  font-size: 1.125rem;
-}
-.hours tr:first-child th,
-.hours tr:first-child td {
-  border-top: 3px solid var(--ink);
-}
-.hours th {
-  font-weight: 500;
-}
-.hours td {
-  text-align: right;
-  font-weight: 700;
-}
-.where p {
-  margin: 0 0 14px;
-  max-width: 44ch;
-  font-size: 1.0625rem;
-  color: var(--ink-2);
-}
-.where .addr {
-  font-size: 1.375rem;
-  line-height: 1.3;
-  font-weight: 700;
-  color: var(--ink);
-}
-.where strong {
-  color: var(--ink);
-  white-space: nowrap;
-}
-.where :global(.btn) {
-  margin-top: 10px;
-}
-@media (min-width: 900px) {
-  .visitGrid {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   }
 }

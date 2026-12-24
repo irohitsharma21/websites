@@ -51,53 +51,6 @@
   color: #d5d9da;
 }
 
-/* ---------- the day ---------- */
-.day {
-  position: relative;
-  overflow: clip;
-  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
-  background:
-    radial-gradient(130% 100% at 15% 0%, rgb(60 0 0 / 0) 45%, rgb(60 0 0 / 0.38) 100%),
-    var(--red);
-  color: #fff;
-}
-.dayH {
-  font-size: clamp(2.6rem, 9vw, 6rem);
-  margin-bottom: clamp(1.5rem, 4vw, 3rem);
-}
-.hours {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 3px solid #fff;
-}
-.hour {
-  display: grid;
-  grid-template-columns: minmax(8.6rem, 34%) 1fr;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.45);
-}
-.hour p {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-.time {
-  font-size: clamp(4rem, 17vw, 9rem);
-  line-height: 0.82;
-  color: var(--yellow);
-  font-variant-numeric: tabular-nums;
-}
-.pick {
-  margin: 1.25rem 0 0;
-  font-weight: 600;
-}
-
 /* ---------- visit ---------- */
 .visit {
   position: relative;
@@ -116,12 +69,13 @@
 }
 .tyre {
   position: absolute;
-  right: -20vw;
-  top: -9vw;
-  width: min(58vw, 36rem);
+  /* black rubber stays clear of the black lettering and of the lines under it */
+  right: -27vw;
+  top: -15vw;
+  width: min(56vw, 36rem);
   height: auto;
   rotate: 14deg;
-  filter: drop-shadow(0 24px 20px rgb(60 40 0 / 0.4));
+  filter: brightness(1.5) drop-shadow(0 24px 20px rgb(60 40 0 / 0.4));
   pointer-events: none;
 }
 .visitGrid {
@@ -180,47 +134,25 @@
   .cap {
     margin-inline: 0;
   }
-  .hours {
-    grid-template-columns: repeat(5, 1fr);
-    border-top: 0;
-    gap: 14px;
-  }
-  .hour {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 0.75rem;
-    padding: 1rem 0 0;
-    border-bottom: 0;
-    border-top: 3px solid #fff;
-  }
-  .time {
-    font-size: clamp(5rem, 9vw, 11rem);
-  }
   .visitGrid {
     grid-template-columns: minmax(0, 34rem) 1fr;
     align-items: end;
     gap: 4rem;
   }
   .tyre {
-    right: -4vw;
+    right: -9vw;
     top: -5vw;
-    width: min(40vw, 40rem);
+    width: min(38vw, 40rem);
   }
 }
 
 /* scroll-directed entrances, one idea per section; browsers without scroll timelines show the resting state */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .h2,
-    .dayH {
+    .h2 {
       animation: headIn linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
-    }
-    .hour {
-      animation: slideIn linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
     }
     .tyre {
       animation: rollIn linear both;
@@ -236,12 +168,6 @@
   }
   to {
     clip-path: inset(-10% 0 -10% 0);
-  }
-}
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(18vw);
   }
 }
 @keyframes rollIn {

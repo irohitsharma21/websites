@@ -27,10 +27,14 @@ soft steam, "Oven's low. Dough's rising.", a countdown to 6:00 am that ticks eve
 
 **Scroll, one idea per section.** (1) Small batches: six cut-outs drift past a four-line statement at different
 speeds, some in front of the letters, some behind. (2) On the counter: a sideways run of cards, each bake
-breaking out of the top of its card and leaning with its distance from the middle. (3) Today's bake sheet: the
-plain table, every time a button that moves the page to that hour. (4) Film: hands shaping dough, "It starts at
+breaking out of the top of its card and leaning with its distance from the middle. (3) Today's bake sheet: a
+rack of eleven trays. A batch that has not gone in is a tray of pale dough, slowly proving; while it is in the oven its
+breads colour one after another in the heat; out of the oven the tray is golden and steams while it is warm. "Bake the
+whole day" plays 5:39 am to 5:36 pm in thirteen seconds; every tray is a button that moves the page to its hour. (4) Film: hands shaping dough, "It starts at
 4:30 am." (5) Café: the chai tray breaking out of a milk band, price list. (6) Whole cakes need a day: orange
-band, plum cakes. (7) Find us: hours table and address.
+band, plum cakes. (7) Find us: the
+shopfront, a render cut out so the page's hour is its sky. Shutter, lamps and street light follow the clock (down at
+night, lifted a hand's width while the oven is stoked, up from 7:00 am to 9:00 pm), and every opening hour is a button.
 
 **Motion.** One curve, `cubic-bezier(.2,.9,.25,1)`. Bake swap is a turn (rotate, scale, slide), not a fade; the
 bake floats; steam rises from the first second; statement lines rise when the bake changes; the tape has

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Order } from '@/components/Order'
+import { Tray } from '@/components/Tray'
 import s from './page.module.css'
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function PreOrder() {
     <main id="main" className={s.page}>
       <header className={s.head}>
         <h1 className="display">Kept aside, from the batch you choose.</h1>
+        <Tray priority bake="mixed" done={1} sizes="(min-width: 900px) 170px, 90px" className={s.tray} />
         <p>Pick a time, and the page shows which batch each thing will come from. Pay when you collect.</p>
       </header>
       <Order />

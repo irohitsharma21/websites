@@ -47,6 +47,11 @@
 .line2 .fit {
   font-size: 38vw;
 }
+/* sized by measuring a trial size: any transition, even the 0.01ms one of reduced motion, would return the old width */
+.fit,
+.fit .ch {
+  transition-property: none !important;
+}
 .ch {
   display: inline-block;
   animation: rise 0.9s var(--ease) both;
@@ -209,6 +214,11 @@
   transform-origin: 100% 50%;
   text-align: right;
 }
+/* the arm is the last part on the right: its price hangs under it instead of covering it */
+.spot[data-part='arm'] .tag {
+  top: calc(50% + clamp(3.2rem, 11vw, 5.2rem));
+  right: calc(50% - 1.9rem);
+}
 .spot[data-on='true'] .tag,
 .spot:hover .tag,
 .spot:focus-visible .tag {
@@ -235,6 +245,7 @@
   font-weight: 800;
   font-size: clamp(2.6rem, 11vw, 6.5rem);
   line-height: 0.9;
+  padding-bottom: 0.09em; /* the comma hangs below the line: keep it off the words under it */
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
@@ -272,12 +283,21 @@
   position: absolute;
   left: var(--gutter);
   bottom: calc(56px + 0.8rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-weight: 500;
   font-size: 0.92rem;
   color: #fff;
+}
+.cue::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0;
 }
 .cue svg {
   animation: nudge 1.8s var(--ease) infinite;

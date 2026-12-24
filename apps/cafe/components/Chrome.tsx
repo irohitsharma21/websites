@@ -34,7 +34,7 @@ export function Footer() {
           Rajpur Road, Dehradun, Uttarakhand 248001
         </p>
         <p>
-          Shutter up 7:00 am, down 9:00 pm, all seven days
+          Shutter up 7:00 am, down 9:00 pm, every day
           <br />
           Counter phone +91 135 555 0112
         </p>
@@ -47,7 +47,7 @@ export function Footer() {
         <a href={c.href} title={c.title}>
           {c.label}
         </a>
-        <span>{c.disclosure} Photographs are from Unsplash.</span>
+        <span>{c.disclosure} Photographs are from Unsplash, the film from Pexels; the shopfront is a render.</span>
       </p>
     </footer>
   )

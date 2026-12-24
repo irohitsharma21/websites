@@ -8,7 +8,7 @@
   margin: 0 0 clamp(2rem, 5vw, 4rem);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: min(calc((100vw - 2 * var(--gutter)) / 4.7), 22rem); /* the name is 4.6em wide: it fills the column and never leaves it */
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 4.55), 22rem); /* the name is 4.57em wide less its side bearings: it fills the column and never leaves it */
   line-height: 0.8;
   text-transform: uppercase;
   white-space: nowrap;
@@ -68,7 +68,7 @@
 }
 .base p {
   margin: 0;
-  max-width: 46rem;
+  max-width: 54rem;
   line-height: 1.5;
 }
 .concept {

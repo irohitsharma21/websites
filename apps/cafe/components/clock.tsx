@@ -16,14 +16,21 @@ interface Clock {
   /** Ease the page to another time of day; null returns to the real clock. */
   glideTo: (m: number | null) => void
   stopGlide: () => void
+  /** True while the whole baking day is being played through. */
+  running: boolean
+  runDay: () => void
 }
 
-const Ctx = createContext<Clock>({ t: 720, liveMin: 720, ready: false, live: true, setPreview: () => {}, glideTo: () => {}, stopGlide: () => {} })
+const RUN_FROM = 5 * 60 + 39
+const RUN_TO = 17 * 60 + 36
+
+const Ctx = createContext<Clock>({ t: 720, liveMin: 720, ready: false, live: true, setPreview: () => {}, glideTo: () => {}, stopGlide: () => {}, running: false, runDay: () => {} })
 export const useClock = () => useContext(Ctx)
 
 export function ClockProvider({ children }: { children: ReactNode }) {
   const [liveMin, setLiveMin] = useState<number | null>(null)
   const [preview, setPreviewState] = useState<number | null>(null)
+  const [running, setRunning] = useState(false)
   const raf = useRef(0)
   const tRef = useRef(720)
 
@@ -47,11 +54,15 @@ export function ClockProvider({ children }: { children: ReactNode }) {
     applyPalette(t)
   }, [t, liveMin])
 
-  const stopGlide = useCallback(() => cancelAnimationFrame(raf.current), [])
+  const stopGlide = useCallback(() => {
+    cancelAnimationFrame(raf.current)
+    setRunning(false)
+  }, [])
   const setPreview = useCallback((m: number | null) => setPreviewState(m == null ? null : clampDay(Math.round(m))), [])
   const glideTo = useCallback(
     (m: number | null) => {
       cancelAnimationFrame(raf.current)
+      setRunning(false)
       const target = m == null ? istNow().min : clampDay(m)
       const from = tRef.current
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -75,9 +86,30 @@ export function ClockProvider({ children }: { children: ReactNode }) {
     [],
   )
 
+  // The whole baking day in a dozen seconds, in three-minute steps: enough for the trays to fill smoothly without
+  // recolouring the page on every frame.
+  const runDay = useCallback(() => {
+    cancelAnimationFrame(raf.current)
+    const from = RUN_FROM
+    const to = RUN_TO
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPreviewState(to)
+      return
+    }
+    setRunning(true)
+    const start = performance.now()
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / 13000)
+      setPreviewState(from + Math.round(((to - from) * p) / 3) * 3)
+      if (p < 1) raf.current = requestAnimationFrame(step)
+      else setRunning(false)
+    }
+    raf.current = requestAnimationFrame(step)
+  }, [])
+
   const value = useMemo<Clock>(
-    () => ({ t, liveMin: liveMin ?? 720, ready: liveMin != null, live: preview == null, setPreview, glideTo, stopGlide }),
-    [t, liveMin, preview, setPreview, glideTo, stopGlide],
+    () => ({ t, liveMin: liveMin ?? 720, ready: liveMin != null, live: preview == null, setPreview, glideTo, stopGlide, running, runDay }),
+    [t, liveMin, preview, setPreview, glideTo, stopGlide, running, runDay],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
@@ -92,7 +124,7 @@ export function LiveClock({ seconds = true }: { seconds?: boolean }) {
     return () => window.clearInterval(id)
   }, [])
   if (!now) return <span style={{ fontVariantNumeric: 'tabular-nums' }}>–:–– am</span>
-  const [clock, half] = fmtClock(now.min).split(' ')
+  const [clock, half] = fmtClock(now.min).split('\u00a0')
   return (
     <time style={{ fontVariantNumeric: 'tabular-nums' }} suppressHydrationWarning>
       {clock}

@@ -499,6 +499,7 @@
 }
 .f {
   display: grid;
+  align-content: start; /* a hint under one field must not stretch its neighbour */
   gap: 0.3rem;
   min-width: 0;
 }
@@ -507,6 +508,7 @@
 }
 .f input,
 .f textarea {
+  scroll-margin-top: 4rem; /* a jump to a field with a mistake shows its label too */
   width: 100%;
   min-height: 52px;
   padding: 0.7rem 0.85rem;
@@ -523,8 +525,9 @@
 }
 .f input:focus-visible,
 .f textarea:focus-visible {
-  outline: none;
-  box-shadow: 5px 5px 0 var(--yellow);
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
 }
 .f[data-bad='true'] input,
 .f[data-bad='true'] textarea {

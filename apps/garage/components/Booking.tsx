@@ -74,7 +74,7 @@ export function Booking() {
   const doneRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (status !== 'success' || !doneRef.current) return
-    const top = doneRef.current.getBoundingClientRect().top + window.scrollY - 76
+    const top = doneRef.current.getBoundingClientRect().top + window.scrollY - 104 // header, a gap, and the distance the card still has to rise
     window.scrollTo({ top, behavior: 'auto' })
     doneRef.current.focus({ preventScroll: true })
   }, [status])

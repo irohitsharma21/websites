@@ -4,18 +4,11 @@ import { Menu } from '@/components/Menu'
 import { Torque } from '@/components/Torque'
 import { BeforeAfter } from '@/components/BeforeAfter'
 import { DetailingTable } from '@/components/DetailingTable'
+import { Day } from '@/components/Day'
 import { Arrow } from '@/components/icons'
 import { allJobs, business, PICKUP_FEE, PICKUP_FREE_ABOVE } from '@/content/services'
 import { formatINR } from '@rohit/kit/inr'
 import s from './home.module.css'
-
-const day = [
-  ['9:00', 'Drop it, or we collect it within 8 km.'],
-  ['9:40', 'On the lift. Photos of every worn part on WhatsApp.'],
-  ['Yes?', 'Nothing starts until you approve it, line by line.'],
-  ['1:00', 'Old parts boxed and put in your boot.'],
-  ['5:30', 'Test drive, wash, keys. The bill matches the estimate.'],
-] as const
 
 export default function Home() {
   return (
@@ -56,25 +49,16 @@ export default function Home() {
         <DetailingTable />
       </section>
 
-      <section className={s.day} aria-labelledby="day-h">
-        <h2 id="day-h" className={`display ${s.dayH}`}>
-          One day, five moments
-        </h2>
-        <ol className={s.hours}>
-          {day.map(([t, d]) => (
-            <li key={t} className={s.hour}>
-              <span className={`display ${s.time}`}>{t}</span>
-              <p>{d}</p>
-            </li>
-          ))}
-        </ol>
-        <p className={s.pick}>
-          Pick-up and drop {formatINR(PICKUP_FEE)}. Free on jobs above {formatINR(PICKUP_FREE_ABOVE)}.
-        </p>
-      </section>
+      <Day
+        foot={
+          <>
+            Pick-up and drop {formatINR(PICKUP_FEE)}. Free on jobs above {formatINR(PICKUP_FREE_ABOVE)}.
+          </>
+        }
+      />
 
       <section id="visit" className={s.visit} aria-labelledby="visit-h">
-        <img className={s.tyre} src="/parts/tyre.webp" width={560} height={560} alt="" loading="lazy" decoding="async" />
+        <img className={s.tyre} src="/parts/tyre.webp" width={640} height={640} alt="" loading="lazy" decoding="async" />
         <h2 id="visit-h" className={`display ${s.visitH}`}>
           Sector 63
         </h2>

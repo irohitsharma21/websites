@@ -11,6 +11,35 @@
   line-height: 0.95;
   letter-spacing: -0.012em;
 }
+.tray {
+  width: calc(100% + var(--gutter));
+  margin: 0 calc(var(--gutter) * -0.5);
+  animation: slide 1s var(--ease) both;
+}
+@keyframes slide {
+  from {
+    transform: translate3d(40vw, 0, 0) rotate(3deg);
+  }
+}
+@media (min-width: 900px) {
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: end;
+    column-gap: 32px;
+  }
+  .tray {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tray {
+    animation: none;
+  }
+}
 .head p {
   margin: clamp(16px, 2.4vw, 30px) 0 0;
   max-width: 46ch;

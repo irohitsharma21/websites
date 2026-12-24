@@ -32,7 +32,7 @@ Cut to 7 s, scaled to 1280 px, 24 fps, sound removed, warmed to match the cut-ou
 `node_modules/ffmpeg-static/ffmpeg` (H.264 crf 29 → 0.3 MB, VP9 crf 40 → 0.6 MB). The video loads only when the
 section is near the screen; the poster is shown first and is all that reduced-motion visitors get.
 
-## Uncut photographs (first version; still in `public/img/bakes/`, no longer shown)
+## Uncut photographs (first version; still in `public/img/bakes/`, not shown whole; single pavs are lifted from `bakes/pav`)
 
 | File | What | Source | Author | Licence |
 |---|---|---|---|---|
@@ -46,6 +46,9 @@ section is near the screen; the poster is shown first and is all that reduced-mo
 
 | File | What | Author |
 |---|---|---|
+| public/img/shop/* | The shopfront by day and night, in three layers (shop, shutter, awning). Modelled and rendered in Blender, `blender/shop.py`; the breads on its shelves are the cut-outs below and above. Cropped by `blender/layers.mjs` | Rohit Sharma |
+| public/img/tray-* | Aluminium baking tray with parchment, `blender/tray.py` | Rohit Sharma |
+| public/img/piece/* | Single breads lifted out of `cut/*` and `bakes/pav` (same photographs and licences as listed on this page) with hand-drawn outlines, plus a pale dough version of each, `blender/pieces.mjs` | from the photographs credited here |
 | app/icon.svg, app/apple-icon.png | Favicon and touch icon | Rohit Sharma |
 | public/og.jpg | Share image, drawn by `/og/` and captured with `node scripts/og.mjs cafe` | Rohit Sharma |
 

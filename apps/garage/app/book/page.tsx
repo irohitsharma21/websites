@@ -10,7 +10,7 @@ export default function BookPage() {
   return (
     <main id="main" className={s.page}>
       <header className={s.top}>
-        <img className={s.art} src="/parts/strut.webp" width={560} height={560} alt="" />
+        <img className={s.art} src="/parts/strut.webp" width={640} height={640} alt="" />
         <h1 className={`display ${s.h1}`}>
           Book
           <br />a bay

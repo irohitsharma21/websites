@@ -1,0 +1,85 @@
+/* One tray. Every measure is a share of its width, so the same tray works at 340 px and at 800 px. */
+.tray {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1600 / 500;
+  pointer-events: none;
+  user-select: none;
+}
+.metal,
+.lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+}
+.metal img,
+.lip img {
+  width: 100%;
+  height: auto;
+}
+.metal {
+  filter: drop-shadow(0 14px 14px rgba(20, 10, 6, 0.3));
+}
+/* the front edge again, over the breads, so they sit in the tray and not on it */
+.lip {
+  clip-path: inset(var(--lip, 78%) 0 0 0);
+}
+.rank {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: block;
+  transform-origin: 50% 88%;
+}
+.rank[data-rank='front'] {
+  /* nothing shows below the lip */
+  clip-path: inset(-100% -10% 4% -10%);
+}
+.bread {
+  position: absolute;
+  display: block;
+  transition: translate 0.5s var(--ease);
+  transition-delay: calc(var(--n) * 22ms);
+}
+.bread::before {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: -4%;
+  bottom: -7%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 30, 10, 0.62), rgba(70, 30, 10, 0));
+}
+.turn {
+  position: relative;
+  display: block;
+}
+.bread img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gold {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.bread[data-done='true'] .gold {
+  opacity: 1;
+}
+/* it swells as it colours */
+.bread .turn > img {
+  transform-origin: 50% 100%;
+}
+.bread .dough {
+  scale: 0.93;
+  transition: scale 0.7s var(--ease);
+}
+.bread[data-done='true'] .dough {
+  scale: 0.99;
+}

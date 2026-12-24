@@ -1,93 +1,151 @@
 'use client'
 import Link from 'next/link'
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { formatINR } from '@rohit/kit/inr'
 import images from '@/content/images.json'
 import { BAKES, CLOSE, EVENTS, FIRST_OUT, batchOutBy, type Bake } from '@/content/bakes'
 import { fmtClock, fmtSpan, istDate } from '@/lib/time'
 import { useClock } from './clock'
+import { Tray } from './Tray'
 import s from './sheet.module.css'
 
 const IMG = images as unknown as Record<string, ImgEntry>
 
 interface RowProps {
+  first: boolean
+  bake: string
   time: number
   name: string
   note: string
+  batch: string
   state: 'out' | 'oven' | 'later'
+  warm: boolean
   status: string
   progress: number
   onShow: (m: number) => void
 }
 
-const Row = memo(function Row({ time, name, note, state, status, progress, onShow }: RowProps) {
+const Row = memo(function Row({ first, bake, time, name, note, batch, state, warm, status, progress, onShow }: RowProps) {
+  const ref = useRef<HTMLLIElement>(null)
+  // The tray is pushed onto its rail the first time it is seen; dough and steam only move while it is on screen.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (el.getBoundingClientRect().top > window.innerHeight) el.dataset.seen = 'false'
+    const io = new IntersectionObserver(
+      ([e]) => {
+        el.dataset.on = String(e.isIntersecting)
+        if (e.isIntersecting) el.dataset.seen = 'true'
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
-    <li className={s.row} data-state={state}>
-      <button type="button" className={`${s.time} display`} onClick={() => onShow(time + 4)} aria-label={`${fmtClock(time)}, show the page at this time`}>
+    <li ref={ref} className={s.row} data-first={first} data-state={state}>
+      <p className={s.what}>
+        <strong className={first ? 'display' : undefined}>{name}</strong>
+        <span>{note}</span>
+        {batch && <span className={s.batch}>{batch}</span>}
+      </p>
+      <button type="button" className={`${s.time} display`} onClick={() => onShow(time + 4)} aria-label={`${fmtClock(time)}, ${name}. Show the page at this time`}>
         {fmtClock(time)}
       </button>
-      <p className={s.what}>
-        <strong>{name}</strong>
-        <span>{note}</span>
-      </p>
+      <div className={s.shelf}>
+        <span className={s.heat} aria-hidden="true" />
+        <Tray
+          bake={bake}
+          done={state === 'out' ? 1 : state === 'oven' ? Math.min(0.94, Math.max(0.12, progress)) : 0}
+          sizes={first ? '(min-width: 900px) 170px, 90px' : '(min-width: 900px) 130px, 90px'}
+          className={s.tray}
+        />
+        <span className={s.steam} data-on={warm} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
       <p className={s.status}>
+        <span>{status}</span>
         {state === 'oven' && (
           <span className={s.bar} aria-hidden="true">
             <i style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
           </span>
         )}
-        <span>{status}</span>
       </p>
     </li>
   )
 })
 
 export function BakeSheet() {
-  const { t, ready, live, glideTo } = useClock()
+  const { t, ready, live, glideTo, running, runDay, stopGlide } = useClock()
   const [today, setToday] = useState('')
   useEffect(() => {
     const d = istDate()
     setToday(`${d.day}, ${d.date}`)
   }, [])
-  const show = (m: number) => {
-    glideTo(m)
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }
+  const show = useCallback(
+    (m: number) => {
+      glideTo(m)
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    },
+    [glideTo],
+  )
   const shut = t >= CLOSE
-  const nowIndex = EVENTS.findIndex((e) => e.out > t)
   return (
     <section id="sheet" className={s.sheet} aria-labelledby="sheet-h">
       <header className={s.sheetHead}>
         <h2 id="sheet-h" className="display">
           Today’s bake sheet
         </h2>
-        <p>
-          {today ? `${today}. ` : ''}
-          {ready ? (live ? `Read at ${fmtClock(t)}, India time.` : `Shown as it will be at ${fmtClock(t)}.`) : 'Reading the clock in India.'} Tap a time to move the page to it.
-        </p>
+        <div>
+          <p>
+            {today ? `${today}. ` : ''}
+            {ready ? (live ? `The trays as they are at ${fmtClock(t)}.` : `The trays as they will be at ${fmtClock(t)}.`) : 'Reading the clock in India.'}
+          </p>
+          <div className={s.sheetActs}>
+            <button type="button" className={`btn ${s.run}`} onClick={() => (running ? stopGlide() : runDay())}>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <path d={running ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 2.6 17 10 5 17.4z'} fill="currentColor" />
+              </svg>
+              {running ? 'Hold it here' : 'Bake the whole day'}
+            </button>
+            {!live && !running && (
+              <button type="button" className={s.now} onClick={() => glideTo(null)}>
+                Back to now
+              </button>
+            )}
+          </div>
+        </div>
       </header>
-      <ol className={s.rows} data-ready={ready}>
+      <ol className={s.rows} data-ready={ready} data-night={t < EVENTS[0].out}>
         {EVENTS.map((e, i) => {
           const start = e.out - e.bake.oven
-          const state = !shut && t >= e.out ? 'out' : t >= start && t < e.out ? 'oven' : shut ? 'out' : 'later'
+          const state = shut || t >= e.out ? 'out' : t >= start ? 'oven' : 'later'
+          const warm = !shut && state === 'out' && t - e.out <= e.bake.warm
           const status =
             state === 'out'
               ? shut
                 ? `Came out ${fmtClock(e.out)}`
-                : t - e.out <= e.bake.warm
+                : warm
                   ? `Warm · out ${t - e.out < 1 ? 'just now' : `${fmtSpan(t - e.out)} ago`}`
                   : `Out ${fmtSpan(t - e.out)} ago`
               : state === 'oven'
-                ? `In the oven · ${e.out - t} min to go`
+                ? `In the oven · ${fmtSpan(e.out - t)} to go`
                 : `Goes in ${fmtClock(start)} · out in ${fmtSpan(e.out - t)}`
           return (
             <Row
               key={e.id}
+              first={i === 0}
+              bake={e.bake.id}
               time={e.out}
               name={e.bake.name}
-              note={`${e.nth === 1 ? 'Second batch' : e.bake.outs.length > 1 ? 'First batch' : 'One batch a day'} · ${e.bake.batch}`}
-              state={i === nowIndex && state === 'later' ? 'later' : state}
+              note={i === 0 ? `The pehli khep: the first ${e.bake.batch.replace(' ', '\u00a0')} of the day` : `${e.nth === 1 ? 'Second batch' : e.bake.outs.length > 1 ? 'First batch' : 'One batch a day'}`}
+              batch={i === 0 ? '' : e.bake.batch}
+              state={state}
+              warm={warm}
               status={status}
               progress={state === 'oven' ? (t - start) / e.bake.oven : 0}
               onShow={show}
@@ -96,7 +154,7 @@ export function BakeSheet() {
         })}
       </ol>
       <p className={s.foot}>
-        Whole cakes are not on the sheet. They are baked to order and need a day’s notice.{' '}
+        Tap a tray to move the whole page to its hour. Whole cakes are baked to order and need a day’s notice.{' '}
         <Link href="/pre-order/">Order one for tomorrow</Link>
       </p>
     </section>

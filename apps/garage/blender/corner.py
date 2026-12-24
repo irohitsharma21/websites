@@ -4,6 +4,8 @@
 import bpy, bmesh, sys, os, json, math
 from mathutils import Vector, Matrix
 from bpy_extras.object_utils import world_to_camera_view
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cast
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def arg(name, default):
@@ -22,7 +24,7 @@ elif '-' in fr:
 else:
     FRAMES = [int(x) for x in fr.split(',')]
 SIZE = 1000
-MODE = arg('--mode', 'seq')
+MODES = arg('--mode', 'seq').split(',')   # several in one run: the render queue is shared
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 OUT = os.path.join(APP, 'assets-src', 'seq')
@@ -85,7 +87,16 @@ M_RUBBER = mat('rubber', (0.011, 0.011, 0.012), 0, 0.58, 0, 0.26); add_bump(M_RU
 M_ALLOY = mat('alloy', (0.50, 0.51, 0.53), 1, 0.30, 0.25)
 M_DISC = mat('disc', (0.46, 0.47, 0.48), 1, 0.32); add_bump(M_DISC, 260, 0.35, 'RINGS', 0.0004)
 M_HAT = mat('hat', (0.20, 0.21, 0.22), 1, 0.48)
-M_RED = mat('hot', (0.92, 0.50, 0.008), 0.0, 0.3, 1.0)  # caliper and spring: workshop yellow, the hot accent on the red field
+M_RED = mat('hot', (0.70, 0.42, 0.008), 0.0, 0.3, 1.0)  # caliper and spring: workshop yellow, the hot accent on the red field
+M_PAINT = mat('caliper_paint', (0.70, 0.42, 0.008), 0.0, 0.27, 1.0)
+cast.worn(M_PAINT, (0.42, 0.42, 0.41), 1.0, 0.42, (0.085, 0.060, 0.035), grime=0.85)
+M_CAST = mat('cast_iron', (0.115, 0.115, 0.118), 0.8, 0.52)
+cast.worn(M_CAST, (0.46, 0.46, 0.45), 1.0, 0.34, (0.050, 0.038, 0.028), chip=(0.10, 0.30), grime=0.6, grain=420, grain_h=0.0010)
+M_FORGED = mat('forged', (0.030, 0.030, 0.033), 0.2, 0.40, 0.5)
+cast.worn(M_FORGED, (0.36, 0.36, 0.36), 1.0, 0.4, (0.075, 0.058, 0.042), chip=(0.14, 0.34), grime=0.6, grain=420, grain_h=0.0007)
+M_PAD = mat('friction', (0.055, 0.045, 0.040), 0.1, 0.92); add_bump(M_PAD, 1500, 0.8, 'NOISE', 0.0008)
+M_STEEL = mat('steel', (0.62, 0.62, 0.61), 1, 0.24)
+M_CAP = mat('caps', (0.018, 0.018, 0.019), 0, 0.55)
 M_IRON = mat('iron', (0.16, 0.16, 0.165), 0.85, 0.58); add_bump(M_IRON, 420, 0.5, 'NOISE', 0.0012)
 M_CHROME = mat('chrome', (0.9, 0.9, 0.9), 1, 0.08)
 M_BLACK = mat('black', (0.03, 0.03, 0.032), 0.3, 0.36, 0.3)
@@ -244,41 +255,99 @@ revolve('disc_hat', lambda i, a: hat[i], len(hat), 96, M_HAT, r_disc, True, 35)
 # ---------- 4 caliper ----------
 r_cal = root('caliper')
 CAL_A = math.radians(198)   # front, a little above the axle: seen through the spokes
-cprof = [(-0.054, 0.108), (-0.054, 0.176), (-0.040, 0.192), (0.052, 0.192), (0.064, 0.178), (0.064, 0.124),
-         (0.034, 0.124), (0.034, 0.174), (-0.014, 0.174), (-0.014, 0.108)]
-bm = bmesh.new(); span = math.radians(64); st = 20; rings = []
-for s in range(st + 1):
-    a = CAL_A - span / 2 + span * s / st
-    rings.append([bm.verts.new(polar(x, r, a)) for (x, r) in cprof])
-for s in range(st):
-    for i in range(len(cprof)):
-        j = (i + 1) % len(cprof)
-        bm.faces.new((rings[s][i], rings[s][j], rings[s + 1][j], rings[s + 1][i]))
-bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[-1])))
-finish('caliper_body', bm, M_RED, r_cal, 0.0035, 30)
-bm = bmesh.new()
-for off in (-0.26, 0.26):
-    a = CAL_A + off
-    cyl(bm, 0.023, polar(-0.061, 0.142, a), polar(-0.050, 0.142, a), 40, 0.026)
-finish('caliper_pistons', bm, M_RED, r_cal, 0.002)
-bm = bmesh.new()
-for off in (-0.5, 0.5):
-    a = CAL_A + off
-    cyl(bm, 0.007, polar(-0.058, 0.165, a), polar(0.066, 0.165, a), 6)
-cyl(bm, 0.004, polar(0.0, 0.192, CAL_A + 0.3), polar(0.0, 0.207, CAL_A + 0.3), 12)
-finish('caliper_bolts', bm, M_ZINC, r_cal, 0.001)
-bm = bmesh.new()   # pads, seen in the gap
-for xx in (-0.0085, 0.0295):
-    rs = []
-    for s in range(9):
-        a = CAL_A - 0.42 + 0.84 * s / 8
-        rs.append([bm.verts.new(polar(x, r, a)) for (x, r) in ((xx - 0.0045, 0.112), (xx - 0.0045, 0.170), (xx + 0.0045, 0.170), (xx + 0.0045, 0.112))])
-    for s in range(8):
+def Lc(x, r, a):   # caliper coordinates: axle, radius, angle from the middle of the caliper
+    return polar(x, r, CAL_A + a)
+def Lt(a):         # unit vector along the disc at that angle
+    return Vector((0, -math.sin(CAL_A + a), math.cos(CAL_A + a)))
+def ringseg(bm, x0, x1, r0, r1, a0, a1, st=14):
+    rs = [[bm.verts.new(Lc(x, r, a0 + (a1 - a0) * k / st)) for (x, r) in ((x0, r0), (x0, r1), (x1, r1), (x1, r0))] for k in range(st + 1)]
+    for k in range(st):
         for i in range(4):
-            j = (i + 1) % 4
-            bm.faces.new((rs[s][i], rs[s][j], rs[s + 1][j], rs[s + 1][i]))
+            j = (i + 1) % 4; bm.faces.new((rs[k][i], rs[k][j], rs[k + 1][j], rs[k + 1][i]))
     bm.faces.new(rs[0]); bm.faces.new(list(reversed(rs[-1])))
-finish('caliper_pads', bm, M_HAT, r_cal)
+def socket_head(bm, front, back, r, hexr, deep):
+    """a cap screw seen from its driven end, with a real hexagon socket"""
+    m, L = align(back, front); n = 48; loops = []
+    def hexa(i):
+        a = 2 * math.pi * i / n; k = (a % (math.pi / 3)) - math.pi / 6
+        return hexr * math.cos(math.pi / 6) / math.cos(k)
+    for rr, z in ((lambda i: r, -L / 2), (lambda i: r, L / 2 - 0.0006), (lambda i: r - 0.0006, L / 2), (lambda i: hexa(i) + 0.0004, L / 2),
+                  (hexa, L / 2 - 0.0004), (hexa, L / 2 - deep)):
+        loops.append([bm.verts.new(m @ Vector((rr(i) * math.cos(2 * math.pi * i / n), rr(i) * math.sin(2 * math.pi * i / n), z))) for i in range(n)])
+    for A, B in zip(loops, loops[1:]):
+        for i in range(n):
+            j = (i + 1) % n; bm.faces.new((A[i], A[j], B[j], B[i]))
+    bm.faces.new(loops[-1])
+
+cal_body = cast.caliper_body(CAL_A, M_PAINT, r_cal); cal_body.location = (0, 0, R)
+bm = bmesh.new()   # bridge bolts in their spot faces, and the two mounting bolts on the inboard ears
+for sg in (-1, 1):
+    a = sg * cast.BOLT_A
+    socket_head(bm, Lc(-0.0520, 0.1785, a), Lc(-0.0445, 0.1785, a), 0.0070, 0.0038, 0.0045)
+    cyl(bm, 0.0088, Lc(0.0665, 0.113, sg * 0.47), Lc(0.0685, 0.113, sg * 0.47), 40)
+    cyl(bm, 0.0078, Lc(0.0685, 0.113, sg * 0.47), Lc(0.0745, 0.113, sg * 0.47), 6)
+finish('caliper_bolts', bm, M_ZINC, r_cal, 0.0004)
+bm = bmesh.new()   # the two pins the pads hang on, and the pistons
+for sg in (-1, 1):
+    a = sg * cast.PIN_A
+    cyl(bm, 0.0030, Lc(-0.0500, 0.1810, a), Lc(0.0640, 0.1810, a), 24)
+    cyl(bm, 0.0043, Lc(-0.0520, 0.1810, a), Lc(-0.0485, 0.1810, a), 28, 0.0040)
+    for x0, x1 in ((-0.0235, -0.0190), (0.0390, 0.0430)):
+        cyl(bm, 0.0190, Lc(x0, cast.HOUS[0], sg * cast.HOUS[1]), Lc(x1, cast.HOUS[0], sg * cast.HOUS[1]), 48)
+finish('caliper_pins', bm, M_STEEL, r_cal, 0.0004)
+bm = bmesh.new()   # friction material, each block split by a dust groove
+for x0, x1 in ((-0.0135, -0.0052), (0.0252, 0.0335)):
+    ringseg(bm, x0, x1, 0.1160, 0.1695, -0.300, -0.010); ringseg(bm, x0, x1, 0.1160, 0.1695, 0.010, 0.300)
+finish('caliper_pads', bm, M_PAD, r_cal, 0.0012)
+bm = bmesh.new()   # steel backing plates with the ears that take the pins
+for x0, x1 in ((-0.0190, -0.0136), (0.0336, 0.0390)):
+    ringseg(bm, x0, x1, 0.1140, 0.1745, -0.325, 0.325)
+    for sg in (-1, 1): ringseg(bm, x0, x1, 0.1700, 0.1858, sg * cast.PIN_A - 0.040, sg * cast.PIN_A + 0.040, 6)
+finish('caliper_plates', bm, M_BLACK, r_cal, 0.0007)
+bm = bmesh.new()   # anti-rattle spring: a thin bent plate held down by the pins
+st = 40; row = []
+for k in range(st + 1):
+    a = -0.315 + 0.63 * k / st; q = abs(a) / cast.PIN_A
+    rr = 0.1772 + 0.0072 * max(0, 1 - q * q) + (0.012 * max(0, abs(a) - cast.PIN_A))
+    w = 0.0125 - 0.0045 * max(0, 1 - (q / 0.75) ** 2)
+    row.append([bm.verts.new(Lc(0.010 + s * w, rr + d, a)) for s, d in ((-1, 0), (1, 0), (1, -0.0009), (-1, -0.0009))])
+for k in range(st):
+    for i in range(4):
+        j = (i + 1) % 4; bm.faces.new((row[k][i], row[k][j], row[k + 1][j], row[k + 1][i]))
+bm.faces.new(row[0]); bm.faces.new(list(reversed(row[-1])))
+finish('caliper_spring', bm, M_STEEL, r_cal)
+nip = bmesh.new(); caps = bmesh.new()   # bleed nipples on the upper end, one per half, with dust caps
+for xx in (-0.0370, 0.0555):
+    p = Vector(Lc(xx, 0.1745, -0.52)); t = -Lt(-0.52)
+    cyl(nip, 0.0058, p + t * 0.0118, p + t * 0.0175, 6); cyl(nip, 0.0040, p + t * 0.0170, p + t * 0.0290, 24, 0.0030)
+    cyl(caps, 0.0046, p + t * 0.0215, p + t * 0.0300, 28); cyl(caps, 0.0037, p + t * 0.0300, p + t * 0.0325, 28, 0.0022)
+finish('caliper_bleed', nip, M_STEEL, r_cal, 0.0004)
+finish('caliper_caps', caps, M_CAP, r_cal, 0.0006)
+bm = bmesh.new(); ends = []   # the pipe that feeds the outboard half
+for xx in (-0.0370, 0.0555):
+    p = Vector(Lc(xx, 0.1560, 0.50)); t = Lt(0.50); cyl(bm, 0.0052, p + t * 0.0128, p + t * 0.0210, 6); ends.append((p, t))
+finish('caliper_unions', bm, M_ZINC, r_cal, 0.0004)
+cu = bpy.data.curves.new('pipe', 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('BEZIER')
+(p0, t0), (p1, t1) = ends; outv = Vector((0, math.cos(CAL_A + 0.5), math.sin(CAL_A + 0.5)))
+path = [p0 + t0 * 0.018, p0 + t0 * 0.031 + Vector((0.012, 0, 0)) + outv * 0.002, (p0 + p1) / 2 + t0 * 0.033 + outv * 0.007, p1 + t1 * 0.031 - Vector((0.012, 0, 0)) + outv * 0.002, p1 + t1 * 0.018]
+sp.bezier_points.add(len(path) - 1)
+for bp, q in zip(sp.bezier_points, path): bp.co = q; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+cu.bevel_depth = 0.0023; cu.bevel_resolution = 5; cu.resolution_u = 20; cu.use_fill_caps = True; cu.materials.append(M_STEEL)
+pipe = bpy.data.objects.new('caliper_pipe', cu); scene.collection.objects.link(pipe); pipe.parent = r_cal
+# the garage's own name on the outboard face, cast proud and filled with black, one letter at a time round the arc
+font = bpy.data.fonts.load('/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf'); adv = 0.0; glyphs = []
+for ch in 'GIRARI':
+    tc = bpy.data.curves.new('g_' + ch, 'FONT'); tc.body = ch; tc.font = font; tc.size = 0.0150; tc.extrude = 0.0005; tc.bevel_depth = 0.00012
+    to = bpy.data.objects.new('tmp', tc); scene.collection.objects.link(to); bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(to.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(to)
+    xs = [v.co.x for v in me.vertices]; w = max(xs) - min(xs); glyphs.append((me, min(xs), w, adv + w / 2)); adv += w + 0.0030
+adv -= 0.0030
+for me, x0, w, c in glyphs:
+    a = CAL_A + (c - adv / 2) / 0.176
+    ex = Vector((0, -math.sin(a), math.cos(a))); ey = Vector((0, math.cos(a), math.sin(a))); ez = Vector((-1, 0, 0))
+    M = Matrix((ex, ey, ez)).transposed().to_4x4(); M.translation = Vector(polar(-0.0502, 0.1708, a)) - ex * (x0 + w / 2)
+    me.transform(M); me.materials.clear(); me.materials.append(M_CAP)
+    o = bpy.data.objects.new('caliper_letter', me); scene.collection.objects.link(o); o.parent = r_cal
 
 # ---------- 5 hub and bearing ----------
 r_hub = root('hub')
@@ -295,19 +364,13 @@ revolve('hub_seal', lambda i, a: seal[i], 4, 64, M_BLACK, r_hub, True, 30)
 
 # ---------- 6 knuckle ----------
 r_kn = root('knuckle')
-bm = bmesh.new()
-kb = [(0.050, 0.047), (0.050, 0.064), (0.054, 0.068), (0.082, 0.068), (0.086, 0.064), (0.086, 0.047)]
-cyl(bm, 0.068, W(0.050, 0, 0), W(0.086, 0, 0), 64)
-beam(bm, W(0.068, 0, 0.045), W(0.082, 0, 0.215), 0.050, 0.060)
-cyl(bm, 0.040, W(0.080, 0, 0.170), W(0.090, 0, 0.250), 40)
-beam(bm, W(0.068, 0, -0.045), W(0.060, 0, -0.140), 0.046, 0.056)
-cyl(bm, 0.027, W(0.060, 0, -0.165), W(0.060, 0, -0.125), 32)
-beam(bm, W(0.068, 0.04, -0.035), W(0.060, 0.165, -0.055), 0.034, 0.030)
-cyl(bm, 0.019, W(0.060, 0.172, -0.073), W(0.060, 0.172, -0.037), 24)
-for off in (-0.42, 0.42):   # caliper bracket ears
-    a = CAL_A + off
-    beam(bm, polar(0.068, 0.05, a), polar(0.070, 0.128, a), 0.022, 0.030)
-finish('knuckle', bm, M_IRON, r_kn, 0.006)
+kn_body = cast.knuckle(CAL_A, M_CAST, r_kn); kn_body.location = (0, 0, R)
+bm = bmesh.new()   # pinch bolts through the strut clamp
+for zz in (0.184, 0.206):
+    cyl(bm, 0.0043, W(0.046, -0.026, zz), W(0.046, 0.030, zz), 24)
+    cyl(bm, 0.0078, W(0.046, -0.0255, zz), W(0.046, -0.0190, zz), 6); cyl(bm, 0.0095, W(0.046, -0.0192, zz), W(0.046, -0.0180, zz), 32)
+    cyl(bm, 0.0078, W(0.046, 0.0190, zz), W(0.046, 0.0260, zz), 6)
+finish('knuckle_bolts', bm, M_ZINC, r_kn, 0.0005)
 
 # ---------- 7 coilover strut ----------
 r_st = root('strut')
@@ -339,20 +402,16 @@ spring.parent = tilt; cu.materials.append(M_RED)
 
 # ---------- 8 lower arm ----------
 r_arm = root('arm')
-bm = bmesh.new()
-J = W(0.060, 0, -0.178)
-B1 = W(0.400, -0.135, -0.150); B2 = W(0.400, 0.160, -0.150)
-beam(bm, J, B1, 0.050, 0.026); beam(bm, J, B2, 0.050, 0.026)
-beam(bm, W(0.30, -0.105, -0.157), W(0.30, 0.125, -0.157), 0.040, 0.022)
-cyl(bm, 0.033, W(0.060, 0, -0.192), W(0.060, 0, -0.164), 32)
-cyl(bm, 0.030, W(0.400, -0.170, -0.150), W(0.400, -0.100, -0.150), 32)
-cyl(bm, 0.030, W(0.400, 0.125, -0.150), W(0.400, 0.195, -0.150), 32)
-finish('arm', bm, M_BLACK, r_arm, 0.005)
-bm = bmesh.new()
-cyl(bm, 0.012, W(0.060, 0, -0.164), W(0.060, 0, -0.128), 20, 0.008)
-cyl(bm, 0.014, W(0.400, -0.178, -0.150), W(0.400, -0.092, -0.150), 20)
-cyl(bm, 0.014, W(0.400, 0.117, -0.150), W(0.400, 0.203, -0.150), 20)
-finish('arm_pins', bm, M_ZINC, r_arm)
+J = (0.060, 0, -0.178); B1 = (0.400, -0.135, -0.150); B2 = (0.400, 0.160, -0.150)
+arm_body = cast.lower_arm(J, B1, B2, M_FORGED, r_arm); arm_body.location = (0, 0, R)
+bm = bmesh.new(); st = bmesh.new()   # rubber bushes, their steel sleeves, and the ball joint
+for (bx, by, bz) in (B1, B2):
+    cyl(bm, 0.0236, W(bx, by - 0.0285, bz), W(bx, by + 0.0285, bz), 48)
+    cyl(st, 0.0115, W(bx, by - 0.0350, bz), W(bx, by + 0.0350, bz), 32)
+cyl(bm, 0.0210, W(0.060, 0, -0.169), W(0.060, 0, -0.156), 40, 0.0120)   # dust boot
+finish('arm_rubber', bm, M_CAP, r_arm, 0.0015)
+cyl(st, 0.0080, W(0.060, 0, -0.158), W(0.060, 0, -0.122), 24, 0.0068)
+finish('arm_pins', st, M_STEEL, r_arm, 0.0006)
 
 # ---------- floor, light, world ----------
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=30)
@@ -371,7 +430,7 @@ nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']); nt.links.new(mp.outp
 nt.links.new(env.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.85
 
 cam_d = bpy.data.cameras.new('cam'); cam_d.lens = 80; cam_d.sensor_width = 36
-cam_d.clip_start = 0.05; cam_d.clip_end = 60
+cam_d.clip_start = 0.01; cam_d.clip_end = 60
 cam = bpy.data.objects.new('cam', cam_d); scene.collection.objects.link(cam); scene.camera = cam
 
 # ---------- the move ----------
@@ -424,13 +483,19 @@ def fit(u, margin, ids=None, yaw_el=None):
     yaw = math.radians(46 - 1 * ease(u)); el = math.radians(11 + 15 * ease(u))
     if yaw_el: yaw, el = math.radians(yaw_el[0]), math.radians(yaw_el[1])
     d = Vector((-math.cos(el) * math.cos(yaw), -math.cos(el) * math.sin(yaw), math.sin(el)))
-    pts = [p for pr in PARTS if (ids is None or pr[0] in ids) for p in corners(pr[0])]
+    if ids is None: pts = [p for pr in PARTS for p in corners(pr[0])]
+    else:   # a single object: fit its real outline, not its box
+        pts = []; dg = bpy.context.evaluated_depsgraph_get()
+        for pid in ids:
+            for o in MEMB[pid]:
+                e = o.evaluated_get(dg); me = e.to_mesh(); vs = me.vertices; k = max(1, len(vs) // 400)
+                pts += [o.matrix_world @ vs[i].co for i in range(0, len(vs), k)]; e.to_mesh_clear()
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     target = (lo + hi) / 2
     dist = 3.0
     for it in range(4):
-        a, b = 0.6, 30.0
+        a, b = 0.15, 30.0
         for _ in range(26):
             mid = (a + b) / 2; look(target + d * mid, target)
             ok = True
@@ -465,7 +530,8 @@ with open(os.path.join(APP, 'content', 'corner.json'), 'w') as f:
     json.dump(data, f, separators=(',', ':'))
 print('positions written')
 
-if MODE == 'seq':
+if 'seq' in MODES:
+    scene.cycles.samples = min(SAMPLES, 20)   # the denoiser does the rest; keeps 32 frames quick on a shared machine
     for i in FRAMES:
         u = i / (NF - 1); place(u); cam.matrix_world = cams[i]; bpy.context.view_layer.update()
         scene.render.filepath = os.path.join(OUT, ('t_%03d.png' if SCALE < 0.9 else 'f_%03d.png') % i)
@@ -473,7 +539,7 @@ if MODE == 'seq':
         print('frame', i, 'done')
 
 # the wheel turning on its hub, 72 degrees in 24 steps: a seamless loop that starts on frame 0 of the sequence
-if MODE == 'spin':
+if 'spin' in MODES:
     NS = 24
     place(0.0); cam.matrix_world = cams[0]
     os.makedirs(os.path.join(APP, 'assets-src', 'spin'), exist_ok=True)
@@ -487,9 +553,10 @@ if MODE == 'spin':
         print('spin', k, 'done')
 
 # each part alone, for the service menu (small and quick: the render queue is shared)
-if MODE == 'parts':
+if 'parts' in MODES:
     place(0.0)
-    PX = int(arg('--px', '480'))
+    PX = int(arg('--px', '760')); MARGIN = float(arg('--margin', '0.08')); SUF = arg('--suffix', '')
+    floor.hide_render = True   # clean cut-outs: no scrap of floor shadow to fall across the names on the cards
     scene.render.resolution_x = PX; scene.render.resolution_y = PX
     only = arg('--only', '')
     os.makedirs(os.path.join(APP, 'assets-src', 'parts'), exist_ok=True)
@@ -497,13 +564,22 @@ if MODE == 'parts':
         if only and pid not in only.split(','): continue
         for q in PARTS:
             for o in MEMB[q[0]]: o.hide_render = (q[0] != pid)
-        fit(0.0, 0.08, ids=[pid], yaw_el=(40, 16))
-        scene.render.filepath = os.path.join(APP, 'assets-src', 'parts', pid + '.png')
+        fit(0.0, MARGIN, ids=[pid], yaw_el=(float(arg('--yaw', '40')), float(arg('--el', '16'))))
+        scene.render.filepath = os.path.join(APP, 'assets-src', 'parts', pid + SUF + '.png')
         bpy.ops.render.render(write_still=True)
         print('part', pid, 'done')
+    if not SUF:   # the caliper again, large, for the head of the estimate page
+        scene.render.resolution_x = scene.render.resolution_y = 1100
+        for q in PARTS:
+            for o in MEMB[q[0]]: o.hide_render = (q[0] != 'caliper')
+        fit(0.0, 0.02, ids=['caliper'], yaw_el=(40, 16))
+        scene.render.filepath = os.path.join(APP, 'assets-src', 'parts', 'caliper-l.png'); bpy.ops.render.render(write_still=True)
+    for q in PARTS:
+        for o in MEMB[q[0]]: o.hide_render = False
+    floor.hide_render = False
 
 # the wheel square on, with nothing that stays still: it is turned in the browser for the torque interlude
-if MODE == 'face':
+if 'face' in MODES:
     place(0.0)
     turning = ('tyre', 'alloy', 'disc', 'hub')
     for q in PARTS:
@@ -516,8 +592,8 @@ if MODE == 'face':
     bpy.ops.render.render(write_still=True)
     print('face done')
 
-# one close view of the wheel, twice from the same camera: after a year of brake dust, and after detailing
-if MODE == 'detail':
+# one close view of the wheel after detailing; frames.mjs makes the dusty twin from the same picture
+if 'detail' in MODES:
     place(0.0)
     scene.render.resolution_x = 1200; scene.render.resolution_y = 960
     cam_d.lens = 72
@@ -533,22 +609,17 @@ if MODE == 'detail':
         if coat is not None: P(m)['Coat Weight'].default_value = coat
         if spec is not None: P(m)['Specular IOR Level'].default_value = spec
         if metal is not None: P(m)['Metallic'].default_value = metal
-    # before: dull with brake dust
-    setm(M_RUBBER, (0.05, 0.043, 0.036), 0.92, 0, 0.08)
-    setm(M_ALLOY, (0.20, 0.165, 0.13), 0.66, 0, None, 0.55)
-    setm(M_DISC, (0.30, 0.20, 0.14), 0.62)
-    setm(M_RED, (0.40, 0.25, 0.03), 0.72, 0.0)
-    setm(M_NUT, (0.12, 0.09, 0.07), 0.7)
-    setm(M_BLACK, (0.06, 0.05, 0.04), 0.8, 0)
-    scene.render.filepath = os.path.join(APP, 'assets-src', 'still', 'detail-before.png')
-    bpy.ops.render.render(write_still=True)
     # after: dressed tyre, coated alloy
     setm(M_RUBBER, (0.011, 0.011, 0.012), 0.38, 0, 0.5)
     setm(M_ALLOY, (0.50, 0.51, 0.53), 0.18, 0.9, None, 1.0)
     setm(M_DISC, (0.46, 0.47, 0.48), 0.30)
-    setm(M_RED, (0.92, 0.50, 0.008), 0.25, 1.0)
     setm(M_NUT, (0.10, 0.10, 0.11), 0.3)
     setm(M_BLACK, (0.03, 0.03, 0.032), 0.36, 0.3)
     scene.render.filepath = os.path.join(APP, 'assets-src', 'still', 'detail-after.png')
     bpy.ops.render.render(write_still=True)
     print('detail done')
+
+for MODE in ('key', 'box'):   # last: the box puts rust on the shared materials
+    if MODE in MODES:
+        cam_d.lens = 80
+        exec(compile(open(os.path.join(HERE, 'day.py')).read(), 'day.py', 'exec'))

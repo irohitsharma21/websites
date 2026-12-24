@@ -33,14 +33,17 @@ arm), one camera, 32 frames, transparent film + shadow catcher. Pinned for 780vh
 (canvas, cross-blended), the camera pulls back as parts leave, and each part's screen position per frame comes
 from `content/corner.json`, so the dots, names and prices ride on the parts. The page then walks the eight
 parts: the active one shows name and price beside it, finished ones turn yellow, "This corner, so far" counts
-up. The panel holds the jobs for the chosen car size; a tap adds one to the estimate. Last beat: back together.
+up. The panel holds the jobs for the chosen car size; a tap adds one to the estimate. Last beat: the corner closes, and only when
+the tyre is home does the title say BACK TOGETHER.
 
 **Then one idea per section.** Price list: eight block-colour cards on ink, each with its part cut out and
 tilted, name and price huge (a rail you swipe on a phone, a grid on desktop). Torque: a yellow screen, TORQUED
 BY HAND running behind, the wheel rolls in square-on with its turn tied to the distance it travels, stops, and
 the five nuts light in star order while the count goes 0/5 to 5/5. Detailing: one render, dusty and clean,
-with a wipe you drag (it makes one pass by itself the first time). The day: five moments as huge yellow
-numerals on red. Sector 63: yellow, the name at 23vw, a tyre rolling in, the facts, two weighty buttons.
+with a wipe you drag (it makes one pass by itself the first time). The day: a pinned red wall where the time
+fills the screen in yellow and the thing that happens then stands in front of it: the wheel arrives, it comes
+apart, a slip is ticked line by line, a carton of rusty old parts is set down, the key swings on its ring.
+Five stops along the bottom do the same by tap or keyboard. Sector 63: yellow, the name at 23vw, a tyre rolling in, the facts, two weighty buttons.
 
 **Working feature.** Estimate builder (`/estimate/`): car size, jobs grouped by part, itemised parts + labour
 + 18% GST, bay time, pick-up and drop. Slot booking (`/book/`): 10 days, hourly slots with bays free, drive-in
@@ -52,11 +55,11 @@ header, the estimate page and the booking page.
 
 **Pictures.** All from one Blender scene (`blender/corner.py`) lit with the Poly Haven "Studio Small 09" HDRI
 (CC0): the 32-frame sequence, the eight parts alone, the wheel square-on, and one close still used twice for
-the wipe (the "before" is the same render dulled and browned in `blender/frames.mjs`). No photographs, no
+the wipe (the "before" is the same render dulled and browned in `blender/frames.mjs`), and the box and key of the day. No photographs, no
 brand marks.
 
 **Reduced motion.** No entrances, no breathing, no pointer lean; the scene snaps between two stills (assembled
-/ apart); the wheel in the interlude stands still with all five nuts marked; the wipe does not move by itself.
+/ apart); the wheel in the interlude stands still with all five nuts marked; the wipe does not move by itself; the five moments of the day stand one under the other.
 
 **Different from its neighbours.** The only site that is a red wall with black rubber and one yellow. Type is
 extra-condensed and enormous. The interaction is a scrubbed exploded view with prices riding on the parts.

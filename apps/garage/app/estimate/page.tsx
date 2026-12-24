@@ -10,7 +10,7 @@ export default function EstimatePage() {
   return (
     <main id="main" className={s.page}>
       <header className={s.top}>
-        <img className={s.art} src="/parts/caliper.webp" width={560} height={560} alt="" />
+        <img className={s.art} src="/parts/caliper-l.webp" width={1000} height={1000} alt="" />
         <h1 className={`display ${s.h1}`}>
           Your
           <br />

@@ -81,7 +81,7 @@
   margin-top: 18px;
 }
 .slot {
-  font-size: clamp(3rem, 15vw, 5.5rem);
+  font-size: clamp(2.2rem, 11.4vw, 5.5rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -163,7 +163,7 @@
 }
 .item {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: 104px minmax(0, 1fr);
   grid-template-areas: 'thumb text' 'thumb stepper';
   gap: 10px 14px;
   align-items: start;
@@ -172,27 +172,35 @@
 }
 .thumb {
   grid-area: thumb;
-  position: relative;
-  display: block;
-  width: 64px;
-  height: 64px;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 20px;
+  background: #ff8a2a;
+  transition: background-color 0.3s var(--ease);
+}
+.item:nth-child(3n + 2) .thumb {
+  background: #4a2416;
+}
+.item:nth-child(3n) .thumb {
+  background: #fff3cf;
 }
 .thumbImg {
-  width: 100%;
-  height: 100%;
+  width: 98px;
+  max-width: none;
+  height: 88px;
   object-fit: contain;
-  filter: drop-shadow(0 5px 5px rgba(42, 19, 11, 0.3));
+  filter: drop-shadow(0 6px 5px rgba(42, 19, 11, 0.38));
   transition: transform 0.4s var(--ease);
 }
 .item[data-in='true'] .thumbImg {
-  transform: scale(1.16) rotate(-7deg);
+  transform: scale(1.04) rotate(-7deg);
 }
-.item[data-ok='false'] .thumbImg {
-  opacity: 0.45;
-}
+/* not out by this pickup time: the bread keeps its colour, the plate under it goes */
 .item[data-ok='false'] .thumb {
-  filter: grayscale(0.9);
-  opacity: 0.6;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--line);
 }
 .itemText {
   grid-area: text;
@@ -237,7 +245,7 @@
   }
 }
 .fix {
-  display: inline-block;
+  display: block;
   min-height: 44px;
   padding: 10px 0;
   border: 0;
@@ -469,6 +477,10 @@
   color: var(--bg);
   font-weight: 600;
 }
+.step .error {
+  margin: 0 0 14px;
+  scroll-margin: 90px;
+}
 .submit {
   width: 100%;
   margin-top: 16px;
@@ -555,13 +567,17 @@
 
 @media (min-width: 560px) {
   .item {
-    grid-template-columns: 84px minmax(0, 1fr) auto;
+    grid-template-columns: 132px minmax(0, 1fr) auto;
     grid-template-areas: 'thumb text stepper';
     align-items: center;
   }
   .thumb {
-    width: 84px;
-    height: 84px;
+    width: 132px;
+    height: 116px;
+  }
+  .thumbImg {
+    width: 122px;
+    height: 100px;
   }
   .fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -587,5 +603,11 @@
   .ticket,
   .limit {
     animation: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .fix {
+    display: inline-block;
   }
 }

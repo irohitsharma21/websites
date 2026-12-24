@@ -14,20 +14,6 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t))
 // alpha under 38 is the catcher's noise, not shadow: over the white letters even 3% grey shows as a smudge
 const shadow = (a) => (a <= 80 ? (Math.max(0, a - 38) * 142.6) / 42 : 142.6 + ((a - 80) * (255 - 142.6)) / 175)
 
-// The caliper and the spring were first rendered red. On the red wall they are workshop yellow, so frames from
-// the first render are shifted here: only strongly red pixels change, and they keep their shading.
-export function toYellow(d, o) {
-  const r = d[o], g = d[o + 1], bl = d[o + 2]
-  if (r < 40) return
-  const sat = (r - Math.max(g, bl)) / r
-  const w = smooth((sat - 0.3) / 0.3)
-  if (w <= 0) return
-  const R = Math.min(255, r * 1.09)
-  d[o] = Math.round(r + (R - r) * w)
-  d[o + 1] = Math.round(g + (Math.max(g, R * 0.74) - g) * w)
-  d[o + 2] = Math.round(bl + (Math.min(bl, R * 0.1) - bl) * w)
-}
-
 // gate = { y, k }: while the corner stands in front of the white letters (the first frames), only the shadow
 // around the foot of the tyre is kept. The spring's shadow on the floor far behind lands high in the picture,
 // and over white type it reads as a smudge.
@@ -47,10 +33,7 @@ export async function clean(file, gate = null) {
   const blurred = await sharp(S, { raw: { width: W, height: H, channels: 1 } }).blur(3.5).raw().toBuffer()
   for (let i = 0; i < W * H; i++) {
     const a = data[i * 4 + 3]
-    if (a > 128) {
-      toYellow(data, i * 4)
-      continue
-    }
+    if (a > 128) continue
     data[i * 4] = 14
     data[i * 4 + 1] = 16
     data[i * 4 + 2] = 18
@@ -125,15 +108,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const partDir = path.join(app, 'assets-src', 'parts')
   if (fs.existsSync(partDir)) {
     fs.mkdirSync(path.join(app, 'public', 'parts'), { recursive: true })
-    for (const f of fs.readdirSync(partDir).filter((f) => f.endsWith('.png'))) {
-      const px = f === 'face.png' ? 880 : 560
-      await (await clean(path.join(partDir, f))).resize(px, px).webp({ quality: 78, alphaQuality: 100, effort: 5 }).toFile(path.join(app, 'public', 'parts', f.replace('.png', '.webp')))
+    for (const f of fs.readdirSync(partDir).filter((f) => f.endsWith('.png') && !f.endsWith('_t.png'))) {
+      const id = f.replace('.png', '')
+      const px = id === 'face' ? 880 : ['box', 'key', 'caliper-l'].includes(id) ? 1000 : 640
+      // only the box stands on a floor; the rest are clean cut-outs whose soft edges must stay as rendered
+      const pic = id === 'box' ? await clean(path.join(partDir, f)) : sharp(path.join(partDir, f))
+      await pic.resize(px, px).webp({ quality: 80, alphaQuality: 100, effort: 5 }).toFile(path.join(app, 'public', 'parts', `${id}.webp`))
     }
     console.log('parts done')
   }
   // before / after detailing: one close render of the wheel. "After" is the render; "before" is the same picture
   // dulled and browned here (brake dust), so the two line up exactly under the wipe.
-  const still = path.join(app, 'assets-src', 'still', 'alloy.png')
+  const still = path.join(app, 'assets-src', 'still', 'detail-after.png')
   if (fs.existsSync(still)) {
     const { data: px, info } = await sharp(still).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     const n = info.width * info.height
@@ -143,9 +129,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296)
     for (let i = 0; i < n; i++) {
       const o = i * 4
-      if (after[o + 3] > 128) toYellow(after, o)
       if (before[o + 3] > 128) {
-        toYellow(before, o)
         const r = before[o], g = before[o + 1], b = before[o + 2]
         const l = 0.3 * r + 0.59 * g + 0.11 * b
         const flat = 34 + Math.min(l, 150) * 0.62 + (rnd() - 0.5) * 16 // highlights gone, a dusty film on everything

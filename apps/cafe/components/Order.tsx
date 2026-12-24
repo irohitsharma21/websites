@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { formatINR } from '@rohit/kit/inr'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
@@ -8,6 +8,7 @@ import { useLocalState } from '@rohit/kit/storage'
 import images from '@/content/images.json'
 import { BAKES, LAST_PICKUP, OPEN, batchOutBy, type Bake } from '@/content/bakes'
 import { fmtClock, fmtSpan, istDate } from '@/lib/time'
+import { SOLO } from '@/content/trays'
 import { useClock } from './clock'
 import s from './order.module.css'
 
@@ -64,6 +65,16 @@ export function Order() {
   const pickDay = (d: number) => {
     setDay(d)
     setTrayError(null)
+  }
+  // A radio group is one Tab stop; the arrows move inside it.
+  const onDayKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    if (!dir) return
+    e.preventDefault()
+    const all = Array.from(e.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
+    const to = all[(all.indexOf(e.currentTarget) + dir + all.length) % all.length]
+    to.focus()
+    to.click()
   }
   const moveSlot = (m: number) => {
     setSlot(Math.min(LAST_PICKUP, Math.max(minSlot, m)))
@@ -123,7 +134,7 @@ export function Order() {
     e.preventDefault()
     if (count === 0) {
       setTrayError('The tray is empty. Add at least one thing before you place the order.')
-      document.getElementById('tray-list')?.scrollIntoView({ block: 'center' })
+      window.requestAnimationFrame(() => document.getElementById('tray-empty')?.focus())
       return
     }
     if (blocked.length) {
@@ -196,7 +207,7 @@ export function Order() {
             {DAY_NAMES.map((n, d) => {
               const off = d === 0 && ready && !todayOk
               return (
-                <button key={n} type="button" role="radio" aria-checked={day === d} disabled={off} className={s.day} onClick={() => pickDay(d)}>
+                <button key={n} type="button" role="radio" aria-checked={day === d} tabIndex={day === d ? 0 : -1} disabled={off} className={s.day} onClick={() => pickDay(d)} onKeyDown={onDayKey}>
                   <strong>{n}</strong>
                   <span>{off ? 'Last pickup was 8:30 pm' : dates[d] || ' '}</span>
                 </button>
@@ -234,16 +245,23 @@ export function Order() {
             <span>{fmtClock(minSlot)}</span>
             <span>{fmtClock(LAST_PICKUP)}</span>
           </p>
-          <p className={s.help}>Pickup is on the half hour, from shutter up at 7:00 am to 8:30 pm. Today’s slots start 20 minutes from now.</p>
+          <p className={s.help}>Pickup is on the half hour, from shutter up at 7:00 am to 8:30 pm. Today’s slots start 20 minutes from now.</p>
         </fieldset>
 
         <fieldset className={s.step}>
           <legend className="display">What goes on the tray?</legend>
           <p className={s.help}>You can only take what will be out of the oven by your pickup time. Limits are per order, so one person cannot empty a batch.</p>
+          {trayError && count === 0 && (
+            <p className={s.error} id="tray-empty" role="alert" tabIndex={-1}>
+              {trayError}
+            </p>
+          )}
           <ul className={s.items} id="tray-list">
             {rows.map(({ b, a, qty }) => (
               <li key={b.id} className={s.item} data-ok={a.ok} data-in={qty > 0}>
-                <Picture img={IMG[`cut/${b.id}`]} alt="" sizes="120px" placeholder="none" className={s.thumb} imgClassName={s.thumbImg} />
+                <span className={s.thumb}>
+                  <Picture img={IMG[SOLO[b.id]]} alt="" sizes="150px" placeholder="none" imgClassName={s.thumbImg} />
+                </span>
                 <div className={s.itemText}>
                   <p className={s.itemName}>
                     <strong>{b.name}</strong>
@@ -342,7 +360,7 @@ export function Order() {
                 className={s.piece}
                 style={{ left: `${4 + ((i * 37) % 62)}%`, top: `${2 + ((i * 53) % 44)}%`, rotate: `${((i * 47) % 44) - 22}deg`, zIndex: i }}
               >
-                <Picture img={IMG[`cut/${p.id}`]} alt="" sizes="140px" placeholder="none" imgClassName={s.pieceImg} />
+                <Picture img={IMG[SOLO[p.id]]} alt="" sizes="140px" placeholder="none" imgClassName={s.pieceImg} />
               </span>
             ))}
           </div>
@@ -369,7 +387,7 @@ export function Order() {
           <span>To pay at the counter</span>
           <strong>{formatINR(total)}</strong>
         </p>
-        {trayError && (
+        {trayError && count > 0 && (
           <p className={s.error} role="alert">
             {trayError}
           </p>

@@ -6,6 +6,7 @@ import { CAFE } from '@/content/bakes'
 import { Hero } from '@/components/Hero'
 import { BakeSheet, Counter } from '@/components/Sheet'
 import { Drift, Film } from '@/components/Scenes'
+import { Shop } from '@/components/Shop'
 import s from './page.module.css'
 
 const IMG = images as unknown as Record<string, ImgEntry>
@@ -62,58 +63,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="visit" className={s.visit} aria-labelledby="visit-h">
-        <h2 id="visit-h" className="display">
-          Find us on Rajpur Road.
-        </h2>
-        <div className={s.visitGrid}>
-          <table className={s.hours}>
-            <caption>The day, every day of the week</caption>
-            <tbody>
-              <tr>
-                <th scope="row">Oven is stoked</th>
-                <td>4:30 am</td>
-              </tr>
-              <tr>
-                <th scope="row">First batch out</th>
-                <td>6:00 am</td>
-              </tr>
-              <tr>
-                <th scope="row">Shutter up</th>
-                <td>7:00 am</td>
-              </tr>
-              <tr>
-                <th scope="row">Last batch out</th>
-                <td>5:30 pm</td>
-              </tr>
-              <tr>
-                <th scope="row">Last pickup</th>
-                <td>8:30 pm</td>
-              </tr>
-              <tr>
-                <th scope="row">Shutter down</th>
-                <td>9:00 pm</td>
-              </tr>
-            </tbody>
-          </table>
-          <div className={s.where}>
-            <p className={s.addr}>
-              Pehli Khep
-              <br />
-              Rajpur Road, Dehradun
-              <br />
-              Uttarakhand 248001
-            </p>
-            <p>
-              Counter phone <strong>+91 135 555 0112</strong>
-            </p>
-            <p>Walk in, or pre-order and we keep yours aside from the batch. Pay at the counter when you collect: cash, card or UPI.</p>
-            <Link className="btn" href="/pre-order/">
-              Pre-order for pickup
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Shop />
     </main>
   )
 }

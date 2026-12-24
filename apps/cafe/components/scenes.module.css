@@ -102,9 +102,10 @@
     width: 27vw;
   }
   .c {
-    left: 66%;
+    /* clear of the last letter of the line beside it */
+    left: 71.5%;
     top: 47%;
-    width: 30vw;
+    width: 28vw;
   }
   .d {
     left: 1%;
