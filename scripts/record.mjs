@@ -4,9 +4,10 @@
 //                                  [--width 1280] [--height 800] [--seconds 8] [--fps 30] [--out-width 960] [--crf 27]
 // --out-width: the page is still laid out at --width, only the saved clip is scaled down (smaller files).
 // --webm 0: write the .mp4 only (quicker; every browser plays it).
-// The script module: export default async function ({ page, glide, scrollSmooth, sleep, base }) { … }
-//   glide(x1, y1, x2, y2, ms)   moves the mouse smoothly      scrollSmooth(toY, ms)   eased scroll
-// Without a script it scrolls gently down the first two screens.
+// The script module: export default async function ({ page, glide, scrollSmooth, wheelBy, sleep, base }) { … }
+//   glide(x1, y1, x2, y2, ms)   moves the mouse smoothly      scrollSmooth(toY, ms)   eased scroll to a position
+//   wheelBy(dy, ms)   eased scroll by an amount. Both scroll with real wheel input.
+// Without a script it scrolls gently down the first screens (--screens 1.6) and back, with wheel input.
 // Writes apps/hub/public/clips/<slug>.mp4 + .webm and updates apps/hub/content/clips.json.
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -62,29 +63,36 @@ const glide = async (x1, y1, x2, y2, ms = 900) => {
     await sleep(ms / steps)
   }
 }
-const scrollSmooth = (toY, ms = 1500) =>
-  page.evaluate(
-    ([to, dur]) =>
-      new Promise((resolve) => {
-        const from = window.scrollY
-        const start = performance.now()
-        const step = (now) => {
-          const k = Math.min(1, (now - start) / dur)
-          const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2
-          window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' })
-          if (k < 1) requestAnimationFrame(step)
-          else resolve()
-        }
-        requestAnimationFrame(step)
-      }),
-    [toY, ms],
-  )
+// Scrolling is done with real wheel input, eased: smooth-scroll libraries and scroll-driven scenes only follow
+// real input, a scripted window.scrollTo leaves them standing still.
+const wheelBy = async (dy, ms = 1500) => {
+  await page.mouse.move(W / 2, H / 2)
+  const steps = Math.max(8, Math.round(ms / 16))
+  const t0 = Date.now()
+  let sent = 0
+  for (let i = 1; i <= steps; i++) {
+    const k = i / steps
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2
+    const d = Math.round(dy * e) - sent
+    if (d !== 0) {
+      await page.mouse.wheel(0, d)
+      sent += d
+    }
+    const wait = t0 + (ms * i) / steps - Date.now()
+    if (wait > 0) await sleep(wait)
+  }
+}
+/** Eased scroll to a page position (wheel input). Going back to 0 it pushes a little further, to be sure of the top. */
+const scrollSmooth = async (toY, ms = 1500) => {
+  const from = await page.evaluate(() => window.scrollY)
+  await wheelBy(toY - from - (toY <= 0 ? 400 : 0), ms)
+}
 await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: W, maxHeight: H, everyNthFrame: 1 })
 const t0 = Date.now()
-if (custom) await custom({ page, glide, scrollSmooth, sleep, base: server.url, width: W, height: H })
+if (custom) await custom({ page, glide, scrollSmooth, wheelBy, sleep, base: server.url, width: W, height: H })
 else {
   await sleep(700)
-  await scrollSmooth(H * 1.6, seconds * 1000 * 0.55)
+  await wheelBy(H * Number(args.screens ?? 1.6), seconds * 1000 * 0.55)
   await sleep(600)
   await scrollSmooth(0, seconds * 1000 * 0.25)
 }

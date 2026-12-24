@@ -20,14 +20,14 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 |---|---|---|---|---|---|
 | hub | main | building | | | |
 | realestate | cinematic | building | | | |
-| restaurant | crafted | building | | | |
+| restaurant | crafted | upgraded and live; passes eye check (1440) | https://rohit-restaurant.vercel.app | builder report not received before the restart | builder to confirm at 390 and report; then review |
 | lawfirm | professional | building | | | |
 | garage | cinematic | building | | | |
-| hotel | cinematic | building | | | |
-| jewellery | cinematic | upgraded, live 02:23 IST; checked by eye against the new bar: pass; independent review running | https://rohit-jewellery.vercel.app | perf 99 / a11y 100 (local build), 60 fps | reduced-motion/no-WebGL get stacked stills; 768 and 1920 not re-shot |
+| hotel | cinematic | upgraded and live; passes eye check (1440) | https://rohit-hotel.vercel.app | builder report not received before the restart | builder to confirm at 390 and report; then review |
+| jewellery | cinematic | upgraded and live 02:23 IST; passes eye check against docs/RAISE.md | https://rohit-jewellery.vercel.app | reduced-motion / no-WebGL get stacked stills; 768 and 1920 not re-shot | independent review running |
 | travel | cinematic | building | | | |
 | interiors | cinematic | building | | | |
-| portfolio | crafted | building | | | |
+| portfolio | crafted | upgraded and live; passes eye check (1440) | https://rohit-photo-portfolio.vercel.app | builder report not received before the restart | builder to confirm at 390 and report; then review |
 | store | crafted | building | | | |
 | gym | crafted | building | | | |
 | cafe | crafted | building | | | |
@@ -48,3 +48,7 @@ The owner opened the first live sites (law firm, company, accountants, software,
 - Every builder has site-specific art direction and one more deployment; upgraded versions due live by 03:05 IST.
 - A second builder now owns the main site's samples wall, sample pages and media.
 - Address fix: `rohit-studio.vercel.app` and `rohit-portfolio.vercel.app` belong to strangers. Main site is `https://rohit-sharma-studio.vercel.app`, portfolio sample is `https://rohit-photo-portfolio.vercel.app`. Samples deployed before the fix link "Concept by Rohit Sharma" to the wrong address until their upgrade redeploy.
+
+## 25 Dec, 02:57 IST — restart
+
+Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builder mid-upgrade. Nothing was left running. All 20 builders, the second main-site builder and the jewellery reviewer were resumed at 02:58 with a new clock (upgrades live by 03:40 IST). Upgraded and live at that point: jewellery, hotel, restaurant, portfolio. Never deployed yet: realestate, industrial. Deployments used: 26.

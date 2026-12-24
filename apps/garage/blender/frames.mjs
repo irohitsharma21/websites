@@ -28,12 +28,16 @@ export function toYellow(d, o) {
   d[o + 2] = Math.round(bl + (Math.min(bl, R * 0.1) - bl) * w)
 }
 
-export async function clean(file) {
+// gate = { y, k }: while the corner stands in front of the white letters (the first frames), only the shadow
+// around the foot of the tyre is kept. The spring's shadow on the floor far behind lands high in the picture,
+// and over white type it reads as a smudge.
+export async function clean(file, gate = null) {
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const W = info.width, H = info.height
   const S = Buffer.alloc(W * H)
   for (let y = 0; y < H; y++) {
-    const wy = smooth(y / (H * 0.05)) * smooth((H - 1 - y) / (H * 0.07))
+    let wy = smooth(y / (H * 0.05)) * smooth((H - 1 - y) / (H * 0.07))
+    if (gate) wy *= 1 - gate.k * (1 - smooth((y / H - gate.y) / 0.08))
     for (let x = 0; x < W; x++) {
       const i = y * W + x
       const a = data[i * 4 + 3]
@@ -59,8 +63,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const total = { l: 0, s: 0 }
   const cleaned = path.join(app, 'assets-src', 'seq-clean')
   fs.mkdirSync(cleaned, { recursive: true })
+  const boxes = JSON.parse(fs.readFileSync(path.join(app, 'content', 'corner.json'), 'utf8')).parts.tyre.box
   for (const f of files) {
-    const img = await clean(path.join(srcDir, f))
+    const i = Number(f.slice(2, 5))
+    const b = boxes[i]
+    const k = i <= 4 ? 1 : i <= 8 ? (9 - i) / 5 : 0
+    const img = await clean(path.join(srcDir, f), k > 0 ? { y: b[1] + (b[3] - b[1]) * 0.45, k } : null)
     const png = await img.png().toBuffer()
     fs.writeFileSync(path.join(cleaned, f), png)
     for (const [set, size, q, aq] of [['l', 1000, 76, 100], ['s', 640, 66, 100]]) {
