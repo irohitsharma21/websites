@@ -1,0 +1,63 @@
+# Deploy on push: builds and publishes ONLY the sites whose folder changed, each to its own Vercel project.
+# The repository is not connected to Vercel; this uses the Vercel CLI with the VERCEL_TOKEN secret.
+# Run it by hand (Actions → Deploy changed sites → Run workflow) with "sites" = slugs or "all".
+name: Deploy changed sites
+
+on:
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: 'Sites to deploy: slugs separated by spaces (e.g. "hotel hub"), or "all"'
+        required: true
+        default: hub
+  # PUSH TRIGGER — switched on when the build-out is finished (see PROGRESS.md):
+  # push:
+  #   branches: [main]
+  #   paths: ['apps/**', 'packages/kit/data/sites.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sites
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.pick.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          INPUT_SITES: ${{ github.event.inputs.sites }}
+        run: node scripts/ci-changed.mjs | tee -a "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.sites != '[]' && needs.plan.outputs.sites != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        site: ${{ fromJson(needs.plan.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build and deploy ${{ matrix.site }}
+        env:
+          SITE: ${{ matrix.site }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: node scripts/deploy.mjs "$SITE" --ci

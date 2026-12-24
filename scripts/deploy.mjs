@@ -19,13 +19,35 @@ const info = siteInfo(slug)
 const dir = appDir(slug)
 const vercel = path.join(ROOT, 'node_modules/.bin/vercel')
 const run = (cmd, argv, opts = {}) => spawnSync(cmd, argv, { cwd: dir, encoding: 'utf8', ...opts })
+const vrun = (argv) => spawnSync(vercel, [...argv, ...tokenArgs], { cwd: dir, encoding: 'utf8', env: vercelEnv })
 
-const who = run(vercel, ['whoami'])
-if (who.status !== 0) {
-  console.error('NOT LOGGED IN to Vercel. The owner has to run `npx vercel login` once. Nothing was deployed.')
-  process.exit(3)
+// --ci: running in GitHub Actions. Uses the VERCEL_TOKEN secret and the project ids in .github/vercel-projects.json,
+// takes no lock, and does not rewrite sites.json.
+const CI = Boolean(args.ci)
+const MAP_FILE = path.join(ROOT, '.github/vercel-projects.json')
+const map = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : { orgId: '', projects: {} }
+let account = 'GitHub Actions'
+let vercelEnv = process.env
+let tokenArgs = []
+if (CI) {
+  if (!process.env.VERCEL_TOKEN) {
+    console.error('VERCEL_TOKEN is not set. Add it as a repository secret (see README: "Deploy on push").')
+    process.exit(3)
+  }
+  if (!map.orgId || !map.projects[slug]) {
+    console.error(`No Vercel project id recorded for "${slug}" in .github/vercel-projects.json. Deploy it once from the Mac first.`)
+    process.exit(3)
+  }
+  tokenArgs = ['--token', process.env.VERCEL_TOKEN]
+  vercelEnv = { ...process.env, VERCEL_ORG_ID: map.orgId, VERCEL_PROJECT_ID: map.projects[slug] }
+} else {
+  const who = run(vercel, ['whoami'])
+  if (who.status !== 0) {
+    console.error('NOT LOGGED IN to Vercel. The owner has to run `npx vercel login` once. Nothing was deployed.')
+    process.exit(3)
+  }
+  account = who.stdout.trim().split('\n').pop()
 }
-const account = who.stdout.trim().split('\n').pop()
 
 if (!args['no-build']) {
   console.log(`Building apps/${slug} …`)
@@ -38,11 +60,11 @@ if (!fs.existsSync(path.join(out, 'index.html'))) {
   process.exit(1)
 }
 
-const release = await acquireLock('deploy')
+const release = CI ? () => {} : await acquireLock('deploy')
 // daily counter (free plan: 100 deployments a day)
 const counterFile = path.join(ROOT, '.locks/deploys.json')
 const today = new Date().toISOString().slice(0, 10)
-const counter = fs.existsSync(counterFile) ? JSON.parse(fs.readFileSync(counterFile, 'utf8')) : {}
+const counter = !CI && fs.existsSync(counterFile) ? JSON.parse(fs.readFileSync(counterFile, 'utf8')) : {}
 if ((counter[today] ?? 0) >= 92) {
   console.error(`Daily deployment budget reached (${counter[today]}/100). Try again tomorrow.`)
   process.exit(4)
@@ -81,17 +103,27 @@ fs.writeFileSync(
 )
 
 // link (creates the project on first use)
-if (!fs.existsSync(path.join(dir, '.vercel/project.json'))) {
-  const link = run(vercel, ['link', '--yes', '--project', info.project])
-  if (link.status !== 0) {
-    console.error(link.stdout + link.stderr)
-    process.exit(1)
+if (!CI) {
+  if (!fs.existsSync(path.join(dir, '.vercel/project.json'))) {
+    const link = run(vercel, ['link', '--yes', '--project', info.project])
+    if (link.status !== 0) {
+      console.error(link.stdout + link.stderr)
+      process.exit(1)
+    }
+  }
+  // remember the (non-secret) project ids so GitHub Actions can deploy the same projects
+  const pj = JSON.parse(fs.readFileSync(path.join(dir, '.vercel/project.json'), 'utf8'))
+  if (map.orgId !== pj.orgId || map.projects[slug] !== pj.projectId) {
+    map.orgId = pj.orgId
+    map.projects[slug] = pj.projectId
+    fs.mkdirSync(path.dirname(MAP_FILE), { recursive: true })
+    fs.writeFileSync(MAP_FILE, JSON.stringify(map, null, 2) + '\n')
   }
 }
 console.log(`Deploying ${mb.toFixed(1)} MB to project ${info.project} (${account}) …`)
-const dep = run(vercel, ['deploy', '--prebuilt', '--prod', '--yes'])
+const dep = vrun(['deploy', '--prebuilt', '--prod', '--yes'])
 counter[today] = (counter[today] ?? 0) + 1
-fs.writeFileSync(counterFile, JSON.stringify(counter))
+if (!CI) fs.writeFileSync(counterFile, JSON.stringify(counter))
 if (dep.status !== 0) {
   console.error(dep.stdout + dep.stderr)
   process.exit(1)
@@ -101,7 +133,7 @@ console.log('Deployment:', deploymentUrl)
 
 // find the public address that serves this build
 const candidates = [`https://${info.project}.vercel.app`]
-const insp = run(vercel, ['inspect', deploymentUrl ?? ''])
+const insp = vrun(['inspect', deploymentUrl ?? ''])
 for (const m of (insp.stdout + insp.stderr).match(/https:\/\/[a-z0-9-]+\.vercel\.app/g) ?? []) if (!candidates.includes(m)) candidates.push(m)
 let liveUrl = null
 for (let attempt = 0; attempt < 8 && !liveUrl; attempt++) {
@@ -147,9 +179,11 @@ if (nf.status !== 404) {
 const data = readSites()
 const entry = slug === 'hub' ? data.hub : data.samples.find((s) => s.slug === slug)
 const changed = entry.url !== liveUrl || !entry.live
-entry.url = liveUrl
-entry.live = true
-fs.writeFileSync(SITES_FILE, JSON.stringify(data, null, 2) + '\n')
+if (!CI) {
+  entry.url = liveUrl
+  entry.live = true
+  fs.writeFileSync(SITES_FILE, JSON.stringify(data, null, 2) + '\n')
+}
 release()
 console.log(`${bad ? 'LIVE WITH PROBLEMS' : 'LIVE'}: ${liveUrl}  (${pages.length} pages checked, ${bad} failed; deployments today: ${counter[today]})`)
 if (changed && slug !== 'hub') console.log('URL data changed — the main site should be rebuilt so it links here.')
