@@ -265,12 +265,16 @@ export function answerFromData(query: string): LocalReply | null {
         suggestions: follow,
       }
     }
-    const kinds = (['A', 'B', 'S'] as HomeType[])
-      .map((t) => ({ t, n: within.filter((h) => h.type === t).length }))
-      .filter((k) => k.n > 0)
-      .map((k) => `${k.n} ${k.t === 'S' ? (k.n === 1 ? 'sky residence' : 'sky residences') : homeTypes[k.t].name}`)
+    const counts = (['A', 'B', 'S'] as HomeType[]).map((t) => ({ t, n: within.filter((h) => h.type === t).length })).filter((k) => k.n > 0)
+    const nameOf = (t: HomeType, n: number) => (t === 'S' ? (n === 1 ? 'a sky residence' : 'sky residences') : homeTypes[t].name)
+    const mix =
+      counts.length === 1
+        ? within.length === 1
+          ? `, ${counts[0].t === 'S' ? 'a sky residence' : `a ${homeTypes[counts[0].t].name}`}`
+          : `, all ${nameOf(counts[0].t, 2)}`
+        : `: ${counts.map((k) => `${k.n} ${k.n === 1 ? 'is' : 'are'} ${nameOf(k.t, k.n)}`).join(' and ')}`
     return {
-      text: `${within.length} ${within.length === 1 ? 'home is' : 'homes are'} available within ₹${cr} Cr: ${kinds.join(', ')}. They start at ${formatCr(within[0].price)}; the highest floor in that budget is the ${ordinal(Math.max(...within.map((h) => h.level)))}. ${PRICE_NOTE}`,
+      text: `${within.length} ${within.length === 1 ? 'home is' : 'homes are'} available within ₹${cr} Cr${mix}. They start at ${formatCr(within[0].price)}; the highest floor in that budget is the ${ordinal(Math.max(...within.map((h) => h.level)))}. ${PRICE_NOTE}`,
       actions: [{ label: `See homes up to ₹${cr} Cr`, href: finderHref({ max: cr, avail: true }) }],
       suggestions: follow,
     }

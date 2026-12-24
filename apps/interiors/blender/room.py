@@ -191,13 +191,14 @@ sb.inputs['Roughness'].default_value = 0.9
 SOFA_MASK_SOCKET = mr.outputs[0]
 
 # ---------- small things built by hand
-# framed picture
-box('art_frame', (0.0, -0.022, 1.80), (1.24, 0.04, 0.90), m_teak, 'other', 0.004)
-box('art_canvas', (0.0, -0.046, 1.80), (1.16, 0.012, 0.82), mat_principled('canvas', (0.78, 0.75, 0.68), 0.95), 'other')
-bpy.ops.mesh.primitive_cylinder_add(radius=0.23, depth=0.004, vertices=96, location=(-0.20, -0.054, 1.86), rotation=(math.pi / 2, 0, 0))
-c1 = bpy.context.active_object; c1.data.materials.append(mat_principled('art_indigo', (0.045, 0.075, 0.16), 0.9)); LAYER[c1.name] = 'other'
-box('art_block', (0.22, -0.054, 1.66), (0.42, 0.004, 0.30), mat_principled('art_ochre', (0.60, 0.36, 0.10), 0.9), 'other')
-box('art_line', (0.0, -0.054, 1.47), (0.86, 0.004, 0.012), mat_principled('art_ink', (0.03, 0.03, 0.03), 0.9), 'other')
+# framed picture (left out with --noart: the page paints the studio's name on that wall instead)
+if '--noart' not in argv:
+    box('art_frame', (0.0, -0.022, 1.80), (1.24, 0.04, 0.90), m_teak, 'other', 0.004)
+    box('art_canvas', (0.0, -0.046, 1.80), (1.16, 0.012, 0.82), mat_principled('canvas', (0.78, 0.75, 0.68), 0.95), 'other')
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.23, depth=0.004, vertices=96, location=(-0.20, -0.054, 1.86), rotation=(math.pi / 2, 0, 0))
+    c1 = bpy.context.active_object; c1.data.materials.append(mat_principled('art_indigo', (0.045, 0.075, 0.16), 0.9)); LAYER[c1.name] = 'other'
+    box('art_block', (0.22, -0.054, 1.66), (0.42, 0.004, 0.30), mat_principled('art_ochre', (0.60, 0.36, 0.10), 0.9), 'other')
+    box('art_line', (0.0, -0.054, 1.47), (0.86, 0.004, 0.012), mat_principled('art_ink', (0.03, 0.03, 0.03), 0.9), 'other')
 # books on the coffee table
 box('book_1', (0.30, -1.86, 0.343 + 0.017), (0.30, 0.21, 0.034), mat_principled('book_a', (0.10, 0.17, 0.14), 0.7), 'other', 0.003)
 b2 = box('book_2', (0.29, -1.855, 0.343 + 0.034 + 0.012), (0.25, 0.18, 0.024), mat_principled('book_b', (0.74, 0.70, 0.62), 0.7), 'other', 0.003)

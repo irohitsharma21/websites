@@ -1,0 +1,83 @@
+{
+  "slug": "realestate",
+  "base": "http://127.0.0.1:4101",
+  "when": "2026-12-24T20:27:08.279Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/residences/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 367,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Find a home: all 89, with prices and availability · Surmai",
+      "pageHeight": 4111,
+      "overflowX": 0,
+      "cls": 0.0035,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 6
+    },
+    {
+      "width": 390,
+      "path": "/visit/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 18,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Book a visit to the sales gallery · Surmai",
+      "pageHeight": 3242,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 5
+    },
+    {
+      "width": 1440,
+      "path": "/residences/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 384,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Find a home: all 89, with prices and availability · Surmai",
+      "pageHeight": 2916,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/visit/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 22,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Book a visit to the sales gallery · Surmai",
+      "pageHeight": 1961,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 3
+    }
+  ]
+}

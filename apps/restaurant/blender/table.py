@@ -1181,6 +1181,16 @@ def coveronly():
     return dict(p=1.0, f=1.0)
 
 
+@frame
+def clothonly():  # the bare cloth with the evening's light on it (first-screen background)
+    return dict(p=1.0, f=1.0)
+
+
+@frame
+def statics():  # --cut 1: the diya, tumbler and napkin alone, as a cut-out with their shadows
+    return dict(p=1.0, f=1.0)
+
+
 def kebab_setting(chutney=True, onions=True):
     platter(CX, CY, 0)
     sigri(-24.5, -20.3)
@@ -1623,6 +1633,8 @@ def jamun():
 
 # ───────────────────────── run ─────────────────────────
 pool, flame = build_static()
+STATICS = [o for o in scene.objects if o.type in ('MESH', 'CURVE') and o.name != 'cloth']
+CUT = arg('cut')  # --cut 1: each frame's own things as a cut-out (transparent film, the cloth only catches shadows)
 names = str(arg('frames', 'arrival'))
 names = list(F.keys()) if names == 'all' else names.split(',')
 done = []
@@ -1633,8 +1645,13 @@ for name in names:
     BUILDING_DYN = False
     light(pool, flame, params.get('p', 1.0), params.get('f', 1.0), params.get('warm', 0.0))
     sprite = name == 'coveronly'
-    scene.render.film_transparent = sprite
-    scene.render.image_settings.color_mode = 'RGBA' if sprite else 'RGB'
+    catcher = CUT is not None and not sprite and name != 'clothonly'
+    scene.render.film_transparent = sprite or catcher
+    scene.render.image_settings.color_mode = 'RGBA' if (sprite or catcher) else 'RGB'
+    bpy.data.objects['cloth'].is_shadow_catcher = catcher
+    hide_statics = name == 'clothonly' or (catcher and name != 'statics')
+    for o in STATICS:
+        o.hide_render = hide_statics
     for o in scene.objects:
         if o.type in ('MESH', 'CURVE'):
             o.visible_camera = (not sprite) or (o in DYN)

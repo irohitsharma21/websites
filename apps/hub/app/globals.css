@@ -16,6 +16,8 @@
   --on-dusk: #f6f1e6;
   --on-dusk-muted: #b9c3d3;
   --radius: 6px;
+  --night: #0a1220;
+  --ember: #f08a4b;
   --gutter: clamp(1.125rem, 4vw, 3.5rem);
   --max: 82rem;
   --font-d: var(--font-display), 'Arial Narrow', system-ui, sans-serif;

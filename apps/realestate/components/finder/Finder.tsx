@@ -51,9 +51,12 @@ function matches(h: Home, st: FinderState): boolean {
   return true
 }
 
-function cellLabel(h: Home, match: boolean): string {
+// The spoken name starts with the words that are printed on the cell, so voice control can say what it sees.
+function cellLabel(h: Home, match: boolean, wide = false): string {
   const t = homeTypes[h.type]
-  return `Home ${h.id}, ${t.name}, ${facingLabel(h.facing).toLowerCase()}, level ${h.level}, ${statusLabel(h.status).toLowerCase()}${h.status !== 'sold' ? `, ${formatCr(h.price)}` : ''}${match ? '' : ', outside your filters'}`
+  const shown = h.status === 'available' ? formatCr(h.price) : statusLabel(h.status)
+  const rest = `${t.name}, ${facingLabel(h.facing).toLowerCase()}, level ${h.level}${h.status === 'available' ? ', available' : h.status === 'hold' ? `, ${formatCr(h.price)}` : ''}${match ? '' : ', outside your filters'}`
+  return wide ? `${h.id} ${shown}, ${rest}` : `${shown}, home ${h.id}, ${rest}`
 }
 
 function Cell({ home, match, selected, onPick, wide }: { home: Home; match: boolean; selected: boolean; onPick: (id: string, el: HTMLElement) => void; wide?: boolean }) {
@@ -65,7 +68,7 @@ function Cell({ home, match, selected, onPick, wide }: { home: Home; match: bool
       data-match={match}
       data-wide={wide ? 'true' : undefined}
       aria-pressed={selected}
-      aria-label={cellLabel(home, match)}
+      aria-label={cellLabel(home, match, wide)}
       onClick={(e) => onPick(home.id, e.currentTarget)}
       style={{ ['--r' as string]: home.level - 2 }}
     >
@@ -395,7 +398,7 @@ export function Finder() {
                     {sorted.map((h) => (
                       <tr key={h.id} data-selected={st.flat === h.id} data-status={h.status}>
                         <th scope="row">
-                          <button type="button" className={`fig ${s.rowBtn}`} onClick={(e) => pick(h.id, e.currentTarget)} aria-label={cellLabel(h, true)}>
+                          <button type="button" className={`fig ${s.rowBtn}`} onClick={(e) => pick(h.id, e.currentTarget)} aria-label={`${h.id}, ${homeTypes[h.type].name}, ${facingLabel(h.facing).toLowerCase()}, level ${h.level}, ${statusLabel(h.status).toLowerCase()}, ${formatCr(h.price)}`}>
                             {h.id}
                           </button>
                         </th>

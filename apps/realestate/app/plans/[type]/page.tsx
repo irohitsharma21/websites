@@ -137,6 +137,10 @@ export default async function PlanPage({ params }: { params: Promise<{ type: str
       </section>
 
       <section data-ground="paper" className={s.plan} aria-label="Floor plan">
+        {/* the plan draws itself with script; without script it must simply be there */}
+        <noscript>
+          <style>{'[data-plan] *{stroke-dashoffset:0!important;opacity:1!important}'}</style>
+        </noscript>
         <div className="wrap">
           <PlanExplorer type={type} />
         </div>

@@ -16,7 +16,7 @@ function Hc(x, y) { // Catmull-Rom bicubic
   for (let j = -1; j <= 2; j++) r.push(cr(D(x0 - 1, y0 + j), D(x0, y0 + j), D(x0 + 1, y0 + j), D(x0 + 2, y0 + j), tx))
   return cr(r[0], r[1], r[2], r[3], ty)
 }
-const CX = 120, CY = 200, CW = 640, CH = 512
+const CX = 120, CY = 192, CW = 640, CH = 576
 const lat0 = ll(CX + CW / 2, CY + CH / 2)[1]
 const MPP = 156543.03392 * Math.cos(lat0 * Math.PI / 180) / n
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
@@ -82,7 +82,7 @@ for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
   Hd[j * TW + i] = h + (fbm(i / 40 / K, j / 40 / K, 4) - 0.5) * 26 + rid * 9 + (fbm(i / 5 / K, j / 5 / K, 2) - 0.5) * 3.4 + (fbm(i / 2.6, j / 2.6, 2) - 0.5) * 1.5
 }
 // ---------- shadow + sky occlusion at DEM resolution (full DEM so outside peaks cast) ----------
-const SUN_AZ = 112 * Math.PI / 180, SUN_EL = 30 * Math.PI / 180
+const SUN_AZ = 255 * Math.PI / 180, SUN_EL = 25 * Math.PI / 180 // low afternoon sun, straight up the Hamta valley
 const sx = Math.sin(SUN_AZ), sy = -Math.cos(SUN_AZ), tanEl = Math.tan(SUN_EL) // (east, south) toward the sun
 const L = [Math.cos(SUN_EL) * sx, Math.cos(SUN_EL) * sy, Math.sin(SUN_EL)]
 const PAD = 2, LW = CW + PAD * 2, LH = CH + PAD * 2
@@ -102,8 +102,8 @@ const samp = (a, i, j) => { const x = Math.min(LW - 1.001, Math.max(0, (i + 0.5)
 
 // ---------- colour ----------
 const rgb = Buffer.alloc(TW * TH * 3)
-const C = { forest: [0.075, 0.135, 0.07], meadow: [0.27, 0.36, 0.13], grass: [0.42, 0.42, 0.22], arid: [0.56, 0.45, 0.33], rock: [0.36, 0.335, 0.32], dark: [0.23, 0.22, 0.225], scree: [0.5, 0.47, 0.44], snow: [0.93, 0.95, 0.98], ice: [0.62, 0.78, 0.86] }
-const SUNC = [1.5, 1.36, 1.14], SKY = [0.36, 0.47, 0.64]
+const C = { forest: [0.06, 0.135, 0.055], meadow: [0.235, 0.385, 0.1], grass: [0.43, 0.43, 0.185], arid: [0.6, 0.455, 0.3], rock: [0.36, 0.335, 0.32], dark: [0.23, 0.22, 0.225], scree: [0.5, 0.47, 0.44], snow: [0.93, 0.95, 0.98], ice: [0.62, 0.78, 0.86] }
+const SUNC = [1.9, 1.5, 1.05], SKY = [0.25, 0.36, 0.6]
 const pxm = MPP / S
 for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
   const k = j * TW + i, h = Hh[k]
@@ -142,23 +142,17 @@ for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
 fs.mkdirSync(path.join(root, 'public/terrain'), { recursive: true })
 fs.mkdirSync(path.join(root, 'assets-src/img'), { recursive: true })
 const img = () => sharp(rgb, { raw: { width: TW, height: TH, channels: 3 } })
-const RC = { x: 150 * K, y: 70 * K, w: 1700 * K, h: 1062 * K }
+const RC = { x: 150 * K, y: 96 * K, w: 1700 * K, h: 1062 * K }
 await img().extract({ left: RC.x, top: RC.y, width: RC.w, height: RC.h }).resize(1700, 1062).png().toFile(path.join(root, 'assets-src/img/relief.png'))
 await img().resize(1000).jpeg({ quality: 82 }).toFile(path.join(root, 'assets-src/preview.jpg'))
 
-// dissolve the outer rim into the haze colour so the mesh has no visible edge in the 3D view
-const HAZE = [221, 232, 238]
-for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) {
-  const e = Math.min(i, TW - 1 - i, j, TH - 1 - j) / (TW * 0.07), f = 1 - ss(0, 1, e + (fbm(i / 60 / K, j / 60 / K, 3) - 0.5) * 0.5)
-  if (f > 0) for (let c = 0; c < 3; c++) rgb[(j * TW + i) * 3 + c] = Math.round(mix(rgb[(j * TW + i) * 3 + c], HAZE[c], f))
-}
 await img().avif({ quality: 46, effort: 4 }).toFile(path.join(root, 'public/terrain/color-4096.avif'))
 await img().webp({ quality: 70 }).toFile(path.join(root, 'public/terrain/color-4096.webp'))
 await img().resize(2048).avif({ quality: 52, effort: 5 }).toFile(path.join(root, 'public/terrain/color-2048.avif'))
 await img().resize(2048).webp({ quality: 74 }).toFile(path.join(root, 'public/terrain/color-2048.webp'))
 for (const f of ['color-1280.avif', 'color-1280.webp']) fs.rmSync(path.join(root, 'public/terrain', f), { force: true })
 // ---------- height grid ----------
-const GW = 321, GH = 257; let hMin = 1e9, hMax = -1e9
+const GW = 321, GH = 289; let hMin = 1e9, hMax = -1e9
 const grid = new Float32Array(GW * GH)
 for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const h = Hc(CX + i * CW / (GW - 1) - 0.5, CY + j * CH / (GH - 1) - 0.5); grid[j * GW + i] = h; if (h < hMin) hMin = h; if (h > hMax) hMax = h }
 const u16 = new Uint16Array(GW * GH); for (let i = 0; i < grid.length; i++) u16[i] = Math.round((grid[i] - hMin) / (hMax - hMin) * 65535)

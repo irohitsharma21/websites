@@ -11,7 +11,13 @@ if (!slug) {
   process.exit(2)
 }
 siteInfo(slug)
-const release = await acquireLock('build', { slots: 3 })
+// one build per app at a time (two builders may share an app), then one of the three machine-wide slots
+const releaseApp = await acquireLock(`build-${slug}`, { quiet: true })
+const releaseSlot = await acquireLock('build', { slots: 3 })
+const release = () => {
+  releaseSlot()
+  releaseApp()
+}
 const started = Date.now()
 const child = spawn(path.join(ROOT, 'node_modules/.bin/next'), ['build'], { cwd: appDir(slug), stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } })
 child.on('exit', (code) => {

@@ -22,6 +22,7 @@ elif '-' in fr:
 else:
     FRAMES = [int(x) for x in fr.split(',')]
 SIZE = 1000
+MODE = arg('--mode', 'seq')
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 OUT = os.path.join(APP, 'assets-src', 'seq')
@@ -84,7 +85,7 @@ M_RUBBER = mat('rubber', (0.011, 0.011, 0.012), 0, 0.58, 0, 0.26); add_bump(M_RU
 M_ALLOY = mat('alloy', (0.50, 0.51, 0.53), 1, 0.30, 0.25)
 M_DISC = mat('disc', (0.46, 0.47, 0.48), 1, 0.32); add_bump(M_DISC, 260, 0.35, 'RINGS', 0.0004)
 M_HAT = mat('hat', (0.20, 0.21, 0.22), 1, 0.48)
-M_RED = mat('red', (0.75, 0.016, 0.012), 0.0, 0.28, 1.0)
+M_RED = mat('hot', (0.92, 0.50, 0.008), 0.0, 0.3, 1.0)  # caliper and spring: workshop yellow, the hot accent on the red field
 M_IRON = mat('iron', (0.16, 0.16, 0.165), 0.85, 0.58); add_bump(M_IRON, 420, 0.5, 'NOISE', 0.0012)
 M_CHROME = mat('chrome', (0.9, 0.9, 0.9), 1, 0.08)
 M_BLACK = mat('black', (0.03, 0.03, 0.032), 0.3, 0.36, 0.3)
@@ -169,7 +170,7 @@ NT = 49
 tread = [(-0.092 + 0.184 * i / (NT - 1)) for i in range(NT)]
 inner = [(0.098, 0.228), (0.09, 0.238), (0.0, 0.244), (-0.09, 0.238), (-0.098, 0.228)]
 prof = [(-x, r) for (x, r) in side] + [(x, None) for x in tread] + [(x, r) for (x, r) in reversed(side)] + inner
-NB = 72
+NB = 70  # a multiple of five, so a 72 degree turn of the wheel is a seamless loop
 def tyre_fn(i, a):
     x, r = prof[i]
     if r is None:
@@ -419,10 +420,11 @@ def look(pos, target):
     cam.matrix_world = Matrix.Translation(pos) @ q.to_matrix().to_4x4()
     bpy.context.view_layer.update()
 
-def fit(u, margin):
+def fit(u, margin, ids=None, yaw_el=None):
     yaw = math.radians(46 - 1 * ease(u)); el = math.radians(11 + 15 * ease(u))
+    if yaw_el: yaw, el = math.radians(yaw_el[0]), math.radians(yaw_el[1])
     d = Vector((-math.cos(el) * math.cos(yaw), -math.cos(el) * math.sin(yaw), math.sin(el)))
-    pts = [p for pr in PARTS for p in corners(pr[0])]
+    pts = [p for pr in PARTS if (ids is None or pr[0] in ids) for p in corners(pr[0])]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     target = (lo + hi) / 2
@@ -463,27 +465,73 @@ with open(os.path.join(APP, 'content', 'corner.json'), 'w') as f:
     json.dump(data, f, separators=(',', ':'))
 print('positions written')
 
-for i in FRAMES:
-    u = i / (NF - 1); place(u); cam.matrix_world = cams[i]; bpy.context.view_layer.update()
-    scene.render.filepath = os.path.join(OUT, ('t_%03d.png' if SCALE < 0.9 else 'f_%03d.png') % i)
-    bpy.ops.render.render(write_still=True)
-    print('frame', i, 'done')
+if MODE == 'seq':
+    for i in FRAMES:
+        u = i / (NF - 1); place(u); cam.matrix_world = cams[i]; bpy.context.view_layer.update()
+        scene.render.filepath = os.path.join(OUT, ('t_%03d.png' if SCALE < 0.9 else 'f_%03d.png') % i)
+        bpy.ops.render.render(write_still=True)
+        print('frame', i, 'done')
 
-# ---------- one close still for the detailing section: the wheel back together, dressed and coated ----------
-if arg('--still', '') == 'detail':
+# the wheel turning on its hub, 72 degrees in 24 steps: a seamless loop that starts on frame 0 of the sequence
+if MODE == 'spin':
+    NS = 24
+    place(0.0); cam.matrix_world = cams[0]
+    os.makedirs(os.path.join(APP, 'assets-src', 'spin'), exist_ok=True)
+    for k in FRAMES:
+        th = -(k / NS) * math.radians(72)
+        Rm = Matrix.Translation(C) @ Matrix.Rotation(th, 4, 'X') @ Matrix.Translation(-C)
+        for pid in ('tyre', 'alloy', 'disc', 'hub'): roots[pid].matrix_basis = Rm
+        bpy.context.view_layer.update()
+        scene.render.filepath = os.path.join(APP, 'assets-src', 'spin', 's_%03d.png' % k)
+        bpy.ops.render.render(write_still=True)
+        print('spin', k, 'done')
+
+# each part alone, for the service menu
+if MODE == 'parts':
     place(0.0)
-    scene.render.resolution_x = 1400; scene.render.resolution_y = 1120
+    scene.render.resolution_x = 640; scene.render.resolution_y = 640
+    os.makedirs(os.path.join(APP, 'assets-src', 'parts'), exist_ok=True)
+    for pid, off, dl, an in PARTS:
+        for q in PARTS:
+            for o in MEMB[q[0]]: o.hide_render = (q[0] != pid)
+        fit(0.0, 0.08, ids=[pid], yaw_el=(40, 16))
+        scene.render.filepath = os.path.join(APP, 'assets-src', 'parts', pid + '.png')
+        bpy.ops.render.render(write_still=True)
+        print('part', pid, 'done')
+
+# one close view of the wheel, twice from the same camera: after a year of brake dust, and after detailing
+if MODE == 'detail':
+    place(0.0)
+    scene.render.resolution_x = 1200; scene.render.resolution_y = 960
     cam_d.lens = 72
-    b = M_RUBBER.node_tree.nodes['Principled BSDF']
-    b.inputs['Roughness'].default_value = 0.4; b.inputs['Specular IOR Level'].default_value = 0.5
-    b = M_ALLOY.node_tree.nodes['Principled BSDF']
-    b.inputs['Roughness'].default_value = 0.2; b.inputs['Coat Weight'].default_value = 0.8
     target = Vector(W(-0.09, -0.05, -0.03))
     yaw = math.radians(30); el = math.radians(7)
     d = Vector((-math.cos(el) * math.cos(yaw), -math.cos(el) * math.sin(yaw), math.sin(el)))
     look(target + d * 1.08, target)
-    cam_d.dof.use_dof = True; cam_d.dof.focus_distance = 1.0; cam_d.dof.aperture_fstop = 5.6
-    os.makedirs(os.path.join(APP, 'assets-src', 'img', 'detail'), exist_ok=True)
-    scene.render.filepath = os.path.join(APP, 'assets-src', 'img', 'detail', 'alloy.png')
+    os.makedirs(os.path.join(APP, 'assets-src', 'still'), exist_ok=True)
+    def P(m): return m.node_tree.nodes['Principled BSDF'].inputs
+    def setm(m, color=None, rough=None, coat=None, spec=None, metal=None):
+        if color is not None: P(m)['Base Color'].default_value = (*color, 1)
+        if rough is not None: P(m)['Roughness'].default_value = rough
+        if coat is not None: P(m)['Coat Weight'].default_value = coat
+        if spec is not None: P(m)['Specular IOR Level'].default_value = spec
+        if metal is not None: P(m)['Metallic'].default_value = metal
+    # before: dull with brake dust
+    setm(M_RUBBER, (0.05, 0.043, 0.036), 0.92, 0, 0.08)
+    setm(M_ALLOY, (0.20, 0.165, 0.13), 0.66, 0, None, 0.55)
+    setm(M_DISC, (0.30, 0.20, 0.14), 0.62)
+    setm(M_RED, (0.40, 0.25, 0.03), 0.72, 0.0)
+    setm(M_NUT, (0.12, 0.09, 0.07), 0.7)
+    setm(M_BLACK, (0.06, 0.05, 0.04), 0.8, 0)
+    scene.render.filepath = os.path.join(APP, 'assets-src', 'still', 'detail-before.png')
     bpy.ops.render.render(write_still=True)
-    print('still done')
+    # after: dressed tyre, coated alloy
+    setm(M_RUBBER, (0.011, 0.011, 0.012), 0.38, 0, 0.5)
+    setm(M_ALLOY, (0.50, 0.51, 0.53), 0.18, 0.9, None, 1.0)
+    setm(M_DISC, (0.46, 0.47, 0.48), 0.30)
+    setm(M_RED, (0.92, 0.50, 0.008), 0.25, 1.0)
+    setm(M_NUT, (0.10, 0.10, 0.11), 0.3)
+    setm(M_BLACK, (0.03, 0.03, 0.032), 0.36, 0.3)
+    scene.render.filepath = os.path.join(APP, 'assets-src', 'still', 'detail-after.png')
+    bpy.ops.render.render(write_still=True)
+    print('detail done')

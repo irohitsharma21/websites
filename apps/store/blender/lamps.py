@@ -137,6 +137,7 @@ class Ctx:
         self.on = on
         self.m = materials(on)
         self.objs = []
+        self.gain = 1.0
 
     def _link(self, ob):
         bpy.context.collection.objects.link(ob)
@@ -208,7 +209,7 @@ class Ctx:
             self.sphere(r, loc, 'bulb', shadow=False, squash=1.15)
         if self.on:
             li = bpy.data.lights.new('lamp', 'POINT')
-            li.energy = power * POWER
+            li.energy = power * POWER * self.gain
             li.color = WARM
             li.shadow_soft_size = soft
             ob = bpy.data.objects.new('lamp', li)
@@ -367,6 +368,39 @@ def teen(c):
     return 'pendant', 0.48, 0.02, 0.44
 
 
+def hero_teen(c):
+    for (x, z, r) in ((-0.17, 0.10, 0.07), (0.0, -0.10, 0.085), (0.18, 0.03, 0.062)):
+        c.sphere(r, (x, 0, z), 'opal', shadow=False)
+        c.lathe([(0.0004, r + 0.045), (0.012, r + 0.043), (0.022, r - 0.004), (0.03, r - 0.012)], 'brass', loc=(x, 0, z))
+        c.tube([(x, 0, z + r + 0.04), (0, 0, 0.43)], 0.003, 'cord')
+        c.bulb((x, 0, z), 11, visible=False, soft=0.06)
+    c.sphere(0.02, (0, 0, 0.43), 'brass')
+    c.tube([(0, 0, 0.43), (0, 0, 1.6)], 0.0035, 'cord')
+    return 'pendant', 0.48, 0.12, 0.37
+
+
+def hero_jharokha(c):
+    c.lathe([(0.0004, 0.195), (0.03, 0.188), (0.03, 0.16), (0.022, 0.155)], 'brass')
+    prof = smooth([(0.03, 0.165), (0.075, 0.14), (0.10, 0.06), (0.105, -0.04), (0.095, -0.09)], 3)
+    c.cage(prof, segs=40, t=0.005)
+    c.lathe([(0.095, -0.09), (0.095, -0.098)], 'cane', thick=0.006)
+    c.tube([(0, 0, 0.19), (0, 0, 1.6)], 0.0035, 'cord')
+    c.bulb((0, 0, 0.07), 14, r=0.028)
+    return 'pendant', 0.48, 0.05, 0.20
+
+
+def hero_chatai(c):
+    chatai(c)
+    return 'pendant', 0.48, -0.05, 0.31
+
+
+def hero_ghanti(c):
+    ghanti(c)
+    return 'pendant', 0.48, 0.09, 0.21
+
+
+HERO = {'chatai': hero_chatai, 'ghanti': hero_ghanti, 'teen': hero_teen, 'jharokha': hero_jharokha}
+
 LAMPS = {f.__name__: f for f in (kansa, surahi, moti, tokri, chhatri, seedha, chaand, taak, jharokha, chatai, ghanti, teen)}
 
 # ---------------------------------------------------------------- stage, camera, key
@@ -399,26 +433,105 @@ def plane(c, mat, pts):
 
 
 os.makedirs(OUT, exist_ok=True)
-names = ONLY.split(',') if ONLY else list(LAMPS)
-for name in names:
+MODE = arg('mode', 'scene')
+
+if MODE == 'hero':
+    # transparent cut-outs, camera straight on so the cord leaves the top edge at the centre
+    scene.render.film_transparent = True
+    scene.render.image_settings.color_mode = 'RGBA'
+    for name in (ONLY.split(',') if ONLY else list(HERO)):
+        for state in STATES:
+            for m in list(bpy.data.materials):
+                bpy.data.materials.remove(m)
+            c = Ctx(state == 'on')
+            kind, wy, tz, half = HERO[name](c)
+            dist = half / math.tan(math.atan(18 / 70))
+            cam.location = (0, -dist, tz - 0.05 * dist)
+            look_at(cam, (0, 0, tz))
+            key.location = (-1.6 * half * 2.2, -2.2 * half * 2.2, tz + 1.5 * half * 2.2)
+            key_data.size = 1.6 * half * 2.2
+            key_data.energy = 30 * (half * 2.2) ** 2 * AMBIENT
+            look_at(key, (0, 0, tz))
+            scene.render.filepath = os.path.join(OUT, f'{name}-{state}.png')
+            bpy.ops.render.render(write_still=True)
+            print('RENDERED', name, state)
+            c.clear()
+elif MODE == 'group':
+    # all twelve lamps in one room, off and on, 16:9
+    scene.render.resolution_x = SIZE
+    scene.render.resolution_y = round(SIZE * 9 / 16)
+    WY = 0.55
     for state in STATES:
         for m in list(bpy.data.materials):
             bpy.data.materials.remove(m)
         c = Ctx(state == 'on')
-        kind, wy, tz, half = LAMPS[name](c)
-        S = 8
-        plane(c, 'wall', [(-S, wy, -S), (S, wy, -S), (S, wy, S), (-S, wy, S)])
-        if kind in ('table', 'floor'):
-            plane(c, 'top', [(-S, -S, 0), (S, -S, 0), (S, wy, 0), (-S, wy, 0)])
-        dist = half / math.tan(math.atan(18 / 70))
-        elev = {'table': 0.13, 'floor': 0.05, 'wall': 0.02, 'pendant': -0.05}[kind]
-        cam.location = (0.20 * dist, -dist, tz + elev * dist)
-        look_at(cam, (0, 0.04, tz))
-        key.location = (-1.6 * half * 2.2, -2.2 * half * 2.2, tz + 1.5 * half * 2.2)
-        key_data.size = 1.6 * half * 2.2
-        key_data.energy = 21 * (half * 2.2) ** 2 * AMBIENT
+        c.gain = float(arg('gain', 0.6))
+        c.m['wood'] = pbr('wood', (0.12, 0.07, 0.05), 0.0, 0.45)
+
+        def place(fn, x, z, y=0.0, wall=False):
+            start = len(c.objs)
+            kind, wy, tz, half = fn(c)
+            dy = (WY - wy) if wall else y
+            for ob in c.objs[start:]:
+                ob.location = (ob.location[0] + x, ob.location[1] + dy, ob.location[2] + z)
+
+        H = 0.62
+        place(seedha, -1.98, 0, 0.05)
+        place(kansa, -1.02, H, 0.22)
+        place(tokri, -0.50, H, 0.24)
+        place(moti, 0.0, H, 0.22)
+        place(chhatri, 0.50, H, 0.24)
+        place(surahi, 1.02, H, 0.22)
+        place(chaand, 1.62, 0, 0.05)
+        place(chatai, -0.62, 1.72, 0.12)
+        place(ghanti, 0.22, 1.86, 0.12)
+        place(teen, 0.98, 1.80, 0.12)
+        place(taak, -1.46, 1.38, wall=True)
+        place(jharokha, 1.50, 1.62, wall=True)
+        S = 9
+        plane(c, 'wall', [(-S, WY, -S), (S, WY, -S), (S, WY, S), (-S, WY, S)])
+        plane(c, 'top', [(-S, -S, 0), (S, -S, 0), (S, WY, 0), (-S, WY, 0)])
+        x0, x1, y0, y1 = -1.34, 1.34, 0.02, WY - 0.02
+        v = [(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0), (x0, y0, H), (x1, y0, H), (x1, y1, H), (x0, y1, H)]
+        me = bpy.data.meshes.new('console')
+        me.from_pydata(v, [], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)])
+        me.update()
+        me.materials.append(c.m['wood'])
+        c._link(bpy.data.objects.new('console', me))
+        tz = 1.10
+        dist = 2.42 / math.tan(math.atan(18 / 50))
+        cam_data.lens = 50
+        cam.location = (0.5, -dist, tz + 0.06 * dist)
+        look_at(cam, (0, 0.2, tz))
+        key.location = (-4.5, -6, tz + 4)
+        key_data.size = 5
+        key_data.energy = 620 * AMBIENT
         look_at(key, (0, 0, tz))
-        scene.render.filepath = os.path.join(OUT, f'{name}-{state}.png')
+        scene.render.filepath = os.path.join(OUT, f'room-{state}.png')
         bpy.ops.render.render(write_still=True)
-        print('RENDERED', name, state)
+        print('RENDERED room', state)
         c.clear()
+else:
+    names = ONLY.split(',') if ONLY else list(LAMPS)
+    for name in names:
+        for state in STATES:
+            for m in list(bpy.data.materials):
+                bpy.data.materials.remove(m)
+            c = Ctx(state == 'on')
+            kind, wy, tz, half = LAMPS[name](c)
+            S = 8
+            plane(c, 'wall', [(-S, wy, -S), (S, wy, -S), (S, wy, S), (-S, wy, S)])
+            if kind in ('table', 'floor'):
+                plane(c, 'top', [(-S, -S, 0), (S, -S, 0), (S, wy, 0), (-S, wy, 0)])
+            dist = half / math.tan(math.atan(18 / 70))
+            elev = {'table': 0.13, 'floor': 0.05, 'wall': 0.02, 'pendant': -0.05}[kind]
+            cam.location = (0.20 * dist, -dist, tz + elev * dist)
+            look_at(cam, (0, 0.04, tz))
+            key.location = (-1.6 * half * 2.2, -2.2 * half * 2.2, tz + 1.5 * half * 2.2)
+            key_data.size = 1.6 * half * 2.2
+            key_data.energy = 21 * (half * 2.2) ** 2 * AMBIENT
+            look_at(key, (0, 0, tz))
+            scene.render.filepath = os.path.join(OUT, f'{name}-{state}.png')
+            bpy.ops.render.render(write_still=True)
+            print('RENDERED', name, state)
+            c.clear()

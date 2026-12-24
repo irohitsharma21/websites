@@ -13,6 +13,11 @@ export interface Pose {
   /** How much of the visitor's own turning is kept (0 pins the ring to this pose). */
   free: number
   drift: number
+  /** Field of view in degrees (24 by default; wide when the camera is inside the stone). */
+  fov?: number
+  /** Where the ring sits in the frame, in half-frames from the centre (x to the right, y up). */
+  sx?: number
+  sy?: number
 }
 export const POSE_HERO: Pose = { yaw: -0.55, pitch: 0.62, zoom: 1.08, focus: 0.1, free: 1, drift: 1 }
 
@@ -73,6 +78,7 @@ uniform float uGain;
 uniform float uBelow;
 uniform vec3 uMetal;
 uniform vec3 uEye;
+uniform float uHead;
 varying vec3 vPos;
 varying vec3 vNor;
 
@@ -81,19 +87,14 @@ vec3 env(vec3 dl) {
   vec2 uv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
   vec3 c = min(texture2D(uEnv, uv).rgb, vec3(40.0));
   // six small, hard studio pins: what makes facets flash as the ring turns
-  float s = 0.0;
-  s += pow(max(dot(d, vec3(0.42, 0.72, 0.55)), 0.0), 1800.0);
-  s += pow(max(dot(d, vec3(-0.55, 0.66, 0.51)), 0.0), 1800.0);
-  s += pow(max(dot(d, vec3(0.08, 0.96, -0.27)), 0.0), 1400.0);
-  s += pow(max(dot(d, vec3(-0.27, 0.45, 0.85)), 0.0), 2200.0);
-  s += pow(max(dot(d, vec3(0.82, 0.48, -0.31)), 0.0), 1400.0);
-  s += pow(max(dot(d, vec3(-0.78, 0.52, -0.35)), 0.0), 1400.0);
-  c += vec3(26.0) * s;
+  float m = max(max(dot(d, vec3(0.42, 0.72, 0.55)), dot(d, vec3(-0.55, 0.66, 0.51))), max(dot(d, vec3(0.08, 0.96, -0.27)), dot(d, vec3(-0.27, 0.45, 0.85))));
+  m = max(m, max(dot(d, vec3(0.82, 0.48, -0.31)), dot(d, vec3(-0.78, 0.52, -0.35))));
+  c += vec3(26.0) * pow(max(m, 0.0), 1700.0);
   c += vec3(1.15, 1.12, 1.05) * smoothstep(0.82, 0.96, d.y);
   c += vec3(2.2) * smoothstep(0.93, 0.98, dot(d, normalize(vec3(-0.78, 0.2, 0.52))));
   // the viewer's own head blocks light from straight ahead: this is what draws the dark arrows of a brilliant
   float head = smoothstep(0.93, 0.985, dot(d, uEye));
-  c *= 1.0 - 0.9 * head;
+  c *= 1.0 - 0.9 * head * uHead;
   // looking down through the pavilion you see the setting, not the room
   float down = smoothstep(0.15, -0.55, dl.y);
   c = mix(c, uMetal * uBelow * (0.35 + 0.65 * c), down);
@@ -103,15 +104,22 @@ vec3 env(vec3 dl) {
 void main() {
   vec3 n = normalize(vNor);
   vec3 rd = normalize(vPos - uCam);
-  if (dot(n, rd) > 0.0) n = -n;
   float f0 = pow((uIor - 1.0) / (uIor + 1.0), 2.0);
-  float cosi = clamp(-dot(rd, n), 0.0, 1.0);
-  float fr = f0 + (1.0 - f0) * pow(1.0 - cosi, 5.0);
-  vec3 col = fr * env(reflect(rd, n));
-  vec3 dir = refract(rd, n, 1.0 / uIor);
-  vec3 pos = vPos;
-  vec3 att = vec3(1.0 - fr);
+  vec3 col = vec3(0.0);
+  vec3 dir = rd;
+  vec3 pos = uCam;
+  vec3 att = vec3(1.0);
+  if (gl_FrontFacing) {
+    // from outside: mirror the room on the facet, then step into the stone
+    float cosi = clamp(-dot(rd, n), 0.0, 1.0);
+    float fr = f0 + (1.0 - f0) * pow(1.0 - cosi, 5.0);
+    col = fr * env(reflect(rd, n));
+    dir = refract(rd, n, 1.0 / uIor);
+    pos = vPos;
+    att = vec3(1.0 - fr);
+  }
   for (int b = 0; b < BOUNCES; b++) {
+    if (max(att.r, max(att.g, att.b)) < 0.03) break;
     float tmin = 1.0e9;
     vec3 hn = vec3(0.0, 1.0, 0.0);
     for (int i = 0; i < MAXP; i++) {
@@ -146,26 +154,6 @@ void main() {
   col += att * env(dir) * 0.6;
   gl_FragColor = vec4(col * uGain, 1.0);
   #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}`
-
-const BG_VERT = /* glsl */ `
-varying vec2 vUv;
-void main() { vUv = position.xy; gl_Position = vec4(position.xy, 1.0, 1.0); }`
-const BG_FRAG = /* glsl */ `
-precision highp float;
-uniform vec3 uEdge;
-uniform vec3 uCore;
-uniform float uAspect;
-varying vec2 vUv;
-float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void main() {
-  vec2 p = vUv * vec2(max(uAspect, 1.0), max(1.0 / uAspect, 1.0));
-  float d = length(p - vec2(0.0, -0.12));
-  float g = 1.0 - smoothstep(0.0, 0.86, d);
-  vec3 c = mix(uEdge, uCore, g * g);
-  c += (hash(gl_FragCoord.xy) - 0.5) * (1.5 / 255.0) * g;
-  gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
 }`
 
@@ -247,14 +235,15 @@ function engravingStrip(ri: number, arc: number, width: number): THREE.BufferGeo
 
 export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanvas, opts: RingOptions): Promise<RingApi> {
   const high = opts.quality === 'high'
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: Boolean(opts.capture) })
-  renderer.setPixelRatio(opts.capture ? 1 : Math.min(opts.dpr || 1, high ? 2 : 1.5))
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: Boolean(opts.capture) })
+  renderer.setPixelRatio(1)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
   renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.setClearColor(0x000000, 0)
 
   const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(24, 1, 10, 400)
+  const camera = new THREE.PerspectiveCamera(24, 1, 8, 400)
 
   const hdr = await new HDRLoader().loadAsync(opts.envUrl)
   hdr.mapping = THREE.EquirectangularReflectionMapping
@@ -284,20 +273,6 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
   scene.environment = envRT.texture
   scene.environmentIntensity = 1.15
 
-  // backdrop: the page colour at the edges, a little warmth behind the ring
-  const bgMat = new THREE.ShaderMaterial({
-    vertexShader: BG_VERT,
-    fragmentShader: BG_FRAG,
-    depthTest: false,
-    depthWrite: false,
-    toneMapped: false,
-    uniforms: { uEdge: { value: new THREE.Color('#2a0a10') }, uCore: { value: new THREE.Color('#541826') }, uAspect: { value: 1 } },
-  })
-  const bg = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)), bgMat)
-  bg.frustumCulled = false
-  bg.renderOrder = -10
-  scene.add(bg)
-
   const tilt = new THREE.Group() // pitch
   const turn = new THREE.Group() // yaw
   tilt.add(turn)
@@ -309,7 +284,8 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
   const gemMat = new THREE.ShaderMaterial({
     vertexShader: GEM_VERT,
     fragmentShader: GEM_FRAG,
-    defines: { BOUNCES: high ? 7 : 5 },
+    defines: { BOUNCES: high ? 6 : 4 },
+    side: THREE.DoubleSide,
     uniforms: {
       uPlanes: { value: Array.from({ length: 80 }, () => new THREE.Vector4(0, 1, 0, 10)) },
       uCount: { value: 0 },
@@ -323,6 +299,7 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
       uBelow: { value: 0.25 },
       uMetal: { value: new THREE.Color('#eec06a') },
       uEye: { value: new THREE.Vector3(0, 0, 1) },
+      uHead: { value: 1 },
     },
   })
 
@@ -440,18 +417,34 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
       centreY = (bottom + yg + 0.16 * D) / 2
     }
     const m = metalById(d.metal)
-    metalMat.color.set(m.color)
-    metalMat.roughness = d.metal === 'pt' || d.metal === 'w18' ? 0.11 : 0.14
-    // 22k rings keep 18k claws: slightly paler
-    clawMat.color.set(d.metal === 'y22' ? '#eec06a' : m.color)
-    clawMat.roughness = metalMat.roughness
-    ;(gemMat.uniforms.uMetal.value as THREE.Color).set(m.color)
+    want.metal.set(m.color)
+    want.claw.set(d.metal === 'y22' ? '#eec06a' : m.color) // 22k rings keep 18k claws: slightly paler
+    want.rough = d.metal === 'pt' || d.metal === 'w18' ? 0.11 : 0.14
     const o = OPTICS[d.stone]
-    gemMat.uniforms.uIor.value = o.ior
-    gemMat.uniforms.uDisp.value = o.disp
-    ;(gemMat.uniforms.uAbsorb.value as THREE.Vector3).set(o.absorb[0], o.absorb[1], o.absorb[2])
-    gemMat.uniforms.uGain.value = o.gain
-    gemMat.uniforms.uBelow.value = o.below
+    want.ior = o.ior
+    want.disp = o.disp
+    want.absorb.set(o.absorb[0], o.absorb[1], o.absorb[2])
+    want.gain = o.gain
+    want.below = o.below
+    if (!settled) blend(1)
+  }
+
+  const want = { metal: new THREE.Color('#eec06a'), claw: new THREE.Color('#eec06a'), rough: 0.14, ior: 2.417, disp: 0.034, absorb: new THREE.Vector3(), gain: 1, below: 0.22 }
+  let settled = false
+  // metals and stones melt into each other instead of switching
+  function blend(k: number) {
+    settled = true
+    metalMat.color.lerp(want.metal, k)
+    clawMat.color.lerp(want.claw, k)
+    metalMat.roughness += (want.rough - metalMat.roughness) * k
+    clawMat.roughness = metalMat.roughness
+    ;(gemMat.uniforms.uMetal.value as THREE.Color).copy(metalMat.color)
+    const u = gemMat.uniforms
+    u.uIor.value += (want.ior - u.uIor.value) * k
+    u.uDisp.value += (want.disp - u.uDisp.value) * k
+    ;(u.uAbsorb.value as THREE.Vector3).lerp(want.absorb, k)
+    u.uGain.value += (want.gain - u.uGain.value) * k
+    u.uBelow.value += (want.below - u.uBelow.value) * k
   }
 
   // motion state
@@ -473,6 +466,11 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
   const look = new THREE.Vector3()
   const world = new THREE.Vector3()
   let aspect = 1
+  let baseFov = 24
+  let clock = 0
+  let macro = false
+  let cssW = 2
+  let cssH = 2
 
   function place() {
     tilt.rotation.x = shown.pitch
@@ -483,9 +481,21 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
     look.set(0, centreY * Math.cos(shown.pitch), centreY * Math.sin(shown.pitch)).lerp(world, shown.focus)
     const dist = 92 / shown.zoom
     const elev = 0.2
+    const half = Math.tan((12 * Math.PI) / 180) * dist
+    look.x -= (shown.sx ?? 0) * half
+    look.y -= (shown.sy ?? 0) * half
     camera.position.set(look.x, look.y + Math.sin(elev) * dist, look.z + Math.cos(elev) * dist)
     camera.lookAt(look)
+    const fov = baseFov * ((shown.fov ?? 24) / 24)
+    const near = Math.max(0.02, dist * 0.08)
+    if (Math.abs(camera.fov - fov) > 0.01 || Math.abs(camera.near - near) > near * 0.05) {
+      camera.fov = fov
+      camera.near = near
+      camera.far = dist + 260
+      camera.updateProjectionMatrix()
+    }
     camera.updateMatrixWorld(true)
+    gemMat.uniforms.uHead.value = dist > 6 ? 1 : dist / 6
     if (gem) {
       gem.updateMatrixWorld(true)
       ;(gemMat.uniforms.uCam.value as THREE.Vector3).copy(camera.position)
@@ -515,9 +525,21 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
     }
     const k = 1 - Math.exp(-dt * 4.2)
     shown.pitch += (target.pitch - shown.pitch) * k
-    shown.zoom += (target.zoom - shown.zoom) * k
+    shown.zoom = Math.exp(Math.log(shown.zoom) + (Math.log(target.zoom) - Math.log(shown.zoom)) * k)
     shown.focus += (target.focus - shown.focus) * k
     shown.free += (target.free - shown.free) * k
+    shown.fov = (shown.fov ?? 24) + ((target.fov ?? 24) - (shown.fov ?? 24)) * k
+    shown.sx = (shown.sx ?? 0) + ((target.sx ?? 0) - (shown.sx ?? 0)) * k
+    shown.sy = (shown.sy ?? 0) + ((target.sy ?? 0) - (shown.sy ?? 0)) * k
+    blend(1 - Math.exp(-dt * 7))
+    // the studio lights travel slowly, so a streak is always crossing the metal
+    clock += dt
+    scene.environmentRotation.y = Math.sin(clock * 0.42) * 0.55
+    const nowMacro = shown.zoom > 7
+    if (nowMacro !== macro) {
+      macro = nowMacro
+      fit()
+    }
     const yawT = target.yaw + userYaw * shown.free
     // a spring with some mass behind it: the ring lags the hand a little and settles without wobble
     const stiff = 70
@@ -528,6 +550,14 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
       userYaw -= turns
       yawShown -= turns
     }
+  }
+
+  // a pixel budget instead of a fixed ratio: the gem shader costs per pixel, so big stages render a little softer
+  function fit() {
+    const cap = opts.capture ? 1 : Math.min(opts.dpr || 1, high ? 2 : 1.5)
+    const budget = (high ? 1.7e6 : 6e5) * (macro ? 0.45 : 1)
+    renderer.setPixelRatio(opts.capture ? 1 : Math.max(0.75, Math.min(cap, Math.sqrt(budget / (cssW * cssH)))))
+    renderer.setSize(cssW, cssH, false)
   }
 
   function frame(t: number) {
@@ -568,11 +598,13 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
     setSize(w, h) {
       if (w < 2 || h < 2) return
       aspect = w / h
-      renderer.setSize(w, h, false)
+      cssW = w
+      cssH = h
+      fit()
       camera.aspect = aspect
-      camera.fov = aspect >= 1 ? 24 : (2 * Math.atan(Math.tan((12 * Math.PI) / 180) / aspect) * 180) / Math.PI
+      baseFov = aspect >= 1 ? 24 : (2 * Math.atan(Math.tan((12 * Math.PI) / 180) / aspect) * 180) / Math.PI
+      camera.fov = baseFov * ((shown.fov ?? 24) / 24)
       camera.updateProjectionMatrix()
-      bgMat.uniforms.uAspect.value = aspect
       if (!running && design) render()
     },
     dragStart() {
@@ -619,7 +651,7 @@ export async function createRingScene(canvas: HTMLCanvasElement | OffscreenCanva
         const m = o as THREE.Mesh
         m.geometry?.dispose()
       })
-      for (const m of [metalMat, clawMat, gemMat, engMat, bgMat]) m.dispose()
+      for (const m of [metalMat, clawMat, gemMat, engMat]) m.dispose()
       hdr.dispose()
       envRT.dispose()
       shadowTex.dispose()
