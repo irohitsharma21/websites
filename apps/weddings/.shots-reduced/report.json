@@ -1,0 +1,91 @@
+{
+  "slug": "weddings",
+  "base": "http://127.0.0.1:4113",
+  "when": "2026-12-24T21:33:01.840Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 247,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Chaar Rasmein · Wedding and event planner, Jaipur",
+      "pageHeight": 8355,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 390,
+      "path": "/nope/",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedRequests": [
+        "404 /nope/"
+      ],
+      "firstScreenKB": 21,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Page not found · Chaar Rasmein",
+      "pageHeight": 1171,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 2
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 247,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Chaar Rasmein · Wedding and event planner, Jaipur",
+      "pageHeight": 7149,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/nope/",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedRequests": [
+        "404 /nope/"
+      ],
+      "firstScreenKB": 21,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Page not found · Chaar Rasmein",
+      "pageHeight": 1047,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 2
+    }
+  ]
+}

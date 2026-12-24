@@ -1,121 +1,26 @@
 {
   "slug": "clinic",
   "base": "http://127.0.0.1:4115",
-  "when": "2026-12-24T20:24:18.531Z",
+  "when": "2026-12-24T21:34:17.047Z",
   "runs": [
     {
       "width": 390,
       "path": "/",
       "consoleErrors": [],
       "failedRequests": [],
-      "firstScreenKB": 348,
+      "firstScreenKB": 381,
       "webgl": {
         "supported": true,
         "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
         "software": false
       },
       "title": "Tasalli Clinic · Multi-speciality clinic in Indirapuram, Ghaziabad",
-      "pageHeight": 6756,
-      "overflowX": 0,
+      "pageHeight": 6436,
+      "overflowX": 947,
       "cls": 0,
       "imagesWithoutAlt": 0,
       "deadLinks": 0,
-      "frames": 6
-    },
-    {
-      "width": 390,
-      "path": "/doctors/",
-      "consoleErrors": [],
-      "failedRequests": [],
-      "firstScreenKB": 41,
-      "webgl": {
-        "supported": true,
-        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
-        "software": false
-      },
-      "title": "Doctors and OPD days · Tasalli Clinic",
-      "pageHeight": 6277,
-      "overflowX": 0,
-      "cls": 0,
-      "imagesWithoutAlt": 0,
-      "deadLinks": 0,
-      "frames": 3
-    },
-    {
-      "width": 390,
-      "path": "/book/",
-      "consoleErrors": [],
-      "failedRequests": [],
-      "firstScreenKB": 9,
-      "webgl": {
-        "supported": true,
-        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
-        "software": false
-      },
-      "title": "Find a doctor and book a time · Tasalli Clinic",
-      "pageHeight": 2870,
-      "overflowX": 0,
-      "cls": 0,
-      "imagesWithoutAlt": 0,
-      "deadLinks": 0,
-      "frames": 16
-    },
-    {
-      "width": 768,
-      "path": "/",
-      "consoleErrors": [],
-      "failedRequests": [],
-      "firstScreenKB": 348,
-      "webgl": {
-        "supported": true,
-        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
-        "software": false
-      },
-      "title": "Tasalli Clinic · Multi-speciality clinic in Indirapuram, Ghaziabad",
-      "pageHeight": 5539,
-      "overflowX": 0,
-      "cls": 0,
-      "imagesWithoutAlt": 0,
-      "deadLinks": 0,
-      "frames": 3
-    },
-    {
-      "width": 768,
-      "path": "/doctors/",
-      "consoleErrors": [],
-      "failedRequests": [],
-      "firstScreenKB": 41,
-      "webgl": {
-        "supported": true,
-        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
-        "software": false
-      },
-      "title": "Doctors and OPD days · Tasalli Clinic",
-      "pageHeight": 4836,
-      "overflowX": 0,
-      "cls": 0,
-      "imagesWithoutAlt": 0,
-      "deadLinks": 0,
-      "frames": 3
-    },
-    {
-      "width": 768,
-      "path": "/book/",
-      "consoleErrors": [],
-      "failedRequests": [],
-      "firstScreenKB": 38,
-      "webgl": {
-        "supported": true,
-        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
-        "software": false
-      },
-      "title": "Find a doctor and book a time · Tasalli Clinic",
-      "pageHeight": 1944,
-      "overflowX": 0,
-      "cls": 0,
-      "imagesWithoutAlt": 0,
-      "deadLinks": 0,
-      "frames": 15
+      "frames": 4
     }
   ]
 }

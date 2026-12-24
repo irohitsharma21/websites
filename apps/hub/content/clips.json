@@ -4,7 +4,7 @@
     "poster": "samples/restaurant/desktop",
     "w": 960,
     "h": 600,
-    "seconds": 6.5
+    "seconds": 10.2
   },
   "garage": {
     "mp4": "/clips/garage.mp4",
@@ -46,7 +46,7 @@
     "poster": "samples/portfolio/desktop",
     "w": 960,
     "h": 600,
-    "seconds": 6.5
+    "seconds": 12
   },
   "store": {
     "mp4": "/clips/store.mp4",

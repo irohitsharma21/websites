@@ -37,13 +37,13 @@
   left: 60px;
   bottom: 96px;
   display: grid;
-  font-size: 50px;
+  font-size: 43px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 .q span {
-  font-size: 38px;
+  font-size: 34px;
   line-height: 1.5;
   letter-spacing: 0;
 }

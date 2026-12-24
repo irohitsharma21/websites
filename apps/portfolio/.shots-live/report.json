@@ -1,0 +1,121 @@
+{
+  "slug": "portfolio",
+  "base": "https://rohit-photo-portfolio.vercel.app",
+  "when": "2026-12-24T21:32:08.569Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 725,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Ira Dhanoa: documentary and portrait photographer, Landour",
+      "pageHeight": 13552,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 19
+    },
+    {
+      "width": 390,
+      "path": "/about/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 23,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "About and rates · Ira Dhanoa",
+      "pageHeight": 3808,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 5
+    },
+    {
+      "width": 390,
+      "path": "/enquire/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 21,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Enquire · Ira Dhanoa",
+      "pageHeight": 2985,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 1123,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Ira Dhanoa: documentary and portrait photographer, Landour",
+      "pageHeight": 14107,
+      "overflowX": -15,
+      "cls": 0.0019,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 19
+    },
+    {
+      "width": 1440,
+      "path": "/about/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 53,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "About and rates · Ira Dhanoa",
+      "pageHeight": 3216,
+      "overflowX": -15,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/enquire/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 121,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Enquire · Ira Dhanoa",
+      "pageHeight": 2201,
+      "overflowX": -15,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 3
+    }
+  ]
+}

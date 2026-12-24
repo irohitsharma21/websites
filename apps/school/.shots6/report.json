@@ -1,0 +1,159 @@
+{
+  "slug": "school",
+  "base": "http://127.0.0.1:4118",
+  "when": "2026-12-24T21:32:30.690Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 267,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove School, Meerut · Admissions open for 2027–28, Nursery to Class 9",
+      "pageHeight": 6947,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 8
+    },
+    {
+      "width": 390,
+      "path": "/coaching/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 45,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove Coaching Centre: evening classes for Classes 6 to 10 · Sheesham Grove School",
+      "pageHeight": 4401,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 6
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 267,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove School, Meerut · Admissions open for 2027–28, Nursery to Class 9",
+      "pageHeight": 7601,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 8
+    },
+    {
+      "width": 768,
+      "path": "/coaching/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 45,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove Coaching Centre: evening classes for Classes 6 to 10 · Sheesham Grove School",
+      "pageHeight": 3557,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 267,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove School, Meerut · Admissions open for 2027–28, Nursery to Class 9",
+      "pageHeight": 6794,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 8
+    },
+    {
+      "width": 1440,
+      "path": "/coaching/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 45,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove Coaching Centre: evening classes for Classes 6 to 10 · Sheesham Grove School",
+      "pageHeight": 3383,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 5
+    },
+    {
+      "width": 1920,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 267,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove School, Meerut · Admissions open for 2027–28, Nursery to Class 9",
+      "pageHeight": 7202,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 8
+    },
+    {
+      "width": 1920,
+      "path": "/coaching/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 45,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Sheesham Grove Coaching Centre: evening classes for Classes 6 to 10 · Sheesham Grove School",
+      "pageHeight": 3383,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 4
+    }
+  ]
+}

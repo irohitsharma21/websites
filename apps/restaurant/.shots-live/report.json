@@ -1,0 +1,45 @@
+{
+  "slug": "restaurant",
+  "base": "https://rohit-restaurant.vercel.app",
+  "when": "2026-12-24T21:33:31.321Z",
+  "runs": [
+    {
+      "width": 390,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 473,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Saleeqa · North Indian fine dining, Sunder Nagar, New Delhi",
+      "pageHeight": 17387,
+      "overflowX": 0,
+      "cls": 0,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 9
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "firstScreenKB": 604,
+      "webgl": {
+        "supported": true,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "software": false
+      },
+      "title": "Saleeqa · North Indian fine dining, Sunder Nagar, New Delhi",
+      "pageHeight": 16135,
+      "overflowX": 0,
+      "cls": 0.0001,
+      "imagesWithoutAlt": 0,
+      "deadLinks": 0,
+      "frames": 9
+    }
+  ]
+}

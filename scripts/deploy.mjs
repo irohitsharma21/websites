@@ -60,6 +60,11 @@ if (!fs.existsSync(path.join(out, 'index.html'))) {
   process.exit(1)
 }
 
+const holdFile = path.join(ROOT, '.locks/deploy-hold')
+if (!CI && fs.existsSync(holdFile)) {
+  console.error('DEPLOYMENTS ARE ON HOLD: ' + fs.readFileSync(holdFile, 'utf8').trim())
+  process.exit(7)
+}
 const release = CI ? () => {} : await acquireLock('deploy')
 // daily counter (free plan: 100 deployments a day)
 const counterFile = path.join(ROOT, '.locks/deploys.json')
@@ -105,11 +110,34 @@ fs.writeFileSync(
 // link (creates the project on first use)
 if (!CI) {
   if (!fs.existsSync(path.join(dir, '.vercel/project.json'))) {
-    const link = run(vercel, ['link', '--yes', '--project', info.project])
-    if (link.status !== 0) {
-      console.error(link.stdout + link.stderr)
+    // Do NOT use `vercel link` here: it silently connects the new project to this repository's GitHub remote, and
+    // then every push makes Vercel try to build every site and burns the 100-a-day limit (it happened on 25 Dec 2026).
+    // Create the project without Git and write the link file ourselves.
+    const orgId = map.orgId
+    const readProject = () => {
+      const r = run(vercel, ['api', `/v9/projects/${info.project}?teamId=${orgId}`])
+      try {
+        const j = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')))
+        return j.id ? j : null
+      } catch {
+        return null
+      }
+    }
+    let project = readProject()
+    if (!project) {
+      const made = run(vercel, ['project', 'create', info.project])
+      project = readProject()
+      if (!project) {
+        console.error('Could not create the project.\n' + made.stdout + made.stderr)
+        process.exit(1)
+      }
+    }
+    if (project.link) {
+      console.error(`Project ${info.project} is connected to a Git repository; the brief forbids that. Nothing deployed.`)
       process.exit(1)
     }
+    fs.mkdirSync(path.join(dir, '.vercel'), { recursive: true })
+    fs.writeFileSync(path.join(dir, '.vercel/project.json'), JSON.stringify({ projectId: project.id, orgId, projectName: info.project }))
   }
   // remember the (non-secret) project ids so GitHub Actions can deploy the same projects
   const pj = JSON.parse(fs.readFileSync(path.join(dir, '.vercel/project.json'), 'utf8'))
