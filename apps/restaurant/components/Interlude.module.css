@@ -7,7 +7,7 @@
 .hi { font-family: var(--display); font-size: clamp(54px, 10.5vw, 190px); line-height: 1.12; color: var(--brass-hi); max-width: 9ch; }
 .en { margin-top: 12px; font-size: clamp(18px, 1.7vw, 26px); color: var(--ivory); max-width: 30ch; }
 @media (max-aspect-ratio: 1/1) {
-  .window { clip-path: circle(calc(12% + var(--p) * 90%) at 50% 36%); }
-  .pic img { object-position: 54% 52%; transform: scale(calc(1.5 - var(--p) * 0.2)) rotate(calc((1 - var(--p)) * -7deg)); }
-  .wrap::after { background: linear-gradient(to top, rgba(6, 33, 31, 0.96) 12%, rgba(6, 33, 31, 0.6) 40%, rgba(6, 33, 31, 0) 64%); }
+  .window { bottom: 27%; clip-path: circle(calc(12% + var(--p) * 90%) at 50% 50%); }
+  .pic img { object-position: 54% 52%; transform: scale(calc(1.24 - var(--p) * 0.2)) rotate(calc((1 - var(--p)) * -7deg)); }
+  .wrap::after { background: linear-gradient(to top, rgb(6, 33, 31) 27%, rgba(6, 33, 31, 0.62) 40%, rgba(6, 33, 31, 0) 60%); }
 }

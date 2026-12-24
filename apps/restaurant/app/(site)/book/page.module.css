@@ -2,7 +2,8 @@
 .page { padding: clamp(26px, 5vw, 64px) var(--gutter) clamp(56px, 9vw, 120px); max-width: 1320px; margin: 0 auto; min-height: 80svh; }
 .head { position: relative; margin-bottom: clamp(26px, 4vw, 48px); }
 .plate { width: clamp(120px, 30vw, 300px) !important; position: absolute !important; right: 0; top: -6px; }
-.head h1, .head p { position: relative; z-index: 1; max-width: calc(100% - clamp(130px, 32vw, 330px)); }
-@media (max-width: 520px) { .plate { right: -40px; top: -14px; } .head p { max-width: 100%; margin-top: 30px; } }
+.head h1, .head p { position: relative; z-index: 1; }
 .head h1 { font-size: clamp(44px, 7.4vw, 112px); line-height: 0.96; white-space: nowrap; }
-.head p { margin-top: 14px; color: var(--ivory-2); max-width: 58ch; font-size: 18px; }
+.head p { margin-top: 14px; color: var(--ivory-2); max-width: min(58ch, calc(100% - clamp(130px, 32vw, 330px))); font-size: 18px; }
+@media (max-width: 520px) { .plate { right: -40px; top: -14px; } .head p { max-width: 100%; margin-top: 30px; } }
+.head p span { white-space: nowrap; }

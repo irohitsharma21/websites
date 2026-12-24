@@ -23,7 +23,7 @@ and the four sets of swatches. Nothing else.
 
 **Signature moment.** Blender (Cycles) scene with Poly Haven CC0 furniture. For each of three hours (8 am, 1 pm,
 8 pm with lamps) four layers are rendered from the same camera with the other three as holdouts: everything
-fixed, the walls, the floor, the sofa. Walls, floor and fabric are rendered in a neutral reference colour, so
+fixed, the walls, the floor, the sofa. Outside the window is one walled garden (a CC0 panorama relit for each hour). Walls, floor and fabric are rendered in a neutral reference colour, so
 each layer is pure light and shadow. The page adds them in a WebGL shader in linear light:
 `fixed + walls × (paint or letter colour) + floor × floor picture + sofa × fabric`. The lettering is a mask in the
 wall's albedo, so it takes the wall's light and is hidden by whatever stands in front of it. 12 lit layers,
@@ -33,7 +33,9 @@ in from the window side. Until the visitor touches a swatch the hours go round o
 
 **Scroll.** Each screen has its own move: the estimate counts in figures a third of the screen tall; "Same room.
 Same sofa." slides in from both sides and the before/after split opens itself, then is the visitor's to drag;
-the studio's three looks are full pictures that slide over one another with a slow push-in; the ten weeks are a
+the studio's three rooms (a dining room at 1 pm, a bedroom at 8 pm, a drawing room at 8 am, each its own Blender scene)
+are full pictures that slide over one another with a slow push-in, and each one's finishes can be carried up into the
+visitor's room; the ten weeks are a
 board whose samples drop into place and whose paint cards fill; fees are big figures beside a pinned picture.
 All of it is CSS scroll-driven animation, so nothing blocks scrolling. Reduced motion: still poster, 200 ms
 cross-fades for finishes, no scroll scenes, no automatic light.

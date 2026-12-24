@@ -205,7 +205,14 @@ export default function Studio({ poster }: { poster: ImgEntry }) {
   const open = (sv: SavedLook) => { change(sv.look); toStage() }
   const remove = (sv: SavedLook) => { setSaved((p) => p.filter((x) => x.id !== sv.id)); setCmp((c) => c.filter((x) => x !== sv.id)); say(`Removed “${sv.name}”.`) }
 
-  useEffect(() => { if (naming !== null) nameInput.current?.select() }, [naming !== null]) // eslint-disable-line react-hooks/exhaustive-deps
+  // the name field takes the focus when it opens and hands it back to the button when it closes
+  const saveBtn = useRef<HTMLButtonElement>(null)
+  const wasNaming = useRef(false)
+  useEffect(() => {
+    if (naming !== null) nameInput.current?.select()
+    else if (wasNaming.current) saveBtn.current?.focus({ preventScroll: true })
+    wasNaming.current = naming !== null
+  }, [naming !== null]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const wall = find.wall(look.wall), floor = find.floor(look.floor), sofa = find.sofa(look.sofa), time = find.time(look.time)
   const wallCost: [number, number] = [wall.rate[0] * roomFacts.wallSqft, wall.rate[1] * roomFacts.wallSqft]
@@ -308,7 +315,7 @@ export default function Studio({ poster }: { poster: ImgEntry }) {
             <p className={s.costNote}>Three finishes for this {roomFacts.label}, with labour, at Lucknow rates, before GST. A guide, not a quote.</p>
             {naming === null ? (
               <div className={s.actions}>
-                <button type="button" className={s.primary} onClick={() => setNaming(already?.name ?? lookTitle(look))}>{already ? 'Rename saved look' : 'Save this look'}</button>
+                <button ref={saveBtn} type="button" className={s.primary} onClick={() => setNaming(already?.name ?? lookTitle(look))}>{already ? 'Rename saved look' : 'Save this look'}</button>
                 <button type="button" className={s.secondary} onClick={share}>Share link</button>
                 <Link className={s.send} href={`/enquiry/?look=${encodeLook(look)}`}>Send it with an enquiry <span aria-hidden="true">→</span></Link>
               </div>

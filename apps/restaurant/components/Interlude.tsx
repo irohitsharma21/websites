@@ -8,7 +8,7 @@ import s from './Interlude.module.css'
 
 export function Interlude() {
   const ref = useRef<HTMLElement | null>(null)
-  const img = (imagesJson as unknown as Record<string, ImgEntry>)['table/biryani']
+  const img = (imagesJson as unknown as Record<string, ImgEntry>)['scene/biryani']
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -32,7 +32,7 @@ export function Interlude() {
     <section className={s.wrap} ref={ref} aria-label="What the name means">
       {img && (
         <div className={s.window}>
-          <Picture img={img} alt="Dum biryani in its sealed handi with a bowl of raita, seen from above" sizes="100vw" className={s.pic} placeholder="none" />
+          <Picture img={img} alt="Gosht dum biryani up close: saffron-streaked rice, mutton on the bone, fried onion and mint inside a cut dough seal" sizes="(max-aspect-ratio: 1/1) 270vw, 125vw" className={s.pic} placeholder="none" />
         </div>
       )}
       <div className={s.words}>

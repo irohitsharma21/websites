@@ -1502,16 +1502,221 @@ def rice_setting(palette, base_col, n=9000, seal=True, mound=2.4, L=0.95, raita=
     return dict(p=0.9, f=1.0, warm=0.25)
 
 
+# ── gosht dum biryani: long saffron-streaked basmati, mutton on the bone, birista, mint
+def basmati(cx, cy, z0, R, n, mound, seed=7, L=1.3, Wd=0.19):
+    """Long thin grains in clumps that lie roughly the same way; the saffron milk is poured in streaks, not mixed."""
+    rs = np.random.RandomState(seed)
+    r = R * rs.random_sample(n) ** 0.55
+    a = rs.uniform(0, 2 * np.pi, n)
+    x, y = r * np.cos(a), r * np.sin(a)
+    lump = np.array([mnoise.noise(Vector((px * 0.42, py * 0.42, 3.1))) for px, py in zip(x, y)])
+    z = z0 + mound * (1 - (r / R) ** 2) + 0.55 * lump + rs.uniform(0, 0.5, n)
+    flow = np.array([mnoise.noise(Vector((px * 0.55, py * 0.55, 9.0))) for px, py in zip(x, y)])
+    th = flow * 7.0 + rs.normal(0, 0.75, n)
+    ph = rs.normal(0, 0.24, n)
+    D = np.stack([np.cos(th) * np.cos(ph), np.sin(th) * np.cos(ph), np.sin(ph)], axis=1)
+    dye = np.array([mnoise.noise(Vector((px * 0.30 + 4, py * 0.30, 1.0))) + 0.45 * mnoise.noise(Vector((px * 0.9, py * 0.9 + 7, 2.0))) for px, py in zip(x, y)])
+    k = np.clip((dye + 0.02) / 0.26 + rs.normal(0, 0.16, n), 0, 1)[:, None]
+    masala = np.clip((-dye - 0.20) / 0.2 + rs.normal(0, 0.12, n), 0, 1)[:, None]
+    white, saffron, brown = np.array([[0.90, 0.80, 0.60]]), np.array([[0.90, 0.40, 0.022]]), np.array([[0.50, 0.25, 0.07]])
+    C = (white * (1 - k) + saffron * k) * (1 - masala * 0.75) + brown * masala * 0.75
+    C = np.clip(C * rs.uniform(0.9, 1.08, (n, 1)), 0, 1)
+    grains('basmati', np.stack([x + cx, y + cy, z], axis=1), D, L * rs.uniform(0.72, 1.12, n), Wd * rs.uniform(0.85, 1.1, n), C, grain_mat(0.34, 0.35, coat=0.25, name='basmati'), K=7)
+
+    def top(px, py):
+        q = math.hypot(px, py)
+        return z0 + mound * (1 - (q / R) ** 2) + 0.55 * mnoise.noise(Vector((px * 0.42, py * 0.42, 3.1))) + 0.35
+    return top
+
+
+def mutton_mat(i):
+    name = 'mutton%d' % i
+    if name in MATS:
+        return MATS[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    oc = nt.nodes.new('ShaderNodeTexCoord').outputs['Object']
+    fibre = _noise(nt, oc, 1.0, 6, 0.7, stretch=(110, 420, 420), dist=1.1)   # muscle runs along the piece
+    crust = _noise(nt, oc, 95, 6, 0.7)
+    masala = _noise(nt, oc, 210, 5, 0.65)
+    base = _mix(nt, (0.085, 0.022, 0.008), (0.235, 0.075, 0.024), _ramp(nt, fibre, 0.38, 0.68))
+    base = _mix(nt, base, (0.022, 0.008, 0.004), _ramp(nt, crust, 0.50, 0.63))
+    base = _mix(nt, base, (0.38, 0.12, 0.014), _math(nt, 'MULTIPLY', _ramp(nt, masala, 0.57, 0.66), 0.75))
+    nt.links.new(base, b.inputs['Base Color'])
+    nt.links.new(_math(nt, 'ADD', 0.20, _math(nt, 'MULTIPLY', _ramp(nt, crust, 0.35, 0.65), 0.42)), b.inputs['Roughness'])
+    b.inputs['Coat Weight'].default_value = 0.55
+    b.inputs['Coat Roughness'].default_value = 0.16
+    b.inputs['Subsurface Weight'].default_value = 0.12
+    b.inputs['Subsurface Radius'].default_value = (1, 0.35, 0.2)
+    b.inputs['Subsurface Scale'].default_value = 0.004
+    h = _math(nt, 'ADD', _math(nt, 'MULTIPLY', fibre, 0.7), _math(nt, 'ADD', _math(nt, 'MULTIPLY', crust, 1.0), _math(nt, 'MULTIPLY', masala, 0.35)))
+    bp = nt.nodes.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value = 0.95
+    bp.inputs['Distance'].default_value = 0.0015
+    nt.links.new(h, bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    MATS[name] = m
+    return m
+
+
+def mutton(x, y, z, size, rot, seed, bone=False, tilt=(0, 0), squash=(1.5, 1.0, 0.62)):
+    """A braised cut: flat torn faces, ragged ends, ridges along the muscle. Never a ball."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1.0)
+    rnd = random.Random(seed)
+    planes = []
+    for _ in range(7):   # knife cuts and tears: slice the ball with planes
+        n = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.5, 0.9))).normalized()
+        planes.append((n, rnd.uniform(0.52, 0.80)))
+    for v in bm.verts:
+        p = v.co.copy()
+        for n, d in planes:
+            e = p.dot(n) - d
+            if e > 0:
+                p -= n * e * 0.93
+        ridge = mnoise.noise(Vector((p.x * 1.1 + seed, p.y * 5.0, p.z * 5.0)))
+        tear = mnoise.noise(Vector((p.x * 3.2 + seed * 1.7, p.y * 3.2, p.z * 3.2)))
+        crumb = mnoise.noise(Vector((p.x * 11 + seed, p.y * 13, p.z * 13)))
+        k = 1.0 + 0.10 * ridge + 0.20 * tear + 0.06 * crumb
+        k -= 0.22 * max(0.0, mnoise.noise(Vector((p.x * 0.9 - seed, p.y * 3.6, p.z * 3.6))) - 0.18)
+        v.co = Vector((p.x * squash[0], p.y * squash[1], p.z * squash[2])) * k * size * CM
+    me = bpy.data.meshes.new('mutton')
+    bm.to_mesh(me)
+    bm.free()
+    me.shade_smooth()
+    me.materials.append(mutton_mat(0))
+    ob = put(link(bpy.data.objects.new('mutton', me)), x, y, z, rot, tilt)
+    if bone:   # a rib end with its marrow showing
+        ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        s0, s1 = size * squash[0] * 0.5, size * squash[0] * 1.55
+        pts, radii = [], []
+        for i in range(16):
+            t = i / 15
+            d = s0 + (s1 - s0) * t
+            pts.append((x + d * ca - 0.35 * math.sin(t * 2.2) * sa, y + d * sa + 0.35 * math.sin(t * 2.2) * ca, z + 0.1 + 0.55 * t))
+            radii.append(0.92 + 0.22 * t ** 3 + 0.05 * mnoise.noise(Vector((t * 9, seed, 0))))
+        tube('rib', pts, size * 0.27, M('bone'), radii=radii, res=6)
+        e = rock('marrow', size * 0.2, pbr('marrow', (0.30, 0.10, 0.04), 0.35, 0, col2=(0.16, 0.05, 0.02), s2=300, coat=0.5, bump=0.5, bump_scale=300), seed=seed, detail=3)
+        put(e, x + s1 * ca, y + s1 * sa, z + 0.72)
+    return ob
+
+
+def birista(cx, cy, top, R, n, seed=15):
+    """Fried onion: thin curled ribbons, blond to nearly black, lying in tangles."""
+    rnd = random.Random(seed)
+    mats = [pbr('birista_a', (0.36, 0.13, 0.025), 0.32, 0, col2=(0.18, 0.055, 0.012), s2=160, coat=0.35, bump=0.4, bump_scale=420),
+            pbr('birista_b', (0.52, 0.23, 0.05), 0.34, 0, col2=(0.30, 0.10, 0.02), s2=160, coat=0.35, bump=0.4, bump_scale=420),
+            pbr('birista_c', (0.13, 0.04, 0.012), 0.36, 0, col2=(0.06, 0.018, 0.008), s2=160, coat=0.3, bump=0.4, bump_scale=420)]
+    nests = [(rnd.uniform(-1, 1) * R * 0.6, rnd.uniform(-1, 1) * R * 0.6) for _ in range(6)]
+    for i in range(n):
+        if rnd.random() < 0.8:
+            nx, ny = rnd.choice(nests)
+            px, py = nx + rnd.gauss(0, R * 0.15), ny + rnd.gauss(0, R * 0.15)
+        else:
+            px, py = rand_disc(rnd, R, 1)[0]
+        if math.hypot(px, py) > R:
+            continue
+        L = rnd.uniform(1.3, 3.0)
+        a0, bend, wob = rnd.uniform(0, 6.28), rnd.uniform(-2.6, 2.6), rnd.uniform(0, 6.28)
+        pts, radii, qx, qy = [], [], px, py
+        z = top(px, py) + rnd.uniform(0.15, 0.55)
+        for k in range(14):
+            t = k / 13
+            ang = a0 + bend * t + 0.35 * math.sin(t * 9 + wob)
+            qx += math.cos(ang) * L / 13
+            qy += math.sin(ang) * L / 13
+            pts.append((cx + qx, cy + qy, z + 0.22 * math.sin(t * 5 + wob)))
+            radii.append((0.45 + 0.75 * math.sin(math.pi * min(1, max(0.06, t)))) * rnd.uniform(0.85, 1.15))
+        tube('birista', pts, rnd.uniform(0.10, 0.17), mats[rnd.choices([0, 1, 2], [5, 2, 3])[0]], radii=radii, res=2, flat=0.42)
+
+
+def true_leaf(x, y, z, L, rot, tilt, seed, mat='mint'):
+    """A mint leaf with a midrib, a fold and a toothed edge."""
+    rnd = random.Random(seed)
+    nu, nv = 22, 12
+    fold, curl = rnd.uniform(0.18, 0.5), rnd.uniform(-0.25, 0.45)
+    verts, faces = [], []
+    for i in range(nu + 1):
+        u = i / nu
+        w = 0.30 * math.sin(math.pi * u ** 0.82) ** 0.85 * (1 + 0.07 * math.sin(u * 46))
+        for j in range(nv + 1):
+            v = j / nv * 2 - 1
+            side = abs(v)
+            vein = 0.012 * math.sin((u * 7 - side * 1.8) * 2 * math.pi) * (1 - side) * side * 4
+            verts.append(((u - 0.5) * L * CM, v * w * L * CM, (fold * side * w + curl * (u - 0.5) ** 2 + vein) * L * CM))
+    for i in range(nu):
+        for j in range(nv):
+            a = i * (nv + 1) + j
+            faces.append((a, a + nv + 1, a + nv + 2, a + 1))
+    return put(mesh_obj('leaf', verts, faces, M(mat)), x, y, z, rot, tilt)
+
+
+def biryani_heap(cx=CX, cy=CY):
+    lagan(cx, cy)
+    rice_mound(cx, cy, 3.2, 10.9, 2.5, (0.60, 0.40, 0.16))
+    top = basmati(cx, cy, 3.35, 10.9, 15500, 2.7)
+    cuts = [(-3.6, 2.4, 2.35, 24, True), (1.6, 4.3, 1.95, -38, False), (3.7, -0.8, 2.3, 68, False), (-1.0, -2.3, 2.45, -14, True), (-6.4, -1.9, 1.75, 95, False),
+            (2.6, -5.4, 1.9, 18, False), (-3.4, -6.2, 1.6, -50, False), (6.4, 3.9, 1.7, -72, True), (-3.4, 6.6, 1.5, 10, False)]
+    for i, (dx, dy, s, rot, bn) in enumerate(cuts):
+        mutton(cx + dx, cy + dy, top(dx, dy) + s * 0.12, s, rot, 3.7 + i * 5.3, bone=bn, tilt=(0.12 * math.sin(i * 2.1), 0.14 * math.cos(i * 1.3)))
+    # grains that fell on the meat
+    rs = np.random.RandomState(31)
+    P, D, C = [], [], []
+    for (dx, dy, s, rot, bn) in cuts:
+        for _ in range(11):
+            ax, ay = rs.normal(0, s * 0.55), rs.normal(0, s * 0.38)
+            q = 1 - (ax / (s * 1.5)) ** 2 - (ay / s) ** 2
+            if q < 0.08:
+                continue
+            ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+            P.append((cx + dx + ax * ca - ay * sa, cy + dy + ax * sa + ay * ca, top(dx, dy) + s * 0.12 + s * 0.56 * math.sqrt(q)))
+            t = rs.uniform(0, 6.28)
+            D.append((math.cos(t), math.sin(t), rs.normal(0, 0.12)))
+            C.append((0.90, 0.46, 0.05) if rs.rand() < 0.4 else (0.90, 0.80, 0.60))
+    D = np.array(D)
+    D /= np.linalg.norm(D, axis=1, keepdims=True)
+    grains('onmeat', P, D, 1.25, 0.19, C, grain_mat(0.34, 0.35, coat=0.25, name='basmati'), K=7)
+    birista(cx, cy, top, 9.0, 230)
+    rnd = random.Random(12)
+    for i, (px, py) in enumerate([(-0.9, 1.6), (0.2, 2.1), (-0.2, 0.7), (4.8, -3.6), (5.5, -2.9), (-6.6, 1.4), (-5.9, 0.6), (-0.6, -7.0), (0.6, -7.5), (4.4, 6.7)]):
+        true_leaf(cx + px, cy + py, top(px, py) + 0.85 + 0.12 * (i % 3), rnd.uniform(1.9, 2.8), rnd.uniform(0, 360), (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3)), i)
+    pod = pbr('elaichi', (0.30, 0.36, 0.12), 0.55, 0, col2=(0.42, 0.40, 0.20), s2=200, bump=0.6, bump_scale=160)
+    for px, py, r in [(1.4, 0.8, 30), (-4.9, 4.6, 110), (5.0, 1.2, 70), (-1.8, -5.0, 150)]:
+        put(rock('elaichi', 0.62, pod, seed=px, squash=(1.55, 0.72, 0.7), rough=0.08, detail=4), cx + px, cy + py, top(px, py) + 0.35, r)
+    stem = pbr('laung', (0.05, 0.02, 0.012), 0.6, 0, bump=0.5, bump_scale=300)
+    for px, py, r in [(2.9, 2.0, 40), (-2.4, 4.6, 160), (0.9, -4.0, 80), (-5.3, -4.4, 10)]:
+        z = top(px, py) + 0.45
+        ca, sa = math.cos(math.radians(r)), math.sin(math.radians(r))
+        tube('laung', [(cx + px, cy + py, z), (cx + px + 1.0 * ca, cy + py + 1.0 * sa, z + 0.1)], 0.13, stem, radii=[0.7, 1.1])
+        put(rock('bud', 0.2, stem, seed=px, detail=2), cx + px + 1.1 * ca, cy + py + 1.1 * sa, z + 0.12)
+    # threads of saffron
+    juliennes(cx, cy, 6.3, 7.4, 46, 33, length=1.0, w=0.06, pal=(0.62, 0.05, 0.01))
+    return top
+
+
+def dough_seal(cx, cy, start=48, sweep=292):
+    pts, radii = [], []
+    n = 220
+    for i in range(n):
+        a = math.radians(start) + (i / (n - 1)) * math.radians(sweep)
+        r = 12.55 + 0.3 * mnoise.noise(Vector((a * 2.0, 1.0, 0))) + 0.12 * math.sin(a * 23)
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a), 6.0 + 0.15 * mnoise.noise(Vector((a * 3.0, 5.0, 0)))))
+        radii.append(1.0 + 0.26 * mnoise.noise(Vector((a * 4.0, 9.0, 0))) + 0.13 * math.sin(a * 23))   # pressed with the thumb
+    return tube('seal', pts, 0.85, M('dough'), radii=radii, res=6, flat=0.75)
+
+
 @frame
 def biryani():
-    pal = [RICE_W, ((0.86, 0.60, 0.10), 0.34), ((0.74, 0.42, 0.10), 0.2), ((0.90, 0.86, 0.76), 0.5)]
-    L_ = rice_setting(pal, (0.62, 0.42, 0.16))
-    meat = kebab_mat('biryani_meat', (0.26, 0.10, 0.04), (0.15, 0.05, 0.02), (0.05, 0.02, 0.01), coat=0.4)
-    lumps(CX, CY, 5.2, 7.0, 5, 1.7, meat, seed=5, squash=(1.2, 1, 0.7), rough=0.3, sink=0.35)
-    juliennes(CX, CY, 5.4, 8.0, 70, 15, length=1.5, w=0.13, pal=(0.20, 0.08, 0.025))  # birista
-    P = [(CX + x, CY + y, 5.3 + 0.2 * (1 - (x * x + y * y) / 80.0)) for (x, y) in rand_disc(random.Random(4), 8.0, 9)]
-    leaves('mintb', P, 0.95, M('mint'), seed=4, aspect=0.62, K=9, tilt=0.4, jag=0.12)
-    return L_
+    biryani_heap()
+    dough_seal(CX, CY)
+    katori(K1[0], K1[1], 'brass', M('raita'))
+    juliennes(K1[0], K1[1], 3.26, 3.2, 26, 71, length=0.3, w=0.12, pal=(0.25, 0.10, 0.03))
+    herb(K1[0], K1[1], 3.26, 3.0, 6, 73, 0.22)
+    cutlery()
+    spoon(-14.0, -20.6, 62, 'brass_p', 22.0, serve=True)
+    return dict(p=1.0, f=1.0, warm=0.25)
 
 
 @frame

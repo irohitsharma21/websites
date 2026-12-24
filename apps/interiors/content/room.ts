@@ -37,10 +37,10 @@ export interface Look { wall: string; floor: string; sofa: string; time: string 
 
 export const defaultLook: Look = { wall: 'sage', floor: 'oak', sofa: 'rust', time: 'morning' }
 
-export const presets: { id: string; name: string; line: string; look: Look }[] = [
-  { id: 'aminabad', name: 'Aminabad', line: 'Chuna walls, cream marble, indigo cotton. The old-city house, cleaned up.', look: { wall: 'chuna', floor: 'stone', sofa: 'neel', time: 'noon' } },
-  { id: 'qaiserbagh', name: 'Qaiserbagh', line: 'Bottle green, walnut, oat linen, lamps on. For people who have guests after eight.', look: { wall: 'bottle', floor: 'walnut', sofa: 'oat', time: 'evening' } },
-  { id: 'gomti', name: 'Gomti', line: 'Clay walls, oak herringbone, moss bouclé in morning sun. Soft, and forgiving of children.', look: { wall: 'clay', floor: 'oak', sofa: 'moss', time: 'morning' } },
+export const presets: { id: string; name: string; line: string; alt: string; look: Look }[] = [
+  { id: 'aminabad', name: 'Aminabad', line: 'A dining room: chuna walls, cream marble, indigo seats. An old-city house with its ceiling left high.', alt: 'A white dining room with a teak table, indigo seats, three cane lamps and a tall window on the garden', look: { wall: 'chuna', floor: 'stone', sofa: 'neel', time: 'noon' } },
+  { id: 'qaiserbagh', name: 'Qaiserbagh', line: 'A bedroom: bottle green, walnut boards, oat linen. Made for the hour the lamps come on.', alt: 'A bottle-green bedroom with a rust channelled headboard, oat linen, two brass lamps lit and the garden dark outside', look: { wall: 'bottle', floor: 'walnut', sofa: 'oat', time: 'evening' } },
+  { id: 'gomti', name: 'Gomti', line: 'A drawing room: clay walls, oak herringbone, moss chairs. A window seat, a wall of books, no television.', alt: 'A clay-coloured drawing room with moss armchairs, a wall of books, a striped dhurrie and a long window seat in the sun', look: { wall: 'clay', floor: 'oak', sofa: 'moss', time: 'morning' } },
 ]
 
 // The room in the picture: a 14 ft 6 in × 16 ft drawing room with a 9 ft 6 in ceiling.

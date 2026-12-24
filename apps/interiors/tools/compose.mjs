@@ -91,14 +91,17 @@ function bake(look, withLetters = false) {
 }
 const stills = {
   default: [{ wall: 'sage', floor: 'oak', sofa: 'rust', time: 'morning' }, true],
-  aminabad: [{ wall: 'chuna', floor: 'stone', sofa: 'neel', time: 'noon' }, false],
-  qaiserbagh: [{ wall: 'bottle', floor: 'walnut', sofa: 'oat', time: 'evening' }, false],
-  gomti: [{ wall: 'clay', floor: 'oak', sofa: 'moss', time: 'morning' }, false],
   before: [{ wall: 'chuna', floor: 'stone', sofa: 'oat', time: 'noon' }, false],
   after: [{ wall: 'bottle', floor: 'walnut', sofa: 'rust', time: 'evening' }, true],
 }
 for (const [name, [look, k]] of Object.entries(stills)) {
   await sharp(bake(look, k), { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toFile(path.join(STILLS, `${name}.jpg`))
+}
+// ---------- the three finished rooms (blender/rooms.py), straight from the render
+const ROOMS = path.join(APP, 'assets-src/img/rooms')
+fs.mkdirSync(ROOMS, { recursive: true })
+for (const [name, src] of Object.entries({ dining: 'room_dining', bedroom: 'room_bedroom', drawing: 'room_drawing', seat: 'room_drawing_detail' })) {
+  await sharp(path.join(IN, `${src}.png`)).removeAlpha().jpeg({ quality: 93, chromaSubsampling: '4:4:4' }).toFile(path.join(ROOMS, `${name}.jpg`))
 }
 // ---------- material samples for the board (straight crops of the CC0 textures)
 const MAT = path.join(APP, 'assets-src/img/mat')

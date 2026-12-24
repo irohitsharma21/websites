@@ -19,16 +19,20 @@ const initial: V = { name: '', phone: '', city: '', room: '', size: '', budget: 
 
 export default function EnquiryForm() {
   const [look, setLook] = useState<Look | null>(null)
-  const [attach, setAttach] = useState(true)
+  const [made, setMade] = useState(false) // did this visitor make a room, or follow a link to one?
+  const [attach, setAttach] = useState(false)
   const [shown, setShown] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
   const comp = useRef<Compositor | null>(null)
   const doneRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    let l: Look = defaultLook
-    try { l = decodeLook(new URLSearchParams(window.location.search).get('look')) ?? decodeLook(window.localStorage.getItem(LAST_KEY)) ?? defaultLook } catch {}
+    let own: Look | null = null
+    try { own = decodeLook(new URLSearchParams(window.location.search).get('look')) ?? decodeLook(window.localStorage.getItem(LAST_KEY)) } catch {}
+    const l = own ?? defaultLook
     setLook(l)
+    setMade(!!own)
+    setAttach(!!own)
     let gone = false
     import('@/lib/compositor').then(({ Compositor }) => {
       if (gone || !canvas.current) return
@@ -65,9 +69,15 @@ export default function EnquiryForm() {
 
   return (
     <div className={s.wrap}>
-      <aside className={s.look} aria-label="The look you are sending">
+      <aside className={s.look} aria-label={made ? 'The look you are sending' : 'The room on our first page'}>
         <div className={s.pic} data-shown={shown}><canvas ref={canvas} role="img" aria-label={look ? `The room with ${find.wall(look.wall).name} walls, ${find.floor(look.floor).name} floor and the sofa in ${find.sofa(look.sofa).name}, at ${find.time(look.time).name}` : 'The room'} /></div>
-        {look && (
+        {look && !made && (
+          <div className={s.unmade}>
+            <p>You have not made a room yet, so nothing goes with this form. This is ours, as it stands.</p>
+            <p className={s.lookLinks}><Link href="/#room">Make yours first</Link></p>
+          </div>
+        )}
+        {look && made && (
           <>
             <dl className={s.spec}>
               <div><dt>Wall</dt><dd><i style={{ background: find.wall(look.wall).hex }} />{find.wall(look.wall).name}</dd></div>
@@ -82,12 +92,12 @@ export default function EnquiryForm() {
       </aside>
 
       <div className={s.formCol} ref={colRef} style={f.status === 'success' && minH ? { minHeight: minH } : undefined}>
-        <h1 className={s.h1}>Send us the room.</h1>
+        <h1 className={s.h1}>Tell us about the room.</h1>
         {f.status === 'success' ? (
           <div className={s.done} ref={doneRef} tabIndex={-1} role="status">
             <h2>Thank you, {f.values.name.trim().split(' ')[0]}.</h2>
             <p className={s.demo}>This is a demo: nothing was sent and no enquiry was made.</p>
-            <p>On a real site the studio would now have your {f.values.room.toLowerCase()} in {f.values.city}, about {f.values.size} sq ft, {f.values.budget.toLowerCase()}, {f.values.timeline.toLowerCase()}{attach && look ? `, with the look “${find.wall(look.wall).name}, ${find.floor(look.floor).name.toLowerCase()}, ${find.sofa(look.sofa).name.toLowerCase()}” attached` : ''}, and would call {f.values.phone} within a working day.</p>
+            <p>On a real site the studio would now have your {f.values.room.toLowerCase()} in {f.values.city}, about {f.values.size} sq ft, {f.values.budget.toLowerCase()}, {f.values.timeline.toLowerCase()}{made && attach && look ? `, with the look “${find.wall(look.wall).name}, ${find.floor(look.floor).name.toLowerCase()}, ${find.sofa(look.sofa).name.toLowerCase()}” attached` : ''}, and would call {f.values.phone} within a working day.</p>
             <div className={s.doneActions}>
               <Link href="/" className={s.btn}>Back to the room</Link>
               <button type="button" className={s.btn2} onClick={f.reset}>Send another</button>
@@ -110,7 +120,7 @@ export default function EnquiryForm() {
             </div>
             <div className={s.field}><label htmlFor="e-timeline">When would you like to start?</label><select {...f.field('timeline', 'e')}><option value="">Choose</option>{timelines.map((c) => <option key={c}>{c}</option>)}</select>{err('timeline')}</div>
             <div className={s.field}><label htmlFor="e-note">Anything we should know <span>(optional)</span></label><textarea rows={3} {...f.field('note', 'e')} />{err('note')}</div>
-            <label className={s.attach}><input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} /><span>Attach the look from the room</span></label>
+            {made && <label className={s.attach}><input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} /><span>Attach the look from the room</span></label>}
             {f.formError && <p className={s.formErr} role="alert">{f.formError}</p>}
             <div className={s.submitRow}>
               <button type="submit" className={s.btn} disabled={f.status === 'submitting'} data-busy={f.status === 'submitting'}>{f.status === 'submitting' ? 'Sending…' : 'Send enquiry'}</button>

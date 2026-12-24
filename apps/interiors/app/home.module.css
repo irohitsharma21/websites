@@ -36,14 +36,16 @@
 .looksHead { margin: 0; padding: clamp(30px, 5vw, 72px) var(--gut) clamp(22px, 3vw, 40px); font-size: clamp(30px, 5.4vw, 88px); font-weight: 500; line-height: 0.96; letter-spacing: -0.045em; max-width: 14ch; }
 .looks { list-style: none; margin: 0; padding: 0; }
 .look { position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; background: var(--bg); color: var(--fg); box-shadow: 0 -18px 40px -18px rgba(0, 0, 0, 0.55); }
-.look:nth-child(1) { --bg: #ece7da; --fg: #1b211d; --nm: #27356f; --fs: 0.128; --blend: multiply; }
-.look:nth-child(2) { --bg: #1d3a2c; --fg: #eef0e9; --nm: #e6dcc3; --fs: 0.102; --blend: normal; }
-.look:nth-child(3) { --bg: #c98f6c; --fg: #1b211d; --nm: #1d3a2c; --fs: 0.2; --blend: multiply; }
+/* a room holds for half a screen before the next one covers its words and its button */
+.look + .look { margin-top: 50svh; }
+.look:nth-child(1) { --bg: #ece7da; --fg: #1b211d; --nm: #27356f; --fs: 0.128; --blend: multiply; --nx: 50%; --ny: 12.5%; --fy: 0; }
+.look:nth-child(2) { --bg: #1d3a2c; --fg: #eef0e9; --nm: #e6dcc3; --fs: 0.102; --blend: normal; --nx: 46.5%; --ny: 24%; }
+.look:nth-child(3) { --bg: #c98f6c; --fg: #1b211d; --nm: #1d3a2c; --fs: 0.148; --blend: multiply; --nx: 52%; --ny: 25%; }
 .lookPic { position: relative; overflow: hidden; min-height: 0; container-type: size; }
 /* a box the exact shape of the camera frame, so the name sits on the back wall at every screen size */
-.lookFrame { --w: max(100cqw, 133.334cqh); position: absolute; width: var(--w); height: calc(var(--w) * 0.75); left: calc((100cqw - var(--w)) / 2); top: calc((100cqh - var(--w) * 0.75) * 0.42); transform-origin: 50% 40%; }
+.lookFrame { --w: max(100cqw, 133.334cqh); position: absolute; width: var(--w); height: calc(var(--w) * 0.75); left: calc((100cqw - var(--w)) / 2); top: calc((100cqh - var(--w) * 0.75) * var(--fy, 0.42)); transform-origin: 50% calc(var(--fy, 0.42) * 95%); }
 .lookFrame picture, .lookFrame img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lookName { position: absolute; left: 20%; width: 60%; top: 10.5%; height: 27%; margin: 0; display: grid; place-items: center; font-size: min(calc(var(--w) * var(--fs)), calc(100cqw * var(--fs) * 1.6)); font-weight: 600; line-height: 0.8; letter-spacing: -0.06em; color: var(--nm); mix-blend-mode: var(--blend); white-space: nowrap; }
+.lookName { position: absolute; left: calc(var(--nx) - 30%); width: 60%; top: calc(var(--ny) - 10%); height: 20%; margin: 0; display: grid; place-items: center; font-size: min(calc(var(--w) * var(--fs)), calc(100cqw * var(--fs) * 1.6)); font-weight: 600; line-height: 0.8; letter-spacing: -0.06em; color: var(--nm); mix-blend-mode: var(--blend); white-space: nowrap; }
 .lookCard { padding: 16px var(--gut) 22px; display: grid; gap: 12px; }
 .lookCard p { margin: 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; max-width: 46ch; }
 .lookBtn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px; background: var(--fg); color: var(--bg); border: 0; border-radius: 2px; font: inherit; font-size: 16.5px; font-weight: 600; cursor: pointer; transition: transform 0.16s var(--ease); }
@@ -101,6 +103,15 @@
 }
 @keyframes drop { from { transform: translate(-3vw, -64px) rotate(-11deg) scale(1.1); opacity: 0; } 45% { opacity: 1; } to { transform: rotate(var(--r, 0deg)); opacity: 1; } }
 @keyframes drop2 { from { transform: translate(3vw, -84px) rotate(12deg) scale(1.1); opacity: 0; } 45% { opacity: 1; } to { transform: rotate(var(--r, 0deg)); opacity: 1; } }
+/* phones: the first sample starts level with its place, not above it, so it never lies over the heading */
+@media (max-width: 899px) {
+  .look:nth-child(2) { --nx: 50%; }
+  .tiles { margin-top: 44px; }
+  .tile { animation-name: lay; transform-origin: 50% 0; }
+  .tile:nth-child(2n) { animation-name: lay2; }
+}
+@keyframes lay { from { transform: translate(-5vw, 34px) rotate(-7deg) scale(1.08); opacity: 0; } 45% { opacity: 1; } to { transform: rotate(var(--r, 0deg)); opacity: 1; } }
+@keyframes lay2 { from { transform: translate(5vw, 34px) rotate(8deg) scale(1.08); opacity: 0; } 45% { opacity: 1; } to { transform: rotate(var(--r, 0deg)); opacity: 1; } }
 @keyframes dip { from { transform: scaleY(0); } to { transform: none; } }
 
 /* ---------- fees: big figures beside the room ---------- */
@@ -145,6 +156,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ba, .giant span, .lookFrame, .lookName, .tile, .paint i, .feesPic img, .fee, .closeH { animation: none !important; }
   .look { position: relative; height: auto; min-height: 0; }
+  .look + .look { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 899px) { .lookPic { aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) and (min-width: 900px) { .look { height: 100svh; } }

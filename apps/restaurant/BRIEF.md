@@ -62,8 +62,10 @@ Deep colour across whole screens. No cream page, no terracotta, no gradients as 
    Filters: diet, heat, leave-out; count; designed empty state (the covered plate returns).
 3. **Interlude**: the biryani opens through a round window that grows as you scroll, turning as it grows, with
    "सलीक़े से परोसना" in brass.
-4. **Practical bands** (long menu, hours, find us, private dining, how to book): each with a round plate that turns
-   as it passes, as if being set down.
+4. **Below the menu, five sections with five different makes**: *Dastarkhwan*, nine dishes on a green runner that is drawn
+   sideways past you as you scroll; *Hours*, the week drawn as a chart whose bars pour down, today and the present minute
+   marked; *Find us*, the front door at dusk with its brass lamp lit, walking closer; *The Baithak*, one table for fourteen
+   from above, down the side of a phone and across a desk; *How to book*, an ivory house card slid on to the cloth.
 5. **/book/**: the reservation on a near-black green panel with candle warmth in one corner; the ivory slip fills in
    as you choose.
 

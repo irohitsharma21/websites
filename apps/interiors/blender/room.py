@@ -19,7 +19,10 @@ PCT = int(arg('pct', '25'))
 SAMPLES = int(arg('samples', '16'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', 'assets-src')
+sys.path.insert(0, HERE)
+import view as garden
 OUT = os.path.join(SRC, 'renders' if PCT >= 100 else 'renders-test')
+TAG = arg('tag', '')
 os.makedirs(OUT, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -143,9 +146,11 @@ for nm, c, s in [
 box('skirt_back', (0, -0.008, 0.05), (2 * W, 0.016, 0.10), m_white, 'other')
 box('skirt_left', (-W + 0.008, -D / 2, 0.05), (0.016, D, 0.10), m_white, 'other')
 box('skirt_right', (W - 0.008, -D / 2, 0.05), (0.016, D, 0.10), m_white, 'other')
-# outside: a bright backdrop the camera sees through the window (casts no shadow, adds no light)
-m_out = mat_emit('outside', (0.8, 0.9, 1.0), 6.0)
-out = quad('outside', (L - 1.6, 4, -2), (L - 1.6, -12, -2), (L - 1.6, -12, 7), (L - 1.6, 4, 7), m_out, 'other')
+# outside: the walled garden, relit for each hour (view.py). Casts no shadow, adds no light.
+VIEW_YAW, VIEW_LIFT = float(arg('yaw', '0.07')), float(arg('lift', '0.03'))
+m_out = {t: garden.material(t, VIEW_YAW, VIEW_LIFT) for t in TIMES} if MODE != 'albedo' else {}
+out = quad('outside', (L - 1.6, 4, -2), (L - 1.6, -12, -2), (L - 1.6, -12, 7), (L - 1.6, 4, 7), None, 'other')
+if m_out: out.data.materials.append(m_out[TIMES[0]])
 out.visible_shadow = False; out.visible_diffuse = False
 
 # ---------- furniture (Poly Haven, CC0)
@@ -201,8 +206,8 @@ if '--noart' not in argv:
     box('art_line', (0.0, -0.054, 1.47), (0.86, 0.004, 0.012), mat_principled('art_ink', (0.03, 0.03, 0.03), 0.9), 'other')
 # books on the coffee table
 box('book_1', (0.30, -1.86, 0.343 + 0.017), (0.30, 0.21, 0.034), mat_principled('book_a', (0.10, 0.17, 0.14), 0.7), 'other', 0.003)
-b2 = box('book_2', (0.29, -1.855, 0.343 + 0.034 + 0.012), (0.25, 0.18, 0.024), mat_principled('book_b', (0.74, 0.70, 0.62), 0.7), 'other', 0.003)
-b2.rotation_euler = (0, 0, 0.22)
+b2 = box('book_2', (0, 0, 0), (0.25, 0.18, 0.024), mat_principled('book_b', (0.74, 0.70, 0.62), 0.7), 'other', 0.003)
+b2.location = (0.29, -1.855, 0.343 + 0.034 + 0.012); b2.rotation_euler = (0, 0, 0.22)   # box() bakes its position in, so place it after
 # table lamp on the side table
 TZ = 0.55
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, segments=48, ring_count=24, location=(1.42, -0.40, TZ + 0.13))
@@ -273,25 +278,23 @@ def sun_dir(az, el):
     return Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), -math.sin(e)))
 
 def set_time(t):
+    out.data.materials[0] = m_out[t]
     if t == 'morning':
         sun.data.energy = 3.4; sun.data.color = (1.0, 0.78, 0.54); sun.rotation_euler = sun_dir(35, 20).to_track_quat('-Z', 'Y').to_euler()
         sky.data.energy = 85; sky.data.color = (0.86, 0.92, 1.0)
         bg.inputs[0].default_value = (0.9, 0.85, 0.75, 1); bg.inputs[1].default_value = 0.25
-        m_out.node_tree.nodes['Emission'].inputs['Color'].default_value = (1.0, 0.90, 0.74, 1); m_out.node_tree.nodes['Emission'].inputs['Strength'].default_value = 3.2
         lamp.data.energy = 0; spot.data.energy = 0; glow.data.energy = 0; SHADE_EMIT.default_value = 0.0
         scene.view_settings.exposure = 0.0
     elif t == 'noon':
         sun.data.energy = 4.2; sun.data.color = (1.0, 0.96, 0.90); sun.rotation_euler = sun_dir(14, 50).to_track_quat('-Z', 'Y').to_euler()
         sky.data.energy = 135; sky.data.color = (0.82, 0.91, 1.0)
         bg.inputs[0].default_value = (0.7, 0.85, 1.0, 1); bg.inputs[1].default_value = 0.4
-        m_out.node_tree.nodes['Emission'].inputs['Color'].default_value = (0.78, 0.90, 1.0, 1); m_out.node_tree.nodes['Emission'].inputs['Strength'].default_value = 4.5
         lamp.data.energy = 0; spot.data.energy = 0; glow.data.energy = 0; SHADE_EMIT.default_value = 0.0
         scene.view_settings.exposure = 0.0
     else:  # evening: lamp-lit
         sun.data.energy = 0.0
         sky.data.energy = 15; sky.data.color = (0.40, 0.52, 1.0)
         bg.inputs[0].default_value = (0.05, 0.09, 0.25, 1); bg.inputs[1].default_value = 0.3
-        m_out.node_tree.nodes['Emission'].inputs['Color'].default_value = (0.045, 0.075, 0.20, 1); m_out.node_tree.nodes['Emission'].inputs['Strength'].default_value = 0.9
         lamp.data.energy = 80; spot.data.energy = 120; glow.data.energy = 12; SHADE_EMIT.default_value = 6.0
         scene.view_settings.exposure = 0.3
 
@@ -322,7 +325,7 @@ def premult_on_black(path):
 if MODE == 'full':
     view('Khronos PBR Neutral'); scene.render.film_transparent = False
     for t in TIMES:
-        set_time(t); render(os.path.join(OUT, 'full_%s.png' % t))
+        set_time(t); render(os.path.join(OUT, 'full_%s%s.png' % (t, TAG)))
 elif MODE == 'shade':
     view('Khronos PBR Neutral'); scene.render.film_transparent = True
     for t in TIMES:

@@ -27,7 +27,7 @@ export default function Home() {
 
       <section className={s.looksSec} aria-labelledby="h-looks">
         <h2 id="h-looks" className={s.looksHead}>Three rooms we would happily build</h2>
-        <Looks images={{ aminabad: img['room/aminabad'], qaiserbagh: img['room/qaiserbagh'], gomti: img['room/gomti'] }} />
+        <Looks images={{ aminabad: img['rooms/dining'], qaiserbagh: img['rooms/bedroom'], gomti: img['rooms/drawing'] }} />
       </section>
 
       <section className={s.board} id="process" aria-labelledby="h-board">
@@ -58,7 +58,7 @@ export default function Home() {
 
       <section className={s.fees} id="studio" aria-labelledby="h-studio">
         <div className={s.feesPic}>
-          <Picture img={img['room/gomti']} alt="The room in clay and moss, morning sun across the wall" sizes="(max-width: 899px) 180vw, 90vw" />
+          <Picture img={img['rooms/seat']} alt="The window seat in the Gomti room: moss cushion, drawers under it, the garden wall outside in early sun" sizes="(max-width: 899px) 180vw, 90vw" />
         </div>
         <div className={s.feesBody}>
           <h2 id="h-studio" className={s.feesHead}>One room at a time, or the whole house.</h2>
