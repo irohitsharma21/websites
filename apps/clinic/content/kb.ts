@@ -2,6 +2,7 @@
 import { formatINR } from '@rohit/kit/inr'
 import { clinic as base, departments, doctorsIn, facts, l, problems, type Doctor, type L } from './data'
 
+import { HG, HG_TEXT, hgDept, hgProblem } from './hinglish'
 import { scheduleLines } from '@/lib/slots'
 
 // keep the phone number on one line inside chat bubbles
@@ -15,6 +16,8 @@ export interface Entry {
   keywords?: string[]
   keywordsHi?: string[]
   answer: L
+  /** the answer in Roman-script Hindi, folded into `answer` below */
+  hg?: string
   action?: { label: L; href: string }
   next?: string[]
 }
@@ -262,6 +265,7 @@ const deptEntries: Entry[] = departments.map((d) => {
       `${d.name.en} (${d.covers.en}). ${docs.map((x) => docLine(x, 'en')).join('. ')}. Fee ${formatINR(d.fee)}${d.feeNote ? ` (${d.feeNote.en.replace(/\.$/, '').toLowerCase()})` : ''}.`,
       `${d.name.hi} (${d.covers.hi})। ${docs.map((x) => docLine(x, 'hi')).join('। ')}। फ़ीस ${formatINR(d.fee)}${d.feeNote ? ` (${d.feeNote.hi.replace(/।$/, '')})` : ''}।`,
     ),
+    hg: hgDept(d, docs),
     action: bookAction(`/book/?dept=${d.id}`, l('See free times', 'खाली समय देखें')),
     next: ['fees', 'timings', 'bring'],
   }
@@ -284,15 +288,16 @@ const problemEntries: Entry[] = problems.map((p) => {
       `I cannot give medical advice, but I can tell you whom to see. For ${p.label.en.toLowerCase()}, patients see ${d.name.en}: ${names('en')}. The fee is ${formatINR(d.fee)}.`,
       `मैं इलाज की सलाह नहीं दे सकता, पर यह बता सकता हूँ कि किसे दिखाना है। ${p.label.hi} के लिए ${d.name.hi} में दिखाया जाता है: ${names('hi')}। फ़ीस ${formatINR(d.fee)} है।`,
     ),
+    hg: hgProblem(p, d, doctorsIn(d.id)),
     action: bookAction(`/book/?p=${p.id}`, l('See doctors and free times', 'डॉक्टर और खाली समय देखें')),
     next: ['fees', 'timings', 'bring'],
   }
 })
 
-export const entries: Entry[] = [...fixed, ...deptEntries, ...problemEntries]
+export const entries: Entry[] = [...fixed, ...deptEntries, ...problemEntries].map((e) => ({ ...e, answer: { ...e.answer, hg: e.hg ?? HG[e.id] } }))
 export const STARTERS = ['timings', 'fees', 'book', 'reports', 'reach']
 
-export const TEXT = {
+const WORDS = {
   greeting: l(
     'Namaste. I am the automated assistant of Tasalli Clinic, not a person. I can answer from this website about timings, fees, doctors, tests, reports, parking and how to reach, and I can start a booking. I cannot give medical advice.',
     'नमस्ते। मैं तसल्ली क्लिनिक का स्वचालित सहायक हूँ, कोई इंसान नहीं। मैं इस वेबसाइट से समय, फ़ीस, डॉक्टर, जाँच, रिपोर्ट, पार्किंग और रास्ते के बारे में बता सकता हूँ और बुकिंग शुरू कर सकता हूँ। मैं इलाज की सलाह नहीं दे सकता।',
@@ -320,6 +325,8 @@ export const TEXT = {
   ),
 }
 
+export const TEXT = Object.fromEntries(Object.entries(WORDS).map(([k, v]) => [k, { ...v, hg: HG_TEXT[k as keyof typeof WORDS] }])) as Record<keyof typeof WORDS, L>
+
 /**
  * Anything that sounds like an emergency, in English, Hinglish and Hindi. Checked before every other rule.
  * It is wide on purpose: sending somebody to hospital once too often is the safe mistake.
@@ -342,7 +349,19 @@ const EMERGENCY_LATIN = [
   '(saa?ns|saa?s|swas).{0,30}(nah?i|nhi|phool|phul|fool|ful|ruk|dikkat|taklee?f|takleef|problem|mushkil|atak|pareshani)|dam ghut',
   '(khoo?n|blood).{0,30}(ruk|beh|bah rah|band na?h|ulti|bahut nikal|nikal raha)|(bahut|zyada) (khoo?n|blood|bleeding)|bleeding.{0,20}(ruk|bahut|zyada|band)',
   'behosh|hosh (me|mein|mai|nah?i|nhi)|lakwa|laqwa|(muh|munh|mooh|chehra).{0,12}t[ei]dh|dil ka daur|mirgi|daura (pad|aa)',
-  'z[ae]ha?r|jah[ae]r|saa?np ne|(bacch?a|bachh?a|bacch?i|bachh?i|baby|shishu).{0,24}(hil|jawab|response|uth|hosh|reply).{0,8}(nah?i|nhi)',
+  'z[ae]h[ae]?r|jah[ae]r|saa?np ne|(bacch?a|bachh?a|bacch?i|bachh?i|bachch?[aei]|baby|beta|beti|shishu).{0,24}(hil|jawab|response|uth|hosh|reply).{0,8}(nah?i|nhi)',
+  // added 25 Dec: calls for help, accidents, burns, falls, drowning, allergy, childbirth, self-harm
+  '(need|send|call|want|get) (me )?(an? |the )?ambulance|^ambulance$|ambulance (chahiye|chaiye|bula|bhej|now|please|fast|jaldi)',
+  '(its|it is|this is) (an? )?(medical |real |big )?emergency|emergency (hai|ho ga|please|help|case hai)|^(help )?emergency( help)?$',
+  '(had|met with|in|road|car|bike|scooter|serious|big|bad|major) (an? )?accident|accident (ho|hua|me|mein|happened)',
+  'drown|(doob|dub) (gay|rah|ga)|electrocut|(current|karant) lag',
+  '(bad|badly|severe|severely|serious|seriously) (burn|scald)|(burn|burnt|burned|scalded).{0,14}(badly|severe|face|whole)|(jal|jhulas) (gay|chuk)|aag lag',
+  '(head|skull) injury|(hit|banged|injured|hurt|cracked) (his|her|my|the|their) head|(sir|sar|sirr) (me|mein|mai|par|pe|pr) .{0,10}chot',
+  '(tongue|lips?|face).{0,14}(swell|swollen|sooj|suj)|throat.{0,10}(closing|closed|swelling up)|anaphyla|(turning|turned|gone|going) blue|blue lips|neel[ai] (pad|ho)',
+  'labou?r pains?|waters? (has |have |just )?(broke|broken)|pregnan.{0,40}(bleed|blood|khoo?n)|(bleed|khoo?n).{0,40}pregnan',
+  '(fell|fallen|gir gay\\w*|gir pad\\w*).{0,40}(not |unable|cant|cannot|na?hi|nhi)|chakkar.{0,20}gir|(chh?at|seedh\\w*|stairs|roof|balcony) (se |from )?.{0,8}(gir|fell)|fell .{0,14}(stairs|roof|balcony)',
+  'want to die|end (my|his|her) life|(im|am|is|hes|shes) dying|marna cha|jaan de|khudkushi|hurt(ing)? myself|(mar|dam tod) (rah|jay|jaa)',
+  '\\bfits\\b.{0,16}(baby|child|son|daughter|bacch)|(baby|child|son|daughter|bacch\\w*|bachch\\w*).{0,20}\\bfits\\b|jhatke aa',
 ]
 // written without nukta and with anusvara only: the question is put in the same form before it is compared
 const EMERGENCY_HI = [
@@ -353,6 +372,11 @@ const EMERGENCY_HI = [
   'बेहोश|होश (मे|नही)|लकवा|फालिज|पक्षाघात|स्ट्रोक|(मुंह|चेहरा).{0,12}टेढ',
   'जहर|पॉइजन|प्वाइजन|ओवरडोज|सांप ने|आत्महत्या|करंट लग',
   '(बच्चा|बच्ची|बच्चे|बेबी|शिशु).{0,30}(हिल|जवाब|होश|उठ|प्रतिक्रिया|रिस्पॉन्स|रेस्पॉन्स).{0,10}नही',
+  '^(एम्बुलेंस|एंबुलेंस)$|एम्बुलेंस (चाहिए|बुला|भेज|जल्दी)|एंबुलेंस (चाहिए|बुला|भेज|जल्दी)|(इमरजेंसी|इमर्जेंसी|आपातकाल) (है|हो ग|हो रही)',
+  '(एक्सीडेंट|ऐक्सिडेंट|दुर्घटना) (हो|हुआ|हुई|मे)|डूब (ग|रह)|(जल|झुलस) (गय|गई|चुक)|आग लग',
+  '(सिर|सर) (मे|पर) .{0,10}चोट|(जीभ|होंठ|चेहर).{0,14}सूज|(नीला|नीली) (पड|हो)|चक्कर.{0,20}गिर|(छत|सीढी|सीढियो) से .{0,8}गिर|गिर (गय|गई|गए|पड).{0,40}नही',
+  '(प्रसव|लेबर|डिलीवरी) (का |की )?(दर्द|पीडा|पेन)|(गर्भवती|प्रेगनेंट|प्रेग्नेंट|गर्भ).{0,40}(खून|ब्लीडिंग)|पानी की थैली',
+  'मरना चाह|जान दे|खुदकुशी|मर (रहा|रही|जाए)|झटके आ',
 ]
 const EMERGENCY_RE = new RegExp([...EMERGENCY_LATIN, ...EMERGENCY_HI].join('|'))
 const plain = (q: string) =>

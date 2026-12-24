@@ -1,7 +1,10 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
+import { COVERS } from '@/content/covers'
 import { practices } from '@/content/practices'
 import { situations } from '@/content/situations'
 import { typeset } from '@/lib/typeset'
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function PracticeIndex() {
   return (
-    <Page current="practice">
+    <Page current="practice" flush>
       <header className="spread dark masthead">
         <div className="body" style={{ gridColumn: undefined }}>
           <h1 className="title wide">Practice areas</h1>
@@ -28,18 +31,22 @@ export default function PracticeIndex() {
             These pages state the law in general terms, as at December 2026. They are not advice on your own facts.
           </Note>
         </div>
+        <Still id="seven" sizes="(min-width: 80rem) 78rem, 100vw" className={`${p.seven} all`} priority />
       </header>
 
       {practices.map((a) => {
         const said = situations.filter((s) => s.practice === a.slug)
         return (
-          <section className={`spread ${p.area}`} key={a.slug} aria-labelledby={`a-${a.slug}`}>
-            <h2 className="side" id={`a-${a.slug}`}>
-              <Link href={`/practice/${a.slug}/`} className={p.areaLink}>
-                {a.name}
-              </Link>
-            </h2>
-            <div className="body">
+          <section className={p.area} key={a.slug} style={{ '--cover': COVERS[a.slug][0] } as CSSProperties} aria-labelledby={`a-${a.slug}`}>
+            <div className={p.areaPic}>
+              <Still id={a.slug} sizes="(min-width: 62rem) 42rem, 24rem" />
+            </div>
+            <div className={p.areaText}>
+              <h2 id={`a-${a.slug}`}>
+                <Link href={`/practice/${a.slug}/`} className={p.areaLink}>
+                  {a.name}
+                </Link>
+              </h2>
               <p>{typeset(a.opening[0])}</p>
               <Note label="Heard at">{a.heardAt}</Note>
               <ul className={p.said}>
@@ -51,9 +58,9 @@ export default function PracticeIndex() {
                   </li>
                 ))}
               </ul>
-              <p className="gap">
-                <Link href={`/practice/${a.slug}/`}>
-                  Read the chapter on {a.name.charAt(0).toLowerCase() + a.name.slice(1)}
+              <p className={`${p.areaGo} noprint`}>
+                <Link href={`/practice/${a.slug}/`} className="btn">
+                  Read this chapter<span className="sr"> on {a.name.charAt(0).toLowerCase() + a.name.slice(1)}</span>
                 </Link>
               </p>
             </div>

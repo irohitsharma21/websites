@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { ConsultForm } from '@/components/ConsultForm'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
 import { firm } from '@/content/firm'
 import { practices } from '@/content/practices'
 import { situations } from '@/content/situations'
@@ -20,7 +21,7 @@ export default function ConsultPage() {
   const about = Object.fromEntries(situations.map((s) => [s.id, [s.practice, s.said] as [string, string]]))
   return (
     <Page current="consult">
-      <header className="spread dark masthead">
+      <header className="spread dark masthead withPic">
         <p className={`side ${c.crumb}`}>First consultation</p>
         <div className="body">
           <h1 className="title wide">Request a consultation</h1>
@@ -34,6 +35,7 @@ export default function ConsultPage() {
             nothing.
           </Note>
         </div>
+        <Still id="diary" sizes="(min-width: 62rem) 46rem, 100vw" className="mastPic" priority />
       </header>
       <ConsultForm matters={matters} about={about} />
     </Page>

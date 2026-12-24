@@ -1,9 +1,12 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { departments, doctors, doctorsIn, deptById } from '@/content/data'
 import { DAY_NAMES, rangeText, scheduleLines, WEEK_ORDER } from '@/lib/slots'
 import { T, TL } from '@/components/T'
 import { ArrowRight } from '@/components/Icons'
+import { Obj } from '@/components/Obj'
+import { DEPT_LOOK } from '@/content/look'
 import p from '../inner.module.css'
 
 export const metadata = {
@@ -24,11 +27,13 @@ export default function DoctorsPage() {
             hi="सात विभागों में आठ डॉक्टर और थेरेपिस्ट। हर एक के बैठने के दिन तय हैं, ताकि आप पहले से तैयारी कर सकें।"
           />
         </p>
+        <Obj id="parade" sizes="(min-width: 1400px) 78rem, 100vw" className={p.parade} priority />
       </header>
 
       {departments.map((d) => (
-        <section key={d.id} className={p.dept} aria-labelledby={`d-${d.id}`}>
+        <section key={d.id} className={p.dept} style={{ '--c': DEPT_LOOK[d.id].color } as CSSProperties} aria-labelledby={`d-${d.id}`}>
           <div className={p.deptHead}>
+            <Obj id={d.id} sizes="(min-width: 1000px) 19rem, 42vw" className={p.deptArt} />
             <h2 id={`d-${d.id}`}>
               <TL t={d.name} />
             </h2>
@@ -74,8 +79,15 @@ export default function DoctorsPage() {
                       </span>
                     </li>
                   ))}
+                  <li className={p.week} aria-hidden>
+                    {WEEK_ORDER.map((day, i) => (
+                      <span key={day} data-on={doc.sessions[day]?.length ? true : undefined}>
+                        <T en={DAY_NAMES[i].en.slice(0, 1)} hi={DAY_NAMES[i].hi} />
+                      </span>
+                    ))}
+                  </li>
                 </ul>
-                <Link href={`/book/?doc=${doc.id}`} prefetch={false} className={`btn btnPlain ${p.docBook}`}>
+                <Link href={`/book/?doc=${doc.id}`} prefetch={false} className={`btn btnPrimary ${p.docBook}`}>
                   <T en="See free times" hi="खाली समय देखें" />
                   <ArrowRight />
                 </Link>
@@ -122,7 +134,12 @@ export default function DoctorsPage() {
                           </span>
                         ))
                       ) : (
-                        <span aria-label="No OPD">–</span>
+                        <>
+                          <span aria-hidden>–</span>
+                          <span className="vh">
+                            <T en="No OPD" hi="ओपीडी नहीं" />
+                          </span>
+                        </>
                       )}
                     </td>
                   )

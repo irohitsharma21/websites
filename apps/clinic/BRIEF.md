@@ -36,10 +36,14 @@ doctors, book) · the promise on marigold · the way to the clinic as a drawing 
 **Pages.** `/` · `/book/` (five-step demo booking; accepts `?p=`, `?dept=`, `?doc=`) · `/doctors/` · `/visit/`
 · custom 404 · `/og/`.
 
-**Assistant.** "Ask a question" opens a native `<dialog>`; code and knowledge base load on first open. It says
+**Assistant.** It answers in the language and the script the visitor typed: English, Hindi, or Hindi in Roman letters
+(`lib/ask.ts`, `content/hinglish.ts`). Any emergency phrase gets the 112 answer alone. "Ask a question" opens a native `<dialog>`; code and knowledge base load on first open. It says
 it is automated, answers only from the site's content, works in English, Hindi and Hinglish, can start a
 booking, refuses medical advice and admits when it does not know.
 
 **Pictures.** No photographs of people. The still life is modelled in code (three.js: lathe, tube and
 canvas-texture geometry, a procedural studio environment) and drawn live; a cut-out still of the same scene
 is shown first. Icons, the route drawing and the mark are hand-written SVG.
+Each department has a made object (medicine bottle, stacking rings, hot-water bottle, bone, cream, tooth, exercise
+ball), rendered in Blender by `blender/objects.py`. The same object stands on the home tile and on the coloured field of
+its department on `/doctors/`; `/visit/`, `/book/` and the not-found page have their own.

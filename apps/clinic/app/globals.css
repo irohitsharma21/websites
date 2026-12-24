@@ -36,6 +36,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 1rem;
+  /* clears the bar at the foot of phones and tablets, so what has focus is never under it */
+  scroll-padding-bottom: 6rem;
 }
 html[data-size='lg'] {
   font-size: 125%;

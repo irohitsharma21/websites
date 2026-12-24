@@ -7,7 +7,8 @@ import { departments, doctorsIn } from '@/content/data'
 import { DEPT_LOOK } from '@/content/look'
 import { scheduleLines } from '@/lib/slots'
 import { T, TL } from './T'
-import { ArrowRight, ProblemIcon } from './Icons'
+import { ArrowRight } from './Icons'
+import { Obj } from './Obj'
 import s from './depts.module.css'
 
 export function DeptTiles() {
@@ -19,8 +20,7 @@ export function DeptTiles() {
           <details key={d.id} name="dept" className={s.tile} style={{ '--c': look.color, '--i': i } as CSSProperties}>
             <summary className={s.sum}>
               <span className={s.art} aria-hidden>
-                <span className={s.blob} />
-                <ProblemIcon id={look.icon} />
+                <Obj id={d.id} sizes="(min-width: 900px) 20rem, 46vw" />
               </span>
               <span className={s.label}>
                 <span className={s.name}>

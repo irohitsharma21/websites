@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
 import { practices } from '@/content/practices'
 import c from '@/components/consult.module.css'
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: 'Page not found' }
 
 export default function NotFound() {
   return (
-    <Page>
+    <Page flush>
       <section className="spread dark masthead">
         <p className={`side ${c.crumb}`}>Error 404</p>
         <div className="body">
@@ -44,6 +45,7 @@ export default function NotFound() {
             </li>
           </ul>
         </div>
+        <Still id="shelf" sizes="100vw" className="mastShelf" />
       </section>
     </Page>
   )

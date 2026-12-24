@@ -167,7 +167,7 @@ export function ConsultForm({ matters, about }: { matters: { slug: string; name:
               <li>{typeset('You are telephoned to confirm the time, or to be told that the firm cannot act and why.')}</li>
               <li>
                 {typeset(
-                  `You meet a partner or senior associate for up to ${firm.consultMinutes} minutes. The fee is ₹${firm.consultFee.toLocaleString('en-IN')}, set off against the bill if you engage the firm within 30 days.`,
+                  `You meet a partner or senior associate for up to ${firm.consultMinutes} minutes. The fee is ₹${firm.consultFee.toLocaleString('en-IN')}.`,
                 )}
               </li>
             </ol>

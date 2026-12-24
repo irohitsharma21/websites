@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Chambers } from '@/components/Chambers'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
-import { firm, hours } from '@/content/firm'
+import { Still } from '@/components/Still'
+import { firm } from '@/content/firm'
 import { rupeeRange, rupees, typeset } from '@/lib/typeset'
 import c from '@/components/consult.module.css'
 
@@ -17,7 +18,7 @@ const people = [
   { who: 'A. R., partner', does: 'Civil, commercial and property disputes. In court most mornings: the Delhi High Court, Saket and Tis Hazari.' },
   { who: 'N. K., partner', does: 'Family, succession and consumer matters. Family Courts, the District Judge and the consumer commissions.' },
   { who: 'S. B., partner', does: 'Company, contracts and employment. Drafting, negotiation, the NCLT and arbitration.' },
-  { who: 'Five associates', does: 'Research, drafting, and appearances in the district courts and tribunals, each under a partner.' },
+  { who: 'Associates', does: 'Research, drafting, and appearances in the district courts and tribunals, each under a partner.' },
   { who: 'The managing clerk', does: 'Filing, court fees, certified copies and dates. The person who always knows where your file is.' },
   { who: 'The office manager', does: 'Appointments, fee notes and receipts.' },
 ]
@@ -34,20 +35,20 @@ const structures = [
 
 export default function FirmPage() {
   return (
-    <Page current="firm">
+    <Page current="firm" bare>
       <header className="spread dark masthead">
         <p className={`side ${c.crumb}`}>The firm</p>
         <div className="body">
-          <h1 className="title wide">Three partners, five associates and a clerk who knows where your file is.</h1>
+          <h1 className="title wide">A small firm, and a clerk who knows where your file is.</h1>
           <p className={`lead ${c.lead}`}>
-            {firm.name} has practised from a first-floor chamber in Nizamuddin East since 2011. We are a small firm by
-            choice: every matter is known to a partner, and every client has one person to call.
+            {firm.name} practises from a first-floor chamber in Nizamuddin East. Every matter is known to a partner, and
+            every client has one person to call.
           </p>
           <Note label="No portraits" className={c.leadNote}>
-            People are shown here by role and initials. Judge the firm by how it explains your matter, not by a
-            photograph.
+            People are shown here by role and initials only.
           </Note>
         </div>
+        <Still id="shelf" sizes="100vw" className="mastShelf" priority />
       </header>
 
       <section className="spread" aria-labelledby="f-who">
@@ -97,7 +98,7 @@ export default function FirmPage() {
         </div>
       </section>
 
-      <section className="spread" aria-labelledby="f-not">
+      <section className="spread dark burg fullband" aria-labelledby="f-not">
         <h2 className="side" id="f-not">
           What we do not do
         </h2>
@@ -148,43 +149,9 @@ export default function FirmPage() {
         </div>
       </section>
 
-      <section className="spread" aria-labelledby="f-chambers">
-        <h2 className="side" id="f-chambers">
-          Chambers and hours
-        </h2>
-        <div className="body">
-          <p>
-            {firm.name}, {firm.style}, {firm.locality}, {firm.city} {firm.pin}. The chamber is on the first floor of a
-            house a short walk from Humayun’s Tomb. The nearest Metro station is Sarai Kale Khan–Nizamuddin on the Pink
-            Line, with Hazrat Nizamuddin railway station beside it.
-          </p>
-          <Note label="By appointment">Mornings are for court, so please do not come without a time. Meetings are usually after 4 pm.</Note>
-          <table className="table gap1">
-            <caption className="sr">Chambers hours and telephone</caption>
-            <tbody>
-              {hours.map((r) => (
-                <tr key={r.days}>
-                  <th scope="row">{r.days}</th>
-                  <td className="num">{typeset(r.time)}</td>
-                </tr>
-              ))}
-              <tr>
-                <th scope="row">
-                  Telephone
-                  <span className="sub">A demonstration number</span>
-                </th>
-                <td className="num">{firm.phone}</td>
-              </tr>
-            </tbody>
-          </table>
-          <p className="actions gap1 noprint">
-            <Link href="/consult/" className="btn">
-              Request a consultation
-            </Link>
-            <Link href="/find/">Find where your matter belongs</Link>
-          </p>
-        </div>
-      </section>
+      <Chambers more={{ href: '/find/', label: 'Find where your matter belongs' }}>
+        <p>Mornings are for court, so please do not come without a time. Meetings are usually after 4 pm.</p>
+      </Chambers>
     </Page>
   )
 }

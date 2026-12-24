@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { conceptLink } from '@rohit/kit/concept'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
 import { firm } from '@/content/firm'
 import { SLUG } from '@/site'
 import c from '@/components/consult.module.css'
@@ -18,7 +19,7 @@ export default function NoticePage() {
   const concept = conceptLink(SLUG)
   return (
     <Page>
-      <header className="spread dark masthead">
+      <header className="spread dark masthead withPic">
         <p className={`side ${c.crumb}`}>Disclaimer</p>
         <div className="body">
           <h1 className="title wide">Notice to the reader</h1>
@@ -30,6 +31,7 @@ export default function NoticePage() {
             Bar Council of India Rules, Part VI, Chapter II, Section IV, Rule 36.
           </Note>
         </div>
+        <Still id="notice" sizes="(min-width: 62rem) 46rem, 100vw" className="mastPic" priority />
       </header>
 
       <section className="spread" aria-labelledby="n-ack">

@@ -205,3 +205,36 @@
 .big .empty {
   max-width: 40rem;
 }
+/* examples as slips of paper pinned under the line: choose one and the finder answers */
+.big .try {
+  gap: 0.85rem 0.9rem;
+  margin-top: 1.75rem;
+}
+.big .try span {
+  flex: 0 0 100%;
+}
+.big .try button {
+  min-height: 3rem;
+  padding: 0.3rem 1.1rem 0.25rem;
+  background: var(--warm);
+  color: var(--ox-deep);
+  font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+  text-align: left;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 0.6rem 0.9rem -0.5rem rgba(0, 0, 0, 0.55);
+  transform: rotate(-0.9deg);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.3s var(--ease);
+}
+.big .try button:nth-of-type(even) {
+  transform: rotate(1.1deg) translateY(0.15rem);
+}
+.big .try button:hover,
+.big .try button:active,
+.big .try button:focus-visible {
+  color: var(--ox-deep);
+  background: #fff;
+  transform: rotate(0deg) translateY(-0.2rem);
+}

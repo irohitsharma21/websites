@@ -50,6 +50,8 @@
   transform: translateY(2px);
 }
 .line {
+  /* holds the hidden labels inside the row, so they never widen the page */
+  position: relative;
   display: flex;
   gap: 1rem;
   padding: 0.4rem var(--gutter) 1.4rem;

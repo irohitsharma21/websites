@@ -6,6 +6,7 @@ Doctors are shown as initials only. Everything visual is made in code for this s
 | File | What | Source | Author | Licence |
 |---|---|---|---|---|
 | `components/Icons.tsx` | Clinic mark (coral dot held in a navy cup), ten problem icons, interface icons | Drawn by hand as inline SVG for this site | Rohit Sharma (concept build) | Own work |
+| `public/img/obj/*` (sources in `assets-src/img/obj/`, git-ignored) | Thirteen cut-out pictures: one object for each department, the seven in a row, the clock, the test tubes, the coins and bill, the calendar and token, and the model of the clinic's street. Modelled, lit and rendered in Blender by `blender/objects.py`; nothing downloaded | Made in code for this site | Rohit Sharma (concept build) | Own work |
 | `app/icon.svg` | Favicon: the clinic mark | Drawn for this site | Rohit Sharma (concept build) | Own work |
 | `public/og.jpg` | Share image, photographed from the site's own `/og/` route by `scripts/og.mjs` | Generated from this site's code | Rohit Sharma (concept build) | Own work |
 | Figtree (variable) | Latin typeface, self-hosted at build time by `next/font/google` | https://fonts.google.com/specimen/Figtree | Erik Kennedy | SIL Open Font License 1.1 |

@@ -123,7 +123,7 @@ export function Finder({ entries, areas, big }: { entries: FinderEntry[]; areas:
         <p id="finder-hint" className={s.hint}>
           English or Hinglish. Matched on this page; nothing you type is sent anywhere.
         </p>
-        {!asked && !big ? (
+        {!asked ? (
           <p className={s.try}>
             <span>For example</span>
             {TRY.map((t) => (

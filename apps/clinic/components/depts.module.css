@@ -42,27 +42,18 @@
 }
 .art {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 4.6rem;
-  height: 4.6rem;
+  justify-self: center;
+  width: min(100%, 11.5rem);
+  aspect-ratio: 1;
+  margin: 0.4rem 0 -0.4rem;
+  transition: transform 500ms var(--ease);
 }
-.blob {
-  position: absolute;
-  inset: 0;
-  border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
-  background: #fff;
-  box-shadow: 0 4px 0 rgba(8, 28, 51, 0.18);
-  transition:
-    border-radius 600ms var(--ease),
-    transform 600ms var(--ease);
-}
-.art svg {
-  position: relative;
-  width: 2.8rem;
-  height: 2.8rem;
-  stroke-width: 1.5;
-  transition: transform 400ms var(--ease);
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* the pictures carry air round the object: let it stand large in the tile */
+  transform: translateX(-4%) scale(1.08);
 }
 .label {
   display: grid;
@@ -111,20 +102,13 @@
 .tile[open] .plus {
   transform: rotate(135deg);
 }
-.tile[open] .blob {
-  border-radius: 58% 42% 44% 56% / 52% 58% 42% 48%;
-  transform: rotate(40deg) scale(1.06);
-}
 @media (hover: hover) {
   .tile:not([open]):hover {
     transform: translateY(-4px) rotate(-0.6deg);
     box-shadow: 0 10px 0 rgba(8, 28, 51, 0.2);
   }
-  .tile:hover .art svg {
-    transform: scale(1.12) rotate(-6deg);
-  }
-  .tile:hover .blob {
-    border-radius: 58% 42% 44% 56% / 52% 58% 42% 48%;
+  .tile:hover .art {
+    transform: translateY(-0.4rem) rotate(-4deg) scale(1.05);
   }
 }
 .body {
@@ -219,16 +203,30 @@
     grid-column: 1 / -1;
   }
   .sum {
-    min-height: 15rem;
+    min-height: 19rem;
     padding: 1.4rem;
   }
   .art {
-    width: 7.5rem;
-    height: 7.5rem;
+    width: min(100%, 14rem);
+    margin: 0 0 -0.4rem;
   }
-  .art svg {
-    width: 4.6rem;
-    height: 4.6rem;
+  /* the wide tile: name on the left, object large on the right */
+  .tile:first-child .sum,
+  .tile[open] .sum {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .tile:first-child .art,
+  .tile[open] .art {
+    grid-column: 2;
+    grid-row: 1;
+    width: 17rem;
+    margin: -1rem 3.4rem -1.4rem 0;
+  }
+  .tile:first-child .label,
+  .tile[open] .label {
+    grid-column: 1;
+    grid-row: 1;
   }
   .plus {
     right: 1.3rem;
@@ -244,9 +242,6 @@
     grid-column: 2;
     grid-row: 1 / span 3;
   }
-  .tile[open] .sum {
-    min-height: 11rem;
-  }
 }
 /* tiles arrive one after another */
 @supports (animation-timeline: view()) {
@@ -258,7 +253,6 @@
     }
     @keyframes pop {
       from {
-        opacity: 0;
         scale: 0.86;
         translate: 0 3rem;
       }

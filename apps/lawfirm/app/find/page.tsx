@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Finder } from '@/components/Finder'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
 import { practices } from '@/content/practices'
 import { situations } from '@/content/situations'
 import f from './find.module.css'
@@ -26,7 +27,7 @@ export default function FindPage() {
   const areas = Object.fromEntries(practices.map((p) => [p.slug, p.name]))
   return (
     <Page current="find">
-      <section className="spread dark burg masthead">
+      <section className={`spread dark burg masthead withPic ${f.top}`}>
         <p className={`side ${f.crumb}`}>Practice finder</p>
         <div className="body">
           <h1 className="title wide">What has happened?</h1>
@@ -38,6 +39,9 @@ export default function FindPage() {
             This is what a clerk would tell you at the door. It is not legal advice, and it does not replace advice on
             your own dates and documents.
           </Note>
+        </div>
+        <Still id="bell" sizes="(min-width: 62rem) 46rem, 100vw" className="mastPic" priority />
+        <div className={f.finder}>
           <Finder entries={entries} areas={areas} big />
         </div>
       </section>
@@ -47,6 +51,7 @@ export default function FindPage() {
         return (
           <section className={`spread ${f.group}`} key={p.slug} aria-labelledby={`g-${p.slug}`}>
             <h2 className={`side ${f.groupHead}`} id={`g-${p.slug}`}>
+              <Still id={p.slug} sizes="(min-width: 76rem) 15rem, 9rem" className={f.groupPic} />
               {p.name}
             </h2>
             <div className="body">

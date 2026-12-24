@@ -40,11 +40,12 @@ function Header({ current, poster }: { current?: NavKey; poster?: boolean }) {
   )
 }
 
-function Footer() {
+/** `bare` leaves out the address and hours, on pages whose last section has just given them. */
+function Footer({ bare }: { bare?: boolean }) {
   const concept = conceptLink(SLUG)
   return (
-    <footer className={s.foot}>
-      <div className={`${s.footIn} noprint`}>
+    <footer className={`dark ${s.foot}`}>
+      <div className={`${s.footIn} ${bare ? s.footBare : ''} noprint`}>
         <nav aria-label="Contents" className={s.fCol}>
           <h2 className={s.fHead}>Contents</h2>
           <ul className={s.fList}>
@@ -75,29 +76,31 @@ function Footer() {
             </li>
           </ul>
         </nav>
-        <div className={s.fCol}>
-          <h2 className={s.fHead}>Chambers</h2>
-          <p>
-            {firm.name}
-            <br />
-            {firm.style}
-            <br />
-            {firm.locality}, {firm.city} {firm.pin}
-          </p>
-          <dl className={s.fHours}>
-            {hours.map((h) => (
-              <div key={h.days}>
-                <dt>{h.days}</dt>
-                <dd>{typeset(h.time)}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>
-            Telephone <span className="nowrap">{firm.phone}</span>
-            <br />
-            <span className={s.fDim}>A demonstration number. It does not ring anywhere.</span>
-          </p>
-        </div>
+        {bare ? null : (
+          <div className={s.fCol}>
+            <h2 className={s.fHead}>Chambers</h2>
+            <p>
+              {firm.name}
+              <br />
+              {firm.style}
+              <br />
+              {firm.locality}, {firm.city} {firm.pin}
+            </p>
+            <dl className={s.fHours}>
+              {hours.map((h) => (
+                <div key={h.days}>
+                  <dt>{h.days}</dt>
+                  <dd>{typeset(h.time)}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              Telephone <span className="nowrap">{firm.phone}</span>
+              <br />
+              <span className={s.fDim}>A demonstration number. It does not ring anywhere.</span>
+            </p>
+          </div>
+        )}
         <div className={s.fCol}>
           <h2 className={s.fHead}>Notice</h2>
           <p>
@@ -107,7 +110,8 @@ function Footer() {
           <h2 className={`${s.fHead} ${s.fHead2}`}>Colophon</h2>
           <p>
             Set in Newsreader, in one weight, roman and italic, with small capitals taken from its six-point master. The
-            still life on the title page is modelled and lit in the browser. No tracking, nothing loaded from elsewhere.
+            still life on the title page is modelled and lit in the browser; the files, the door and the desk on the
+            other pages are modelled and rendered for this site. No tracking, nothing loaded from elsewhere.
           </p>
         </div>
       </div>
@@ -122,7 +126,7 @@ function Footer() {
   )
 }
 
-export function Page({ current, poster, children }: { current?: NavKey; poster?: boolean; children: ReactNode }) {
+export function Page({ current, poster, bare, flush, children }: { current?: NavKey; poster?: boolean; bare?: boolean; /** the last section runs into the footer */ flush?: boolean; children: ReactNode }) {
   return (
     <>
       <a className="skip" href="#main">
@@ -132,10 +136,10 @@ export function Page({ current, poster, children }: { current?: NavKey; poster?:
       <p className={`printonly ${s.printHead}`}>
         {firm.name}, {firm.style} · {firm.locality}, {firm.city} {firm.pin}
       </p>
-      <main id="main" tabIndex={-1} className={`${s.main} ${poster ? s.mainPoster : ''}`}>
+      <main id="main" tabIndex={-1} className={`${s.main} ${poster ? s.mainPoster : ''} ${bare || flush ? s.mainBare : ''}`}>
         {children}
       </main>
-      <Footer />
+      <Footer bare={bare} />
     </>
   )
 }

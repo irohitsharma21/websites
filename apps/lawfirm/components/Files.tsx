@@ -11,6 +11,8 @@ export interface FileItem {
   stamp: string
   cover: string
   tilt: number
+  /** the eighth file holds sentences to choose from instead of a summary */
+  links?: { href: string; said: string }[]
 }
 
 /** Seven briefs on the table. Each cover turns on its tape hinge, like the first page of a file. */
@@ -24,12 +26,26 @@ export function Files({ items }: { items: FileItem[] }) {
           <li key={p.slug} className={f.file} data-open={isOpen || undefined} style={{ '--cover': p.cover, '--tilt': `${p.tilt}deg` } as CSSProperties}>
             <div className={f.inside}>
               <p className={f.inName}>{p.name}</p>
-              <p className={f.inSum}>{p.summary}</p>
-              <p className={f.inAt}>
-                <span>Heard at</span> {p.heardAt}
-              </p>
-              <Link href={`/practice/${p.slug}/`} className={f.inGo} tabIndex={isOpen ? 0 : -1} prefetch={false}>
-                Read this chapter
+              {p.links ? (
+                <ul className={f.inAsk}>
+                  {p.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} tabIndex={isOpen ? 0 : -1} prefetch={false}>
+                        “{l.said}”
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <>
+                  <p className={f.inSum}>{p.summary}</p>
+                  <p className={f.inAt}>
+                    <span>Heard at</span> {p.heardAt}
+                  </p>
+                </>
+              )}
+              <Link href={p.links ? '/find/' : `/practice/${p.slug}/`} className={f.inGo} tabIndex={isOpen ? 0 : -1} prefetch={false}>
+                {p.links ? 'All the situations' : 'Read this chapter'}
               </Link>
             </div>
             <button type="button" className={f.cover} aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : p.slug)}>
@@ -53,12 +69,6 @@ export function Files({ items }: { items: FileItem[] }) {
           </li>
         )
       })}
-      <li className={`${f.file} ${f.ask}`}>
-        <Link href="/find/" className={f.askIn}>
-          <span className={f.askQ}>Not sure which file is yours?</span>
-          <span className={f.askA}>Tell the finder what has happened</span>
-        </Link>
-      </li>
     </ul>
   )
 }

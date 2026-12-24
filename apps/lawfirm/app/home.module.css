@@ -278,14 +278,6 @@
   font-variation-settings: 'opsz' 72;
 }
 
-.chambersSec {
-  margin-top: calc(var(--line) * 3);
-  margin-bottom: calc(var(--line) * -1);
-}
-.chambers {
-  display: grid;
-  gap: var(--line);
-}
 @media (min-width: 44rem) {
   .stage,
   .table {
@@ -296,10 +288,5 @@
   }
   .table {
     padding-block: 6rem 7rem;
-  }
-  .chambers {
-    grid-template-columns: 1fr 1.25fr;
-    gap: var(--gap);
-    align-items: start;
   }
 }

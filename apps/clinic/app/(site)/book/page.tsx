@@ -1,4 +1,5 @@
 import { Booking } from '@/components/Booking'
+import { Obj } from '@/components/Obj'
 import { T } from '@/components/T'
 import p from '../inner.module.css'
 
@@ -10,7 +11,7 @@ export const metadata = {
 export default function BookPage() {
   return (
     <div className={`wrap ${p.page}`}>
-      <header className={p.pageHead}>
+      <header className={`${p.pageHead} ${p.headBook}`}>
         <h1>
           <T en="Find a doctor and book a time" hi="डॉक्टर खोजें और समय बुक करें" />
         </h1>
@@ -20,6 +21,7 @@ export default function BookPage() {
             hi="चार छोटे चरण। भुगतान क्लिनिक में होता है, यहाँ नहीं। यह वेबसाइट एक डेमो है, इसलिए असली अपॉइंटमेंट नहीं बनती।"
           />
         </p>
+        <Obj id="book" sizes="(min-width: 900px) 22rem, 34vw" className={p.headArt} priority />
       </header>
       <Booking />
     </div>

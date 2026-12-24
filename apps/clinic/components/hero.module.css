@@ -119,7 +119,9 @@
 .canvasOn {
   opacity: 1;
 }
+/* the steam fades out before the top edge of the picture */
 .still {
+  mask-image: linear-gradient(to bottom, transparent, #000 16%);
   transition: opacity 600ms var(--ease) 300ms;
 }
 .still img {

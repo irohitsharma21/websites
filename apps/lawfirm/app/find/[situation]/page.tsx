@@ -1,14 +1,20 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
 import { PrintButton } from '@/components/PrintButton'
+import { COVERS } from '@/content/covers'
 import { firm } from '@/content/firm'
 import { practiceBySlug } from '@/content/practices'
 import { situationById, situations } from '@/content/situations'
 import { typeset } from '@/lib/typeset'
 import f from '../find.module.css'
+
+// the family brief shows a will; these four are not about one, so they get the plain sealed paper
+const PAPER = new Set(['mutual-divorce', 'contested-divorce', 'no-maintenance', 'child-custody'])
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -33,7 +39,7 @@ export default async function NotePage({ params }: { params: Promise<{ situation
   return (
     <Page current="find">
       <article>
-        <header className="spread dark masthead">
+        <header className="spread dark masthead withPic">
           <p className={`side ${f.crumb} noprint`}>
             <Link href="/find/">Practice finder</Link>
           </p>
@@ -49,6 +55,7 @@ export default async function NotePage({ params }: { params: Promise<{ situation
               answer.
             </Note>
           </div>
+          <Still id={PAPER.has(s.id) ? 'notice' : s.practice} sizes="(min-width: 62rem) 46rem, 100vw" className="mastPic" priority />
         </header>
 
         <section className="spread" aria-labelledby="n-read">
@@ -73,7 +80,7 @@ export default async function NotePage({ params }: { params: Promise<{ situation
           </div>
         </section>
 
-        <section className="spread keep" aria-labelledby="n-limits">
+        <section className="spread keep tint" style={{ '--cover': COVERS[s.practice][0] } as CSSProperties} aria-labelledby="n-limits">
           <h2 className="side" id="n-limits">
             Time limits worth knowing
           </h2>

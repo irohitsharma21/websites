@@ -143,21 +143,21 @@ html:not([data-notice='read']) {
   /* a focused button or link never comes to rest under the notice */
   scroll-padding-bottom: 7rem;
 }
-html:not([data-notice='read']) body {
+html:not([data-notice='read']) body footer:last-of-type {
   padding-bottom: 6.5rem;
 }
 @media (min-width: 44rem) {
-  html:not([data-notice='read']) body {
+  html:not([data-notice='read']) body footer:last-of-type {
     padding-bottom: 7.5rem;
   }
 }
 @media (min-width: 76rem) {
-  html:not([data-notice='read']) body {
+  html:not([data-notice='read']) body footer:last-of-type {
     padding-bottom: 6rem;
   }
 }
 @media print {
-  html body {
+  html body > footer {
     padding-bottom: 0 !important;
   }
 }
@@ -215,7 +215,7 @@ a:active {
 /* Small capitals. Newsreader has none drawn, so these are capitals from the six-point optical master
    at three-quarter size: the low-size master is wider and darker, which is what a small capital is. */
 .sc {
-  font-size: 0.74em;
+  font-size: max(0.74em, 0.75rem);
   font-variation-settings: 'opsz' 6;
   letter-spacing: 0.055em;
   text-transform: uppercase;
@@ -309,10 +309,138 @@ a:active {
 .masthead .title {
   font-size: var(--fs-display);
 }
+.masthead .title:not(.hang) {
+  font-size: clamp(2.7rem, 1.6rem + 5vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
 @media (min-width: 62rem) {
   .masthead {
     margin-top: calc(var(--line) * -3);
     padding-block: calc(var(--line) * 2.5) calc(var(--line) * 3);
+  }
+}
+
+/* a head with a still life: under the words on a phone, beside them where there is room */
+.mastPic {
+  display: block;
+  margin: calc(var(--line) * -0.5) calc(var(--gutter) * -0.75) calc(var(--line) * -1.25);
+}
+.mastPic img,
+.mastShelf img {
+  width: 100%;
+  height: auto;
+  animation: laid 1.1s var(--ease) both;
+}
+@keyframes laid {
+  from {
+    transform: translate(5%, -7%) rotate(4deg) scale(1.05);
+  }
+}
+/* the shelf of files runs from edge to edge along the foot of the band */
+.mastShelf {
+  display: block;
+  max-width: none !important;
+  width: 100vw;
+  margin: calc(var(--line) * 1.75) calc(50% - 50vw) calc(var(--line) * -2.25);
+  overflow: clip;
+}
+.spread > .mastShelf {
+  grid-column: 1 / -1;
+}
+.mastShelf img {
+  height: clamp(8.5rem, 21.25vw, 26rem);
+  object-fit: cover;
+  object-position: 50% 100%;
+  animation-name: shelf;
+}
+@keyframes shelf {
+  from {
+    transform: translateX(4%) scale(1.08);
+  }
+}
+/* a full-bleed band in the board colour of the file being read */
+.tint,
+.fullband {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  padding-block: calc(var(--line) * 2.25);
+}
+.tint {
+  --paper: var(--cover);
+  --ink: #151011;
+  --ink-2: #2b211d;
+  --rule: rgba(21, 16, 17, 0.34);
+  --red: #151011;
+}
+.tint .table .num {
+  font-size: var(--fs-lead);
+}
+@media (min-width: 44rem) {
+  .mastPic {
+    margin-inline: -1rem;
+  }
+}
+@media (min-width: 62rem) {
+  .withPic {
+    position: relative;
+    min-height: 33rem;
+    align-content: center;
+  }
+  .withPic > * {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1 !important;
+  }
+  .withPic > .side {
+    margin-bottom: calc(var(--line) * 0.5) !important;
+  }
+  .withPic > .body {
+    display: block;
+    width: 50%;
+  }
+  .withPic > .body > .note {
+    max-width: 26rem;
+    margin-top: calc(var(--line) * 0.9);
+  }
+  .withPic > .mastPic {
+    position: absolute;
+    z-index: 0;
+    right: 0;
+    top: 50%;
+    width: 51%;
+    margin: 0;
+    translate: 0 -50%;
+  }
+  .withPic .title:not(.hang) {
+    font-size: clamp(3.4rem, 5.6vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 72;
+  }
+  .mastShelf {
+    margin-bottom: calc(var(--line) * -3);
+  }
+}
+@media (min-width: 76rem) {
+  .withPic > .mastPic {
+    right: -2.5vw;
+    width: 54%;
+  }
+}
+@media print {
+  .tint,
+  .fullband {
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    padding-block: 0;
+    --ink: #111;
+    --ink-2: #333;
+    --rule: #999;
+    --red: #6b0f1a;
   }
 }
 
@@ -446,7 +574,7 @@ a:active {
   margin-right: 0.5em;
 }
 .note .sc {
-  font-size: 0.8em;
+  font-size: max(0.8em, 0.75rem);
 }
 @media (min-width: 62rem) {
   .note {

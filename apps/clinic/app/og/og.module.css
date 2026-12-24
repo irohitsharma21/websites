@@ -32,6 +32,7 @@
   top: 34px;
   width: 640px;
   height: auto;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%);
 }
 .q {
   left: 60px;

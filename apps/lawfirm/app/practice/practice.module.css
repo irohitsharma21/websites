@@ -12,44 +12,6 @@
     grid-column: 2;
   }
 }
-.area {
-  padding-top: calc(var(--line) * 1.25);
-  position: relative;
-}
-.area::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--gutter);
-  right: var(--gutter);
-  border-top: 1px solid var(--ink);
-}
-@media (min-width: 44rem) {
-  .area::before {
-    left: clamp(4.5rem, 15vw, 9rem);
-    right: clamp(2.5rem, 7vw, 5rem);
-  }
-}
-@media (min-width: 62rem) {
-  .area::before {
-    left: clamp(2.5rem, 6vw, 5rem);
-    right: clamp(2.5rem, 6vw, 5rem);
-  }
-}
-@media (min-width: 76rem) {
-  .area::before {
-    left: 2rem;
-    right: 2rem;
-  }
-}
-.areaLink {
-  text-decoration-color: transparent;
-}
-@media (hover: hover) {
-  .areaLink:hover {
-    text-decoration-color: var(--red);
-  }
-}
 .said {
   margin-top: calc(var(--line) * 0.5);
   font-style: italic;
@@ -62,6 +24,103 @@
 @media (hover: hover) {
   .said a:hover {
     text-decoration-color: var(--red);
+  }
+}
+
+/* ── the index: seven files, each on the oxblood table beside a panel in its own board colour */
+.seven {
+  max-width: 78rem;
+  margin: calc(var(--line) * 0.5) auto calc(var(--line) * -1.5);
+}
+.seven img {
+  width: 100%;
+  height: auto;
+}
+.area {
+  display: grid;
+}
+.areaPic {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(90% 90% at 50% 45%, #7a1424, var(--ox) 62%, #3d0910);
+  overflow: clip;
+}
+.areaPic > * {
+  width: min(100%, 24rem);
+}
+.areaPic img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s var(--ease);
+}
+.areaText {
+  --paper: var(--cover);
+  --ink: #151011;
+  --ink-2: #2b211d;
+  --red: #151011;
+  background: var(--cover);
+  color: var(--ink);
+  padding: calc(var(--line) * 1.5) var(--gutter) calc(var(--line) * 1.75);
+}
+.areaText h2 {
+  font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+  margin-bottom: calc(var(--line) * 0.6);
+}
+.areaText > :global(.note) {
+  margin-block: calc(var(--line) * 0.6);
+  padding: 0 0 0 0.875rem;
+  border-left: 1px solid var(--ink);
+}
+.areaText > :global(.note) b {
+  display: block;
+}
+.areaLink {
+  text-decoration-color: transparent;
+}
+@media (hover: hover) {
+  .areaLink:hover {
+    text-decoration-color: currentColor;
+  }
+  .area:hover .areaPic img {
+    transform: translateY(-0.6rem) rotate(-2.5deg) scale(1.03);
+  }
+}
+.areaGo {
+  margin-top: var(--line);
+}
+@media (min-width: 62rem) {
+  .area {
+    grid-template-columns: 1fr 1fr;
+  }
+  .areaPic > * {
+    position: sticky;
+    top: 12vh;
+    width: min(100%, 42rem);
+  }
+  .areaPic {
+    align-items: center;
+  }
+  .area:nth-of-type(even) .areaPic {
+    order: 2;
+  }
+  .areaText {
+    padding: calc(var(--line) * 2.5) clamp(2.5rem, 5vw, 6rem);
+  }
+  .areaText > * {
+    max-width: 36rem;
+  }
+}
+@media print {
+  .areaPic {
+    display: none;
+  }
+  .areaText {
+    background: none;
+    padding: 6mm 0 0;
   }
 }
 
@@ -124,28 +183,5 @@
   }
   .turn > :last-child {
     text-align: right;
-  }
-}
-@media print {
-  .area::before {
-    left: 0;
-    right: 0;
-  }
-}
-
-/* the chapter's own brief, lying in the right margin of its head band */
-.mastFile {
-  display: none;
-}
-@media (min-width: 62rem) {
-  .mastFile.mastFile {
-    display: block;
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    justify-self: end;
-    align-self: start;
-    flex: none;
-    width: 12.5rem;
-    margin: -0.5rem 0.75rem -1rem 0;
   }
 }

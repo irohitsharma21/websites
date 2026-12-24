@@ -1,16 +1,17 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
+import { Chambers } from '@/components/Chambers'
 import { Desk } from '@/components/Desk'
 import { Files, type FileItem } from '@/components/Files'
 import { Finder } from '@/components/Finder'
-import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
 import { Proceeds, type DeskStop } from '@/components/Proceeds'
 import { COVERS } from '@/content/covers'
-import { firm, hours } from '@/content/firm'
+import { firm } from '@/content/firm'
 import { practices } from '@/content/practices'
+import { situationById } from '@/content/situations'
 import { areaNames, finderEntries } from '@/lib/finderData'
-import { rupees, typeset } from '@/lib/typeset'
+import { rupees } from '@/lib/typeset'
 import h from './home.module.css'
 
 const STOPS: DeskStop[] = [
@@ -19,6 +20,9 @@ const STOPS: DeskStop[] = [
   { desk: 'The drafting desk', word: 'Agree', line: 'A fee note in writing before any work. Nothing is filed or sent until you have approved the draft.', stamp: 'Fee note signed' },
   { desk: 'The court desk', word: 'Appear', line: 'The same evening you are told what happened, the next date, and what we need from you.', stamp: 'Filed' },
 ]
+
+/** the four sentences lying in the eighth file */
+const ASK = ['legal-notice-received', 'tenant-not-paying', 'cheque-bounced', 'died-without-will']
 
 function Sorts({ text, from }: { text: string; from: number }) {
   return (
@@ -38,8 +42,18 @@ function Sorts({ text, from }: { text: string; from: number }) {
 
 export default function Home() {
   const files: FileItem[] = practices.map((p) => ({ slug: p.slug, name: p.name, summary: p.summary, heardAt: p.heardAt, cover: COVERS[p.slug][0], stamp: COVERS[p.slug][1], tilt: COVERS[p.slug][2] }))
+  files.push({
+    slug: 'not-sure',
+    name: 'Not sure which file is yours?',
+    summary: '',
+    heardAt: '',
+    cover: '#ddd2bd',
+    stamp: '?',
+    tilt: 1.1,
+    links: ASK.map((id) => ({ href: `/find/${id}/`, said: situationById(id)!.said })),
+  })
   return (
-    <Page poster>
+    <Page poster bare>
       <section className={h.poster} aria-labelledby="poster-h">
         <div className={h.light} aria-hidden="true" />
         <p className={h.name} aria-hidden="true">
@@ -101,49 +115,7 @@ export default function Home() {
         <Proceeds stops={STOPS} />
       </section>
 
-      <section className={`spread ${h.chambersSec}`} aria-labelledby="h-chambers">
-        <h2 className="side" id="h-chambers">
-          Chambers
-        </h2>
-        <div className="body">
-          <div className={h.chambers}>
-            <p>
-              {firm.name}
-              <br />
-              {firm.style}
-              <br />
-              {firm.locality}
-              <br />
-              {firm.city} {firm.pin}
-            </p>
-            <table className="table">
-              <caption className="sr">Chambers hours</caption>
-              <tbody>
-                {hours.map((r) => (
-                  <tr key={r.days}>
-                    <th scope="row">{r.days}</th>
-                    <td className="num">{typeset(r.time)}</td>
-                  </tr>
-                ))}
-                <tr>
-                  <th scope="row">Telephone</th>
-                  <td className="num">{firm.phone}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <Note label="Getting here">
-            A short walk from Humayun’s Tomb. The nearest Metro station is Sarai Kale Khan–Nizamuddin on the Pink Line. The telephone number is a
-            demonstration number.
-          </Note>
-          <p className="actions gap1">
-            <Link href="/consult/" className="btn">
-              Request a consultation
-            </Link>
-            <Link href="/firm/">The firm, its people and its fees</Link>
-          </p>
-        </div>
-      </section>
+      <Chambers more={{ href: '/firm/', label: 'The firm, its people and its fees' }} />
     </Page>
   )
 }

@@ -100,6 +100,8 @@ note prints as a clean memorandum. A colophon instead of a footer.
 
 ## Pictures
 
+Every inner page has a rendered still life of the same desk (`blender/desk.py`): a brief for each practice area, the
+shelf, the bell, the diary, the notice and the door. The practice index and the time limits stand on the board colours.
 No photographs. Made things only: the 3D still life (and two stills photographed from it), seven file covers
 and the travelling file drawn in CSS, the favicon and the share image.
 

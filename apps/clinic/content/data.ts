@@ -4,6 +4,8 @@
 export interface L {
   en: string
   hi: string
+  /** Hindi in Roman letters: only the assistant's answers have it. */
+  hg?: string
 }
 export const l = (en: string, hi: string): L => ({ en, hi })
 

@@ -213,38 +213,20 @@
     inset 0 0 0 0.3rem rgba(0, 0, 0, 0.1);
   padding-bottom: 0.2rem;
 }
-/* the eighth place on the table */
-.ask {
-  perspective: none;
+/* the eighth file: sentences to choose from */
+.inAsk {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-style: italic;
 }
-.askIn {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.4rem 1.25rem;
-  border: 1px solid rgba(245, 239, 230, 0.45);
-  color: var(--warm);
-  text-decoration: none;
-  transition:
-    background-color 0.4s var(--ease),
-    color 0.4s var(--ease);
+.inAsk a {
+  display: block;
+  padding-block: 0.45rem;
+  color: #151011 !important;
+  text-decoration-color: #6b0f1a;
 }
-.askQ {
-  font-size: 1.9rem;
-  line-height: 1.05;
-  letter-spacing: -0.012em;
-}
-.askA {
-  font-size: 1.0625rem;
-}
-@media (hover: hover) {
-  .askIn:hover {
-    background: var(--warm);
-    color: #151011;
-  }
-}
+
 @media (min-width: 44rem) {
   .files {
     display: grid;
@@ -274,29 +256,4 @@
   .cover {
     transition-duration: 0.01ms;
   }
-}
-
-/* a cover shown as a picture, not as something to open */
-.file.fixed .cover,
-.file.fixed:hover .cover {
-  cursor: default;
-  transform: rotate(var(--tilt));
-  box-shadow:
-    0 1.2rem 1.8rem -0.9rem rgba(0, 0, 0, 0.7),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-}
-.file.fixed .labelName {
-  font-size: 1.15rem;
-}
-.file.fixed .labelFirm {
-  font-size: 0.5625rem;
-}
-.file.fixed .stamp {
-  font-size: 1rem;
-}
-.file.fixed .wax {
-  width: 2.4rem;
-  height: 2.4rem;
-  margin: -1.2rem 0 0 -1.2rem;
-  font-size: 1.3rem;
 }

@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { FileCover } from '@/components/FileCover'
 import { Note } from '@/components/Note'
 import { Page } from '@/components/Page'
+import { Still } from '@/components/Still'
 import { PrintButton } from '@/components/PrintButton'
 import { COVERS } from '@/content/covers'
 import { firm } from '@/content/firm'
@@ -34,15 +35,15 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
   return (
     <Page current="practice">
       <article>
-        <header className="spread dark masthead">
+        <header className="spread dark masthead withPic">
           <p className={`side ${p.crumb} noprint`}>
             <Link href="/practice/">Practice areas</Link>
           </p>
           <div className="body">
             <h1 className="title">{a.name}</h1>
-            <FileCover name={a.name} cover={COVERS[a.slug][0]} stamp={COVERS[a.slug][1]} tilt={3.5} className={`${p.mastFile} noprint`} />
             <p className={`lead ${p.summary}`}>{a.summary}</p>
           </div>
+          <Still id={a.slug} sizes="(min-width: 62rem) 46rem, 100vw" className="mastPic" priority />
         </header>
 
         <section className="spread" aria-labelledby="s-do">
@@ -68,7 +69,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
 
         <section className="spread" aria-labelledby="s-said">
           <h2 className="side" id="s-said">
-            What clients say first
+            What people usually come with
           </h2>
           <div className="body">
             <ul className={p.said} style={{ marginTop: 0 }}>
@@ -110,7 +111,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        <section className="spread" aria-labelledby="s-limits">
+        <section className="spread tint" style={{ '--cover': COVERS[a.slug][0] } as CSSProperties} aria-labelledby="s-limits">
           <h2 className="side" id="s-limits">
             Time limits worth knowing
           </h2>

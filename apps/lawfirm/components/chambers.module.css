@@ -1,0 +1,81 @@
+.chambers.chambers {
+  --paper: #3a0a11;
+  display: grid;
+}
+:global(.spread) + .chambers {
+  margin-top: calc(var(--line) * 3);
+}
+.door {
+  display: block;
+  position: relative;
+  overflow: clip;
+  height: 74vw;
+  max-height: 34rem;
+}
+.door img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* walking up to the door */
+  animation: approach linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 60%;
+}
+@keyframes approach {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.words {
+  display: grid;
+  gap: var(--line);
+  align-content: center;
+  padding: calc(var(--line) * 1.5) var(--gutter) calc(var(--line) * 2);
+}
+.head {
+  font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  font-variation-settings: 'opsz' 72;
+}
+.address {
+  font-size: var(--fs-lead);
+  line-height: 1.42;
+}
+.near {
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (min-width: 62rem) {
+  .chambers {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .door {
+    height: 100%;
+    max-height: none;
+    min-height: 46rem;
+  }
+  .door img {
+    position: absolute;
+    inset: 0;
+  }
+  .words {
+    padding: calc(var(--line) * 2.5) clamp(2.5rem, 5vw, 6rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door img {
+    animation: none;
+  }
+}
+@media print {
+  .words {
+    padding: 0;
+  }
+}
