@@ -21,11 +21,13 @@ from the pointer. On a mouse the name and the picture drift apart with the point
 depth. Arrows and a counter for keyboards; once you steer, it stops changing by itself. Reduced motion: the
 still poster.
 
-**Scroll.** Four pinned runs, one per series. Five big pictures travel left as you scroll; the series title, in
-type as wide as the screen, sits behind them and leaves to the right. Then "The whole sheet": the 32 frames as
-film strips with a filter; on a mouse, frames near the pointer keep their colour and come forward while the rest
-go to black and white. Then "Book her" (four pictures unveiled from below, with fees) and a two-line giant link
-to the enquiry form whose lines close on each other.
+**Scroll.** Four pinned runs, one per series. Five big pictures travel left as you scroll; the series title is
+fitted to the screen and stands whole above them for the entire run, and its last word crosses the spare width as
+the run plays. Then "The whole sheet": the 32 frames as film strips with a filter; on a mouse, frames near the
+pointer keep their colour and come forward while the rest go to black and white. Then "Book her": four picture
+doors edge to edge, one per kind of work, with fees; the one under the pointer or the focus opens wide, and each
+leads to the enquiry form with that kind of work chosen. Last, a two-line giant link to the enquiry form whose
+lines close on each other.
 
 **Signature.** Any picture (a run tile, a frame on the sheet, the poster) opens to full screen as one move: the
 same picture travels and grows from where it was, no cut, and goes back there on close. Arrow keys, swipe,

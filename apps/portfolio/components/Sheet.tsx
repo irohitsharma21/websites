@@ -252,6 +252,44 @@ export default function Sheet() {
     }
   }, [active])
 
+  // The sheet always ends on a full strip: of the frame heights near the designed one, take the one whose last row is fullest.
+  useIsoLayout(() => {
+    const box = sheetEl.current
+    if (!box) return
+    const fill = () => {
+      box.style.removeProperty('--h')
+      const W = box.clientWidth
+      const base = parseFloat(getComputedStyle(box).getPropertyValue('--h'))
+      if (!W || !base) return
+      const ars = listFor(active).map((f) => f.w / f.h)
+      let best = base
+      let score = -1
+      let last = 0
+      for (let k = -22; k <= 14; k++) {
+        const t = base * (1 + k / 100)
+        let row = 0
+        for (const ar of ars) {
+          const w = ar * t + 6
+          row = row + w > W ? w : row + w
+        }
+        const s = Math.min(row / W, 0.94) - Math.abs(k) * 0.004
+        if (s > score) [score, best, last] = [s, t, row / W]
+      }
+      box.style.setProperty('--h', `${best.toFixed(1)}px`)
+      // more than half full: let the last frames grow to the edge instead of leaving blank film
+      box.toggleAttribute('data-full', last > 0.5)
+    }
+    fill()
+    let w = box.clientWidth
+    const ro = new ResizeObserver(() => {
+      if (box.clientWidth === w) return
+      w = box.clientWidth
+      fill()
+    })
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [active])
+
   /** Filter: frames that leave fade out, the rest travel to their new places (FLIP), new ones print in. */
   const choose = async (next: Filter) => {
     if (next === active || busy.current) return

@@ -8,7 +8,7 @@ drops into the Hamta valley and flies the actual route camp to camp; the altitud
 At every camp a photograph opens out of the terrain through a growing circle and pushes in slowly.
 
 **Colours.** Sky blue `#0F5FA8 → #86BDE3`, haze `#D3E4EE`, tent orange `#FF5A1F` (wordmark, route, buttons, the
-whole dates section), night blue `#0A2A3A` (bars, day section, date blocks), snow `#F3F6F7`, ink `#0F2029`.
+whole dates section), night blue `#0A2A3A` (bars, dates and day sections), snow `#F3F6F7`, ink `#0F2029`.
 
 **Type.** Bricolage Grotesque only (variable: wght, wdth, opsz). Wordmark 800 at 24.4vw (37vw on phones, two
 lines). Altitudes and dates 800 condensed (wdth 75) up to 330 px. Headings 800, −0.045em. Body 16.5–20 px.
@@ -24,15 +24,17 @@ overlapping it; the line and button bottom-left on the shaded foreground.
 first frame (cloud shadow, slow camera sway, pointer parallax on desktop). Scroll is the timeline: poster →
 dive to Jobra → five legs, eased to rest at each camp, altitude counting; photo opens (circle mask) and
 pushes in at each camp; the profile strip at the foot is the scrubber and camp-to-camp navigation. Below:
-departures run sideways as dark blocks on an orange field; the map draws its own route; a photo wipes open;
-trek rows flood orange under the pointer. One curve: `cubic-bezier(.2,.8,.2,1)`.
+"Hampta Pass 2027" stands over a dawn view of Indrasan and Deo Tibba drawn from elevation data, the far range
+rising behind the near ridge as you scroll; departures are orange blocks on night blue below it; the map draws
+its own route; a photo wipes open; the other treks are six posters edge to edge, each with its own sky and its
+own real ground, the altitude climbing from behind the ridge. One curve: `cubic-bezier(.2,.8,.2,1)`.
 
 **Fallbacks.** First paint and no-WebGL / low quality: the same views as transparent-sky stills captured from
 the scene (so the wordmark is still behind the peaks), cross-fading camp to camp with the photos. Reduced
 motion: the still poster only, no pinned scene; everything else is in the sections below.
 
 **Working feature.** `/plan/` trip builder: trek, days, group size, fitness, month, add-ons → day-by-day
-itinerary, cost per person, share link, enquiry (demo). Departure blocks and trek rows open it pre-filled.
+itinerary, cost per person, share link, enquiry (demo). Departure blocks and trek posters open it pre-filled.
 
 **Pictures.** Terrain, texture, relief map, poster and stills are all computed from Mapzen/AWS Terrarium
 elevation tiles in `scripts/`; five free-licence Unsplash photographs open at the camps (see ASSETS.md).

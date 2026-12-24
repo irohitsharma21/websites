@@ -7,7 +7,7 @@
   font-size: 14vw; font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; text-transform: uppercase; white-space: nowrap;
   color: var(--ink); will-change: transform;
 }
-.giant span { display: block; }
+.giant > span { display: block; }
 .track {
   display: flex; gap: clamp(12px, 2.6vw, 40px); height: 46vh; min-height: 260px; width: max-content; max-width: none;
   padding: 0 var(--gutter); will-change: transform;
@@ -33,20 +33,29 @@
 .info span:first-child { max-width: 26rem; }
 .years { font-weight: 500; opacity: 0.8; font-variant-numeric: tabular-nums; }
 
-.run[data-live] { height: calc(100svh + var(--travel, 0px) * 0.5); }
+.run[data-live] { height: calc(100svh + var(--travel, 0px) * 0.4); }
 /* clip, not hidden: a clipped box cannot be scrolled sideways by focus or find-in-page */
-.run[data-live] .pin { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; overflow: clip; }
-.run[data-live] .giant { position: absolute; left: 0; top: 13svh; margin: 0; padding: 0 2.5vw; }
-.run[data-live] .track { position: absolute; left: 0; bottom: 19svh; height: 46svh; padding-left: 58vw; }
-.run[data-live] .info { position: absolute; left: 0; right: 0; bottom: max(14px, 2.6svh); padding-top: 0; }
+.run[data-live] .pin {
+  position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding: 8svh 0 max(14px, 2.6svh);
+}
+.run[data-live] .giant {
+  display: flex; flex-direction: column; align-items: flex-start; width: auto; margin: 0; padding: 0 var(--gutter);
+  font-size: var(--tfs, 20vw); will-change: auto;
+}
+.run[data-live] .giant > span { will-change: transform; }
+.run[data-live] .track { position: relative; height: auto; min-height: 0; margin: calc(var(--tfs, 0px) * 0.07) 0 34px; padding: 0 var(--gutter); }
+.run[data-live] .info { padding-top: 0; }
 
 @media (min-width: 760px) {
   .giant { font-size: 7.6vw; }
-  .giant span { display: inline; }
+  .giant > span { display: inline-block; }
+  .run:not([data-live]) .giant:not([data-joined]) > span + span { margin-left: 0.2em; }
   .track { height: 56vh; }
-  .run[data-live] .giant { top: 12svh; }
-  .run[data-live] .giant span { display: block; }
-  .run[data-live] .track { height: 56svh; bottom: 13svh; padding-left: 50vw; }
+  .run[data-live] { height: calc(100svh + var(--travel, 0px) * 0.5); }
+  .run[data-live] .pin { padding: 6svh 0 4svh; }
+  .run[data-live] .giant { flex-direction: row; align-items: baseline; column-gap: 0.2em; }
+  .run[data-live] .giant[data-joined] { column-gap: 0; }
+  .run[data-live] .giant > span { display: block; }
   .info { grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; font-size: 1.125rem; }
-  .run[data-live] .info { bottom: 4svh; }
 }

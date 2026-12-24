@@ -17,7 +17,7 @@ export const R = route as unknown as RouteData
 
 export interface Stop { name: string; alt: number; day: string; text: string; photo?: string; photoAlt?: string }
 export const STOPS: Stop[] = [
-  { name: 'Jobra', alt: 2860, day: 'The road ends here', text: 'An hour from Manali. Rucksacks on. The Hamta nala is loud on your right and stays there for two days.' },
+  { name: 'Jobra', alt: 2860, day: 'The road ends here', text: 'An hour from Manali. Rucksacks on. The Hamta nala is loud beside you and stays there for two days.' },
   { name: 'Chika', alt: 3100, day: 'Day 1 · 3 km · 2 hours', text: 'A short first day on purpose. Birch, then a wide meadow with the stream braided through it.', photo: 'photos/valley', photoAlt: 'Trekkers seen from behind, walking up a green Himachal valley beside a white stream' },
   { name: 'Balu ka Ghera', alt: 3780, day: 'Day 2 · 8 km · 5 hours', text: 'One cold crossing at Jwara, boots off. Camp is the sandy flat right under the pass.', photo: 'photos/night', photoAlt: 'A lit tent under the Milky Way at a high camp' },
   { name: 'Hampta Pass', alt: 4270, day: 'Day 3 · on top by 9 am', text: 'Green behind you, brown and bare in front. This is us paar: the other side.', photo: 'photos/pass', photoAlt: 'Small figures crossing a snowfield below a rock tower and a glacier' },

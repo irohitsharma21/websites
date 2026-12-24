@@ -188,7 +188,7 @@ export const treks: Trek[] = [
     startTown: 'Rishikesh',
     blurb: 'A monsoon trek on purpose: the valley flowers only when it rains. Paved mule paths, lodge stays in Ghangaria, and one steep day to the lake at Hemkund.',
     itinerary: [
-      { title: 'Rishikesh → Joshimath by road', km: 0, hours: 9, altM: 1875, note: 'Up the Alaknanda past the five prayags. Landslides can add hours in the monsoon, so we start by 6 am.' },
+      { title: 'Rishikesh → Joshimath by road', km: 0, hours: 9, altM: 1875, note: 'Up the Ganga and then the Alaknanda, past four of the five prayags. Landslides can add hours in the monsoon, so we start by 6 am.' },
       { title: 'Joshimath → Pulna → Ghangaria', km: 10, hours: 5, altM: 3050, note: 'A short drive to Pulna, then a stone-paved climb beside the Lakshman Ganga to the lodges at Ghangaria.' },
       { title: 'Ghangaria → Valley of Flowers → Ghangaria', km: 8, hours: 6, altM: 3050, highM: 3500, note: 'The park gate opens at 7 am. We walk as far as the Pushpawati river bed and must be out by 5 pm.' },
       { title: 'Ghangaria → Hemkund Sahib → Ghangaria', km: 12, hours: 8, altM: 3050, highM: 4329, note: 'A steep 1,300 m climb on steps to the gurudwara and the lake. Brahma kamal grows by the path near the top.' },

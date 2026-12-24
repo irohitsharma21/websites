@@ -70,6 +70,7 @@
 }
 @media (hover: hover) { .frame:hover .num::after { transform: scaleX(1); } }
 .frame:focus-visible .num::after { transform: scaleX(1); }
+.sheet[data-full] .tail { display: none; }
 .tail { position: relative; flex: 1000 1 0px; min-width: 0; overflow: hidden; background: var(--film); }
 
 .mark {

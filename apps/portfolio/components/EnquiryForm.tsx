@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
-import { kinds } from '../content/site'
+import { kindOf, kinds } from '../content/site'
 import { series } from '../content/frames'
 import f from './EnquiryForm.module.css'
 
@@ -28,9 +28,12 @@ export default function EnquiryForm() {
   const done = useRef<HTMLDivElement>(null)
   const { set } = form
 
-  // /enquire/?about=hands starts the message for that series.
+  // /enquire/?about=hands starts the message for that series; ?kind=wedding chooses the kind of work.
   useEffect(() => {
-    const about = new URLSearchParams(window.location.search).get('about')
+    const q = new URLSearchParams(window.location.search)
+    const about = q.get('about')
+    const kind = kindOf(q.get('kind'))
+    if (kind) set('kind', kind)
     const sr = series.find((x) => x.id === about)
     if (sr) set('message', `I saw “${sr.name}” on your sheet and would like to talk about something similar. `)
   }, [set])
@@ -64,8 +67,8 @@ export default function EnquiryForm() {
     form.errors[name] ? (
       <p className={f.err} id={`f-${name}-error`} role="alert">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <path d="M8 1.5 15 14H1z" fill="#000" />
-          <path d="M8 6v4M8 11.6v.4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M8 1.5 15 14H1z" fill="#fff" />
+          <path d="M8 6v4M8 11.6v.4" stroke="#000" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
         {form.errors[name]}
       </p>
@@ -105,7 +108,7 @@ export default function EnquiryForm() {
               ))}
             </select>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M3 6l5 5 5-5" fill="none" stroke="#000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           {err('kind')}

@@ -4,7 +4,8 @@ import { frameById, frames, srcSet, type SeriesId } from '../content/frames'
 import { reducedMotion } from '../lib/fit'
 import r from './Runs.module.css'
 
-/** Each series is one pinned run: big pictures travel one way as you scroll, the title in giant type travels the other. */
+/** Each series is one pinned run: big pictures travel left as you scroll, and the two halves of the title, always whole,
+ *  part until they reach the two edges of the screen. */
 const RUNS: { id: SeriesId; lines: string[]; years: string; line: string; pics: string[] }[] = [
   { id: 'offseason', lines: ['Off-', 'season'], years: '2021–2026', line: 'Hill towns between the last tourist and the first snow.', pics: ['offseason-05', 'offseason-01', 'offseason-03', 'offseason-02', 'offseason-08'] },
   { id: 'hands', lines: ['Hands', 'at work'], years: '2022–2026', line: 'Workshops where things are still made by hand. No faces, by agreement.', pics: ['hands-06', 'hands-01', 'hands-03', 'hands-02', 'hands-05'] },
@@ -37,9 +38,9 @@ export default function Runs() {
       el,
       track: el.querySelector<HTMLElement>('[data-track]')!,
       title: el.querySelector<HTMLElement>('[data-title]')!,
+      words: [...el.querySelectorAll<HTMLElement>('[data-title] > span')],
+      room: [] as number[],
       travel: 0,
-      slide: 0,
-      x: 0,
       p: 0,
       first: true,
     }))
@@ -50,12 +51,20 @@ export default function Runs() {
       const vw = box.clientWidth
       for (const o of runs) {
         o.el.dataset.live = ''
-        // the title fills the width: set its size from its own measured width
-        const fs = parseFloat(getComputedStyle(o.title).fontSize)
-        const w = o.title.scrollWidth
-        if (w) o.title.style.fontSize = `${Math.min((fs * vw * 0.95) / w, vw * 0.235).toFixed(1)}px`
+        // the title is set from its own measured width, so that all of it is on the screen from the first picture to the last
+        const st = getComputedStyle(o.title)
+        const avail = o.title.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight)
+        const oneLine = st.flexDirection === 'row'
+        const fs = parseFloat(st.fontSize)
+        const gap = oneLine ? parseFloat(st.columnGap) || 0 : 0
+        const ws = o.words.map((w) => w.offsetWidth)
+        const natural = oneLine ? ws.reduce((a, w) => a + w, 0) + gap * (ws.length - 1) : Math.max(...ws)
+        if (!natural) continue
+        const k = Math.min((avail * (oneLine ? 0.9 : 1)) / natural, (vw * 0.235) / fs, (vh * (oneLine ? 0.27 : 0.15)) / fs)
+        o.el.style.setProperty('--tfs', `${(fs * k).toFixed(1)}px`)
+        // on one line the last word has the spare width to cross; on two lines the shorter line does
+        o.room = ws.map((w, i) => (oneLine ? (i === ws.length - 1 ? avail - natural * k : 0) : Math.max(0, avail - w * k)))
         o.travel = Math.max(0, o.track.scrollWidth - vw)
-        o.slide = vw * 0.78
         o.el.style.setProperty('--travel', `${Math.round(o.travel)}px`)
       }
       kick()
@@ -76,8 +85,9 @@ export default function Runs() {
         if (Math.abs(target - o.p) > 0.0004) moving = true
         else o.p = target
         o.track.style.transform = `translate3d(${(-o.p * o.travel).toFixed(1)}px,0,0)`
-        // the title is whole as the run begins, then leaves to the right while the pictures cross it to the left
-        o.title.style.transform = `translate3d(${((o.p - 0.1) * o.slide).toFixed(1)}px,0,0)`
+        o.words.forEach((w, i) => {
+          w.style.transform = o.room[i] > 1 ? `translate3d(${(o.p * o.room[i]).toFixed(1)}px,0,0)` : ''
+        })
       }
       if (moving) raf = requestAnimationFrame(step)
     }
@@ -130,11 +140,11 @@ export default function Runs() {
         return (
           <section key={run.id} className={r.run} data-run aria-labelledby={`run-${run.id}`}>
             <div className={r.pin}>
-              <h2 className={r.giant} id={`run-${run.id}`} data-title>
+              <h2 className={r.giant} id={`run-${run.id}`} data-title data-joined={run.lines[0].endsWith('-') ? '' : undefined}>
                 {run.lines.map((l, i) => (
                   <span key={l}>
                     {l}
-                    {i < run.lines.length - 1 && !l.endsWith('-') ? ' ' : ''}
+                    {i < run.lines.length - 1 && !l.endsWith('-') ? <span className="vh"> </span> : null}
                   </span>
                 ))}
               </h2>
@@ -142,7 +152,7 @@ export default function Runs() {
                 {run.pics.map((id, i) => {
                   const f = frameById(id)!
                   const ar = f.w / f.h
-                  const sizes = `(max-width: 759px) ${Math.round(46 * ar)}vh, ${Math.round(56 * ar)}vh`
+                  const sizes = `(max-width: 759px) ${Math.round(56 * ar)}vh, ${Math.round(58 * ar)}vh`
                   return (
                     <a
                       key={id}

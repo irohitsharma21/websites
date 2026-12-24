@@ -55,4 +55,12 @@
 
 /* 404 */
 .lost { display: grid; gap: 20px; justify-items: start; padding-bottom: 20px; }
-.blank { width: min(100%, 420px); margin-top: 8px; }
+.lost .title { font-size: 13.4vw; text-transform: uppercase; letter-spacing: -0.06em; line-height: 0.86; max-width: none; }
+.blank { width: 100%; height: auto; margin-top: 8px; }
+@media (min-width: 760px) {
+  .lost { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 40px; }
+  .lost .title { grid-column: 1 / -1; font-size: 10.2vw; }
+  .blank { grid-row: 2 / span 2; }
+  .lost a { align-self: start; }
+  .lost p { align-self: end; font-size: 1.25rem; font-weight: 600; }
+}

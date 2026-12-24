@@ -1,28 +1,44 @@
 .h2 { font-size: clamp(38px, 7.4vw, 104px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
 
-/* dates: an orange field, the departures run sideways */
-.dates { background: var(--tent); color: var(--ink); padding: clamp(56px, 9vw, 130px) 0 clamp(48px, 7vw, 100px); overflow: hidden; }
-.datesTop { padding: 0 var(--gut); display: grid; gap: 22px; }
-.datesH { font-size: clamp(60px, 15.5vw, 240px); font-weight: 800; font-variation-settings: 'wdth' 78; letter-spacing: -0.05em; line-height: 0.82; }
-.price { display: grid; gap: 8px; align-content: end; }
-.priceNum { font-size: clamp(54px, 9vw, 132px); font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: -0.04em; line-height: 0.85; }
-.priceSub { font-size: 17px; font-weight: 600; max-width: 30ch; line-height: 1.3; }
-.run { margin-top: clamp(32px, 5vw, 64px); display: flex; gap: 12px; padding: 0 var(--gut) 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* dates: a tent-orange dawn over the two summits south of the pass. Three layers, each at its own pace. */
+.dates { background: #0a2a3a; color: #fff; }
+.scene { position: relative; background: var(--tent); overflow: clip; view-timeline: --scene block; }
+.datesH { padding: clamp(56px, 5.4vw, 96px) var(--gut) 0; font-size: 26.4vw; font-weight: 800; font-variation-settings: 'wdth' 78; letter-spacing: -0.018em; line-height: 0.84; color: var(--ink); }
+.keep { white-space: nowrap; }
+.range { position: relative; width: 215vw; margin: -2vw 0 0 -60vw; aspect-ratio: 2400 / 1350; }
+.range::after { content: ''; position: absolute; inset: 40% 0 -2px; background: linear-gradient(0deg, #0a2a3a 0%, rgba(10, 42, 58, 0.93) 26%, rgba(10, 42, 58, 0.5) 60%, rgba(10, 42, 58, 0)); }
+.far, .near { position: absolute; inset: 0; }
+.range img { width: 100%; height: auto; }
+.summit { position: absolute; transform: translate(-50%, 24px); padding-top: 0; text-align: center; font-size: 15.5px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; color: #fff; text-shadow: 0 0 10px rgba(50, 22, 16, 0.75); }
+.summit::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 4px); width: 2px; height: 16px; margin-left: -1px; background: #fff; }
+.summit span { display: block; }
+.price { position: absolute; inset: auto var(--gut) clamp(8px, 2vw, 24px); display: grid; gap: 8px; }
+.priceNum { font-size: clamp(76px, 10.5vw, 168px); font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: 0; line-height: 0.85; }
+.priceSub { font-size: 17px; font-weight: 600; max-width: 32ch; line-height: 1.3; }
+.sceneNote { font-size: 14.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.82); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .datesH { animation: drift linear both; --from: 90px; --to: -14px; animation-timeline: --scene; animation-range: cover 0% cover 70%; }
+    .far { animation: drift linear both; --from: 190px; --to: 0px; animation-timeline: --scene; animation-range: cover 0% cover 60%; }
+    .near { animation: drift linear both; --from: 110px; --to: 0px; animation-timeline: --scene; animation-range: cover 0% cover 60%; }
+  }
+}
+@keyframes drift { from { transform: translate3d(0, var(--from), 0); } to { transform: translate3d(0, var(--to), 0); } }
+.run { margin: 0; display: flex; gap: 12px; padding: clamp(28px, 4vw, 56px) var(--gut) 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .run::-webkit-scrollbar { display: none; }
-.run li { flex: none; scroll-snap-align: start; opacity: 0; transform: translate3d(90px, 0, 0); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--n) * 0.07s); }
+.run li { flex: none; display: grid; scroll-snap-align: start; opacity: 0; transform: translate3d(90px, 0, 0); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--n) * 0.07s); }
 .run[data-seen='true'] li { opacity: 1; transform: none; }
-.dep { display: grid; grid-template-rows: auto auto auto 1fr auto; width: clamp(214px, 22vw, 300px); min-height: clamp(300px, 30vw, 400px); padding: 18px 18px 16px; background: #0a2a3a; color: #fff; text-decoration: none; border-radius: var(--r); transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.5s var(--ease); }
-.depSat { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.8); transition: color 0.35s var(--ease); }
+.dep { display: grid; grid-template-rows: auto auto auto 1fr auto; width: clamp(214px, 22vw, 300px); min-height: clamp(300px, 30vw, 400px); padding: 18px 18px 16px; background: var(--tent); color: var(--ink); text-decoration: none; border-radius: var(--r); transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.5s var(--ease); }
+.depSat { font-size: 15px; font-weight: 600; transition: color 0.35s var(--ease); }
 .depD { font-size: clamp(120px, 13vw, 190px); font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: -0.025em; line-height: 0.84; margin-top: 6px; }
-.depM { font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--tent); transition: color 0.35s var(--ease); }
+.depM { font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; transition: color 0.35s var(--ease); }
 .depEnd { margin-top: 14px; font-size: 15px; font-weight: 600; align-self: start; }
-.depNote { font-size: 15px; color: rgba(255, 255, 255, 0.8); line-height: 1.3; transition: color 0.35s var(--ease); }
-.depGo { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.28); display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 16px; transition: border-color 0.35s var(--ease); }
+.depNote { font-size: 15px; font-weight: 500; line-height: 1.3; transition: color 0.35s var(--ease); }
+.depGo { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(15, 32, 41, 0.45); display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 16px; transition: border-color 0.35s var(--ease); }
 .depGo svg { transition: transform 0.5s var(--ease); }
 .dep:active { transform: scale(0.98); }
-.own { grid-template-rows: auto 1fr auto auto; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
-.own .depSat, .own .depNote { color: var(--ink); }
-.own .depGo { border-color: rgba(15, 32, 41, 0.5); }
+.own { grid-template-rows: auto 1fr auto auto; background: transparent; color: #fff; box-shadow: inset 0 0 0 3px var(--tent); }
+.own .depGo { border-color: rgba(255, 255, 255, 0.4); }
 .ownBig { margin-top: 10px; font-size: clamp(50px, 5.4vw, 78px); font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: -0.045em; line-height: 0.86; }
 
 /* days: night blue, the map draws itself */
@@ -51,41 +67,65 @@
 .fact dt { font-weight: 800; font-variation-settings: 'wdth' 78; font-size: clamp(34px, 4vw, 54px); letter-spacing: -0.035em; line-height: 0.95; }
 .fact dd { color: var(--ink-2); max-width: 44ch; }
 
-/* other treks: altitude first, the row floods orange */
-.treks { background: var(--snow); padding: clamp(64px, 10vw, 150px) 0; }
-.rows { margin-top: clamp(24px, 4vw, 56px); border-top: 2px solid var(--ink); }
-.row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: center; padding: 16px 0 18px; border-bottom: 1px solid var(--line-2); text-decoration: none; color: var(--ink); background: linear-gradient(var(--tent), var(--tent)) no-repeat 0 100% / 100% 0; transition: background-size 0.5s var(--ease), padding 0.5s var(--ease); }
-.row small { display: block; font-size: 14.5px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; margin-top: 3px; transition: color 0.3s var(--ease); }
-.rowAlt { grid-row: span 3; font-size: clamp(60px, 17vw, 84px); font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: -0.05em; line-height: 0.84; min-width: 3.1ch; }
-.rowAlt small { display: inline; font-size: 17px; font-weight: 700; margin-left: 3px; }
-.rowName { font-size: 23px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-.rowMeta { font-size: 15.5px; font-weight: 600; }
-.rowMeta small { display: none; }
-.rowPrice { font-size: 17px; font-weight: 700; }
-.rowPrice small { display: inline; }
-.rowGo { display: none; }
-.row:active { background-size: 100% 100%; }
+/* other treks: six skies edge to edge; each altitude climbs from behind its own ridge */
+.treks { background: var(--snow); padding: clamp(64px, 9vw, 130px) 0; }
+.treksTop { display: grid; gap: 16px 40px; align-items: end; }
+.treksTop p { font-size: 18px; font-weight: 500; line-height: 1.4; max-width: 40ch; color: var(--ink-2); }
+.posters { margin-top: clamp(26px, 4vw, 56px); display: grid; overflow: clip; }
+.posters li { container-type: inline-size; }
+.poster { position: relative; display: block; height: 142cqw; overflow: clip; background: linear-gradient(var(--sky) 55%, var(--low) 55%); color: #fff; text-decoration: none; view-timeline: --poster block; }
+.alt { position: absolute; left: 4cqw; right: 0; top: 5cqw; font-size: 46cqw; font-weight: 800; font-variation-settings: 'wdth' 75; letter-spacing: -0.012em; line-height: 0.8; white-space: nowrap; }
+.alt small { font-size: 9cqw; letter-spacing: 0; margin-left: 1.5cqw; }
+.ground { position: absolute; left: 0; right: 0; top: var(--top); height: 100cqw; }
+.ground img { width: 100%; height: 100%; transform-origin: 50% 30%; transition: transform 1.2s var(--ease); }
+.ground::after { content: ''; position: absolute; inset: 50% 0 -60cqw; background: linear-gradient(180deg, transparent, var(--low) 34cqw); }
+.pTxt { position: absolute; inset: auto 5cqw 5.5cqw; display: grid; gap: 5px; }
+.pName { font-size: clamp(38px, 10.6cqw, 60px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
+.pWhere { font-size: 17px; font-weight: 600; }
+.pMeta { margin-top: 6px; font-size: 15.5px; line-height: 1.4; }
+.pPrice { margin-top: 12px; padding-top: 13px; border-top: 2px solid rgba(255, 255, 255, 0.7); display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 700; }
+.pPrice svg { transition: transform 0.5s var(--ease); }
+.poster:focus-visible { outline: 3px solid #fff; outline-offset: -7px; box-shadow: inset 0 0 0 4px var(--ink); border-radius: 0; }
+.poster:active .ground img { transform: scale(1.05); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .alt { animation: climb linear both; animation-timeline: --poster; animation-range: entry 20% cover 38%; }
+  }
+}
+@keyframes climb { from { transform: translate3d(0, 52cqw, 0); } to { transform: none; } }
 
 /* last word */
 .cta { position: relative; min-height: min(92svh, 860px); display: grid; align-items: end; color: #fff; overflow: hidden; background: #0a2a3a; }
 .ctaPic, .ctaPic picture, .ctaPic img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ctaPic img { object-fit: cover; }
-@media (max-width: 899px) { .ctaPic img { object-position: 80% 50%; } }
 .ctaPic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4, 20, 30, 0.86) 0%, rgba(4, 20, 30, 0.2) 58%, rgba(4, 20, 30, 0) 100%); }
 .ctaIn { position: relative; padding: 0 0 clamp(36px, 6vw, 84px); display: grid; gap: 26px; justify-items: start; }
 .ctaH { font-size: clamp(52px, 12vw, 190px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.84; }
+@media (max-width: 899px) {
+  /* on a phone the words stand in the sky, above the valley */
+  .cta { min-height: min(84svh, 720px); align-items: stretch; }
+  .ctaPic img { object-position: 46% 50%; }
+  .ctaPic::after { background: linear-gradient(180deg, rgba(4, 24, 44, 0.82) 0%, rgba(4, 24, 44, 0.55) 38%, rgba(4, 24, 44, 0) 62%); }
+  .ctaIn { padding-top: 34px; align-content: space-between; }
+  .ctaH { font-size: clamp(64px, 18.4vw, 130px); }
+}
 .ctaBtn { min-height: 60px; padding: 0 28px; font-size: 19px; }
 
 @media (min-width: 760px) {
-  .datesTop { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 40px; }
-  .row { grid-template-columns: clamp(190px, 21vw, 320px) minmax(0, 1.4fr) minmax(0, 1.1fr) 150px 34px; padding: 18px 16px 20px; }
-  .rowAlt { grid-row: auto; font-size: clamp(72px, 8.6vw, 132px); }
-  .rowName { font-size: clamp(24px, 2.5vw, 36px); }
-  .rowMeta small { display: block; }
-  .rowPrice { text-align: right; }
-  .rowGo { display: block; justify-self: end; transition: transform 0.5s var(--ease); }
+  .datesH { font-size: 15.2vw; white-space: nowrap; }
+  .range { width: 100%; margin: -2.2vw 0 0; aspect-ratio: 2400 / 1240; }
+  .range::after { inset: 46% 0 -2px; }
+  .summit { font-size: 17px; }
+  .price { grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 28px; }
+  .sceneNote { max-width: 28ch; text-align: right; }
+  .treksTop { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 }
+@media (min-width: 700px) { .posters { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .posters { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1000px) {
+  .datesH { font-size: 15.6vw; }
+  .summit { transform: translate(-50%, 36px); }
+  .summit::before { height: 28px; }
   .run { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; overflow: visible; padding-bottom: 0; }
   .run li { transform: translate3d(0, 70px, 0); }
   .dep { width: auto; height: 100%; }
@@ -100,15 +140,10 @@
 }
 @media (hover: hover) {
   .dep:hover { background: #fff; color: var(--ink); transform: translateY(-6px); }
-  .dep:hover .depSat, .dep:hover .depNote { color: var(--ink-3); }
   .dep:hover .depM { color: var(--tent-ink); }
   .dep:hover .depGo { border-color: var(--line-2); }
   .dep:hover .depGo svg { transform: translateX(6px); }
-  .own:hover { background: var(--ink); color: #fff; }
-  .own:hover .depSat, .own:hover .depNote { color: rgba(255, 255, 255, 0.86); }
-  .own:hover .depGo { border-color: rgba(255, 255, 255, 0.3); }
-  .row:hover { background-size: 100% 100%; padding-left: 28px; }
-  .row:hover small { color: var(--ink); }
-  .row:hover .rowGo { transform: translateX(6px); }
+  .poster:hover .ground img { transform: scale(1.06); }
+  .poster:hover .pPrice svg { transform: translateX(6px); }
 }
 @media (prefers-reduced-motion: reduce) { .run li { opacity: 1; transform: none; } .crewPic { clip-path: none; } .crewPic img { transform: none; } }

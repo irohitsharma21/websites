@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import Hero from '../components/Hero'
@@ -15,8 +14,9 @@ const Arrow = () => (
 )
 
 // One picture for each kind of work she takes on (stock, credited like every other frame).
-const pics = ['before-05', 'hands-02', 'hands-03', 'hands-08']
-const SIZES = '(max-width: 759px) 46vw, 24vw'
+const pics = ['before-04', 'hands-02', 'hands-03', 'hands-08']
+const at = ['50% 38%', '50% 40%', '40% 50%', '50% 50%']
+const SIZES = '(max-width: 899px) 110vw, 85vh'
 
 export default function Home() {
   return (
@@ -29,22 +29,28 @@ export default function Home() {
         <h2 id="book-h" className={h.h2}>
           Book her
         </h2>
-        <ul className={h.cards}>
+        <ul className={h.doors}>
           {commissions.map((c, i) => {
             const f = frameById(pics[i])!
             return (
-              <li key={c.name} className={h.card} style={{ '--k': i } as CSSProperties}>
-                <div className={h.cardPic} style={{ backgroundColor: f.color }}>
+              <li key={c.name} className={h.door} style={{ backgroundColor: f.color }}>
+                <Link href={`/enquire/?kind=${c.id}`} className={h.way} data-cursor="Ask">
                   <picture>
                     <source type="image/avif" srcSet={srcSet(f, 'avif')} sizes={SIZES} />
                     <source type="image/webp" srcSet={srcSet(f, 'webp')} sizes={SIZES} />
-                    <img src={`${f.src}-640.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" />
+                    <img src={`${f.src}-1080.webp`} alt="" width={f.w} height={f.h} loading="lazy" decoding="async" style={{ objectPosition: at[i] }} />
                   </picture>
-                </div>
-                <h3>{c.name}</h3>
-                <p className={h.price}>
-                  <strong>{formatINR(c.price)}</strong> {c.unit}
-                </p>
+                  <span className={h.words}>
+                    <strong className={h.job}>{c.name}</strong>
+                    <span className={h.price}>
+                      <b>{formatINR(c.price)}</b> {c.unit}
+                    </span>
+                    <span className={h.what}>{c.what}</span>
+                    <span className={h.go}>
+                      Ask about a date <Arrow />
+                    </span>
+                  </span>
+                </Link>
               </li>
             )
           })}

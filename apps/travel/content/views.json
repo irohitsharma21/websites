@@ -1,0 +1,60 @@
+{
+  "pass": {
+    "az": 150,
+    "camH": 4870,
+    "target": 4270,
+    "marks": {
+      "Hampta Pass": {
+        "x": 0.497,
+        "y": 0.6835,
+        "km": 1.6,
+        "dem": 4529,
+        "seen": false
+      },
+      "Indrasan": {
+        "x": 0.421,
+        "y": 0.1088,
+        "km": 9.7,
+        "dem": 6146,
+        "seen": true
+      },
+      "Deo Tibba": {
+        "x": 0.6117,
+        "y": 0.1538,
+        "km": 10.8,
+        "dem": 6004,
+        "seen": true
+      }
+    }
+  },
+  "bhrigu-lake": {
+    "az": 128,
+    "camH": 4488,
+    "target": 4158
+  },
+  "beas-kund": {
+    "az": 232,
+    "camH": 4499,
+    "target": 3599
+  },
+  "pin-bhaba-pass": {
+    "az": 225,
+    "camH": 5154,
+    "target": 4734
+  },
+  "markha-valley": {
+    "az": 232,
+    "camH": 5685,
+    "target": 5265
+  },
+  "kedarkantha": {
+    "az": 72,
+    "camH": 4132,
+    "target": 3802
+  },
+  "valley-of-flowers": {
+    "az": 78,
+    "camH": 4582,
+    "target": 4162
+  }
+}

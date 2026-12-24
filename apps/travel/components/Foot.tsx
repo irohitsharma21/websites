@@ -28,7 +28,7 @@ export function Foot() {
           <a className={s.concept} href={c.href} title={c.title}>{c.label}</a>
           <span> · {c.disclosure}</span>
         </p>
-        <p>Terrain: Mapzen / AWS open elevation tiles (SRTM and others). No boundaries are shown on any map.</p>
+        <p>The camp photographs are illustrative Himalayan scenes from Unsplash, not pictures of the exact camps. Terrain: Mapzen / AWS open elevation tiles (SRTM and others). No boundaries are shown on any map.</p>
       </div>
     </footer>
   )

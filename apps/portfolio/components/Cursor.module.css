@@ -8,5 +8,6 @@
 }
 .cursor span::before { content: attr(data-w); }
 .cursor[data-word] span::before { content: 'Open'; }
+.cursor[data-word='Ask'] span::before { content: 'Ask'; }
 .cursor[data-on] span { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .cursor span { transition: none; } }

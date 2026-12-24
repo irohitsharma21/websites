@@ -17,7 +17,20 @@ const HAZE = '#d3e4ee'
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 
+/** Hand the thread back between heavy steps, so building the scene never holds up a tap or a scroll. */
+const breathe = () => new Promise<void>((done) => setTimeout(done, 0))
+
 async function loadTexture(size: number): Promise<THREE.Texture> {
+  try {
+    // decoded off the main thread
+    const res = await fetch(`/terrain/color-${size}.avif`)
+    if (!res.ok) throw new Error('texture')
+    const bmp = await createImageBitmap(await res.blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
+    const t = new THREE.Texture(bmp)
+    t.flipY = false
+    t.needsUpdate = true
+    return t
+  } catch { /* an older browser: the ordinary way */ }
   const loader = new THREE.TextureLoader()
   try {
     return await loader.loadAsync(`/terrain/color-${size}.avif`)
@@ -53,6 +66,7 @@ export async function createFlight(canvas: HTMLCanvasElement, opts: { high: bool
     return mix(mix(H[k], H[k + 1], a), mix(H[k + gw], H[k + gw + 1], a), b)
   }
 
+  await breathe()
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setClearColor(0x000000, 0)
   const DPR = Math.min(window.devicePixelRatio || 1, opts.high ? 1.75 : 1.5)
@@ -60,6 +74,7 @@ export async function createFlight(canvas: HTMLCanvasElement, opts: { high: bool
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(46, 1, 0.05, 90)
 
+  await breathe()
   // tiling noise: fine grain up close, and (sampled very large) the drifting cloud shadow
   const DN = 256, dd = new Uint8Array(DN * DN * 4)
   const hsh = (x: number, y: number) => { let h = (x * 374761393 + y * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295 }
@@ -67,11 +82,14 @@ export async function createFlight(canvas: HTMLCanvasElement, opts: { high: bool
     const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy)
     return mix(mix(hsh(xi % p, yi % p), hsh((xi + 1) % p, yi % p), u), mix(hsh(xi % p, (yi + 1) % p), hsh((xi + 1) % p, (yi + 1) % p), u), v)
   }
-  for (let y = 0; y < DN; y++) for (let x = 0; x < DN; x++) {
+  for (let y = 0; y < DN; y++) {
+    if (y % 64 === 63) await breathe()
+    for (let x = 0; x < DN; x++) {
     const n = 0.42 * vno(x / 32, y / 32, 8) + 0.33 * vno(x / 12.8 + 3, y / 12.8 + 7, 20) + 0.25 * vno(x / 4 + 11, y / 4 + 5, 64)
     const k = (y * DN + x) * 4
     dd[k] = dd[k + 1] = dd[k + 2] = Math.round(clamp(n, 0, 1) * 255)
     dd[k + 3] = 255
+    }
   }
   const detail = new THREE.DataTexture(dd, DN, DN, THREE.RGBAFormat)
   detail.wrapS = detail.wrapT = THREE.RepeatWrapping
@@ -82,6 +100,7 @@ export async function createFlight(canvas: HTMLCanvasElement, opts: { high: bool
 
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = Math.min(opts.high ? 8 : 4, renderer.capabilities.getMaxAnisotropy())
+  await breathe()
   const geo = new THREE.PlaneGeometry(SX, SZ, gw - 1, gh - 1)
   geo.rotateX(-Math.PI / 2)
   const pos = geo.attributes.position as THREE.BufferAttribute
@@ -114,6 +133,7 @@ export async function createFlight(canvas: HTMLCanvasElement, opts: { high: bool
   })
   scene.add(new THREE.Mesh(geo, terrainMat))
 
+  await breathe()
   // route: raw line for the ribbon, a heavily smoothed one for the camera
   const rx = R.route.map((p) => p[0]), rz = R.route.map((p) => p[2])
   const cxs = smoothArr(rx, 10, 3), czs = smoothArr(rz, 10, 3)
@@ -258,6 +278,8 @@ export async function createFlight(canvas: HTMLCanvasElement, opts: { high: bool
   document.addEventListener('visibilitychange', onVis)
   const onLost = (e: Event) => { e.preventDefault(); dead = true; opts.onLost() }
   canvas.addEventListener('webglcontextlost', onLost)
+  // shaders are built by the driver in the background, then drawn
+  await renderer.compileAsync(scene, camera).catch(() => {})
   resize()
   request()
 

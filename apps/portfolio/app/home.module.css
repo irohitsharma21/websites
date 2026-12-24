@@ -3,32 +3,54 @@
   text-transform: uppercase; white-space: nowrap;
 }
 
-/* What she takes on: four pictures that are unveiled from below as they come up the screen. */
-.book { padding: clamp(84px, 13vw, 190px) var(--gutter) 0; }
-.cards { margin-top: clamp(20px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
-.card { display: grid; align-content: start; gap: 4px; }
-.cardPic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 10px; }
-.cardPic picture { position: absolute; inset: -8% 0; display: block; }
-.cardPic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-@media (hover: hover) { .card:hover .cardPic img { transform: scale(1.05); } }
-.card h3 { font-size: clamp(1.125rem, 1.7vw, 1.6rem); letter-spacing: -0.035em; line-height: 1.08; }
-.price { font-size: 1rem; line-height: 1.3; opacity: 0.92; }
-.price strong { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
-@media (min-width: 760px) {
-  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); }
-  .card:nth-child(even) { margin-top: clamp(28px, 5vw, 84px); }
+/* What she takes on: four tall pictures, edge to edge, that open like doors. Each leads to the form with that work chosen. */
+.book { padding: clamp(84px, 13vw, 190px) 0 0; }
+.book .h2 { padding: 0 var(--gutter); font-size: 18.9vw; margin-left: -0.035em; }
+.doors { margin-top: clamp(18px, 2.4vw, 36px); display: grid; gap: 3px; }
+.door { position: relative; overflow: hidden; overflow: clip; min-width: 0; }
+.way { position: relative; display: block; height: 66svh; min-height: 440px; max-height: 640px; color: #f4f2ec; text-decoration: none; overflow: hidden; overflow: clip; }
+.way picture { position: absolute; inset: 0; display: block; }
+.way img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease), filter 0.6s linear; }
+.way::after {
+  content: ''; position: absolute; inset: 30% 0 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0, rgba(0, 0, 0, 0.76) 42%, rgba(0, 0, 0, 0.3) 74%, rgba(0, 0, 0, 0));
+}
+.words { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.job { font-size: clamp(2rem, 9.4vw, 3.4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.92; text-wrap: balance; }
+.price { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.price b { font-weight: 800; font-size: 1.375rem; letter-spacing: -0.025em; }
+.what { font-size: 1.0625rem; line-height: 1.4; max-width: 27rem; }
+.go { display: flex; align-items: center; gap: 0.5em; margin-top: 4px; padding-top: 12px; border-top: 2px solid currentColor; font-weight: 700; }
+.go svg { width: 22px; height: 22px; flex: none; transition: transform 0.6s var(--ease); }
+.way:active img { transform: scale(0.99); }
+.way:focus-visible { outline-offset: -6px; }
+@media (hover: hover) { .way:hover .go svg { transform: translateX(6px); } }
+@media (min-width: 600px) and (max-width: 899px) { .doors { grid-template-columns: 1fr 1fr; } .job { font-size: 2.4rem; } }
+@media (min-width: 900px) {
+  .doors { display: flex; height: min(84svh, 860px); }
+  .door { flex: 1 1 0; transition: flex-grow 0.95s var(--ease); }
+  .way { height: 100%; max-height: none; }
+  .words { right: 20px; left: clamp(18px, 1.7vw, 30px); bottom: 26px; }
+  .job { font-size: clamp(1.7rem, 2.5vw, 3rem); max-width: 11ch; }
+}
+@media (min-width: 900px) and (hover: hover) {
+  /* one door is always open: the first, until the pointer or the keyboard opens another */
+  .doors:not(:has(.door:hover, .door:focus-within)) .door:first-child, .door:hover, .doors:not(:has(.door:hover)) .door:focus-within { flex-grow: 2.7; }
+  .what, .go { width: 27rem; opacity: 0; transition: opacity 0.25s linear; }
+  .way img { filter: brightness(0.82) saturate(0.85); }
+  .doors:not(:has(.door:hover, .door:focus-within)) .door:first-child :is(.what, .go),
+  .door:hover :is(.what, .go), .doors:not(:has(.door:hover)) .door:focus-within :is(.what, .go) { opacity: 1; transition: opacity 0.5s linear 0.3s; }
+  .doors:not(:has(.door:hover, .door:focus-within)) .door:first-child img, .door:hover img, .doors:not(:has(.door:hover)) .door:focus-within img { filter: none; }
 }
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .cardPic { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-    .cardPic picture { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-    @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-    @keyframes lift { from { transform: translateY(7%); } to { transform: translateY(-7%); } }
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .way picture { inset: -9% 0; animation: lift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes lift { from { transform: translateY(8%); } to { transform: translateY(-8%); } }
   }
 }
 
 /* The way in: two giant lines that close on each other. */
-.ask { padding: clamp(96px, 15vw, 220px) 0 clamp(8px, 2vw, 30px); overflow: hidden; }
+.ask { padding: clamp(96px, 15vw, 220px) 0 clamp(8px, 2vw, 30px); overflow: hidden; overflow: clip; }
 .askLink {
   display: block; padding: 0 var(--gutter); text-decoration: none; color: var(--ink);
   font-size: clamp(3.4rem, 15.6vw, 19rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; text-transform: uppercase; white-space: nowrap;
@@ -47,8 +69,8 @@
 .askNote a { display: inline-block; padding: 12px 0; font-weight: 700; text-decoration-thickness: 2px; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .l1 { animation: fromLeft linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .l2 { animation: fromRight linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .l1 { animation: fromLeft linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .l2 { animation: fromRight linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     @keyframes fromLeft { from { transform: translateX(-34%); } to { transform: none; } }
     @keyframes fromRight { from { transform: translateX(34%); } to { transform: none; } }
   }

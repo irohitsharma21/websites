@@ -40,11 +40,13 @@ export default function Credits() {
                       </span>
                       <span>
                         Photograph by{' '}
-                        <a href={`https://unsplash.com/@${f.user}`} target="_blank" rel="noopener noreferrer">
-                          {f.author}
-                        </a>
-                        .{' '}
-                        <a href={`https://unsplash.com/photos/${f.page}`} target="_blank" rel="noopener noreferrer" aria-label={`Original of frame ${f.n} on Unsplash (opens in a new tab)`}>
+                        <span style={{ whiteSpace: 'nowrap' }}>
+                          <a href={`https://unsplash.com/@${f.user}`} target="_blank" rel="noopener noreferrer">
+                            {f.author}
+                          </a>
+                          .
+                        </span>{' '}
+                        <a href={`https://unsplash.com/photos/${f.page}`} target="_blank" rel="noopener noreferrer" aria-label={`Original on Unsplash, frame ${f.n} (opens in a new tab)`}>
                           Original on Unsplash
                         </a>
                       </span>

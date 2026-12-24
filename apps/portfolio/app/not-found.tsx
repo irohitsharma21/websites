@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Frame not found' }
 export default function NotFound() {
   return (
     <div className={`${p.page} ${p.lost}`}>
-      <h1 className={p.title}>This frame was never exposed.</h1>
+      <h1 className={p.title}>This frame was never exposed</h1>
       <svg className={p.blank} viewBox="0 0 420 300" role="img" aria-label="An empty frame of film">
         <rect width="420" height="300" fill="#1c1c1b" />
         {Array.from({ length: 21 }, (_, i) => (
