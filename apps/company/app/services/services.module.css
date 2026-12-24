@@ -1,7 +1,7 @@
 .jump { margin-top: 24px; }
 .jump ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .jump a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 600; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
-.service .in { border-top: 1px solid var(--ink); padding-block: clamp(32px, 4.5vw, 64px); }
+.service .in { border-top: 1px solid var(--rule-strong); padding-block: clamp(32px, 4.5vw, 64px); }
 .service { scroll-margin-top: 12px; }
 .detail { display: grid; gap: clamp(22px, 2.6vw, 36px); }
 .intro { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.45; max-width: 36em; }
@@ -16,7 +16,7 @@
   .facts > div { grid-column: span 3; padding-right: 12px; }
   .facts > div:last-child { grid-column: span 2; }
 }
-.next { row-gap: 20px; border-top: 1px solid var(--ink); padding-top: clamp(32px, 4.5vw, 64px); }
+.next { row-gap: 20px; border-top: 1px solid var(--rule-strong); padding-top: clamp(32px, 4.5vw, 64px); }
 .next > div { display: grid; gap: 20px; color: var(--ink-2); }
 .next p { max-width: 32em; }
 .nextLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; color: var(--ink); }

@@ -21,17 +21,26 @@ export function HeroStage({ still }: { still?: ReactNode }) {
     const el = canvas.current
     const box = wrap.current
     if (!el || !box) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Reduced motion: the still picture is the poster; no 3D is loaded at all.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const phone = window.matchMedia('(max-width: 899px)').matches
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     let life: StillLife | null = null
     let dead = false
     let seen = true
+    let booted = false
 
-    const boot = () =>
+    // The still cut-out (with its own steam) is on screen from the first paint. The live scene takes over
+    // a few seconds later, or as soon as a mouse moves, so its set-up never competes with the page loading
+    // or with a first touch-scroll on a phone.
+    const boot = () => {
+      if (booted || dead) return
+      booted = true
+      window.removeEventListener('pointermove', boot)
       import('./scene')
         .then(({ createStillLife }) => {
           if (dead) return
-          life = createStillLife(el, { phone, still: reduce })
+          life = createStillLife(el, { phone, still: false })
           window.__tasalliPoster = () => life!.snapshot()
           setLive(true)
           if (seen && !document.hidden) life.start()
@@ -39,8 +48,9 @@ export function HeroStage({ still }: { still?: ReactNode }) {
         .catch(() => {
           /* no WebGL: the still picture and the type carry the poster */
         })
-    // after first paint, so the poster's type and colour are on screen before any 3D work begins
-    const idle = window.setTimeout(boot, 350)
+    }
+    const idle = window.setTimeout(boot, 3800)
+    if (fine) window.addEventListener('pointermove', boot, { passive: true, once: true })
 
     const io = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting
@@ -52,9 +62,8 @@ export function HeroStage({ still }: { still?: ReactNode }) {
     document.addEventListener('visibilitychange', onVis)
     const ro = new ResizeObserver(() => life?.resize())
     ro.observe(box)
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const onMove = (e: PointerEvent) => life?.pointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1)
-    if (fine && !reduce) window.addEventListener('pointermove', onMove, { passive: true })
+    if (fine) window.addEventListener('pointermove', onMove, { passive: true })
 
     return () => {
       dead = true
@@ -63,6 +72,7 @@ export function HeroStage({ still }: { still?: ReactNode }) {
       ro.disconnect()
       document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointermove', boot)
       life?.dispose()
       delete window.__tasalliPoster
     }
@@ -70,7 +80,13 @@ export function HeroStage({ still }: { still?: ReactNode }) {
 
   return (
     <div className={s.stage} ref={wrap} role="img" aria-label="A cup of chai, a paper token and a stethoscope">
-      {still && <div className={`${s.still} ${live ? s.stillOff : ''}`}>{still}</div>}
+      {still && (
+        <div className={`${s.still} ${live ? s.stillOff : ''}`}>
+          {still}
+          <span className={s.steam} />
+          <span className={`${s.steam} ${s.steam2}`} />
+        </div>
+      )}
       <canvas ref={canvas} className={`${s.canvas} ${live ? s.canvasOn : ''}`} aria-hidden />
       <TokenBoard />
     </div>

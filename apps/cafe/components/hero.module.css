@@ -400,13 +400,13 @@
   }
   .clock {
     /* never taller than the room above the statement, so the words always sit on the plain colour */
-    font-size: max(10rem, min(31vw, calc(125svh - 589px)));
+    font-size: max(10rem, min(31vw, calc(129svh - 652px)));
     top: -0.02em;
     left: -4vw;
     right: 4vw;
   }
   .clock[data-long='true'] {
-    font-size: max(9rem, min(26.5vw, calc(125svh - 589px)));
+    font-size: max(9rem, min(26.5vw, calc(129svh - 652px)));
   }
   .subject {
     width: min(46vw, 74svh);

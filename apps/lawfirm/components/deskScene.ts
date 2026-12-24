@@ -387,28 +387,55 @@ async function build(canvas: HTMLCanvasElement, opts: Opts, isDead: () => boolea
   let visible = true
   let raf = 0
   let first = true
+  // the scene watches its own frame rate: a slow device gets a calmer scene, a very slow one a still
+  let frames = 0
+  let last = 0
+  let spent = 0
+  let calm = false
+  let frozen = false
   const t0 = performance.now()
   const frame = (now: number) => {
     raf = 0
+    if (last && now - last < 250) {
+      frames++
+      if (frames > 2) spent += now - last
+      const n = frames - 2
+      if (n === 8 || n === 30) {
+        const avg = spent / n
+        if (avg > (n === 8 ? 70 : 45)) frozen = true
+        else if (avg > 30 && !calm) {
+          calm = true
+          renderer.setPixelRatio(1)
+          fit()
+        }
+      }
+    }
+    last = now
     const t = (now - t0) / 1000
     pointer.x += (pointer.tx - pointer.x) * 0.05
     pointer.y += (pointer.ty - pointer.y) * 0.05
-    rig.rotation.y = Math.sin(t * 0.22) * 0.07 + pointer.x * 0.16
+    rig.rotation.y = calm ? 0 : Math.sin(t * 0.22) * 0.07 + pointer.x * 0.16
     const lift = 0.62 - pointer.y * 0.07
     camera.position.copy(centre).addScaledVector(new THREE.Vector3(dir.x, lift, dir.z).normalize(), dist)
     camera.lookAt(centre)
     // the window light drifts, as it does across a desk in the afternoon
-    key.position.x = -1.25 + Math.sin(t * 0.17) * 0.42
-    key.target.position.set(Math.sin(t * 0.17 + 0.6) * 0.2, 0, Math.cos(t * 0.13) * 0.1)
+    if (!calm) {
+      key.position.x = -1.25 + Math.sin(t * 0.17) * 0.42
+      key.target.position.set(Math.sin(t * 0.17 + 0.6) * 0.2, 0, Math.cos(t * 0.13) * 0.1)
+    } else if (renderer.shadowMap.autoUpdate) {
+      renderer.shadowMap.autoUpdate = false
+      renderer.shadowMap.needsUpdate = true
+    }
     renderer.render(scene, camera)
     if (first) {
       first = false
       opts.onReady()
     }
-    if (running && visible) raf = requestAnimationFrame(frame)
+    if (running && visible && !frozen) raf = requestAnimationFrame(frame)
   }
   const kick = () => {
-    if (!raf && running && visible) raf = requestAnimationFrame(frame)
+    last = 0
+    if (!raf && running && visible && !frozen) raf = requestAnimationFrame(frame)
   }
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting

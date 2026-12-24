@@ -522,7 +522,7 @@ export default function LoadStage({ intro, outro }: { intro: ReactNode; outro: R
       else {
         const coarse = matchMedia('(pointer: coarse)').matches
         Promise.all([import('@/lib/barbell3d'), document.fonts?.ready])
-          .then(([m]) => m.createBarView(canvas.current!, { family: getComputedStyle(document.body).fontFamily, dpr: Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2), mapSize: coarse ? 1024 : 2048 }))
+          .then(([m]) => m.createBarView(canvas.current!, { family: getComputedStyle(document.body).fontFamily, dpr: Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2), mapSize: coarse ? 1024 : 2048, warm: [...new Set(e.kgs())] }))
           .then((v) => (dead ? v.dispose() : e.setView(v)))
           .catch(() => {
             e.viewTried = true

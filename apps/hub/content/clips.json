@@ -103,5 +103,33 @@
     "w": 960,
     "h": 600,
     "seconds": 6.5
+  },
+  "accountants": {
+    "mp4": "/clips/accountants.mp4",
+    "poster": "samples/accountants/desktop",
+    "w": 960,
+    "h": 600,
+    "seconds": 6.5
+  },
+  "school": {
+    "mp4": "/clips/school.mp4",
+    "poster": "samples/school/desktop",
+    "w": 960,
+    "h": 600,
+    "seconds": 6.5
+  },
+  "saas": {
+    "mp4": "/clips/saas.mp4",
+    "poster": "samples/saas/desktop",
+    "w": 960,
+    "h": 600,
+    "seconds": 6.5
+  },
+  "rohit-sharma": {
+    "mp4": "/clips/rohit-sharma.mp4",
+    "poster": "samples/rohit-sharma/desktop",
+    "w": 960,
+    "h": 600,
+    "seconds": 6.5
   }
 }

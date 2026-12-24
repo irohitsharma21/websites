@@ -25,17 +25,31 @@ export function Desk() {
         /* the still poster stays */
       }
     }
-    // after the page has loaded and the letters have been set
-    let idle = 0
-    const later = () => {
-      idle = window.setTimeout(start, 900)
+    // The scene wakes at the visitor's first movement, or by itself a few seconds after the page has settled,
+    // so that building it never competes with the page becoming usable.
+    let timer = 0
+    let begun = false
+    const wake = () => {
+      if (begun) return
+      begun = true
+      off()
+      void start()
     }
+    const events = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel'] as const
+    const off = () => {
+      events.forEach((e) => window.removeEventListener(e, wake))
+      window.removeEventListener('load', later)
+      window.clearTimeout(timer)
+    }
+    const later = () => {
+      timer = window.setTimeout(wake, 5600)
+    }
+    events.forEach((e) => window.addEventListener(e, wake, { passive: true, once: true }))
     if (document.readyState === 'complete') later()
     else window.addEventListener('load', later, { once: true })
     return () => {
       dead = true
-      window.removeEventListener('load', later)
-      window.clearTimeout(idle)
+      off()
       stop?.()
     }
   }, [])

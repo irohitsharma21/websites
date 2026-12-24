@@ -3,7 +3,9 @@ export default async function ({ page, shot, path, width }) {
   const wait = (ms) => page.waitForTimeout(ms)
   if (path !== '/') return
   await page.evaluate(() => window.scrollTo(0, 0))
-  await wait(1800)
+  await wait(600)
+  await shot('poster-still')
+  await wait(4300)
   await shot('poster-en')
   console.log(`[check] ${width}: still life drawn: ${await page.evaluate(() => Boolean(window.__tasalliPoster))}; sideways overflow ${await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)} px`)
   await page.getByRole('button', { name: 'हिंदी' }).first().click()

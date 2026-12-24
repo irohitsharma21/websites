@@ -87,8 +87,14 @@ function Tile({ c, live, hot, named, eager }: { c: Card; live: boolean; hot: boo
     }
     const v = video.current
     if (!v) return
-    if (live) v.play().catch(() => {})
-    else v.pause()
+    if (live) {
+      v.play().catch(() => {})
+      return
+    }
+    v.pause()
+    // once it has faded back to the still, let the player go: only the cards in play hold a video
+    const t = window.setTimeout(() => setArmed(false), 700)
+    return () => window.clearTimeout(t)
   }, [live, armed, c.clip])
 
   const vt = named ? ({ viewTransitionName: `sample-${c.slug}` } as CSSProperties) : undefined

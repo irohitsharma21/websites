@@ -1,7 +1,7 @@
 .wrap { padding-block: clamp(40px, 7vw, 104px) clamp(56px, 8vw, 120px); }
 .code { font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 3rem + 8vw, 9rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--green); margin-bottom: 16px; }
 .wrap h1 + p { margin-top: 18px; }
-.list { margin-top: 32px; border-top: 1px solid var(--ink); max-width: 560px; }
+.list { margin-top: 32px; border-top: 1px solid var(--rule-strong); max-width: 560px; }
 @media (min-width: 760px) { .list { max-width: calc((100% - 11 * var(--gap)) / 12 * 5 + 4 * var(--gap)); } }
 .list li { border-bottom: 1px solid var(--line); }
 .list a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-family: var(--display); font-weight: 700; font-size: 1.1875rem; text-decoration: none; transition: background-color 0.25s var(--ease), padding 0.25s var(--ease); }

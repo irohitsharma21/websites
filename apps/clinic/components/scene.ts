@@ -255,7 +255,21 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
     }
     renderer.render(scene, camera)
   }
+  // A device that cannot keep up (no GPU, very old phone) gets one drawn frame instead of a stutter.
+  let frames = 0
+  let spent = 0
+  let last = 0
   function loop(now: number) {
+    if (last && frames < 50) {
+      frames++
+      if (frames > 10) spent += now - last
+      if (frames === 50 && spent / 40 > 42) {
+        running = false
+        draw(4)
+        return
+      }
+    }
+    last = now
     draw((now - t0) / 1000)
     if (running) raf = requestAnimationFrame(loop)
   }
@@ -277,6 +291,7 @@ export function createStillLife(canvas: HTMLCanvasElement, opts: { phone: boolea
     start() {
       if (running || opts.still) return
       running = true
+      last = 0
       raf = requestAnimationFrame(loop)
     },
     stop() {

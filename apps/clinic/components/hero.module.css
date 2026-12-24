@@ -130,6 +130,36 @@
 .stillOff {
   opacity: 0;
 }
+/* steam over the still cup, until the live scene brings its own */
+.steam {
+  position: absolute;
+  left: 44%;
+  top: 30%;
+  width: 11%;
+  aspect-ratio: 1 / 1.6;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  filter: blur(6px);
+  opacity: 0;
+  animation: steam 3.6s ease-in-out infinite;
+}
+.steam2 {
+  left: 50%;
+  animation-delay: 1.8s;
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(10%) scale(0.7);
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12%, -150%) scale(1.5);
+  }
+}
 
 /* waiting-room display */
 .board {
@@ -316,7 +346,8 @@
 @media (prefers-reduced-motion: reduce) {
   .poster::before,
   .words span,
-  .boardNum {
+  .boardNum,
+  .steam {
     animation: none;
   }
 }

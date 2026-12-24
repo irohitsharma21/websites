@@ -21,6 +21,8 @@ export interface BarView {
 }
 
 const DIST = 88
+/** Setting up is split into short steps with a breath between them, so the page never stalls while it happens. */
+const breath = () => new Promise<void>((r) => setTimeout(r, 0))
 const CHALK = '#f3f1ea'
 
 function knurlTexture(): THREE.CanvasTexture {
@@ -107,8 +109,10 @@ function dot(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c)
 }
 
-export async function createBarView(canvas: HTMLCanvasElement, opts: { family: string; dpr: number; mapSize: number }): Promise<BarView> {
+export async function createBarView(canvas: HTMLCanvasElement, opts: { family: string; dpr: number; mapSize: number; warm: number[] }): Promise<BarView> {
+  await breath()
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
+  renderer.debug.checkShaderErrors = false
   renderer.setPixelRatio(opts.dpr)
   renderer.setClearColor(0x000000, 0)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -120,11 +124,15 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   cam.matrixAutoUpdate = true
 
   // Reflections: a small studio HDRI (Poly Haven, CC0). If it fails, plain lights still give a decent bar.
+  await breath()
   try {
     const hdr = await new HDRLoader().loadAsync('/env/studio.hdr')
     hdr.mapping = THREE.EquirectangularReflectionMapping
+    await breath()
     const pm = new THREE.PMREMGenerator(renderer)
+    await breath()
     scene.environment = pm.fromEquirectangular(hdr).texture
+    await breath()
     hdr.dispose()
     pm.dispose()
   } catch {
@@ -139,6 +147,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   key.shadow.normalBias = 0.04
   scene.add(key, key.target)
 
+  await breath()
   // Bar: one lathe profile (sleeve, collar, shaft, collar, sleeve), turned on its side, bent on the CPU each frame.
   const pts: THREE.Vector2[] = []
   const add = (r: number, y: number) => pts.push(new THREE.Vector2(r, y))
@@ -156,6 +165,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   const buv = barGeo.attributes.uv as THREE.BufferAttribute
   for (let i = 0; i < bp.count; i++) buv.setY(i, (bp.getX(i) + half) / (2 * half))
   const base = Float32Array.from(bp.array as Float32Array)
+  await breath()
   const knurl = knurlTexture()
   const steel = new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: 1, roughnessMap: knurl, bumpMap: knurl, bumpScale: 1.4, envMapIntensity: 1.15 })
   const bar = new THREE.Mesh(barGeo, steel)
@@ -169,6 +179,7 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   wall.receiveShadow = true
   scene.add(wall)
 
+  await breath()
   // Plates
   const rubber = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, metalness: 0, roughness: 0.58, envMapIntensity: 1.0 })
   const hubMat = new THREE.MeshStandardMaterial({ color: 0xc9ccd1, metalness: 1, roughness: 0.34, envMapIntensity: 1.1 })
@@ -244,6 +255,28 @@ export async function createBarView(canvas: HTMLCanvasElement, opts: { family: s
   scene.add(dust)
   let next = N_AIR
   let time = 0
+
+  // Build the plates that are on the bar at the start, then let the GPU compile every shader in the background
+  // before anything is drawn: the first frame then costs no more than any other.
+  const warm: THREE.Group[] = []
+  for (const kg of opts.warm) {
+    await breath()
+    const g = makePlate(kg)
+    g.position.set(40, -30, 0)
+    warm.push(g)
+  }
+  cam.position.set(0, -30, DIST)
+  cam.projectionMatrix.makePerspective(-5, 5, 3, -3, 8, 500)
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+  cam.updateMatrixWorld(true)
+  await breath()
+  try {
+    await renderer.compileAsync(scene, cam)
+  } catch {
+    /* drawn without the head start */
+  }
+  for (const g of warm) scene.remove(g)
+  await breath()
 
   return {
     setGeom(g, w, h) {

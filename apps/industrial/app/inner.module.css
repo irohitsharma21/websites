@@ -526,13 +526,19 @@
 /* ---------- export page prose ---------- */
 .prose {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(36px, 6vw, 64px);
+}
+.prose > *,
+.cols > * {
+  min-width: 0;
 }
 .prose h2 {
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
 }
 .cols {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px 40px;
 }
 .cols h3 {
@@ -551,7 +557,7 @@
 }
 @media (min-width: 820px) {
   .cols {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .inco th[scope='row'] {

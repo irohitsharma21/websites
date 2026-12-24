@@ -12,7 +12,7 @@ blue through oven orange to butter and back.
 the luminance of the page. Oven glow `#FF7A1A` marks state only. Cards on the counter keep fixed orange, cocoa
 and milk so they read on every hour. No cream-and-terracotta, no gradient-on-dark.
 
-**Type.** Bagel Fat One 400 for numerals and statements (numerals 37vw on a phone, 31vw on a desktop; section
+**Type.** Bagel Fat One 400 for numerals and statements (numerals 35vw on a phone, up to 31vw on a desktop and never taller than the room above the statement; section
 lines up to 15vw). Hanken Grotesk 400/500/700 for everything else, tabular figures for times and prices.
 
 **First screen, 390 px.** Wordmark + Pre-order · numerals `2:13 am` edge to edge · the bake cut-out, wider than

@@ -34,7 +34,7 @@ function layers(q: 'low' | 'mid' | 'high'): [HairLayerCfg, HairLayerCfg] {
       mid: rgb('#FF5B36'),
       spec: rgb('#FFC9A3'),
       landscape: { c0: 0.27, c1: 0.34, amp: 0.07, freq: 1.25, phase: 0.5, thick: 0.15, twistF: 1.3, twistP: 0.42, end: 1.08 },
-      portrait: { c0: 0.64, c1: 0.2, amp: 0.05, freq: 0.9, phase: 0.0, thick: 0.16, twistF: 1.25, twistP: 0.4, end: 0.8 },
+      portrait: { c0: 0.43, c1: -0.38, amp: 0.045, freq: 0.9, phase: 0.0, thick: 0.14, twistF: 1.25, twistP: 0.4, end: 0.8 },
     },
   ]
 }

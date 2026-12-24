@@ -56,7 +56,7 @@
 .scene { position: sticky; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; box-shadow: 0 -24px 50px -10px rgba(0, 0, 0, .28); }
 .sceneIn { position: relative; z-index: 3; margin-top: auto; display: grid; gap: clamp(20px, 3vw, 40px); padding: clamp(176px, 24svh, 240px) var(--gutter) clamp(28px, 4vw, 52px); }
 .sceneWhen { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15.5px; }
-.sceneName { margin-top: 8px; font-size: calc(var(--fs) * .88vw) !important; line-height: .82 !important; letter-spacing: -.028em !important; color: var(--name); }
+.sceneName { margin-top: 8px; font-size: calc(var(--fs) * .88vw) !important; line-height: .86 !important; padding-bottom: .09em; letter-spacing: -.028em !important; color: var(--name); }
 .sceneLine { margin-top: clamp(12px, 1.6vw, 22px); font-family: var(--font-display), Georgia, serif; font-size: clamp(23px, 2.5vw, 36px); line-height: 1.08; max-width: 15em; text-wrap: balance; }
 .putUp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); align-self: end; }
 .putUp li { position: relative; padding: 13px 0 13px 44px; border-bottom: 1px solid var(--line); font-size: clamp(16.5px, 1.35vw, 20px); line-height: 1.35; }

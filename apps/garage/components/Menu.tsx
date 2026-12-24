@@ -19,7 +19,7 @@ export function Menu() {
             <h3 className={`display ${s.name}`}>{p.name}</h3>
             <p className={s.job}>{j.name}</p>
             <p className={`display ${s.price}`}>{formatINR(jobPrice(j, est.size))}</p>
-            <button type="button" className={s.add} aria-pressed={on} onClick={() => estimate.toggle(j.id)} aria-label={`${on ? 'Remove' : 'Add'} ${j.name}, ${formatINR(jobPrice(j, est.size))}`}>
+            <button type="button" className={s.add} aria-pressed={on} onClick={() => estimate.toggle(j.id)} aria-label={`${on ? 'In your estimate' : 'Add to estimate'}: ${j.name}, ${formatINR(jobPrice(j, est.size))}`}>
               {on ? <Check /> : <Plus />}
               <span>{on ? 'In your estimate' : 'Add to estimate'}</span>
             </button>

@@ -40,7 +40,7 @@
   padding-top: 5svh;
   font-family: var(--cond);
   font-weight: 700;
-  font-size: 64vw;
+  font-size: min(64vw, 41svh);
   line-height: 0.76;
   letter-spacing: -0.012em;
   color: var(--hot);

@@ -14,7 +14,7 @@
   --amber-ink: #0a1a14;
   --error: #ff9486;
   --rule: rgba(234, 242, 238, 0.045);
-  --line: rgba(234, 242, 238, 0.17);
+  --line: rgba(234, 242, 238, 0.17); --rule-strong: rgba(234, 242, 238, 0.4);
   --gutter: clamp(16px, 4vw, 56px);
   --gap: clamp(12px, 1.7vw, 24px);
   --max: 1520px;

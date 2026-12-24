@@ -3,7 +3,7 @@
 .office h3 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
 .office p { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
 .states { display: grid; gap: 28px; }
-.states h3 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.states h3 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
 .states li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--gap); padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .city { font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
 .city i { flex: none; width: 11px; height: 11px; }
@@ -17,5 +17,5 @@
   .type { grid-column: 4 / span 1; text-align: left; }
   .svc { grid-column: 5 / span 4; padding-left: 0; }
 }
-.ask { border-top: 1px solid var(--ink); padding-block: 28px clamp(48px, 6vw, 88px); display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; }
+.ask { border-top: 1px solid var(--rule-strong); padding-block: 28px clamp(48px, 6vw, 88px); display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; }
 .ask p { max-width: 38em; color: var(--ink-2); }

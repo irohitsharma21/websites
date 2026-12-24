@@ -5,6 +5,7 @@ const log = (...a) => console.log('   [feature]', ...a)
 import fs from 'node:fs'
 export default async function ({ page, shot, width, path }) {
   if (path === '/') {
+    await page.mouse.move(200, 200)
     await page.waitForFunction(() => typeof window.__deskPNG === 'function', null, { timeout: 15000 }).catch(() => log('scene did not start'))
     await sleep(1200)
     await shot('poster-live')
@@ -16,14 +17,14 @@ export default async function ({ page, shot, width, path }) {
     }
     const ack = page.getByRole('button', { name: 'I understand' })
     if (await ack.isVisible()) await ack.click()
-    const cover = page.getByRole('button', { name: /Property & tenancy, open the file/ })
+    const cover = page.getByRole('button', { name: /Property & tenancy.*open the file/ })
     await cover.scrollIntoViewIfNeeded()
     await page.evaluate(() => window.scrollBy(0, 220))
     await sleep(500)
     await shot('files')
     await cover.click()
     await sleep(1100)
-    log('file open:', await page.getByRole('button', { name: /Property & tenancy, close the file/ }).getAttribute('aria-expanded'))
+    log('file open:', await page.getByRole('button', { name: /Property & tenancy.*close the file/ }).getAttribute('aria-expanded'))
     await shot('file-open')
     return
   }

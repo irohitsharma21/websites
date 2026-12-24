@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { preload } from 'react-dom'
 import Link from 'next/link'
 import { facts, problems } from '@/content/data'
 import { T, TL } from '@/components/T'
@@ -19,6 +20,7 @@ const PROMISES = [
 const HI_PARTS = ['त', 'स', 'ल्ली']
 
 export default function Home() {
+  preload('/still.avif', { as: 'image', type: 'image/avif', fetchPriority: 'high' })
   return (
     <>
       <section className={h.poster} aria-labelledby="ask-h">
