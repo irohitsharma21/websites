@@ -427,7 +427,7 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'food-stay',
     alsoFor: ['bakery', 'coffee shop', 'cake shop', 'tea shop', 'ice cream parlour', 'tiffin service', 'juice bar'],
     place: 'Rajpur Road, Dehradun',
-    pitch: 'A giant clock and a basket of fresh pav: the page follows the real time and says what is hot.',
+    pitch: 'A giant clock with the latest bake in front: the page follows the real time and says what is hot.',
     moment: 'Drag the day along the bottom to see what comes out of the oven at each hour.',
     does: [
       'Regulars can check what is fresh before they leave home, so they come at the right time.',
@@ -721,7 +721,7 @@ export const copy: Record<string, SampleCopy> = {
     sector: 'education',
     alsoFor: ['coaching centre', 'play school', 'tuition classes', 'computer institute', 'college', 'music academy', 'spoken english classes'],
     place: 'Shastri Nagar, Meerut',
-    pitch: 'A painted school under a blue sky. Scroll through one school day and get a parent’s five answers.',
+    pitch: 'A 3D school under a blue sky, with its bus at the gate. Scroll one day and get a parent’s five answers.',
     moment: 'Scroll from the first bell to the evening lamps.',
     does: [
       'Parents get admission steps, fees and timings without visiting the office or calling twice.',
