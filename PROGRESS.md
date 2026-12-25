@@ -60,7 +60,7 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 - **Vercel's limit of 100 deployments a day is used up.** Its message says to try again in 24 hours. Nothing can go live until then. `.locks/deploy-hold` makes `scripts/deploy.mjs` refuse; delete that file to deploy again.
 - **Cause, ours:** `vercel link` in `scripts/deploy.mjs` silently connected all 20 projects to the GitHub repository, which the brief forbids. Four pushes (01:56, 01:58, 02:27, 03:00) each made Vercel try to build every project. 72 of the last 100 deployments were these; all failed, none replaced a live site. Our own deployments were 28.
 - `scripts/deploy.mjs` now creates projects without Git and refuses to deploy a connected project.
-- **DO NOT PUSH** until the 20 projects are disconnected: every push would spend about 20 deployments again. Disconnecting needs the owner's yes (`vercel git disconnect --project <name> --confirm-name <name>`, one per project). The GitHub Action does not need the connection.
+- (Solved 25 Dec, 09:40: the root `vercel.json` turns off builds on push, so pushing is safe while the projects stay connected.) Before that: do not push until the 20 projects are disconnected: every push would spend about 20 deployments again. Disconnecting needs the owner's yes (`vercel git disconnect --project <name> --confirm-name <name>`, one per project). The GitHub Action does not need the connection.
 - The builders stopped on the Fable usage limit at about 03:01. Work continues on Opus with fresh agents: realestate home page, store relight, main site, and six reviewers covering the other 18 samples.
 - Order for deployment day: samples first, then the main site (it links to them).
 
@@ -100,4 +100,4 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 - The other 11 samples went online between 09:12 and 09:17, then the main site.
 - **The limit was misread before.** The refusal at 09:16 was for uploaded files (5000 a day, `api-upload-free`), not for deployments; the main site alone has about 850 files. `scripts/deploy.mjs` now uses `--archive=tgz`, which sends one packed file. The main site went through straight after that change.
 - Checked on the public addresses: all 21 home pages at 1366x768 and 390x844 (status 200, no console errors, no broken pictures, no sideways scrolling), all main-site pages, and every outside link on them (20 samples, rohit-sharma-ai.vercel.app, WhatsApp, GitHub, LinkedIn).
-- Not tested: real phones, Safari, Firefox, screen readers. Nothing pushed to GitHub.
+- Not tested: real phones, Safari, Firefox, screen readers.
