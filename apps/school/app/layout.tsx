@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             '@type': 'WebSite',
             name: school.name,
             url: SITE_URL,
-            description: 'Concept website for a fictional school, designed and built by Rohit Sharma.',
+            description: 'Concept website for a fictional school, designed and built by Revoraa.',
           })}
         />
       </body>

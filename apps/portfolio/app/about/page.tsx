@@ -94,7 +94,7 @@ export default function About() {
       <section className={p.note} aria-labelledby="note-h">
         <h2 id="note-h">A plain note about this site</h2>
         <p>
-          {person.name} is an invented photographer, and this is a concept website by Rohit Sharma. None of the pictures were taken by her. Each one is a
+          {person.name} is an invented photographer, and this is a concept website by Revoraa. None of the pictures were taken by her. Each one is a
           licensed stock photograph, credited to its real photographer in the full-screen view and on the <Link href="/credits/">credits page</Link>. The
           rates, the address and the phone number are fictional, and the enquiry form sends nothing.
         </p>

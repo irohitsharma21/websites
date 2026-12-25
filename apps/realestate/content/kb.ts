@@ -215,7 +215,7 @@ export const kb: KbEntry[] = [
     label: 'Who is Dehleez Estates?',
     ask: ['Who is the developer', 'who is Dehleez Estates', 'builder name', 'is this a real project', 'who made this website', 'past projects', 'what does Surmai mean'],
     keywords: ['developer', 'builder', 'dehleez', 'real', 'fictional', 'meaning', 'surmai', 'concept'],
-    answer: `${project.conceptNote} It was designed and built by Rohit Sharma as a sample of his work; there is a link in the footer. ${project.meaning}`,
+    answer: `${project.conceptNote} It was designed and built by Revoraa as a sample of its work; there is a link in the footer. ${project.meaning}`,
     next: ['rera', 'price', 'visit'],
   },
 ]

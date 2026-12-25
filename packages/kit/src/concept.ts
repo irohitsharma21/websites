@@ -1,4 +1,4 @@
-// Every sample carries a small "Concept by Rohit Sharma" link back to the main site.
+// Every sample carries a small "Concept by Revoraa" link back to the main site.
 // This file supplies the text and target only — each sample styles the link itself.
 import { hub } from './sites'
 
@@ -11,9 +11,9 @@ export interface ConceptLink {
 }
 export function conceptLink(slug: string): ConceptLink {
   return {
-    label: 'Concept by Rohit Sharma',
+    label: 'Concept by Revoraa',
     href: `${hub.url}/websites/${slug}/`,
-    title: 'A concept website for a fictional business, designed and built by Rohit Sharma',
+    title: 'A concept website for a fictional business, designed and built by Revoraa',
     disclosure:
       'This is a concept website. The business is fictional, and forms on this site are demos that send nothing.',
   }

@@ -8,7 +8,7 @@ const mona = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], display: 'swap', va
 
 export const metadata: Metadata = {
   title: 'Members’ app',
-  description: 'The members’ app of Bhaar, a fictional strength gym: book a class, join the waiting list, load the bar, and see it land at the front desk. A concept by Rohit Sharma.',
+  description: 'The members’ app of Bhaar, a fictional strength gym: book a class, join the waiting list, load the bar, and see it land at the front desk. A concept by Revoraa.',
   manifest: '/app/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Bhaar', statusBarStyle: 'black-translucent' },
   icons: { icon: '/app/icon-192.png', apple: '/app/apple-touch-icon.png' },

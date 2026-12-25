@@ -1,6 +1,9 @@
 // Facts about the owner, transcribed from the contact and experience sections of his own site
 // (https://rohit-sharma-ai.vercel.app/). Nothing here is invented. The employer is never named.
 export const owner = {
+  /** The studio's name: what the main site and every sample's footer say. Chosen by the owner on 25 Dec 2026. */
+  brand: 'Revoraa',
+  /** The person who leads it and answers the phone. */
   name: 'Rohit Sharma',
   role: 'AI Engineer',
   /** How the current job may be described. Do not name the employer anywhere. */
