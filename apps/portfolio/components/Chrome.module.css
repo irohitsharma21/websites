@@ -41,3 +41,4 @@
 @media (min-width: 760px) {
   .footTop { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
 }
+@media (max-width: 379px) { .head { gap: 8px; } .mark { font-size: 1.15rem; } }

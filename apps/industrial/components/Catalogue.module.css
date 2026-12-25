@@ -159,7 +159,7 @@
   text-align: right;
   white-space: nowrap;
 }
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
   .tableWrap {
     display: block;
   }
