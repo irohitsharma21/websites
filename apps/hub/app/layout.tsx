@@ -3,6 +3,7 @@ import { buildMetadata, buildViewport, jsonLd } from '@rohit/kit/seo'
 import { owner } from '@rohit/kit/owner'
 import { display, textFont } from '@/lib/fonts'
 import { SiteFooter } from '@/components/SiteFooter'
+import { ReturnPlace } from '@/components/view/ReturnPlace'
 import { SITE_URL } from '../site'
 import './globals.css'
 
@@ -41,6 +42,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={`${display.variable} ${textFont.variable}`}>
       <body>
+        {/* A sample's footer links back here. If that happens inside the viewer's frame, take over the whole tab. */}
+        <script dangerouslySetInnerHTML={{ __html: 'if(window.top!==window.self){try{window.top.location.replace(window.location.href)}catch(e){}}' }} />
+        <ReturnPlace />
         <a className="skip" href="#main">
           Skip to the content
         </a>

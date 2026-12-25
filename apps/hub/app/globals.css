@@ -63,6 +63,11 @@ button { cursor: pointer; }
 .skip { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; background: var(--lamp); color: var(--ink); padding: 0.7rem 1rem; border-radius: var(--radius); font-weight: 700; text-decoration: none; transition: top 0.15s var(--ease); }
 .skip:focus { top: 0.75rem; }
 
+/* The sample viewer (/view/<slug>/) fills the screen: the page behind it does not scroll and shows no footer.
+   The class is set by the viewer's script; :has() covers a visitor without scripts. */
+html.viewing, html:has([data-viewer]) { overflow: hidden; }
+html.viewing body > footer, body:has([data-viewer]) > footer { display: none; }
+
 /* Buttons: square-shouldered, like a signboard. "Lit" = lamp colour. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;

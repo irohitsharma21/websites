@@ -5,6 +5,7 @@ import { owner } from '@rohit/kit/owner'
 import { Picture } from '@rohit/kit/picture'
 import { categories, listed, groundFor, mediaFor, waLink, type Sample } from '@/content/catalog'
 import { IconArrow, IconBack, IconChat, IconMail, IconOut, IconPhone } from '@/lib/icons'
+import { ViewLink } from '@/components/view/ViewLink'
 import { Stage } from './Stage'
 import s from './case.module.css'
 
@@ -98,10 +99,10 @@ export function CasePage({ sample: x }: { sample: Sample }) {
             </div>
             <div className={s.act}>
               <div className={s.buttons}>
-                <a className={`btn ${s.view}`} href={x.url} target="_blank" rel="noopener" aria-label={`${x.category === 'apps' ? 'Open' : 'View'} the ${x.name}${x.category === 'websites' ? ' website' : ''} (opens in a new tab)`}>
+                <ViewLink className={`btn ${s.view}`} slug={x.slug} aria-label={`${x.category === 'apps' ? 'Open' : 'View'} the ${x.name}${x.category === 'websites' ? ' website' : ''}`}>
                   {x.category === 'apps' ? 'Open the app' : 'View website'}
                   <IconOut />
-                </a>
+                </ViewLink>
                 <a className="btn btn--line" href={wa} target="_blank" rel="noopener">
                   <IconChat />
                   WhatsApp me about this
@@ -141,10 +142,10 @@ export function CasePage({ sample: x }: { sample: Sample }) {
             <h2 id="works" className={s.h2}>
               Already working on the sample
             </h2>
-            <a className={s.go} href={x.url} target="_blank" rel="noopener">
+            <ViewLink className={s.go} slug={x.slug}>
               Open it and try
               <IconOut />
-            </a>
+            </ViewLink>
           </div>
           <ul className={s.ticks}>
             {x.features.map((t) => (

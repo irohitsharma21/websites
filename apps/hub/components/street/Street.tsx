@@ -8,6 +8,7 @@ import type { ImgEntry } from '@rohit/kit/picture'
 import { detectQuality } from '@rohit/kit/quality'
 import { sendFilter } from '@/lib/filter'
 import { IconArrow, IconBack, IconChat, IconDown, IconMail, IconOut, IconPhone } from '@/lib/icons'
+import { ViewLink } from '@/components/view/ViewLink'
 import s from './Street.module.css'
 
 export interface Shop {
@@ -412,10 +413,10 @@ export function Street(p: StreetProps) {
                       See this sample
                       <IconArrow />
                     </Link>
-                    <a className="btn btn--line" href={shop.url} target="_blank" rel="noopener" aria-label={`View the ${shop.name} website (opens in a new tab)`}>
+                    <ViewLink className="btn btn--line" slug={shop.slug} aria-label={`View the ${shop.name} website`}>
                       View website
                       <IconOut />
-                    </a>
+                    </ViewLink>
                   </>
                 )}
               </div>

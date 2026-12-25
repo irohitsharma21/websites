@@ -6,6 +6,7 @@ import { whatsappLink } from '@rohit/kit/whatsapp'
 import { FILTER_EVENT, type FilterDetail } from '@/lib/filter'
 import { IconChat, IconOut } from '@/lib/icons'
 import { layout, type Shape, type Slot } from '@/lib/layout'
+import { ViewLink } from '@/components/view/ViewLink'
 import s from './wall.module.css'
 
 export interface Card {
@@ -183,10 +184,10 @@ function Tile({ c, shape, live, hot, named, eager }: { c: Card; shape: Shape; li
             </p>
           )}
         </div>
-        <a className={s.visit} href={c.url} target="_blank" rel="noopener" aria-label={`${c.category === 'apps' ? 'Open' : 'Visit'} the ${c.name}${c.category === 'websites' ? ' website' : ''} (opens in a new tab)`}>
+        <ViewLink className={s.visit} slug={c.slug} aria-label={`${c.category === 'apps' ? 'Open' : 'Visit'} the ${c.name}${c.category === 'websites' ? ' website' : ''}`}>
           Visit site
           <IconOut />
-        </a>
+        </ViewLink>
       </div>
     </article>
   )

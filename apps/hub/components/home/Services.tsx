@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ViewLink } from '@/components/view/ViewLink'
 import { appSamples, chatSamples, mediaFor, samples, visibleCategories, waLink } from '@/content/catalog'
 import { kb, kbOptions } from '@/content/kb'
 import { services } from '@/content/site'
@@ -53,10 +54,9 @@ export function Services() {
                   <p className={s.tryOn}>
                     <strong>Try a working one:</strong>
                     {appSamples.map((x) => (
-                      <a key={x.slug} href={x.url} target="_blank" rel="noopener">
+                      <ViewLink key={x.slug} slug={x.slug}>
                         {x.name}
-                        <span className="vh"> (opens in a new tab)</span>
-                      </a>
+                      </ViewLink>
                     ))}
                   </p>
                 )}
@@ -64,10 +64,9 @@ export function Services() {
                   <p className={s.tryOn}>
                     <strong>Website assistants working on these samples:</strong>
                     {chatSamples.map((x) => (
-                      <a key={x.slug} href={x.url} target="_blank" rel="noopener">
+                      <ViewLink key={x.slug} slug={x.slug}>
                         {x.name}
-                        <span className="vh"> (opens in a new tab)</span>
-                      </a>
+                      </ViewLink>
                     ))}
                   </p>
                 )}
