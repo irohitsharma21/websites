@@ -126,7 +126,7 @@ if MODE == 'key':
         o = bpy.data.objects.new('ring', c_); scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((cx, cy, cz)) @ rot.to_4x4(); return o
     stuff.append(torus(0.0170, 0.000, 0.0460, 0.0160, 0.00095, euler(0, 0, 50), M_STEEL, 2.0, 0.0020))
     # the tag
-    TM = Matrix.Translation(Vector((0.0252, 0.0111, 0.0425))) @ euler(0, -19, 10).to_4x4()
+    TM = Matrix.Translation(Vector((0.0252, 0.0111, 0.0425))) @ euler(0, float(arg('--tag', '-33')), 10).to_4x4()   # swung clear of the fob, so the whole name shows
     g = cast.Grid((-0.020, -0.0022, -0.072), (0.020, 0.0022, 0.008), 0.0004); x, y, z = g.P
     tp = np.sqrt(np.maximum(np.abs(x) - 0.0135, 0) ** 2 + np.maximum(np.abs(z + 0.0310) - 0.0310, 0) ** 2) + np.minimum(np.maximum(np.abs(x) - 0.0135, np.abs(z + 0.031) - 0.031), 0) - 0.0035
     tp = np.maximum(tp, (np.abs(x) * 0.8 + z - 0.0115) * 0.78)

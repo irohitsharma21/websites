@@ -114,6 +114,10 @@ textarea {
 .btn:hover svg {
   transform: translateX(5px);
 }
+/* the ring needs its dark band here too: yellow on a yellow button would hardly show */
+.btn:focus-visible {
+  box-shadow: 0 0 0 6px var(--ink);
+}
 .btn:active {
   transform: translate(5px, 5px);
   box-shadow: 1px 1px 0 rgb(0 0 0 / 0.55);

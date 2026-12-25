@@ -23,6 +23,33 @@
   .steps h3, .steps p { transition: opacity .5s var(--ease); }
 }
 
+/* phones: the courtyard and one card fill the screen together. The next card is pulled up over the last, so there is
+   never bare colour under the picture; the four cards wear the four colours the courtyard is dressed in */
+@media (max-width: 899px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .grid { --card: max(264px, 37svh); }
+  .stage { height: calc(100svh - var(--card)); margin-bottom: var(--card); }
+  .steps { margin-top: calc(-1 * var(--card)); padding: 0; }
+  .steps::after { content: ''; display: block; height: 26svh; }
+  .steps li {
+    position: sticky; top: calc(100svh - var(--card)); overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: var(--card); margin-bottom: 24svh; padding: 34px var(--gutter) 16px; border: 0;
+    background: var(--cloth); color: var(--thread);
+  }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li:nth-child(1) { --cloth: #FFF1D8; --thread: #4A0828; --head: #B5124E; }
+  .steps li:nth-child(2) { --cloth: #B5124E; --thread: #FFF1D8; --head: #FFD65C; }
+  .steps li:nth-child(3) { --cloth: #FF8A1F; --thread: #35051F; --head: #35051F; }
+  .steps li:nth-child(4) { --cloth: #35051F; --thread: #FFF1D8; --head: #FFD65C; }
+  /* a string of marigolds sewn along the top hem */
+  .steps li::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 2px; height: 22px;
+    background: radial-gradient(circle at 50% 50%, #C25400 0 2.5px, #FFB02E 3px 6.5px, #C25400 7px 10px, transparent 10.6px) 50% 0 / 20px 22px repeat-x;
+  }
+  .grid .steps li h3 { font-size: clamp(33px, 9.6vw, 60px); line-height: .98; color: var(--head); }
+  .steps li p { margin-top: 12px; font-size: clamp(16.5px, 4.6vw, 24px); line-height: 1.4; }
+}
+
 /* ---- the dressing. The finished courtyard is the default; data-step takes things away again ---- */
 .sun, .moon, .post, .roof, .drape, .base, .backcloth, .carpet, .string, .urn, .chair, .phone, .handset { transform-box: fill-box; }
 .sun, .night, .moon, .shade, .shade2, .windows, .glow, .chalk, .carpet, .backcloth, .seats, .lights, .wires { transition: opacity .8s var(--ease), transform 1.1s var(--ease); }

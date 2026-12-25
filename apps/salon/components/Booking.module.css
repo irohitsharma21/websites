@@ -754,8 +754,70 @@ html:has(.bar) {
     gap: 9px;
     font-size: 1.1875rem;
   }
+  /* who: five tall name panels, one hand-width each, so the ribbon still drops into one and out of its foot */
+  .head p {
+    max-width: calc(100% - 96px);
+  }
+  .band {
+    margin-top: -62px;
+  }
+  .band2 {
+    height: 40px;
+  }
+  .tiles {
+    gap: 7px;
+  }
+  .tile {
+    --mono: 46px;
+    gap: 12px;
+    min-height: 258px;
+    padding: 9px 0 14px;
+  }
+  .tileText {
+    flex: 1;
+    align-content: center;
+    justify-items: start;
+    row-gap: 3px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+  .tileName {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 8vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .tileRole {
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 1.1;
+  }
+  .tile[aria-pressed='true'] .tileRole {
+    color: #4a3a58;
+  }
+  .col:last-of-type .head p {
+    max-width: 100%;
+    min-height: 2.8em;
+    margin-bottom: 10px;
+  }
   .cta {
     padding: 0 14px 0 16px;
+  }
+}
+@media (max-width: 374px) {
+  .barIn {
+    gap: 10px;
+  }
+  .sumMain {
+    gap: 7px;
+    font-size: 1.0625rem;
+  }
+  .cta {
+    gap: 6px;
+    padding: 0 12px;
   }
 }
 @media (min-width: 600px) and (max-width: 899px) {
