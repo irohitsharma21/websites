@@ -139,9 +139,11 @@ The owner asked what was left to improve, then for a floor of the tower to open 
 
 Open: the owner's true calling hours and reply time for the contact section; his own domain and business email (the site sells both and uses neither); a model-training case study (mentioned, not asked for in detail).
 
-## 25 Dec, 13:30 to 15:15 IST: the queue
+## 25 Dec, 13:30 to 15:35 IST: the queue
 
 - **Live and checked** (every page answers, no console errors, no sideways scroll at 1440 and 390): accountants 13:43, school 13:57, industrial 14:14, salon 14:30, weddings 14:45, gym 15:02.
 - **Stopped by our own counter**: the clinic and the main site's second publish. `scripts/deploy.mjs` counted every try Vercel refused, so `.locks/deploys.json` read 92 with about 47 real deployments. Fixed: a refused try is no longer counted. Today's figure was corrected by the 45 refusals the queue's log shows.
-- **Retrying since 15:11**: clinic, then the main site (the call's clock starts at pick-up). See the next entry for the result.
+- **Then live**: clinic 15:17 (7 pages), main site 15:32 (30 pages). Both opened at 1440 and 390: every page answers, no console errors, no sideways scroll. The clinic's round Ask button was measured on the local build only; the publish script confirmed the live address serves that same build.
+- **Second real call, 15:35, from the live page with a silent test microphone**: token given, ringing at 3.5 s, picked up at 21 s. The clock stayed at 90 for the whole ring and counted down only after pick-up (89 at 22.7 s, 66 at 45.4 s). Greeting as the made-up restaurant, audio playing, hang-up ends the call, no console errors. Still not tried: a person talking to it, a booking carried through, Hindi.
+- **Everything of 25 Dec is now public.** All 20 samples and the main site carry the day's changes.
 - Still open from the checkers, none of it fixed: software pricing at 1440 (the comma of the big price sits behind the scooter), weddings at 1440 (the chandelier covers the middle of "Reception") and at 390 (Haldi and Mehndi run to the edges), focus falls to the page after clearing filters by keyboard (company careers, industrial chips), text of 11 to 12 px in spots (industrial, software home, travel route map), the interiors 404 button wraps at 360, garage under reduced motion at 390 leaves about 350 px of empty red, real estate at 1024 (the card covers the headline while a floor is open).
