@@ -9,7 +9,7 @@ export interface Fn {
   ground: string
   /** width of the name in vw units of font-size, so it spans the screen */
   fs: number
-  /** on a phone the name is set in two lines: where it breaks, and its size in vw */
+  /** where the name breaks into its two spans, and its size in vw on a phone: the word keeps a margin each side */
   split: number
   fsm: number
   swatch: [string, string, string, string]
@@ -28,7 +28,7 @@ export const FUNCTIONS: Fn[] = [
     name: 'Haldi',
     fs: 39,
     split: 3,
-    fsm: 40,
+    fsm: 36,
     when: 'Morning',
     change: 'Marigolds are hung',
     ground: '#FFC72C',
@@ -57,7 +57,7 @@ export const FUNCTIONS: Fn[] = [
     name: 'Mehndi',
     fs: 27,
     split: 3,
-    fsm: 27.8,
+    fsm: 25.2,
     when: 'Afternoon',
     change: 'Henna is drawn',
     ground: '#D3E29A',
@@ -86,7 +86,7 @@ export const FUNCTIONS: Fn[] = [
     name: 'Sangeet',
     fs: 26.4,
     split: 3,
-    fsm: 27.6,
+    fsm: 25.4,
     when: 'Evening',
     change: 'Lights come on',
     ground: '#5A0A31',
@@ -115,7 +115,7 @@ export const FUNCTIONS: Fn[] = [
     name: 'Reception',
     fs: 20.5,
     split: 5,
-    fsm: 21.2,
+    fsm: 19.3,
     when: 'Night',
     change: 'Candles are lit',
     ground: '#0B3A2E',

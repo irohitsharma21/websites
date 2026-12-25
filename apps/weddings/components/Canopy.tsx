@@ -257,7 +257,8 @@ function Chandelier() {
           })}
         </g>
         <g fill="none" stroke="#E9B544" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4">
-          <path d="M200 0V52" strokeDasharray="7 5" />
+          {/* the chain runs on above the picture, for the wide screens where the chandelier hangs below the word */}
+          <path d="M200 -600V52" strokeDasharray="7 5" />
           {CUPS.map(([x, y], i) => {
             const dir = x < 200 ? -1 : 1
             return <path key={i} d={`M${200 + dir * 8} 150C${200 + dir * 60} ${y - 70} ${x - dir * 40} ${y + 46} ${x} ${y + 12}`} />

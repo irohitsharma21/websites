@@ -188,10 +188,11 @@ export default function Home() {
     <div className={s.page}>
       <Header home />
       <main id="main">
-        <section className={s.hero} ref={heroRef}>
+        {/* the size of the name is set on the stage, so the ornaments can hang clear of the word */}
+        <section className={s.hero} ref={heroRef} style={css({ '--fs': f.fs, '--fsm': f.fsm })}>
           <div className={`trim ${s.rail}`} />
           <Backdrop key={`b-${fn}`} fn={fn} late={changes > 0} />
-          <h1 key={fn} className={s.name} aria-label={`${f.name}. ${f.headline}`} style={css({ '--fs': f.fs, '--fsm': f.fsm })}>
+          <h1 key={fn} className={s.name} aria-label={`${f.name}. ${f.headline}`}>
             {[f.name.slice(0, f.split), f.name.slice(f.split)].map((part, li) => (
               <span key={li} className={s.ln} aria-hidden="true">
                 {part.split('').map((ch, i) => (

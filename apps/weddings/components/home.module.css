@@ -4,7 +4,7 @@
 .hero { position: relative; overflow-anchor: none; display: flex; flex-direction: column; height: calc(100svh - var(--bar)); min-height: 500px; overflow: hidden; --tabs: 70px; }
 .rail { position: relative; z-index: 3; flex: none; }
 .name { position: relative; z-index: 1; flex: none; margin: clamp(158px, min(36svh, 100svh - 430px), 340px) 0 0; text-align: center; font-size: calc(var(--fsm) * 1vw); line-height: .8; letter-spacing: -.02em; white-space: nowrap; color: var(--name); animation: lightUp 1.5s var(--ease) .75s both; user-select: none; }
-/* on a phone the ornaments hang above the name, which runs whole from edge to edge */
+/* on a phone the ornaments hang above the name, which runs whole across the screen with a margin each side */
 .ln { display: inline; }
 .ln span { display: inline-block; animation: rise 1.05s var(--ease) both; animation-delay: calc(.1s + var(--i) * 65ms); }
 @keyframes rise { from { transform: translateY(42%) rotate(5deg); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -12,8 +12,9 @@
 .pitch { position: relative; z-index: 3; margin-top: auto; padding: 0 var(--gutter) 22px; display: grid; gap: 16px; justify-items: start; }
 .line { font-family: var(--font-display), Georgia, serif; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.06; letter-spacing: -.012em; max-width: 11.5em; text-wrap: balance; }
 @media (min-width: 768px) {
-  .hero { --tabs: 88px; min-height: 590px; }
-  .name { margin-top: 4svh; font-size: min(calc(var(--fs) * 1vw), calc(var(--fs) * 1.42svh)); }
+  /* --word and --word-top are also read by the chandelier (canopy.module.css), which hangs below the word */
+  .hero { --tabs: 88px; min-height: 590px; --word: min(calc(var(--fs) * 1vw), calc(var(--fs) * 1.42svh)); --word-top: 4svh; }
+  .name { margin-top: var(--word-top); font-size: var(--word); }
   .pitch { padding-bottom: 30px; gap: 20px; }
 }
 /* an upright tablet hangs the ornaments above the name, like a phone */
