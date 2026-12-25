@@ -346,7 +346,8 @@
   line-height: 1;
 }
 .txt small {
-  font-size: 0.8rem;
+  /* 13 px: the smallest size used for reading text here. Any larger and "ASTM A216 WCB" no longer fits beside the body on a 360 px phone */
+  font-size: 0.8125rem;
   color: var(--ink-2);
 }
 @media (min-width: 700px) {

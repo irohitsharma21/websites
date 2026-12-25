@@ -79,7 +79,8 @@
   white-space: nowrap;
 }
 .cell small {
-  font-size: 0.62em;
+  /* never under 13 px (0.62em of the 1.3rem tablet figure is 12.9 px) */
+  font-size: max(0.62em, 0.82rem);
   font-weight: 600;
   color: var(--ink-3);
 }

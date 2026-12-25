@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { DN_SIZES, products, RATINGS, sizeLabel, TYPES, type TypeKey } from '@/content/products'
 import { matches, NO_FILTERS, toQuery, type Filters } from '@/lib/filter'
+import { changeThenFocus } from '@/lib/focus'
 import s from './HomeFinder.module.css'
 
 export function HomeFinder() {
@@ -63,7 +64,7 @@ export function HomeFinder() {
             <Arrow />
           </Link>
         ) : (
-          <button type="button" className="btn" onClick={() => setF(NO_FILTERS)}>
+          <button type="button" className="btn" onClick={(e) => changeThenFocus(e, () => setF(NO_FILTERS), () => document.getElementById('hf-type'))}>
             Nothing matches. Reset
           </button>
         )}

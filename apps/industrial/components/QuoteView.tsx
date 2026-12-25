@@ -1,9 +1,10 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
 import { byModel, ENDS, ENDS_SHORT, sizeLabel, type EndKey } from '@/content/products'
 import { clearRfq, removeItem, updateItem, useHydrated, useLists, type RfqItem } from '@/lib/store'
+import { changeThenFocus } from '@/lib/focus'
 import { ValveDrawing } from './ValveDrawing'
 import s from '@/app/inner.module.css'
 
@@ -32,13 +33,19 @@ export function QuoteView() {
       clearRfq()
     },
   })
+  // the form gives way to the confirmation: focus goes to its heading instead of falling to <body>
+  useEffect(() => {
+    if (form.status === 'success') document.getElementById('rfq-sent')?.focus()
+  }, [form.status])
   const missing = rfq.filter((i) => i.dn == null).length
   const totalQty = rfq.reduce((n, i) => n + i.qty, 0)
 
   if (form.status === 'success' && sent) {
     return (
       <div className={`sheet ${s.success}`} role="status">
-        <h2>Demo complete: nothing was sent</h2>
+        <h2 id="rfq-sent" tabIndex={-1}>
+          Demo complete: nothing was sent
+        </h2>
         <p className="demo">
           This is a concept website for a fictional company. No enquiry was sent and nobody will reply. On a real site
           this list would reach the sales desk with the details below.
@@ -82,7 +89,9 @@ export function QuoteView() {
   if (rfq.length === 0) {
     return (
       <div className={`sheet ${s.emptyBox}`}>
-        <h2>Your RFQ list is empty</h2>
+        <h2 id="rfq-empty" tabIndex={-1}>
+          Your RFQ list is empty
+        </h2>
         <p>
           Add series from the catalogue or from a datasheet. Each line carries a size, an end connection, a quantity and
           your notes. The list stays on this device until you send it.
@@ -117,7 +126,19 @@ export function QuoteView() {
                       {p.name}, {p.rating}
                     </p>
                   </div>
-                  <button type="button" className={s.remove} onClick={() => removeItem(i.id)} aria-label={`Remove ${p.model} from the list`}>
+                  <button
+                    type="button"
+                    className={s.remove}
+                    data-line-remove={i.id}
+                    onClick={(e) => {
+                      // the line goes; focus moves to the remove button of the line that takes its place
+                      const shown = rfq.filter((x) => byModel(x.model))
+                      const rest = shown.filter((x) => x !== i)
+                      const next = rest[Math.min(shown.indexOf(i), rest.length - 1)]
+                      changeThenFocus(e, () => removeItem(i.id), () => (next ? document.querySelector<HTMLElement>(`[data-line-remove="${next.id}"]`) : document.getElementById('rfq-empty')))
+                    }}
+                    aria-label={`Remove ${p.model} from the list`}
+                  >
                     <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">
                       <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" strokeWidth="1.6" />
                     </svg>
@@ -172,7 +193,7 @@ export function QuoteView() {
         </ul>
         <div className={s.listFoot}>
           <Link href="/products/">Add more from the catalogue</Link>
-          <button type="button" className="btn btn-quiet btn-sm" onClick={clearRfq}>
+          <button type="button" className="btn btn-quiet btn-sm" onClick={(e) => changeThenFocus(e, clearRfq, () => document.getElementById('rfq-empty'))}>
             Empty the list
           </button>
         </div>

@@ -1,6 +1,7 @@
 // General-arrangement drawings in datasheet language: ink on paper, left half in elevation,
 // right half in section (swing check and strainer are full sections because they are not symmetric).
 // Server-safe: no hooks, no client code. Geometry is hand-set in a 400 x 440 field, pipe axis at y = 310.
+import type { CSSProperties } from 'react'
 import s from './ValveDrawing.module.css'
 
 export type DrawingKind = 'gate' | 'globe' | 'swing-check' | 'lift-check' | 'ball' | 'butterfly' | 'strainer'
@@ -98,7 +99,8 @@ function Dim({ x1, y1, x2, y2, t, below }: { x1: number; y1: number; x2: number;
       <text
         className={s.dimText}
         x={h ? (x1 + x2) / 2 : x1 + 6}
-        y={h ? (below ? y1 + 15 : y1 - 5) : (y1 + y2) / 2 + 5}
+        y={h ? (below ? y1 + 5 : y1 - 5) : (y1 + y2) / 2}
+        dy={h ? (below ? '0.7em' : undefined) : '0.35em'}
         textAnchor={h ? 'middle' : 'start'}
       >
         {t}
@@ -114,8 +116,8 @@ function Balloons({ list }: { list: B[] }) {
         <g key={n}>
           <path className={s.leader} d={`M${x} ${y} L${tx} ${ty}`} />
           <circle className={s.leaderDot} cx={tx} cy={ty} r={1.7} />
-          <circle className={s.balloon} cx={x} cy={y} r={9} />
-          <text className={s.balloonText} x={x} y={y + 4} textAnchor="middle">
+          <circle className={s.balloon} cx={x} cy={y} r={11} />
+          <text className={s.balloonText} x={x} y={y} dy="0.35em" textAnchor="middle">
             {n}
           </text>
         </g>
@@ -487,7 +489,7 @@ export function ValveDrawing({ kind, ends, variant = 'full', label, className }:
     <svg
       className={cls}
       viewBox={vb}
-      style={full ? { aspectRatio: `${vbW} / ${vbH}` } : undefined}
+      style={full ? ({ aspectRatio: `${vbW} / ${vbH}`, '--k': vbW / 400 } as CSSProperties) : undefined}
       preserveAspectRatio="xMidYMid meet"
       role={label ? 'img' : undefined}
       aria-label={label}

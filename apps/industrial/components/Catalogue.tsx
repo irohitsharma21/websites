@@ -1,11 +1,12 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import {
   DN_SIZES, ENDS, ENDS_SHORT, MATERIALS, products, RATINGS, SERVICES, sizeLabel, sizeRange, inchRange, TYPES, ratingsOf,
   type EndKey, type MaterialKey, type Product, type ServiceKey, type TypeKey,
 } from '@/content/products'
 import { activeCount, FILTER_KEYS, fromQuery, matches, NO_FILTERS, sortProducts, toQuery, type Filters, type SortKey } from '@/lib/filter'
+import { changeThenFocus } from '@/lib/focus'
 import { ValveDrawing } from './ValveDrawing'
 import { AddButton, CompareToggle } from './Lists'
 import s from './Catalogue.module.css'
@@ -44,6 +45,7 @@ export function Catalogue() {
   const [f, setF] = useState<Filters>(NO_FILTERS)
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'type', dir: 1 })
   const [synced, setSynced] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setF(fromQuery(window.location.search))
@@ -60,6 +62,16 @@ export function Catalogue() {
   const addEnds = (p: Product) => (f.ends && p.ends.some((e) => e === f.ends) ? f.ends : p.ends[0])
   const setSortKey = (key: SortKey) => setSort((cur) => (cur.key === key ? { key, dir: cur.dir === 1 ? -1 : 1 } : { key, dir: 1 }))
   const ariaSort = (key: SortKey) => (sort.key === key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none')
+  const at = (sel: string) => root.current?.querySelector<HTMLElement>(sel)
+  // Removing a filter takes its chip off the page, and with the last one the whole chip row or the "no match" box.
+  // Focus moves to the chip that takes its place, or to the filter's own select when no chip is left.
+  const drop = (k: keyof Filters, e: MouseEvent) => {
+    const on = FILTER_KEYS.filter((x) => f[x])
+    const rest = on.filter((x) => x !== k)
+    const next = rest[Math.min(on.indexOf(k), rest.length - 1)]
+    changeThenFocus(e, () => setF({ ...f, [k]: '' }), () => at(next ? `[data-chip="${next}"]` : `#f-${k}`))
+  }
+  const clearAll = (e: MouseEvent) => changeThenFocus(e, () => setF(NO_FILTERS), () => at(`#f-${FILTER_KEYS[0]}`))
 
   const Th = ({ k, children, num }: { k: SortKey; children: React.ReactNode; num?: boolean }) => (
     <th scope="col" aria-sort={ariaSort(k)} className={num ? 'num' : undefined}>
@@ -74,7 +86,7 @@ export function Catalogue() {
   )
 
   return (
-    <div className={s.cat}>
+    <div className={s.cat} ref={root}>
       <form className={`sheet ${s.filters}`} onSubmit={(e) => e.preventDefault()} aria-label="Filter the catalogue">
         {FILTER_KEYS.map((k) => (
           <div className="field" key={k}>
@@ -103,7 +115,7 @@ export function Catalogue() {
           <ul className={s.chips} aria-label="Active filters">
             {FILTER_KEYS.filter((k) => f[k]).map((k) => (
               <li key={k}>
-                <button type="button" className={s.chip} onClick={() => setF({ ...f, [k]: '' })}>
+                <button type="button" className={s.chip} data-chip={k} onClick={(e) => drop(k, e)}>
                   <span className="vh">Remove filter: </span>
                   {valueLabel(k, f[k])}
                   <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
@@ -113,7 +125,7 @@ export function Catalogue() {
               </li>
             ))}
             <li>
-              <button type="button" className="btn btn-quiet btn-sm" onClick={() => setF(NO_FILTERS)}>
+              <button type="button" className="btn btn-quiet btn-sm" onClick={clearAll}>
                 Clear all
               </button>
             </li>
@@ -150,12 +162,12 @@ export function Catalogue() {
             {FILTER_KEYS.filter((k) => f[k]).map((k) => {
               const c = products.filter((p) => matches(p, { ...f, [k]: '' })).length
               return (
-                <button key={k} type="button" className="btn" onClick={() => setF({ ...f, [k]: '' })}>
+                <button key={k} type="button" className="btn" onClick={(e) => drop(k, e)}>
                   Drop “{valueLabel(k, f[k])}” ({c} series)
                 </button>
               )
             })}
-            <button type="button" className="btn btn-primary" onClick={() => setF(NO_FILTERS)}>
+            <button type="button" className="btn btn-primary" onClick={clearAll}>
               Clear all filters
             </button>
           </div>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { byModel, ENDS_SHORT, inchRange, MATERIALS, ratingsOf, SERVICES, sizeRange, testPressures, TYPES, type Product } from '@/content/products'
 import { clearCompare, MAX_COMPARE, toggleCompare, useHydrated, useLists } from '@/lib/store'
+import { changeThenFocus } from '@/lib/focus'
 import { ValveDrawing } from './ValveDrawing'
 import { AddButton } from './Lists'
 import { ScrollX } from './ScrollX'
@@ -36,7 +37,9 @@ export function CompareView() {
   if (list.length === 0) {
     return (
       <div className={`sheet ${s.emptyBox}`}>
-        <h2>Nothing to compare yet</h2>
+        <h2 id="cmp-empty" tabIndex={-1}>
+          Nothing to compare yet
+        </h2>
         <p>
           Tick “Compare” on up to {MAX_COMPARE} series in the catalogue. They are kept on this device, so you can come
           back to this page later.
@@ -49,7 +52,7 @@ export function CompareView() {
           <button
             type="button"
             className={`btn btn-quiet ${s.askBtn}`}
-            onClick={() => ['VG-150-CS', 'VG-300-CS', 'VG-600-CS'].forEach((m) => toggleCompare(m))}
+            onClick={(e) => changeThenFocus(e, () => ['VG-150-CS', 'VG-300-CS', 'VG-600-CS'].forEach((m) => toggleCompare(m)), () => document.getElementById('cmp-diff'))}
           >
             Cast steel gate valves: Class 150 against 300 and 600
           </button>
@@ -71,7 +74,7 @@ export function CompareView() {
         {list.length > 1 ? (
           <>
             <label className={s.switch}>
-              <input type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} />
+              <input id="cmp-diff" type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} />
               Differences only
             </label>
             <span className={s.key}>
@@ -87,7 +90,7 @@ export function CompareView() {
             Add another series
           </Link>
         )}
-        <button type="button" className="btn btn-quiet btn-sm" onClick={clearCompare}>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={(e) => changeThenFocus(e, clearCompare, () => document.getElementById('cmp-empty'))}>
           Clear all
         </button>
       </div>
@@ -98,7 +101,7 @@ export function CompareView() {
               <th scope="col">
                 <span className="vh">Attribute</span>
               </th>
-              {list.map((p) => (
+              {list.map((p, n) => (
                 <th scope="col" key={p.model}>
                   <div className={s.cmpHead}>
                     <span className={s.cmpThumb}>
@@ -112,7 +115,17 @@ export function CompareView() {
                     </span>
                     <div className={s.cmpActions}>
                       <AddButton model={p.model} ends={p.ends[0]} small label="Add to RFQ" />
-                      <button type="button" className="btn btn-quiet btn-sm" onClick={() => toggleCompare(p.model)}>
+                      <button
+                        type="button"
+                        className="btn btn-quiet btn-sm"
+                        data-col-remove={p.model}
+                        onClick={(e) => {
+                          // the column goes; focus moves to the Remove button of the column that takes its place
+                          const rest = list.filter((x) => x !== p)
+                          const next = rest[Math.min(n, rest.length - 1)]
+                          changeThenFocus(e, () => toggleCompare(p.model), () => (next ? document.querySelector<HTMLElement>(`[data-col-remove="${next.model}"]`) : document.getElementById('cmp-empty')))
+                        }}
+                      >
                         Remove<span className="vh"> {p.model}</span>
                       </button>
                     </div>

@@ -1,8 +1,9 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { addItem, clearCompare, MAX_COMPARE, toggleCompare, useHydrated, useLists } from '@/lib/store'
+import { changeThenFocus, firstShown } from '@/lib/focus'
 import s from './Chrome.module.css'
 
 const NAV = [
@@ -85,7 +86,7 @@ export function CompareToggle({ model, label = 'Compare' }: { model: string; lab
   const full = !on && compare.length >= MAX_COMPARE
   return (
     <label className={s.cmp} title={full ? 'Four series are already in the compare tray' : undefined}>
-      <input type="checkbox" checked={on} disabled={full} onChange={() => toggleCompare(model)} />
+      <input type="checkbox" checked={on} disabled={full} data-compare={model} onChange={() => toggleCompare(model)} />
       <span>
         {label}
         <span className="vh"> {model}</span>
@@ -98,11 +99,20 @@ export function CompareTray() {
   const { compare } = useLists()
   const ready = useHydrated()
   const path = usePathname() ?? '/'
+  const tray = useRef<HTMLElement>(null)
   if (!ready || compare.length === 0 || path.startsWith('/compare') || path.startsWith('/quote') || path.startsWith('/og')) return null
+  // A chip leaves the tray when its series is removed, and the tray leaves the page with the last one.
+  // Focus moves to the next chip; when the tray has gone, to that series' own Compare box if this page shows it.
+  const box = (models: string[]) => models.map((m) => firstShown(`input[data-compare="${m}"]`)).find(Boolean)
+  const remove = (m: string, e: MouseEvent) => {
+    const rest = compare.filter((x) => x !== m)
+    const next = rest[Math.min(compare.indexOf(m), rest.length - 1)]
+    changeThenFocus(e, () => toggleCompare(m), () => (next ? tray.current?.querySelector<HTMLElement>(`[data-tray-remove="${next}"]`) : box([m])))
+  }
   return (
     <>
       <div className={`${s.spacer} no-print`} aria-hidden="true" />
-      <aside className={`${s.tray} light no-print`} aria-label="Compare tray">
+      <aside ref={tray} className={`${s.tray} light no-print`} aria-label="Compare tray">
         <div className={`wrap ${s.trayIn}`}>
           <p className={s.trayTitle}>
             Compare {compare.length} of {MAX_COMPARE}
@@ -111,7 +121,7 @@ export function CompareTray() {
             {compare.map((m) => (
               <li key={m} className={s.chip}>
                 {m}
-                <button type="button" onClick={() => toggleCompare(m)} aria-label={`Remove ${m} from compare`}>
+                <button type="button" data-tray-remove={m} onClick={(e) => remove(m, e)} aria-label={`Remove ${m} from compare`}>
                   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                     <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" strokeWidth="1.8" />
                   </svg>
@@ -119,7 +129,7 @@ export function CompareTray() {
               </li>
             ))}
           </ul>
-          <button type="button" className={`btn btn-quiet btn-sm ${s.trayClear}`} onClick={clearCompare}>
+          <button type="button" className={`btn btn-quiet btn-sm ${s.trayClear}`} onClick={(e) => changeThenFocus(e, clearCompare, () => box(compare))}>
             Clear
           </button>
           <Link href="/compare/" className="btn btn-primary">

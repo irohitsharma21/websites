@@ -93,9 +93,13 @@
   fill: var(--blue-ink, #00587f);
   stroke: none;
 }
+/* Lettering is sized in drawing units, and a drawing is scaled to the width it is given: on a 360 px phone a
+   400-unit sheet is drawn at 0.74 of full size. 18 units keeps letters and balloon numbers above 13 px there.
+   --k is the sheet width over 400 (set on the svg), so narrower sheets, which are drawn larger, get the same
+   size on screen instead of oversized lettering. */
 .dimText {
   fill: var(--blue-ink, #00587f);
-  font-size: 15px;
+  font-size: calc(18px * var(--k, 1));
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -103,10 +107,11 @@
   fill: var(--paper, #fff);
   stroke: var(--blue-ink, #00587f);
   stroke-width: 1;
+  r: calc(11px * var(--k, 1));
 }
 .balloonText {
   fill: var(--blue-ink, #00587f);
-  font-size: 11px;
+  font-size: calc(18px * var(--k, 1));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
