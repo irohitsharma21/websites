@@ -101,11 +101,5 @@ export const about = {
   /** The samples are concepts, and this says so. */
   honest:
     'The samples on this site are concepts we designed and built ourselves, to show the standard of work you will get.',
-  /** The background of the person who leads the studio, in plain words (from the experience section of his own site). It is his, not the studio’s. */
-  work: [
-    'He designed and put into production a voice AI agent, along with the backend it runs on.',
-    'He trained a text-to-speech model to speak with expression, and built the fast pipelines that join language models, speech recognition, speech and business workflows.',
-    'He deploys and looks after these services on AWS and Google Cloud.',
-  ],
   based: `Based in ${owner.city}, ${owner.region}, ${owner.country}.`,
 }

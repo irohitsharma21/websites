@@ -34,11 +34,6 @@ export function About() {
             Since {owner.since}, {first} has been a founding AI engineer at a voice AI company, where he builds voice agents that
             run in production.
           </p>
-          <ul className={s.work}>
-            {about.work.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
           <p className={s.honest}>{about.honest}</p>
           <ul className={s.links}>
             {links.map((l) => (
