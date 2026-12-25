@@ -2,10 +2,16 @@ import Link from 'next/link'
 import { appSamples, chatSamples, mediaFor, samples, visibleCategories, waLink } from '@/content/catalog'
 import { kb, kbOptions } from '@/content/kb'
 import { services } from '@/content/site'
-import { IconArrow } from '@/lib/icons'
+import { IconArrow, IconChat } from '@/lib/icons'
 import { AppDemo, CallDemo, CareDemo, ChatDemo, FlowDemo, SiteDemo } from './Demos'
 import s from './Services.module.css'
 
+/** A working demo to try, under the service it belongs to. */
+const demoFor: Record<string, { href: string; label: string }> = {
+  chatbots: { href: '/demos/chat/', label: 'Try the chat demo' },
+  'voice-agents': { href: '/demos/voice/', label: 'Hear a call' },
+  automation: { href: '/demos/documents/', label: 'Ask the sample documents' },
+}
 const tones: Record<string, string> = { websites: 'night', apps: 'blue', chatbots: 'lamp', 'voice-agents': 'ember', automation: 'green', care: 'paper' }
 
 export function Services() {
@@ -56,7 +62,7 @@ export function Services() {
                 )}
                 {sv.id === 'chatbots' && chatSamples.length > 0 && (
                   <p className={s.tryOn}>
-                    <strong>Working on these samples:</strong>
+                    <strong>Website assistants working on these samples:</strong>
                     {chatSamples.map((x) => (
                       <a key={x.slug} href={x.url} target="_blank" rel="noopener">
                         {x.name}
@@ -65,6 +71,21 @@ export function Services() {
                     ))}
                   </p>
                 )}
+                {demoFor[sv.id] && (
+                  <Link href={demoFor[sv.id].href} className={s.more}>
+                    {demoFor[sv.id].label}
+                    <IconArrow />
+                  </Link>
+                )}
+                <p className={s.askRow}>
+                  <a className={s.ask} href={waLink()} target="_blank" rel="noopener">
+                    <IconChat />
+                    Ask on WhatsApp
+                    <span className="vh">
+                      : {sv.title} (opens in a new tab)
+                    </span>
+                  </a>
+                </p>
               </div>
               <div className={s.thing}>
                 {sv.id === 'websites' ? (

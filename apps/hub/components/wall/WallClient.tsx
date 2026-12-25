@@ -65,12 +65,15 @@ function motionAllowed(): boolean {
   return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-/** "dentists" finds "dentist", "jewelery" finds "jewellery": forgiving, but never a wild guess. */
+/** "dentists" finds "dentist", "bakerys" finds "bakery": forgiving, but never a wild guess ("dentist" must not find "denting"). */
 function hit(hay: string, t: string): boolean {
   if (hay.includes(t)) return true
   if (t.length > 3 && t.endsWith('s') && hay.includes(t.slice(0, -1))) return true
   if (t.length > 4 && t.endsWith('es') && hay.includes(t.slice(0, -2))) return true
-  return t.length > 5 && hay.includes(t.slice(0, -2))
+  if (t.length <= 5) return false
+  // one letter off the end, and only where a word begins
+  const cut = t.slice(0, -1)
+  return hay.split(/[^a-z0-9]+/).some((w) => w.startsWith(cut))
 }
 
 /** One preview. `live` = the visitor is on it (pointer, keyboard) or it is in the middle of the screen. */
@@ -441,7 +444,8 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
               </>
             ) : filtered ? (
               <>
-                <strong>{count}</strong> of {total} {total === 1 ? 'sample' : 'samples'}
+                <strong>{count}</strong> of {tokens.length > 0 && total > inCat.length ? 'all ' : ''}
+                {total} {total === 1 ? 'sample' : 'samples'}
               </>
             ) : (
               <>

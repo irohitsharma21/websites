@@ -382,6 +382,7 @@ export function Street(p: StreetProps) {
               <span className={s.seg}>{p.line[3]}</span>
             </span>
           </h1>
+          <p className={s.sells}>Websites, apps, chatbots and voice agents for small businesses.</p>
         </div>
 
         <div className={s.caption} data-hidden={!showCaption || undefined} inert={!showCaption} aria-live="polite">

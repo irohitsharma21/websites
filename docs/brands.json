@@ -245,5 +245,26 @@
     "address": "Focal Point Industrial Area, Jalandhar, Punjab 144004",
     "phone": "+91 181 555 0120",
     "rejected": "\"Harike Valves\" (clean, but Harike is a real town, which would imply a location)."
+  },
+  "demo-chat": {
+    "name": "Do Taar Mithai",
+    "city": "not stated",
+    "descriptor": "Made-up sweet shop on the chat assistant demo (/demos/chat/)",
+    "checked": true,
+    "notes": "Used only on a demo page of the main site. Web search on 25 Dec 2026 found no business with this name."
+  },
+  "demo-voice": {
+    "name": "Baarah Chulhe",
+    "city": "not stated",
+    "descriptor": "Made-up family restaurant on the voice agent demo (/demos/voice/)",
+    "checked": true,
+    "notes": "Used only on a demo page of the main site. Web search on 25 Dec 2026 found no business with this name."
+  },
+  "demo-documents": {
+    "name": "Teen Baje Couriers",
+    "city": "Indore",
+    "descriptor": "Made-up courier firm on the ask-your-documents demo (/demos/documents/)",
+    "checked": true,
+    "notes": "Used only on a demo page of the main site. Web search on 25 Dec 2026 found no business with this name."
   }
 }

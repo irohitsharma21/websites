@@ -6,6 +6,8 @@ import { Services } from '@/components/home/Services'
 import { HowIWork } from '@/components/home/HowIWork'
 import { About } from '@/components/home/About'
 import { Contact } from '@/components/home/Contact'
+import { TryAI } from '@/components/home/TryAI'
+import { WaPill } from '@/components/home/WaPill'
 import { appSamples, conceptCount, img, listed, samples, sectors, waLink, websites } from '@/content/catalog'
 import streetJson from '@/content/street.json'
 import s from './page.module.css'
@@ -86,10 +88,12 @@ export default function Home() {
           </div>
         </section>
         <Services />
+        <TryAI />
         <HowIWork />
         <About />
         <Contact />
       </main>
+      <WaPill href={waLink()} />
     </>
   )
 }

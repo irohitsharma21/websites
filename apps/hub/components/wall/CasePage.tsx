@@ -174,7 +174,7 @@ export function CasePage({ sample: x }: { sample: Sample }) {
           </dl>
           {x.alsoFor.length > 0 && (
             <div className={s.also}>
-              <h3 className={s.alsoH}>The same site also suits</h3>
+              <h3 className={s.alsoH}>The same {x.category === 'apps' ? 'app' : 'site'} also suits</h3>
               <ul className={s.alsoList}>
                 {x.alsoFor.map((t) => (
                   <li key={t}>{t}</li>

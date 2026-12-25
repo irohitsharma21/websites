@@ -341,7 +341,7 @@ export const copy: Record<string, SampleCopy> = {
     businessType: 'Online store',
     typeNoun: 'online store',
     sector: 'shops',
-    alsoFor: ['boutique', 'handicraft shop', 'furniture shop', 'gift shop', 'electronics shop', 'home decor', 'saree shop'],
+    alsoFor: ['boutique', 'handicraft shop', 'furniture shop', 'gift shop', 'electronics shop', 'home decor', 'saree shop', 'kirana shop', 'medical store'],
     place: 'Delhi Road, Moradabad',
     pitch: 'Lamps hang over the shop’s name, each with a switch. Turn them on and the page is lit by them.',
     moment: 'Switch on a few lamps and watch the page around them get warmer.',

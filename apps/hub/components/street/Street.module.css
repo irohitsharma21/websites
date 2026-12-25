@@ -3,7 +3,8 @@
   --pad: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   --sh: min(56svh, calc(100svh - 18.5rem));
   --top: calc(100% - var(--sh));
-  --fs: min(14.6vw, 10svh);
+  /* on short phones the line gives up a little height to the sentence under it */
+  --fs: min(14.6vw, 10svh, max(2.9rem, 11.5svh - 1.9rem));
   position: relative; height: calc(100svh + var(--travel, 0px)); background: var(--night);
 }
 .walk[data-mode='static'], .walk[data-empty] { height: auto; }
@@ -50,6 +51,8 @@
 .poster { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: calc(var(--sh) - 0.02em); font-size: var(--fs); pointer-events: none; transition: opacity 0.35s var(--ease), transform 0.5s var(--ease); }
 .poster[data-away] { opacity: 0; transform: translateY(0.3em); }
 .line { margin: 0; font-family: var(--font-d); font-weight: 700; font-size: 1em; line-height: 0.95; letter-spacing: -0.04em; color: #fff3da; white-space: nowrap; }
+/* phones only: the bar has no room to say what is sold here, so one plain sentence sits under the line */
+.sells { margin: 0.5rem 0 0; padding: 0 0 0.3rem 0.6rem; border-left: 3px solid var(--lamp); max-width: 21rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; letter-spacing: 0; color: var(--on-dusk); white-space: normal; text-wrap: balance; }
 .row { display: block; }
 .seg { display: block; animation: rise 1s cubic-bezier(0.16, 0.84, 0.24, 1) both; }
 .row:nth-child(1) .seg:nth-child(1) { animation-delay: 0.05s; }
@@ -70,7 +73,7 @@
 .tagReal { color: var(--lamp); }
 .tagReal::before { background: var(--lamp); }
 .capName { font-family: var(--font-d); font-weight: 700; font-size: clamp(2rem, 8.4vw, 2.7rem); line-height: 1; letter-spacing: -0.03em; margin-top: 0.15rem; color: #fff3da; }
-.capPitch { margin-top: 0.45rem; color: var(--on-dusk); max-width: 44ch; font-size: 1rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.capPitch { margin-top: 0.45rem; color: var(--on-dusk); max-width: 44ch; font-size: 1rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .capActions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
 .capActions :global(.btn) { min-height: 2.75rem; padding-inline: 0.9rem; font-size: 0.9688rem; }
 .capActions :global(.btn--line) { background: rgba(10, 18, 32, 0.9); }
@@ -171,6 +174,7 @@
 @media (min-width: 700px) {
   .walk { --sh: min(64svh, calc(100svh - 15rem)); --fs: min(6.5vw, 14svh); }
   .walk[data-mode='static'] .strip { margin-left: calc(var(--capw) / var(--H) * -100cqh + 10vw); }
+  .sells { display: none; }
   .seg { display: inline-block; white-space: pre; }
   .controls { flex: 0 1 auto; }
   .walk[data-mode='walk'] .steps { display: flex; }

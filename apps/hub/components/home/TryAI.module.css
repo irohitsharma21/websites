@@ -1,0 +1,28 @@
+.section { background: var(--night); color: var(--on-dusk); padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 7.5rem); }
+.head { display: grid; gap: 1rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.head h2 { font-size: clamp(2.9rem, 10.5vw, 8rem); line-height: 0.9; letter-spacing: -0.032em; }
+.head h2 span { color: var(--lamp); }
+.note { margin: 0; color: var(--on-dusk-muted); max-width: 46ch; font-size: 1.0625rem; line-height: 1.45; }
+.cards { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.card {
+  --bg: var(--lamp); --fg: var(--ink);
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.6rem; height: 100%; min-height: 17rem; padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--bg); color: var(--fg); border-radius: 14px; overflow: hidden; text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.card[data-tone='ember'] { --bg: var(--ember); }
+.card[data-tone='blue'] { --bg: #26468c; --fg: var(--on-dusk); }
+.no { font-family: var(--font-d); font-weight: 700; font-size: clamp(4.5rem, 9vw, 7.5rem); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px var(--fg); opacity: 0.9; }
+.kind { margin-top: 0.9rem; font-weight: 700; font-size: 1rem; }
+.line { font-family: var(--font-d); font-weight: 700; font-size: clamp(1.55rem, 2.3vw, 2.15rem); line-height: 1.04; letter-spacing: -0.025em; max-width: 16ch; text-wrap: balance; }
+.go { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 3rem; margin-top: 1rem; padding: 0 0.95rem; background: var(--ink); color: var(--on-dusk); border-radius: var(--radius); font-weight: 700; font-size: 0.9688rem; }
+.go svg { width: 1.2rem; height: 1.2rem; flex: none; transition: transform 0.2s var(--ease); }
+.card:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 10px 0 rgba(0, 0, 0, 0.45); }
+.card:hover .go svg { transform: translateX(5px); }
+.card:active { transform: translateY(-1px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
+@media (min-width: 760px) {
+  .head { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; gap: 3rem; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .card { min-height: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .go svg { transition: none; } .card:hover { transform: none; } }
