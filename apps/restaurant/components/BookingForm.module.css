@@ -33,7 +33,7 @@
 .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .slot, .slotOff { position: relative; }
 .slot span, .slotOff span { display: grid; justify-items: center; align-content: center; min-height: 54px; border: 1px solid var(--line); border-radius: 2px; font-weight: 600; font-size: 16.5px; transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease); }
-.slot small, .slotOff small { font-size: 12.5px; font-weight: 400; color: var(--brass); line-height: 1.1; }
+.slot small, .slotOff small { font-size: 13px; font-weight: 400; color: var(--brass); line-height: 1.1; }
 .slot:hover span { border-color: var(--brass); }
 .slot input:checked + span { background: var(--brass); border-color: var(--brass); color: var(--shadow); }
 .slot input:checked + span small { color: var(--shadow); }

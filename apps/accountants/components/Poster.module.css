@@ -78,6 +78,34 @@
 @keyframes stamp { from { opacity: 0; transform: translateZ(1px) rotate(-13deg) scale(2.8); } }
 @keyframes write { from { transform: translate3d(calc(var(--w) * -0.24), 0, 20px) rotate(33deg); } }
 
+/* phones: the sheets come closer and lie flatter, so every line on them is read at 13px or more */
+@media (max-width: 559px) {
+  .giant { margin-top: 0.75rem; }
+  .desk { --w: min(80vw, 330px); height: 300px; margin-top: 1.1rem; }
+  .stack { left: 50%; top: 0; height: 100%; margin: 0 0 0 calc(var(--w) * -0.5); transform: rotateX(calc(22deg + var(--ty, 0deg))) rotateZ(calc(-5deg + var(--tx, 0deg))); }
+  .sheet, .back { --line: 28px; bottom: auto; font-size: clamp(14.5px, 4vw, 16px); line-height: var(--line); }
+  .sheet { background-image: linear-gradient(to right, transparent 0 calc(63% - 1.5px), rgba(194, 43, 25, 0.6) calc(63% - 1.5px) 63%, transparent 63% calc(63% + 2.5px), rgba(194, 43, 25, 0.6) calc(63% + 2.5px) calc(63% + 4px), transparent calc(63% + 4px)), repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), rgba(16, 36, 27, 0.17) calc(var(--line) - 1px) var(--line)); }
+  .back { background-image: linear-gradient(to right, transparent 0 calc(17% - 1.5px), rgba(194, 43, 25, 0.6) calc(17% - 1.5px) 17%, transparent 17% calc(17% + 2.5px), rgba(194, 43, 25, 0.6) calc(17% + 2.5px) calc(17% + 4px), transparent calc(17% + 4px)), repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), rgba(16, 36, 27, 0.17) calc(var(--line) - 1px) var(--line)); }
+  .back { top: 4px; height: calc(var(--line) * 6); transform: translate3d(-5%, 0, 0) rotateZ(2.5deg); }
+  .front { top: calc(var(--line) * 4 + 18px); height: calc(var(--line) * 7.15); transform: translate3d(4%, 0, 30px); }
+  .sheetHead, .colHead, .row { grid-template-columns: 63% 37%; height: var(--line); padding-left: 0.8em; }
+  .sheetHead { height: var(--line); }
+  .sheetHead b { font-size: 1.06em; }
+  .sheetHead span, .colHead { font-size: 14px; line-height: var(--line); }
+  .front .colHead { display: none; }
+  .back .colHead, .back .row { grid-template-columns: 17% 83%; }
+  .back .sheetHead { padding: 0 0 0 calc(17% + 0.7em); }
+  .back .colHead { position: absolute; left: 0; top: 0; width: 100%; height: var(--line); line-height: var(--line); }
+  .back .colHead span { padding-left: 0.55em; }
+  .back .colHead span:last-child, .back .row:nth-of-type(n + 6) { display: none; }
+  .front .amt { font-stretch: 86%; padding-right: 0.8em; }
+  .penLine { left: 65%; }
+  .totalRow::after { left: 65%; }
+  .stamp { left: 26%; bottom: 7px; font-size: 1.75em; transform: translateZ(1px) rotate(-7deg); }
+  .stamp small { font-size: 13px; letter-spacing: 0.2em; margin-top: 0.1em; }
+  .pen { left: 96%; top: calc(var(--line) * 4 - 10px); width: 70%; }
+  .red { margin-top: -120px; padding-top: 174px; }
+}
 @media (min-width: 560px) {
   .desk { --w: 300px; height: 300px; }
   .stack { left: 56%; }

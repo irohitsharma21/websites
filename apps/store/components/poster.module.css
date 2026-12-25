@@ -82,8 +82,26 @@
 .go { position: absolute; right: 86px; bottom: 0; display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-weight: 500; text-decoration: none; transition: transform .3s var(--ease), background-color .9s var(--ease), color .9s var(--ease); }
 .go svg { transition: transform .5s var(--ease); }
 @media (hover: hover) { .go:hover svg { transform: translateX(4px); } }
-@media (max-width: 599px) { .meter { display: none; } }
-@media (max-width: 899px) { .state { padding-right: 112px; line-height: 1.25; } .state button { flex: none; } .say { max-width: 44vw; font-size: 15px; } .say span { display: none; } .go { right: 0; bottom: 66px; height: 48px; padding: 0 14px; } }
+/* phones and tablets: two quiet lines, then one wide button level with the Ask button in the corner */
+@media (max-width: 899px) {
+  .foot { gap: 2px; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .say { max-width: none; font-size: clamp(15px, 4.1vw, 16px); text-wrap: balance; color: var(--ink); }
+  .state { min-height: 0; font-size: 15px; line-height: 1.4; color: var(--ink2); }
+  .go { position: static; justify-content: space-between; height: 50px; margin: 16px 98px 0 0; padding: 0 18px; max-width: 420px; font-size: 17px; }
+}
+@media (max-width: 599px) {
+  .meter, .say span, .state button { display: none; }
+  /* lift the name and the low lamps so they hang clear of the words */
+  .title { padding-top: 2svh; }
+  .i2 { --d: 47svh; }
+  .i3 { --d: 52svh; }
+}
+@media (max-width: 599px) and (max-height: 720px) {
+  .title { padding-top: 0; padding-bottom: 3svh; }
+  .i1 { --d: 16svh; --w: 62vw; }
+  .i2 { --d: 44svh; --w: 46vw; }
+  .i3 { --d: 48svh; }
+}
 @media (min-width: 900px) {
   .foot { grid-template-columns: 1fr auto; align-items: end; padding-right: 300px; }
   .say { font-size: 17px; max-width: 34ch; }

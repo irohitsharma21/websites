@@ -7,3 +7,5 @@
 .head p { margin-top: 14px; color: var(--ivory-2); max-width: min(58ch, calc(100% - clamp(130px, 32vw, 330px))); font-size: 18px; }
 @media (max-width: 520px) { .plate { right: -40px; top: -14px; } .head p { max-width: 100%; margin-top: 30px; } }
 .head p span { white-space: nowrap; }
+.head p .ring { white-space: normal; }
+@media (max-width: 520px) { .head p .ring { display: block; margin-top: 10px; color: var(--ivory); } }

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { srcSet, type ImgEntry } from '@rohit/kit/picture'
 import images from '@/content/images.json'
 import scene from '@/content/scene.json'
+import { SIGN } from '@/content/sign'
 import s from './scene.module.css'
 
 const all = images as unknown as Record<string, ImgEntry>
@@ -60,10 +61,15 @@ export function Bus({ className = '', turning = true }: { className?: string; tu
   for (const k of ['l', 'p'] as const) {
     const b = scene[k].bus
     Object.assign(v, { [`--${k}-x`]: `${b.x}%`, [`--${k}-y`]: `${b.y}%`, [`--${k}-w`]: `${b.w}%`, [`--${k}-ar`]: b.ar })
+    Object.assign(v, { [`--${k}-sx`]: `${SIGN[k].x}%`, [`--${k}-sy`]: `${SIGN[k].y}%`, [`--${k}-sw`]: `${SIGN[k].w}%` })
   }
   return (
     <div className={`${s.bus} ${className}`} style={v as CSSProperties}>
       <Art name="hero/bus" priority sizes={{ l: '32vw', p: '54vw' }} />
+      <svg className={s.sign} viewBox={SIGN.box} aria-hidden="true" focusable="false">
+        <path d={SIGN.big} />
+        <path d={SIGN.small} />
+      </svg>
       {turning
         ? [0, 1].map((i) => {
             const w: Record<string, string> = {}

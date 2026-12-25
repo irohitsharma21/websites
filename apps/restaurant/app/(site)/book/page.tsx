@@ -17,7 +17,7 @@ export default function Book() {
       <header className={s.head}>
         <Plate frame="arrival" alt="A brass cover waiting on a thali" className={s.plate} />
         <h1>Book<br />a table</h1>
-        <p>Dinner Tuesday to Sunday from 7:00 pm, lunch on Saturday and Sunday from 12:30 pm. All times are India time. Prefer to ring? <span className="tnum">{brand.phone}</span>, 11 am to 10 pm.</p>
+        <p>Dinner Tuesday to Sunday from <span>7:00 pm</span>, lunch on Saturday and Sunday from <span>12:30 pm</span>. All times are India time. <span className={s.ring}>Prefer to ring? <span className="tnum">{brand.phone},</span> <span>11 am to 10 pm.</span></span></p>
       </header>
       <BookingForm />
     </div>
