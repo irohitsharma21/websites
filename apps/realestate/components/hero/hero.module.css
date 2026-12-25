@@ -97,8 +97,27 @@
 @media (hover: none) { .card[data-on] { pointer-events: auto; } .cardGo { display: inline-flex; justify-content: center; } .cardHint { display: none; } }
 /* On narrower laptop screens the card is slimmer, so it stays clear of the floor's end. */
 @media (max-width: 1500px) { .card { width: 296px; padding-inline: 15px; } }
-/* Small landscape screens: no room beside the tower, so the card sits low on the left, clear of the floors. */
-@media (max-width: 1100px) and (min-width: 761px) and (min-aspect-ratio: 1/1) { .lead { display: none; } .card { right: auto; left: var(--gutter); top: auto; bottom: 14px; transform: translateY(22px); } }
+/* Small landscape screens, and taller ones up to 1400 (tablets on their side, 1280x800): the tower fills the middle and the words stand at its left, so a narrow card takes the free
+   strip at its right, beside its floor and tied to it by the same line. --reach is how far the end of a grown floor gets
+   from the middle of the stage: it follows the stage's height, and tower.ts grows a floor more once the stage is wider
+   than 3:2. --rest is the card's height without its plan, which is 0.72 of the card's width. The card is no wider than
+   the strip and no taller than the room between the header and the assistant's button. (A hair wider than square:
+   the square itself belongs to the rule below.) */
+@media (max-width: 1279px) and (min-width: 761px) and (min-aspect-ratio: 10001/10000), (max-width: 1400px) and (min-width: 761px) and (min-aspect-ratio: 10001/10000) and (max-aspect-ratio: 8/5) {
+  .card { --reach: 32.8svh; --edge: 16px; --rest: 316px; --cw: clamp(150px, min(50vw - var(--reach) - 12px - var(--edge), (100svh - var(--header-h) - 92px - var(--rest)) / 0.72), 296px); right: var(--edge); width: var(--cw); padding: 12px 12px 10px; gap: 8px; top: clamp(calc(var(--header-h) + 8px), calc(var(--ay, 50%) - 180px), calc(100svh - 84px - var(--rest) - var(--cw) * 0.72)); }
+  .cardTop { display: grid; justify-content: start; gap: 6px; font-size: 0.8125rem; text-align: left; }
+  .cardTop b { font-size: clamp(1.5rem, calc(var(--cw) * 0.16), 1.75rem); }
+  .cardBody { gap: 8px; }
+  .cardHomes li { grid-template-columns: auto 1fr; padding: 4px 0; font-size: 0.8125rem; line-height: 1.25; }
+  .cardHomes b { grid-area: 1 / 1; }
+  .cardHomes strong { grid-area: 1 / 2; }
+  .cardHomes span, .cardHomes em { grid-column: 1 / -1; }
+  .cardHint { line-height: 1.3; }
+  .cardGo { min-height: 44px; padding: 6px 10px; line-height: 1.15; text-align: center; white-space: normal; }
+  @media (min-aspect-ratio: 3/2) { .card { --reach: 38.2svh; } }
+  @media (min-width: 1024px) { .card { --edge: 24px; } }
+  @media (hover: none) { .card { --rest: 336px; } }
+}
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .lead { display: none; }
   .card { left: var(--gutter); right: var(--gutter); top: auto; bottom: 14px; width: auto; padding: 12px 14px; gap: 10px; transform: translateY(22px); }
