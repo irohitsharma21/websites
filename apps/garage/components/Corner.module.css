@@ -668,3 +668,113 @@
     font-size: 1rem;
   }
 }
+/* A phone held sideways: too short to stack the corner over the words, so they stand side by side as on a desktop.
+   --rs is the corner's size. Corner.tsx has the same query (SIDE). */
+@media (max-width: 999px) and (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .stage {
+    --rs: min(calc(100svh - var(--header) - 8px), 42vw);
+  }
+  .line2 {
+    display: none;
+  }
+  .rig {
+    left: auto;
+    right: 8px;
+    margin: 0;
+    width: var(--rs);
+    transform-origin: 55% 60%;
+  }
+  .claim {
+    bottom: 68px;
+    font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+  }
+  .claim br {
+    display: none;
+  }
+  .cta {
+    left: var(--gutter);
+    right: auto;
+    bottom: 10px;
+    min-height: 48px;
+    padding: 0 1.1rem;
+    gap: 0.8rem;
+  }
+  .cue {
+    left: calc(var(--gutter) + 13.9rem);
+    bottom: 1.45rem;
+  }
+  .panel {
+    top: calc(var(--header) + 4px);
+    bottom: 8px;
+    left: var(--gutter);
+    right: auto;
+    width: min(27rem, calc(100vw - var(--gutter) - var(--rs) - 1.25rem));
+    padding: 0;
+  }
+  .rail {
+    margin-top: 0;
+  }
+  .card {
+    flex: none;
+  }
+  .head {
+    margin-bottom: 0.35rem;
+  }
+  .name {
+    font-size: 2.2rem;
+  }
+  .bar {
+    margin: 0.5rem 0 0;
+    padding: 0 0.9rem 0 calc(0.9rem + 10px);
+    min-height: 48px;
+  }
+  .tagName {
+    font-size: 0.95rem;
+  }
+  .tagPrice {
+    font-size: 1.7rem;
+  }
+  .spot[data-part='arm'] .tag {
+    top: calc(50% + 2.9rem);
+  }
+  /* the strut is level with the running total: its price hangs below that */
+  .spot[data-part='strut'] .tag {
+    top: calc(50% + 3.4rem);
+  }
+  .tallyNum {
+    font-size: 2.1rem;
+  }
+}
+/* the narrowest of them: long job names take two lines, so the rows give up what they can */
+@media (max-width: 700px) and (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .sizeLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .size select {
+    padding-left: 0.7rem;
+  }
+  .barText {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 640px) and (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .cue {
+    display: none;
+  }
+  .rail {
+    margin-block: -4px;
+  }
+  .tallyNum + .tallyLabel {
+    display: none;
+  }
+}
+/* with the browser's own bars showing there is no room for the estimate bar: the header's Estimate button is still there */
+@media (max-width: 999px) and (max-height: 368px) and (min-aspect-ratio: 5/4) {
+  .bar {
+    display: none;
+  }
+}

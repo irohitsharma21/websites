@@ -18,6 +18,9 @@ import s from './Corner.module.css'
 
 const NF = corner.frames
 const LAST = NF - 1
+// The words stand beside the corner on a desktop, and on a phone held sideways (the same two queries are in the CSS).
+const WIDE = '(min-width: 1000px) and (min-aspect-ratio: 5/4)'
+const SIDE = '(max-width: 999px) and (max-height: 500px) and (min-aspect-ratio: 5/4)'
 const T = { hero: 0.045, apart: 0.35, parts: 0.82, back: 0.91 }
 const CLOSED = 0.6 // "Back together" appears only when the tyre is home on its hub
 // With motion the corner comes apart between hero and apart, and the eight parts share the scroll after that.
@@ -79,8 +82,8 @@ export function Corner() {
     const rides = typeof CSS !== 'undefined' && CSS.supports('translate', '0 1px')
 
     // Phone and tablet layout, motion on. The last card ("Back together") is short: its words can drop to sit on
-    // the estimate bar, and the assembled corner can be drawn larger in the room that leaves. On a short landscape
-    // screen it is the other way round: the words move up and the corner is drawn smaller, so they clear the bar.
+    // the estimate bar, and the assembled corner can be drawn larger in the room that leaves. Where the room is
+    // shorter than the words it is the other way round: they move up and the corner is drawn smaller.
     // Layout is read here only, from measure() and when the card changes, never while the page scrolls.
     const fitEnd = () => {
       drop = 0
@@ -112,7 +115,8 @@ export function Corner() {
 
     const measure = () => {
       stageH = stageEl.clientHeight
-      wide = window.matchMedia('(min-width: 1000px) and (min-aspect-ratio: 5/4)').matches
+      const side = window.matchMedia(SIDE).matches
+      wide = side || window.matchMedia(WIDE).matches
       S = rigEl.offsetWidth
       const px = Math.round(S * Math.min(window.devicePixelRatio || 1, 2))
       if (cv.width !== px) {
@@ -127,7 +131,7 @@ export function Corner() {
         const w = el.getBoundingClientRect().width
         if (w > 0) {
           let fs = (200 * box) / w
-          if (wide) fs = Math.min(fs, (stageH - header - 250) / 0.8)
+          if (wide) fs = Math.min(fs, (stageH - header - (side ? 106 : 250)) / 0.8) // room for the claim and the buttons under the name
           el.style.fontSize = `${fs.toFixed(1)}px`
         }
       })
@@ -470,7 +474,7 @@ export function Corner() {
 
         <div ref={intro} className={s.intro}>
           <p className={`display ${s.claim}`}>
-            Every part
+            Every part{' '}
             <br />
             has a price.
           </p>

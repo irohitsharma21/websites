@@ -37,7 +37,8 @@ up. The panel holds the jobs for the chosen car size; a tap adds one to the esti
 the tyre is home does the title say BACK TOGETHER. On the phone and tablet layout that close is also a push-in: the
 last part's card fades with the labels, the corner is drawn larger over the last nine frames with the rail riding
 down under it, and BACK TOGETHER arrives sitting on the estimate bar (on a short landscape screen the corner is drawn
-smaller instead, so the words clear the bar). The desktop layout keeps its side-by-side last screen.
+smaller instead, so the words clear the bar). The desktop layout keeps its side-by-side last screen. A phone held sideways
+(under 1000 wide and 500 high) uses the side-by-side layout too: words left, corner right.
 
 **Then one idea per section.** Price list: eight block-colour cards on ink, each with its part cut out and
 tilted, name and price huge (a rail you swipe on a phone, a grid on desktop). Torque: a yellow screen, TORQUED
