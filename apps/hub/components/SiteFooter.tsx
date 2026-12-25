@@ -77,11 +77,6 @@ export function SiteFooter() {
               GitHub <IconOut />
             </a>
           </li>
-          <li>
-            <a href={owner.portfolio} target="_blank" rel="noopener">
-              My portfolio <IconOut />
-            </a>
-          </li>
         </ul>
         <p className={s.honest}>
           The businesses shown as samples are fictional. They are concepts I designed and built to show my work; forms

@@ -6,7 +6,6 @@ import { IconOut } from '@/lib/icons'
 import s from './About.module.css'
 
 const links = [
-  { label: 'My own portfolio', href: owner.portfolio, note: 'the real site' },
   { label: 'LinkedIn', href: owner.linkedin, note: 'irohitsharma21' },
   { label: 'GitHub', href: owner.github, note: 'irohitsharma21' },
 ]

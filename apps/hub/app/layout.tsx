@@ -33,7 +33,7 @@ const ld = {
     email: owner.email,
     telephone: owner.phone,
     address: { '@type': 'PostalAddress', addressLocality: owner.city, addressRegion: owner.region, addressCountry: 'IN' },
-    sameAs: [owner.linkedin, owner.github, owner.portfolio],
+    sameAs: [owner.linkedin, owner.github],
   },
 }
 

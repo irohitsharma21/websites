@@ -71,19 +71,7 @@ const concepts: Sample[] = kitSamples
  * Everything that is not one of the 20 concept sites. ADD NEW SAMPLES HERE: one object each.
  * `category` decides where it appears; a category with no visible sample is not shown at all.
  */
-export const extras: Sample[] = [
-  {
-    ...copy.rohit,
-    slug: 'rohit-sharma',
-    shop: 'rohit',
-    name: owner.name,
-    category: 'websites',
-    url: owner.portfolio,
-    live: true,
-    status: 'real',
-    descriptor: 'The personal site of an AI engineer: real, live work',
-  },
-]
+export const extras: Sample[] = []
 
 export const allSamples: Sample[] = [...concepts, ...extras]
 
@@ -145,7 +133,6 @@ const GROUND: Record<string, string> = {
   realestate: '#0b2a4a', garage: '#c81e18', hotel: '#6f5f86', jewellery: '#4a1520', travel: '#e8541f', interiors: '#5f7a63',
   portfolio: '#6d6660', restaurant: '#0f4c45', store: '#b4641c', gym: '#1f3bff', cafe: '#c98a1b', salon: '#a03a22', weddings: '#e09a10',
   company: '#00594c', clinic: '#ee5f3e', lawfirm: '#6b0f1a', accountants: '#1c5236', school: '#2f7fd0', saas: '#7fb800', industrial: '#0f6f98',
-  'rohit-sharma': '#23313c',
 }
 export function groundFor(s: Sample): string {
   return GROUND[s.slug] ?? images[`samples/${s.slug}/desktop`]?.color ?? '#16263f'

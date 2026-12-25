@@ -27,13 +27,6 @@
     "h": 600,
     "seconds": 12.1
   },
-  "rohit-sharma": {
-    "mp4": "/clips/rohit-sharma.mp4",
-    "poster": "samples/rohit-sharma/desktop",
-    "w": 960,
-    "h": 600,
-    "seconds": 6.5
-  },
   "garage": {
     "mp4": "/clips/garage.mp4",
     "poster": "samples/garage/desktop",

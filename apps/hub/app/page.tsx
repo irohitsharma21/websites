@@ -28,6 +28,9 @@ export default function Home() {
     const sample = samples.find((x) => x.shop === t.slug)
     const off = img(`street/off/${t.slug}`)
     const on = img(`street/on/${t.slug}`)
+    // my own shop closes the street: not a sample, it leads to the About section
+    if (t.slug === 'rohit' && off && on)
+      return [{ slug: 'rohit', name: owner.name, type: 'Websites, chatbots, voice agents', pitch: 'The last shop is mine. Tell me what yours sells, and I will tell you what I would build for it.', real: false, own: true, url: waLink(), w: t.w, off, on, spill: img(`street/spill/${t.slug}`) }]
     if (!sample || !off || !on) return []
     return [{ slug: sample.slug, name: sample.name, type: sample.businessType, pitch: sample.pitch, real: sample.status === 'real', url: sample.url, w: t.w, off, on, spill: img(`street/spill/${t.slug}`) }]
   })

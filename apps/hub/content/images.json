@@ -1291,33 +1291,6 @@
     "blur": "data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAADwBgCdASoUACsAPu1opU2ppqMiMBVdUTAdiWgAwQ7LxlUgAiUe48180d5Xgm8xlCrQ4VrIl9wTwPZEp4mauB3AAP7j5pocx01pwaNsLZnR1lofvyG7QmRmrwDSt/wX0PcKAwXv7E0Q7o2MG+eTuBt0oDDvCG+O4Due4z1mP0+N3B2RGrSlX3vFRODZMxjzGNmn0TU8qpq4v8Mh6cv7bZcBzs0M0DnMVEBHFWTIV0bh4OXmcuS/l6sgUxMf3F2KcvDqYk+tax9nZZu89NHzz7r14OfkLvP16vdYobrThsv1hujbx7LenVzPF076JSE8VJYr3nZcdljZ/xC3VDTb1CjUCCsviiKXtufTBkuVbz2hYFBN2x4e72WMAuc7AAAA",
     "color": "#786556"
   },
-  "samples/rohit-sharma/desktop": {
-    "src": "/img/samples/rohit-sharma/desktop",
-    "w": 2880,
-    "h": 1800,
-    "widths": [
-      480,
-      768,
-      1080,
-      1440,
-      1920,
-      2560,
-      2560
-    ],
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAW+v759cfln8tAAD+9CO5sXH6zWA4kQeLEGzzM6BPBk6JQ+k1Dk0KAAAA",
-    "color": "#111316"
-  },
-  "samples/rohit-sharma/phone": {
-    "src": "/img/samples/rohit-sharma/phone",
-    "w": 780,
-    "h": 1688,
-    "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoUACsAPu1qqlAppaQiqrgMATAdiWcAzygitrLx71KC85IP6jkvwAD+9oCevy5wo6eYmtXrW7Vg2cN554a3EpwvyQPbqJCKLk7NBHZX8wrBAHRQItgYrrDCeAA=",
-    "color": "#0b0e10"
-  },
   "samples/saas/desktop": {
     "src": "/img/samples/saas/desktop",
     "w": 2880,

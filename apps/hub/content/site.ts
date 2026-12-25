@@ -73,9 +73,9 @@ export const steps: Step[] = [
 ]
 
 export const about = {
-  /** Said plainly because it is true: there are no clients to list yet. */
+  /** The samples are concepts, and this says so. */
   honest:
-    'I am starting out as a freelancer, so there is no client list here yet. The samples on this site are concepts I built to show the standard of my work; my own portfolio is the one real site among them.',
+    'The samples on this site are concepts I designed and built myself, to show the standard of work you will get.',
   /** What the day job involves, in plain words (from the experience section of the owner’s site). */
   work: [
     'I designed and put into production a voice AI agent, along with the backend it runs on.',

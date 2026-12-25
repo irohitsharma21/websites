@@ -838,45 +838,4 @@ export const copy: Record<string, SampleCopy> = {
     ],
     kind: 'Spec compare, quote list',
   },
-
-  rohit: {
-    businessType: 'Personal portfolio',
-    typeNoun: 'personal portfolio',
-    sector: 'personal-events',
-    alsoFor: ['engineer', 'consultant', 'freelancer', 'creator', 'coach', 'speaker', 'doctor profile'],
-    place: 'Noida',
-    pitch: 'My own portfolio: a dark, cinematic 3D site. This one is real work, not a concept.',
-    moment: 'Scroll through it from top to bottom; the scenes move with the scroll.',
-    does: [
-      'It shows the work instead of listing it, which says more than a CV.',
-      'It is one link to send to a client, a recruiter or an event organiser.',
-      'Contact details are a tap away, so an interested person does not have to search for them.',
-      'The finish of the site itself tells a visitor what standard to expect from the work.',
-    ],
-    features: [
-      'Scroll-driven 3D scenes',
-      'Experience and projects sections',
-      'Contact section',
-      'A real, live site: my own portfolio',
-    ],
-    addOns: [
-      {
-        title: 'Case-study pages',
-        detail: 'One page per project: the problem, what was built and what came of it, written for a non-technical reader.',
-      },
-      {
-        title: 'Blog or notes',
-        detail: 'A simple writing section you can publish to yourself.',
-      },
-      {
-        title: 'CV download',
-        detail: 'A current PDF of the CV, one tap from the first screen.',
-      },
-      {
-        title: 'Booking link',
-        detail: 'Visitors pick a slot for a call from your calendar.',
-      },
-    ],
-    kind: 'Real work, 3D portfolio',
-  },
 }

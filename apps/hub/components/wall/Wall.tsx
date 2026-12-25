@@ -31,7 +31,6 @@ const EXTRA: Record<string, string> = {
   school: 'school coaching tuition institute academy classes college education',
   saas: 'software startup start-up app saas tech it product',
   industrial: 'factory manufacturer manufacturing exporter industry machines',
-  'rohit-sharma': 'portfolio personal engineer developer resume cv',
 }
 
 export function Wall({ compact = false, id, wide = false }: { compact?: boolean; id?: string; wide?: boolean }) {

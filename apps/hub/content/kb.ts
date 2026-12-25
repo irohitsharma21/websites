@@ -80,7 +80,7 @@ const general: KbEntry[] = [
     label: 'Who have you worked with?',
     ask: ['who are your clients', 'show me your clients', 'do you have reviews', 'are these real businesses', 'are the samples real'],
     keywords: ['clients', 'reviews', 'testimonials', 'real', 'fictional'],
-    answer: 'I am starting out as a freelancer, so there is no client list yet. The sample businesses are fictional. I built them to show the standard of my work. My own portfolio is a real site.',
+    answer: 'There is no client list yet. The sample businesses are fictional: I designed and built every one myself, to show the standard of work you will get.',
     action: { label: 'See all samples', href: '/websites/' },
     next: ['who', 'price'],
   },

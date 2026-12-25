@@ -16,6 +16,8 @@ export interface Shop {
   type: string
   pitch: string
   real: boolean
+  /** my own shop: leads to the About section and WhatsApp, not to a sample */
+  own?: boolean
   url: string
   w: number
   off: ImgEntry
@@ -41,6 +43,10 @@ export interface StreetProps {
 
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
+/** Where the "current shop" line stands: mid-screen for most of the walk. It starts on the first shop and ends on the
+    last one, because on a wide screen the shops at both ends never pass the middle. */
+const midAt = (g: { mid: number; midStart: number; midEnd: number }, prog: number) =>
+  g.mid + (g.midStart - g.mid) * clamp(1 - prog / 0.25, 0, 1) + (g.midEnd - g.mid) * clamp((prog - 0.75) / 0.25, 0, 1)
 const set = (img: ImgEntry, ext: 'avif' | 'webp') => img.widths.map((w) => `${img.src}-${w}.${ext} ${w}w`).join(', ')
 
 function Layer({ img, className, eager, sizes }: { img: ImgEntry; className?: string; eager?: boolean; sizes: string }) {
@@ -112,7 +118,7 @@ export function Street(p: StreetProps) {
   const strip = useRef<HTMLDivElement>(null)
   const fg = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLSpanElement>(null)
-  const geo = useRef({ top: 0, L: 0, travel: 0, start: 0, viewW: 0, line: 0, mid: 0, ratio: 1.2, edges: [] as number[], widths: [] as number[] })
+  const geo = useRef({ top: 0, L: 0, travel: 0, start: 0, viewW: 0, line: 0, mid: 0, midStart: 0, midEnd: 0, ratio: 1.2, edges: [] as number[], widths: [] as number[] })
   const litRef = useRef(-1)
   const actRef = useRef(-1)
   const movedRef = useRef(false)
@@ -139,11 +145,12 @@ export function Street(p: StreetProps) {
     if (rail.current) rail.current.style.transform = `scaleX(${prog})`
     let n = 0
     let a = 0
+    const mid = midAt(g, prog)
     if (g.travel === 0) n = g.edges.length
     else
       for (let i = 0; i < g.edges.length; i++) {
         if (g.edges[i] - x < g.line) n++
-        if (g.edges[i] - x < g.mid) a = i
+        if (g.edges[i] - x < mid) a = i
       }
     if (n !== litRef.current) {
       litRef.current = n
@@ -176,7 +183,11 @@ export function Street(p: StreetProps) {
     const L = Math.round(travel / ratio)
     w.style.setProperty('--travel', `${L}px`)
     st.toggleAttribute('data-short', travel === 0)
-    geo.current = { top: w.offsetTop, L, travel, start, viewW, line: viewW * (narrow ? 0.86 : 0.9), mid: viewW * 0.46, ratio, edges, widths }
+    const mid = viewW * 0.46
+    const last = edges.length - 1
+    const midEnd = last >= 0 ? Math.max(mid, edges[last] - (start + travel) + widths[last] * 0.3) : mid
+    const midStart = last >= 0 ? Math.min(mid, edges[0] - start + widths[0] * 0.5) : mid
+    geo.current = { top: w.offsetTop, L, travel, start, viewW, line: viewW * (narrow ? 0.86 : 0.9), mid, midStart, midEnd, ratio, edges, widths }
     apply()
   }, [apply])
 
@@ -231,8 +242,16 @@ export function Street(p: StreetProps) {
     const g = geo.current
     if (!g.edges.length) return
     const k = clamp(i, 0, g.edges.length - 1)
-    const target = g.edges[k] + g.widths[k] / 2 - g.viewW * 0.5
-    const prog = g.travel > 0 ? clamp((target - g.start) / g.travel, 0, 1) : 0
+    // how far to walk until the middle of shop k meets the line
+    const want = g.edges[k] + g.widths[k] / 2
+    let lo = 0
+    let hi = 1
+    for (let n = 0; n < 24; n++) {
+      const m = (lo + hi) / 2
+      if (g.start + m * g.travel + midAt(g, m) < want) lo = m
+      else hi = m
+    }
+    const prog = g.travel > 0 ? hi : 0
     window.scrollTo({ top: g.top + Math.max(prog * g.L, 18), behavior: smooth ? 'smooth' : 'auto' })
   }, [])
 
@@ -370,19 +389,34 @@ export function Street(p: StreetProps) {
             <div key={shop.slug} className={s.capIn}>
               <p className={s.capType}>
                 {shop.type}
-                <span className={shop.real ? s.tagReal : s.tag}>{shop.real ? 'Real work' : 'Concept'}</span>
+                {!shop.own && <span className={shop.real ? s.tagReal : s.tag}>{shop.real ? 'Real work' : 'Concept'}</span>}
               </p>
               <p className={s.capName}>{shop.name}</p>
               <p className={s.capPitch}>{shop.pitch}</p>
               <div className={s.capActions}>
-                <Link className="btn" href={`/websites/${shop.slug}/`}>
-                  See this sample
-                  <IconArrow />
-                </Link>
-                <a className="btn btn--line" href={shop.url} target="_blank" rel="noopener" aria-label={`View the ${shop.name} website (opens in a new tab)`}>
-                  View website
-                  <IconOut />
-                </a>
+                {shop.own ? (
+                  <>
+                    <a className="btn" href={shop.url} target="_blank" rel="noopener">
+                      WhatsApp me
+                      <IconChat />
+                    </a>
+                    <a className="btn btn--line" href="#about">
+                      About me
+                      <IconArrow />
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <Link className="btn" href={`/websites/${shop.slug}/`}>
+                      See this sample
+                      <IconArrow />
+                    </Link>
+                    <a className="btn btn--line" href={shop.url} target="_blank" rel="noopener" aria-label={`View the ${shop.name} website (opens in a new tab)`}>
+                      View website
+                      <IconOut />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           )}
@@ -417,13 +451,13 @@ export function Street(p: StreetProps) {
                 return (
                   <Link
                     key={x.slug}
-                    href={`/websites/${x.slug}/`}
+                    href={x.own ? '#about' : `/websites/${x.slug}/`}
                     className={s.shop}
                     data-shop
                     data-lit={isLit || undefined}
                     data-ignite={i % 3}
                     style={{ '--w': x.w, '--i': Math.min(i, 9) } as CSSProperties}
-                    aria-label={`${x.name}: ${x.type} sample`}
+                    aria-label={x.own ? `${x.name}: about me` : `${x.name}: ${x.type} sample`}
                     onFocus={(e) => {
                       if (mode === 'walk' && e.currentTarget.matches(':focus-visible')) goTo(i)
                     }}
