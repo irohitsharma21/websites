@@ -541,21 +541,30 @@ export default function Planner() {
                 <dt>Distance</dt>
                 <dd>
                   <b className="num">{fmtKm(mS.km)}</b>
-                  <i>was {fmtKm(mW.km)}</i>
+                  <i>
+                    <span>was </span>
+                    {fmtKm(mW.km)}
+                  </i>
                 </dd>
               </div>
               <div>
                 <dt>{groups.length > 1 ? 'Last rider back' : 'Round time'}</dt>
                 <dd>
                   <b className="num">{fmtMin(mS.minutes)}</b>
-                  <i>was {fmtMin(mW.minutes)}</i>
+                  <i>
+                    <span>was </span>
+                    {fmtMin(mW.minutes)}
+                  </i>
                 </dd>
               </div>
               <div>
                 <dt>Fuel</dt>
                 <dd>
                   <b className="num">{fmtRs(mS.rupees)}</b>
-                  <i>was {fmtRs(mW.rupees)}</i>
+                  <i>
+                    <span>was </span>
+                    {fmtRs(mW.rupees)}
+                  </i>
                 </dd>
               </div>
             </dl>

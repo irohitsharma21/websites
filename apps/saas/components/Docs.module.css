@@ -51,7 +51,7 @@
 .ul li::before { content: ''; position: absolute; left: 2px; top: 0.66em; width: 8px; height: 2px; background: var(--lime); }
 .ol { counter-reset: n; }
 .ol li { counter-increment: n; position: relative; padding-left: 30px; }
-.ol li::before { content: counter(n); position: absolute; left: 0; top: 0.18em; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); color: #0d1117; font-size: 12px; font-weight: 700; display: grid; place-items: center; line-height: 1; font-variant-numeric: tabular-nums; }
+.ol li::before { content: counter(n); position: absolute; left: 0; top: 0.18em; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); color: #0d1117; font-size: 13px; font-weight: 700; display: grid; place-items: center; line-height: 1; font-variant-numeric: tabular-nums; }
 .code { margin-top: 16px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--paper); overflow: hidden; }
 .code figcaption { padding: 8px 14px; font-size: 13px; color: var(--ink-3); border-bottom: 1px solid var(--line); }
 .code pre { margin: 0; padding: 14px; overflow-x: auto; color: var(--ink); }

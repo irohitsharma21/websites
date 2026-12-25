@@ -30,6 +30,7 @@ export default function Pricing() {
   const total = rate * riders
   const big = total === 0 ? 'Free' : formatINR(total)
   const em = Array.from(big).reduce((a, c) => a + (c === ',' ? 0.2 : 0.575), 0)
+  const lanes = lanesFor(riders)
   const people = `${riders} ${riders === 1 ? 'rider' : 'riders'}`
 
   const fewer = () => {
@@ -51,7 +52,7 @@ export default function Pricing() {
 
   return (
     <>
-      <div data-wall={WALL[fit]} className={s.hero}>
+      <div data-wall={WALL[fit]} className={s.hero} style={{ '--lanes': lanes, '--m': Math.ceil(riders / lanes) } as CSSProperties}>
         <div className={`wrap ${s.top}`}>
           <h1>Priced per rider. Free for one.</h1>
           <p className={s.sum} aria-live="polite">
@@ -61,25 +62,28 @@ export default function Pricing() {
             {total === 0 ? 'No bill, every month, for as long as you like.' : yearly ? `A month, billed ${formatINR(total * 12)} a year, plus 18% GST.` : 'A month, billed monthly, plus 18% GST.'}
           </p>
         </div>
-        <p className={s.total} style={{ '--em': em } as CSSProperties} aria-hidden="true">
-          {Array.from(big).map((c, i) => (
-            <span key={`${big}-${i}`}>
-              <b style={{ '--i': i } as CSSProperties}>{c}</b>
-            </span>
-          ))}
-        </p>
-        <div className={s.street} style={{ '--lanes': lanesFor(riders) } as CSSProperties}>
-          <Road className={s.road} />
-          {Array.from({ length: riders }, (_, i) => (
-            <span key={i} className={s.spot} style={place(i, riders)}>
-              <Scoot load={LOADS[i % LOADS.length]} className={s.in} style={{ '--i': i < 3 ? i : 0 } as CSSProperties} />
-            </span>
-          ))}
-          {gone && (
-            <span key={gone.k} className={s.spot} style={place(gone.i, gone.n)}>
-              <Scoot load={LOADS[gone.i % LOADS.length]} className={s.out} />
-            </span>
-          )}
+        {/* the price and the riders share what is left of the screen, and the price always stands clear above them */}
+        <div className={s.stage}>
+          <p className={`${s.total} ${big.includes(',') ? s.tail : ''}`} style={{ '--em': em } as CSSProperties} aria-hidden="true">
+            {Array.from(big).map((c, i) => (
+              <span key={`${big}-${i}`}>
+                <b style={{ '--i': i } as CSSProperties}>{c}</b>
+              </span>
+            ))}
+          </p>
+          <div className={s.street}>
+            <Road className={s.road} />
+            {Array.from({ length: riders }, (_, i) => (
+              <span key={i} className={s.spot} style={place(i, riders)}>
+                <Scoot load={LOADS[i % LOADS.length]} className={s.in} style={{ '--i': i < 3 ? i : 0 } as CSSProperties} />
+              </span>
+            ))}
+            {gone && (
+              <span key={gone.k} className={s.spot} style={place(gone.i, gone.n)}>
+                <Scoot load={LOADS[gone.i % LOADS.length]} className={s.out} />
+              </span>
+            )}
+          </div>
         </div>
         <div className={s.dockWrap}>
           <div className={s.dock}>

@@ -1,15 +1,20 @@
 /* the bill as a poster: one scooter for each rider, and the wall takes the colour of the plan that fits */
-.hero { position: relative; display: flex; flex-direction: column; min-height: max(100svh, 640px); padding-top: 60px; overflow: hidden; }
+.hero { position: relative; display: flex; flex-direction: column; min-height: max(100svh, 640px); padding-top: 60px; overflow: hidden; --unit: 220px; --foot: 0.22; --step: 33px; --wide: 230px; --least: 180px; --gap: 10px; }
 .top { display: grid; gap: 10px 40px; padding-top: clamp(10px, 2.4svh, 28px); }
 .top h1 { font-size: clamp(44px, 4.1vw, 62px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.92; max-width: 11ch; }
 .sum { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.35; font-weight: 500; max-width: 30ch; min-height: 4.05em; }
 .sum strong { display: block; font-weight: 800; font-size: 1.25em; letter-spacing: -0.03em; }
-.total { display: flex; justify-content: center; color: var(--big); font-size: min(calc(95vw / var(--em)), 48svh); font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; white-space: nowrap; user-select: none; margin-top: auto; padding-top: 0.05em; transition: color 0.3s var(--ease); }
+/* No rider ever covers the price. The street is only as tall as the riders in it: --zone is how far the back lane's helmets
+   stand above its foot (lanes are --step apart; a scooter's picture hangs 19% low and its helmet starts 16% down it, so 0.54
+   of its width), plus a gap. The price stands on top of that, and on a wide screen it takes exactly the height that is left. */
+.stage { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.total, .street, .spot { --w: min(var(--wide), calc(108vw / (var(--m) * 0.72 + 0.28))); --zone: max(var(--least), calc(var(--unit) * var(--foot) + (var(--lanes) - 1) * var(--step) + var(--w) * 0.54 + var(--gap))); }
+.total { display: flex; justify-content: center; color: var(--big); font-size: min(calc(95vw / var(--em)), 48svh); font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; white-space: nowrap; user-select: none; pointer-events: none; padding-top: 0.05em; transition: color 0.3s var(--ease); }
 .total span { display: block; overflow: hidden; padding: 0.06em 0.05em 0.1em 0; margin-right: -0.05em; }
 .total b { display: block; font-weight: 800; }
-.street { position: relative; flex: none; height: clamp(190px, 33svh, 330px); margin-top: clamp(-150px, -15svh, -60px); }
-.road { height: 62%; --dash: 62%; }
-.spot { --w: min(clamp(150px, 26vw, 400px), 48svh, calc(108vw / (var(--m) * 0.72 + 0.28))); position: absolute; left: 50%; bottom: calc(24% + var(--lane) * 15%); width: var(--w); transform: translate(calc(-50% + var(--x) * var(--w) * 0.72), 19%); transition: transform 0.6s var(--ease), width 0.6s var(--ease), bottom 0.6s var(--ease); }
+.street { position: relative; flex: none; height: var(--zone); }
+.road { height: calc(var(--unit) * 0.62); --dash: 62%; }
+.spot { position: absolute; left: 50%; bottom: calc(var(--unit) * var(--foot) + var(--lane) * var(--step)); width: var(--w); transform: translate(calc(-50% + var(--x) * var(--w) * 0.72), 19%); transition: transform 0.6s var(--ease), width 0.6s var(--ease), bottom 0.6s var(--ease); }
 .dockWrap { background: #10151d; padding: 0 var(--gutter) clamp(12px, 2.4svh, 24px); position: relative; z-index: 9; }
 .dock { display: grid; gap: 8px; color: #fff; --focus: #b6f000; }
 .stepper { display: grid; grid-template-columns: minmax(0, 1fr) 56px 60px 56px; align-items: center; background: #1f2733; border-radius: 10px; padding: 5px 5px 5px 14px; }
@@ -85,9 +90,17 @@
 .faq details p { padding: 0 0 22px; color: var(--ink-2); max-width: 62ch; }
 @media (hover: hover) { .faq summary:hover { color: var(--lime); } }
 
-@media (max-width: 859px) { .street { height: 220px; margin-top: -40px; } .road { height: 56%; --dash: 74%; } .spot { --w: min(230px, calc(108vw / (var(--m) * 0.72 + 0.28))); bottom: calc(22% + var(--lane) * 15%); } }
+@media (max-width: 859px) { .road { height: calc(var(--unit) * 0.56); --dash: 74%; } }
 @media (min-width: 860px) {
   .top { grid-template-columns: 1fr auto; align-items: start; }
+  /* the stage is what the heading and the controls leave of the screen (and never less than the old poster took, 66.5svh).
+     The riders may take --share of it, their lanes 0.13 of a scooter apart; the price is sized to the rest: 0.716em of digit
+     above the line, --dip below it (the comma's tail when there is one), --air under the heading */
+  .hero { --unit: clamp(190px, 33svh, 330px); --foot: 0.24; --least: calc(var(--unit) * 0.62 + var(--gap)); --gap: clamp(8px, 1.3svh, 14px); --air: clamp(18px, 3.2svh, 36px); --share: 0.46; --dip: 0.012; }
+  .stage { flex: 1 1 0; min-height: 66.5svh; container-type: size; }
+  .total, .street, .spot { --wide: min(clamp(150px, 26vw, 400px), 48svh, max(110px, calc((100cqh * var(--share) - var(--gap) - var(--unit) * var(--foot)) / (0.54 + (var(--lanes) - 1) * 0.13)))); --step: calc(var(--w) * 0.13); }
+  .total { font-size: max(88px, min(calc(95vw / var(--em)), 48svh, calc((100cqh - var(--zone) - var(--air)) / (0.716 + var(--dip))))); margin-bottom: calc((var(--dip) - 0.168) * 1em); }
+  .tail { --dip: 0.168; }
   .dock { grid-template-columns: minmax(0, 1fr) auto auto; }
   .stepper { justify-self: start; grid-template-columns: auto 60px 76px 60px; gap: 0; }
   .stepper > span { padding-right: 18px; }

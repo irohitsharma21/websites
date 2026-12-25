@@ -27,7 +27,7 @@
 .d3 .depot { left: 0; top: 0; will-change: transform; }
 .depot span {
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap;
-  background: var(--lime); color: #0d1117; font-size: 11px; font-weight: 800; line-height: 1; padding: 4px 6px; border-radius: 5px;
+  background: var(--lime); color: #0d1117; font-size: 13px; font-weight: 800; line-height: 1; padding: 4px 6px; border-radius: 5px;
   box-shadow: 0 0 0 2px #0d1117;
 }
 
@@ -60,7 +60,7 @@
 @media (hover: hover) { .stop:hover .dot { transform: scale(1.12); } .drag:hover .dot { transform: scale(1.25); } }
 .tag {
   position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
-  background: #0d1117; color: #fff; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 8px; border-radius: 6px;
+  background: #0d1117; color: #fff; font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 8px; border-radius: 6px;
   opacity: 0; visibility: hidden; transition: opacity 0.16s var(--ease);
 }
 .sel .tag, .stop:focus-visible .tag { opacity: 1; visibility: visible; }
@@ -90,7 +90,7 @@
 .switches { grid-column: 1 / -1; display: flex; gap: 8px; }
 .field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .field legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.field:first-child .seg::before { content: 'Riders'; padding: 0 5px 0 8px; font-size: 12.5px; color: rgba(243, 245, 248, 0.7); }
+.field:first-child .seg::before { content: 'Riders'; padding: 0 4px 0 7px; font-size: 13px; color: rgba(243, 245, 248, 0.7); }
 .seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); }
 .seg label { position: relative; display: grid; place-items: center; min-width: 34px; min-height: 40px; padding: 0 9px; border-radius: 7px; font-weight: 600; font-size: 14px; white-space: nowrap; cursor: pointer; color: rgba(243, 245, 248, 0.86); transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
 .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -98,11 +98,16 @@
 .seg label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
 @media (hover: hover) { .seg label:hover:not(:has(input:checked)) { background: rgba(255, 255, 255, 0.12); color: #fff; } }
 
-.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 0 8px; padding-left: 4px; align-items: center; }
-.stats dt { font-size: 11px; line-height: 1.2; color: rgba(243, 245, 248, 0.7); white-space: nowrap; }
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.65fr); gap: 0 8px; padding-left: 4px; align-items: center; }
+.stats dt { font-size: 13px; line-height: 1.15; color: rgba(243, 245, 248, 0.7); white-space: nowrap; }
 .stats dd { display: grid; }
-.stats b { font-size: 17px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.2; color: var(--lime); white-space: nowrap; }
-.stats i { font-style: normal; font-size: 11px; line-height: 1.2; color: rgba(243, 245, 248, 0.7); white-space: nowrap; }
+.stats b { font-size: 17px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--lime); white-space: nowrap; }
+.stats i { font-style: normal; font-size: 13px; line-height: 1.15; color: rgba(243, 245, 248, 0.7); white-space: nowrap; }
+/* on a phone there is no room for the word at a readable size: the old figure is struck through instead (a screen reader still gets "was") */
+@media (max-width: 759px) {
+  .stats i { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .stats i span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .tools { display: flex; gap: 6px; align-items: center; }
 .tool { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--lime); color: #0d1117; font-weight: 700; font-size: 14.5px; white-space: nowrap; transition: background-color 0.2s var(--ease), transform 0.16s var(--ease); }
 .tool span { display: none; }
@@ -124,7 +129,7 @@
 .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
 .phoneTop p { display: grid; line-height: 1.2; min-width: 0; }
 .phoneTop strong { font-size: 14.5px; font-weight: 700; }
-.phoneTop span { font-size: 12px; color: rgba(243, 245, 248, 0.7); }
+.phoneTop span { font-size: 13px; color: rgba(243, 245, 248, 0.7); }
 .tabs { margin-left: auto; display: flex; gap: 4px; }
 .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 40px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.12); color: #fff; font-weight: 700; font-size: 14px; }
 .tabs i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
@@ -171,10 +176,10 @@
   .lede { display: block; margin-top: 10px; font-size: 16px; line-height: 1.4; font-weight: 500; max-width: 34ch; }
   .chip { left: auto; right: var(--gutter); bottom: 108px; max-width: 440px; min-width: 300px; font-size: 13.5px; }
   .dock { left: var(--gutter); right: var(--gutter); bottom: 20px; display: flex; align-items: center; gap: 12px 26px; flex-wrap: wrap; padding: 10px 10px 10px 12px; }
-  .stats { flex: 1; min-width: 320px; gap: 0 18px; grid-template-columns: repeat(3, max-content); }
-  .stats b { font-size: 22px; }
-  .stats dt, .stats i { font-size: 12px; }
-  .stats dd { grid-auto-flow: column; align-items: baseline; gap: 8px; justify-content: start; }
+  .stats { flex: 1; min-width: 320px; gap: 0 12px; grid-template-columns: repeat(3, max-content); }
+  .stats b { font-size: 22px; line-height: 1.2; }
+  .stats dt, .stats i { line-height: 1.2; }
+  .stats dd { grid-auto-flow: column; align-items: baseline; gap: 6px; justify-content: start; }
   .story { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 96px; }
   .capPhone { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
   .clock { font-size: clamp(120px, 15vw, 230px); }
@@ -205,9 +210,8 @@
   .switches { justify-content: space-between; gap: 6px; }
   .seg label { min-width: 32px; padding: 0 8px; font-size: 13px; }
   .stats { gap: 0 6px; padding-left: 2px; }
+  .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 0.55fr); }
   .stats b { font-size: 14px; }
-  .stats dt { font-size: 10.5px; }
-  .stats i { font-size: 10px; letter-spacing: -0.03em; }
   .dock { gap: 8px 6px; }
   .tools { gap: 4px; }
 }
