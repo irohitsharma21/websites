@@ -40,6 +40,9 @@
   display: grid;
   gap: 28px;
 }
+.seats th[scope='row'] {
+  white-space: nowrap;
+}
 .seats {
   width: 100%;
   border-collapse: collapse;

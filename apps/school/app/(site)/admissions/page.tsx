@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Checklist } from '@/components/Checklist'
 import { PageHead } from '@/components/PageHead'
+import { Bit } from '@/components/Scene'
 import { VisitForm } from '@/components/VisitForm'
 import { school, seats, steps } from '@/content/school'
 import s from '@/components/admissions.module.css'
@@ -55,6 +56,9 @@ export default function Admissions() {
               Age is counted on 31 Mar 2027. A child who is a month or two short can still meet us; we decide after the
               conversation, not by the calendar alone.
             </p>
+            <div className="side">
+              <Bit name="yard/l-noon" sizes="(min-width: 900px) 38vw, 100vw" />
+            </div>
           </div>
           <div>
             <table className={s.seats}>
@@ -88,6 +92,9 @@ export default function Admissions() {
               Choose the class and tick things off as you find them. Photocopies are enough; we look at originals and
               hand them back across the desk.
             </p>
+            <div className="side">
+              <Bit name="cards/form" sizes="(min-width: 900px) 38vw, 100vw" />
+            </div>
           </div>
           <Checklist />
         </div>

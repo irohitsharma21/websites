@@ -2,11 +2,14 @@
 .day {
   position: relative;
   overflow-x: clip;
-  --sky-top: rgb(88, 184, 255);
-  --sky-bot: rgb(191, 227, 255);
+  --sky-top: rgb(38, 122, 214);
+  --sky-bot: rgb(255, 226, 188);
   --sun-x: 8vw;
   --sun-y: 70vh;
+  --noon: 0;
+  --gold: 0;
   --night: 0;
+  --dark: 0;
   background: linear-gradient(var(--sky-top), var(--sky-bot));
 }
 .sky {
@@ -15,19 +18,21 @@
   height: 100svh;
   margin-bottom: -100svh;
   overflow: hidden;
-  background: linear-gradient(var(--sky-top), var(--sky-bot));
+  container-type: size;
+  background: linear-gradient(var(--sky-top) 8%, var(--sky-bot) 72%);
 }
 .sunOrb {
   position: absolute;
   left: 0;
   top: 0;
-  width: clamp(70px, 9vw, 130px);
+  width: clamp(70px, 8vw, 120px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #ffd75e;
+  background: radial-gradient(circle, #fffdf0 30%, #ffe9a0 62%, #ffd05e);
   box-shadow:
-    0 0 0 clamp(12px, 1.8vw, 26px) rgba(255, 215, 94, 0.32),
-    0 0 0 clamp(26px, 4vw, 58px) rgba(255, 215, 94, 0.15);
+    0 0 50px 18px rgba(255, 233, 160, 0.75),
+    0 0 180px 90px rgba(255, 214, 120, 0.4);
+  opacity: calc(1 - var(--dark));
   transform: translate3d(var(--sun-x), var(--sun-y), 0);
 }
 .moon {
@@ -37,15 +42,16 @@
   width: clamp(54px, 6vw, 90px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #fff1cf;
-  box-shadow: inset -12px -6px 0 #f0d999;
-  opacity: var(--night);
-  transform: translateY(calc((1 - var(--night)) * 60px));
+  background: radial-gradient(circle at 36% 34%, #fffdf2, #f6e4b4 62%, #d9c38a);
+  box-shadow: 0 0 80px 20px rgba(255, 236, 180, 0.3);
+  /* it hands over to the evening section's own moon as the day scrolls away */
+  opacity: calc(var(--dark) * (1 - var(--over, 0)));
+  transform: translateY(calc((1 - var(--dark)) * 60px));
 }
 .stars {
   position: absolute;
   inset: 0;
-  opacity: var(--night);
+  opacity: var(--dark);
   background-image:
     radial-gradient(circle, #fff 1.4px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.6px),
     radial-gradient(circle, #ffe9a8 1.6px, transparent 2.2px);
@@ -58,65 +64,79 @@
     131px 113px,
     240px 70px;
 }
-.hills {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 20vh;
+.noon {
+  opacity: var(--noon);
 }
-.dusk {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 20vh;
-  background: #0e1942;
-  opacity: calc(var(--night) * 0.72);
+.gold {
+  opacity: var(--gold);
 }
+.night {
+  opacity: var(--night);
+}
+/* Once a later light has fully arrived the earlier picture can go, so edges never double. */
 .flow {
   position: relative;
   z-index: 1;
   padding-bottom: 9vh;
 }
 .head {
-  padding-block: clamp(48px, 8vh, 96px) clamp(8px, 2vh, 20px);
+  padding-block: clamp(48px, 9vh, 104px) 46svh;
+  color: #fffaf0;
 }
 .head h2 {
-  font-size: clamp(40px, 8.4vw, 124px);
+  font-size: clamp(36px, 11.2vw, 96px);
   font-weight: 800;
   line-height: 0.94;
   letter-spacing: -0.035em;
-  max-width: 11ch;
+}
+.head h2 span {
+  display: block;
 }
 .head p {
   margin-top: 16px;
   font-size: clamp(18px, 1.8vw, 24px);
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .stop {
   position: relative;
-  padding-block: clamp(14px, 2.6vh, 28px);
+  padding-block: clamp(20px, 7vh, 90px);
 }
+/* The time is the top of the card: always on its own colour, whatever light is behind it. */
 .big {
-  font-size: clamp(84px, 17vw, 250px);
+  display: flex;
+  align-items: flex-start;
+  padding: 0.1em 0.17em 0.12em;
+  font-size: clamp(92px, 27vw, 178px);
   font-weight: 800;
   line-height: 0.8;
-  letter-spacing: -0.045em;
-  color: #fff;
-  margin-bottom: -0.1em;
-  position: relative;
-  transition: transform 1s var(--ease);
+  letter-spacing: -0.05em;
+  color: #fffaf0;
+  background: var(--tab);
 }
 .big small {
-  font-size: 0.26em;
+  font-size: 0.24em;
+  line-height: 1;
   letter-spacing: 0;
-  margin-left: 0.18em;
-  vertical-align: 1.35em;
+  margin: 0.18em 0 0 0.24em;
 }
-.stop:nth-of-type(even) .big {
-  text-align: right;
+.stop[data-art='bell'] {
+  --tab: #ffb62e;
+}
+.stop[data-art='bell'] .big {
+  color: var(--navy);
+}
+.stop[data-art='coins'] {
+  --tab: #1c7350;
+}
+.stop[data-art='form'] {
+  --tab: #bb1f30;
+}
+.stop[data-art='bus'] {
+  --tab: #1a62b8;
+}
+.stop[data-art='lamp'] {
+  --tab: #101c4c;
 }
 .card {
   position: relative;
@@ -124,53 +144,48 @@
   background: #fff;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 10px 0 rgba(14, 25, 66, 0.2);
+  box-shadow:
+    0 1px 0 rgba(14, 25, 66, 0.14),
+    0 34px 70px -24px rgba(6, 18, 40, 0.6);
   transition:
     transform 0.95s var(--ease),
     opacity 0.5s var(--ease);
 }
 .art {
   position: relative;
-  min-height: 210px;
-  display: grid;
-  place-items: center;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-}
-.art > svg:first-child {
-  width: 100%;
-  height: 100%;
-  max-height: 340px;
-}
-.stop[data-art='bell'] .art {
-  background: #ffc83d;
-}
-.stop[data-art='coins'] .art {
-  background: #3c9a6b;
-}
-.stop[data-art='form'] .art {
-  background: #d7263d;
-}
-.stop[data-art='bus'] .art {
-  background: #58b8ff;
-}
-.stop[data-art='lamp'] .art {
+  container-type: size;
   background: #14235a;
 }
+.artBox {
+  position: absolute;
+  width: max(100cqw, 150.2cqh);
+  aspect-ratio: 3 / 2;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transition: scale 1.6s var(--ease);
+}
+.artBox > picture > img {
+  width: 100%;
+  height: 100%;
+}
 .text {
-  padding: clamp(20px, 3.4vw, 44px);
+  padding: clamp(20px, 2.4vw, 32px);
   display: grid;
   align-content: center;
   justify-items: start;
 }
 .text h3 {
-  font-size: clamp(30px, 4vw, 54px);
+  font-size: clamp(30px, 3vw, 42px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
 }
 .answer {
   margin-top: 14px;
-  font-size: clamp(21px, 2.1vw, 28px);
+  font-size: clamp(20px, 1.6vw, 23px);
   font-weight: 650;
   line-height: 1.22;
   letter-spacing: -0.01em;
@@ -178,7 +193,7 @@
 .more {
   margin-top: 10px;
   color: var(--ink-2);
-  max-width: 40ch;
+  max-width: 48ch;
 }
 .cta {
   margin-top: 20px;
@@ -191,54 +206,22 @@
   transform: translateX(4px);
 }
 
-/* Drawings with a little life */
+/* The bell swings from the beam it hangs on. */
 .bell {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  animation: swing 1.3s ease-in-out infinite alternate;
-}
-.ringA,
-.ringB {
-  animation: pulse 1.3s ease-in-out infinite alternate;
-}
-.ringB {
-  animation-delay: 0.3s;
-}
-.pencil {
-  transform-box: fill-box;
-  transform-origin: 20% 100%;
-  animation: write 1.1s ease-in-out infinite alternate;
-}
-.artBus {
   position: absolute;
-  left: 34%;
-  bottom: 9%;
-  width: 52%;
-  height: auto;
+  transform-origin: 50% 0%;
+  animation: swing 1.25s ease-in-out infinite alternate;
 }
-.tick {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
+.bell img {
+  width: 100%;
+  height: auto;
 }
 @keyframes swing {
   from {
-    transform: rotate(-11deg);
+    transform: rotate(-6deg);
   }
   to {
-    transform: rotate(11deg);
-  }
-}
-@keyframes pulse {
-  from {
-    opacity: 0.15;
-  }
-}
-@keyframes write {
-  from {
-    transform: rotate(-3deg) translate(-4px, 2px);
-  }
-  to {
-    transform: rotate(3deg) translate(6px, -2px);
+    transform: rotate(6deg);
   }
 }
 
@@ -261,69 +244,41 @@
 .day[data-js] .stop:nth-of-type(5):not([data-in]) .card {
   transform: translateY(80px);
 }
-.day[data-js] .stop:not([data-in]) .big {
-  transform: translateY(0.3em);
-}
-.day[data-js] .stop[data-in] .coin {
-  animation: drop 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both;
-}
-.day[data-js] .stop:not([data-in]) .coin {
-  opacity: 0;
-}
-.day[data-js] .stop[data-in] .tick {
-  animation: draw 0.45s var(--ease) both;
-}
-.day[data-js] .stop:not([data-in]) .tick {
-  stroke-dashoffset: 1;
-}
-.day[data-js] .stop[data-in] .artBus {
-  animation: pullIn 1.5s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s both;
-}
-.day[data-js] .stop[data-in] .glow {
-  animation: lampOn 0.9s steps(3, end) 0.5s both;
-}
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-70px);
-  }
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-@keyframes pullIn {
-  from {
-    transform: translateX(-190%);
-  }
-}
-@keyframes lampOn {
-  from {
-    opacity: 0;
-  }
+/* The camera settles on each object as its card lands. */
+.day[data-js] .stop:not([data-in]) .artBox {
+  scale: 1.22;
 }
 
 @media (min-width: 860px) {
+  .head {
+    padding-bottom: 38svh;
+  }
+  .stop {
+    display: grid;
+    justify-items: start;
+  }
+  /* Always on the left, so the school stays in view at the right while its light changes. */
   .card {
-    grid-template-columns: 1fr 1.1fr;
-    min-height: 400px;
+    width: min(100%, 580px);
   }
-  .stop:nth-of-type(even) .card {
-    grid-template-columns: 1.1fr 1fr;
+  .big {
+    font-size: 168px;
   }
-  .stop:nth-of-type(even) .art {
-    order: 2;
+  .art {
+    aspect-ratio: 16 / 9;
   }
-  .art > svg:first-child {
-    max-height: none;
+}
+@media (min-width: 1000px) {
+  .head h2 {
+    font-size: clamp(60px, 6.4vw, 124px);
+  }
+  .moon {
+    right: 37vw;
+    top: 9vh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bell,
-  .ringA,
-  .ringB,
-  .pencil {
+  .bell {
     animation: none !important;
   }
 }

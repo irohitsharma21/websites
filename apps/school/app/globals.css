@@ -125,6 +125,11 @@ a {
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* Every part of a date field, its calendar button included, shows that the field has focus. */
+input[type='date']:is(:focus, :focus-within) {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
 button,
 input,
 select,
@@ -231,7 +236,7 @@ button {
 
 /* Page heads on inner pages */
 .pageHead {
-  background: linear-gradient(#58b8ff, #bfe3ff);
+  background: linear-gradient(#4fa9f2, #a9d8fb 62%, #ffeccf);
   padding-block: clamp(28px, 5vw, 64px) clamp(26px, 4vw, 52px);
 }
 .pageHead h1 {
@@ -300,4 +305,19 @@ body:has([data-hero]) [data-site-header] a:not(.btn) span {
 }
 body:has([data-hero]) [data-site-header] :focus-visible {
   outline-color: #fff;
+}
+
+/* A made picture set beside a heading on the inner pages. */
+.side {
+  margin-top: 24px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(#2f86dc, #ffe8c8);
+}
+.side img {
+  width: 100%;
+  height: auto;
+}
+.sideNight {
+  background: linear-gradient(#0c1538, #2b3f80);
 }

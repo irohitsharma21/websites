@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
-import { Sprig } from '@/components/Sprig'
-import { Bus, Cloud, Hills, Kite, LooseLeaf, School, Tree } from '@/components/World'
+import { Art, Bit, Bus, Stage } from '@/components/Scene'
+import { Wind } from '@/components/Wind'
 import { Depth, WhenSeen } from '@/components/Depth'
 import { DayJourney, type Stop } from '@/components/DayJourney'
 import { coaching, coachingPlans, feeGroups, school, zones } from '@/content/school'
@@ -69,37 +69,10 @@ const stops: Stop[] = [
 ]
 
 const drifting = [
-  { left: '18%', delay: '0s', dur: '11s', fill: '#3c9a6b', size: 22 },
-  { left: '41%', delay: '3.5s', dur: '13s', fill: '#ffc83d', size: 18 },
-  { left: '63%', delay: '6s', dur: '10s', fill: '#2a8259', size: 24 },
-  { left: '84%', delay: '1.5s', dur: '12s', fill: '#4fae7c', size: 20 },
-]
-
-// The lawn: tufts and flowers placed by hand, [x, y, size].
-const tufts = [
-  [70, 80, 1.1],
-  [250, 44, 0.9],
-  [432, 86, 1],
-  [556, 40, 1.2],
-  [690, 78, 0.9],
-  [828, 46, 1.1],
-  [905, 88, 0.8],
-  [1036, 58, 1.3],
-  [1178, 84, 1],
-  [1262, 38, 0.9],
-  [1388, 70, 1.2],
-]
-const flowers = [
-  [612, 62, 1],
-  [744, 30, 0.8],
-  [873, 66, 1.1],
-  [968, 28, 0.8],
-  [1104, 74, 1],
-  [1216, 52, 0.9],
-  [1330, 26, 1.1],
-  [1414, 80, 0.8],
-  [322, 70, 0.9],
-  [152, 36, 1],
+  { left: '14%', delay: '0s', dur: '12s', leaf: 0, size: 24 },
+  { left: '37%', delay: '4.5s', dur: '14s', leaf: 1, size: 20 },
+  { left: '66%', delay: '7.5s', dur: '11s', leaf: 2, size: 26 },
+  { left: '86%', delay: '2s', dur: '13s', leaf: 1, size: 22 },
 ]
 
 export default function Home() {
@@ -107,14 +80,15 @@ export default function Home() {
     <>
       <section className={s.poster} data-hero>
         <Depth className={s.scene}>
-          <div className={`${s.layer} ${s.sun}`} />
-          <div className={`${s.layer} ${s.clouds}`}>
-            <Cloud className={`${s.cloud} ${s.c1}`} />
-            <Cloud className={`${s.cloud} ${s.c2}`} />
-            <Cloud className={`${s.cloud} ${s.c3}`} />
+          <div className={`${s.layer} ${s.clouds}`} aria-hidden="true">
+            <Bit name="bits/cloud1" sizes="(min-width: 700px) 30vw, 60vw" className={`${s.cloud} ${s.c1}`} priority />
+            <Bit name="bits/cloud2" sizes="(min-width: 700px) 20vw, 44vw" className={`${s.cloud} ${s.c2}`} priority />
+            <Bit name="bits/cloud2" sizes="(min-width: 700px) 20vw, 44vw" className={`${s.cloud} ${s.c3}`} priority />
           </div>
-          <div className={`${s.layer} ${s.hills}`}>
-            <Hills className={s.fill} />
+          <div className={`${s.layer} ${s.back}`}>
+            <Stage>
+              <Art name="hero/back" priority />
+            </Stage>
           </div>
           <h1 className={`${s.layer} ${s.title}`}>
             <span className={s.word}>
@@ -126,54 +100,35 @@ export default function Home() {
             <span className="vh"> School, Meerut</span>
           </h1>
           <div className={`${s.layer} ${s.kite}`}>
-            <Kite className={s.kiteFly} />
+            <Bit name="bits/kite" sizes="100px" className={s.kiteFly} priority />
           </div>
-          <div className={`${s.layer} ${s.school}`}>
-            <School className={s.popUp} />
+          <div className={`${s.layer} ${s.mid}`}>
+            <Stage>
+              <Art name="hero/mid" priority />
+              <Bus className={s.arrive} />
+            </Stage>
           </div>
-          <div className={`${s.layer} ${s.treeL}`}>
-            <Tree className={s.grow} seed={11} />
+          <div className={`${s.layer} ${s.trees}`}>
+            <Stage>
+              <Art name="hero/trees" priority />
+              <Wind />
+            </Stage>
           </div>
-          <div className={`${s.layer} ${s.treeR}`}>
-            <Tree className={s.grow2} seed={5} />
-          </div>
-          <div className={`${s.layer} ${s.branch}`}>
-            <Sprig className={s.branchSway} />
-          </div>
-          <div className={`${s.layer} ${s.ground}`}>
-            <div className={s.road} />
-            <svg className={s.lawn} viewBox="0 0 1440 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-              {tufts.map(([x, y, k], i) => (
-                <path
-                  key={i}
-                  d="M0 0c-2-9-7-14-12-16c6 0 9 3 11 8c0-9 2-16 7-21c0 7-1 14-3 21c3-6 7-9 12-10c-6 4-9 10-11 18z"
-                  fill={i % 2 ? '#57b77d' : '#237450'}
-                  transform={`translate(${x} ${y}) scale(${k})`}
-                />
-              ))}
-              {flowers.map(([x, y, k], i) => (
-                <g key={i} transform={`translate(${x} ${y}) scale(${k})`}>
-                  <path d="M0 0v14" stroke="#237450" strokeWidth="2.500" strokeLinecap="round" />
-                  <circle r="6.500" fill={i % 2 ? '#fff' : '#ffd75e'} />
-                  <circle r="2.600" fill={i % 2 ? '#ffc83d' : '#d9981a'} />
-                </g>
-              ))}
-            </svg>
-            <div className={s.busWrap}>
-              <Bus className={s.bus} />
-            </div>
-          </div>
+          <div className={s.light} aria-hidden="true" />
           {drifting.map((l) => (
-            <LooseLeaf
-              key={l.left}
-              className={s.falling}
-              fill={l.fill}
-              style={{ left: l.left, width: l.size, animationDelay: l.delay, animationDuration: l.dur }}
-            />
+            <div key={l.left} className={s.falling} style={{ left: l.left, width: l.size, animationDelay: l.delay, animationDuration: l.dur }}>
+              <Bit name={`bits/leaf${l.leaf}`} sizes="26px" className={s.leafSpin} />
+            </div>
           ))}
+          <div className={`${s.layer} ${s.near}`}>
+            <Stage>
+              <Art name="hero/near" sizes={{ l: '60vw', p: '1px' }} />
+            </Stage>
+          </div>
         </Depth>
 
         <div className={s.info}>
+          <div>
           <p className={s.status}>
             <span className={s.dot} aria-hidden="true" />
             Admissions open for April 2027
@@ -182,6 +137,7 @@ export default function Home() {
             Nursery to Class 9<span className={s.wide}>, in Shastri Nagar, Meerut</span>. Forms close on{' '}
             <span className="nb">{school.formDeadline}.</span>
           </p>
+          </div>
           <div className={s.actions}>
             <Link href="/admissions/#visit" className="btn btnRed">
               Book a campus visit
@@ -196,10 +152,15 @@ export default function Home() {
       <DayJourney stops={stops} />
 
       <WhenSeen className={s.evening}>
+        <div className={s.eveStars} aria-hidden="true" />
+        <div className={s.eveMoon} aria-hidden="true" />
         <div className={s.eveningScene} aria-hidden="true">
-          <Hills className={s.eveHills} night />
-          <Tree className={s.eveTree} seed={3} night />
-          <School className={s.eveSchool} night />
+          <Stage className={s.eveOff}>
+            <Art name="night/off" />
+          </Stage>
+          <Stage className={s.eveOn}>
+            <Art name="night/on" />
+          </Stage>
         </div>
         <div className={`wrap ${s.eveningIn}`}>
           <h2>Come and see a working morning.</h2>

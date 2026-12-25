@@ -1,7 +1,7 @@
 .head {
   background: linear-gradient(#0e1942, #1d2f78);
   color: #fff;
-  padding-block: clamp(30px, 5vw, 68px) calc(clamp(30px, 4.5vw, 60px) + clamp(100px, 13vw, 170px));
+  padding-block: clamp(30px, 5vw, 68px) 0;
 }
 .stars {
   display: none;
@@ -27,38 +27,42 @@
     display: block;
   }
 }
-.hills {
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: clamp(50px, 10vw, 130px);
-}
-.school {
-  position: absolute;
-  right: 5vw;
-  bottom: -4px;
-  width: clamp(240px, 34vw, 470px);
-}
 .head {
   position: relative;
   overflow: hidden;
 }
 .headIn {
   position: relative;
+  z-index: 1;
 }
-.sprig {
-  display: none;
+.scene {
+  width: 132vw;
+  margin: -6vw 0 0 -16vw;
+  pointer-events: none;
 }
-@media (min-width: 700px) {
-  .sprig {
-    display: block;
+.scene img {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 860px) {
+  .head {
+    min-height: clamp(380px, 33vw, 580px);
+    display: grid;
+    align-content: center;
+    padding-bottom: clamp(28px, 5vw, 64px);
+  }
+  .head h1 {
+    max-width: min(46vw, 640px);
+  }
+  .head .lede {
+    max-width: min(36vw, 500px);
+  }
+  .scene {
     position: absolute;
-    right: -12px;
-    top: -14px;
-    width: clamp(220px, 30vw, 400px);
-    height: auto;
-    pointer-events: none;
+    right: -2vw;
+    bottom: 0;
+    width: 58vw;
+    margin: 0;
   }
 }
 .head h1 {

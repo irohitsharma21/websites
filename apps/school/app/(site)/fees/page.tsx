@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
 import { FeeEstimator } from '@/components/FeeEstimator'
 import { PageHead } from '@/components/PageHead'
+import { Bit } from '@/components/Scene'
 import { feeGroups, oneTime } from '@/content/school'
 import s from './fees.module.css'
 
@@ -30,6 +31,9 @@ export default function Fees() {
           <div>
             <h2>The whole fee card</h2>
             <p className="lede">For parents who would rather read a table. Session 2027–28.</p>
+            <div className="side">
+              <Bit name="cards/coins" sizes="(min-width: 900px) 38vw, 100vw" />
+            </div>
           </div>
           <div className={s.tableWrap}>
             <table className={s.card}>

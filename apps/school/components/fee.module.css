@@ -100,6 +100,7 @@
   color: var(--ink-3);
 }
 .choice input {
+  scroll-margin-block: 70px 130px; /* clear of the year-total bar on phones */
   position: absolute;
   inset: 0;
   width: 100%;

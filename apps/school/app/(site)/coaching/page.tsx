@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { formatINR } from '@rohit/kit/inr'
-import { Leaflet, Sprig } from '@/components/Sprig'
-import { Hills, School } from '@/components/World'
+import { Leaflet } from '@/components/Sprig'
+import { Bit, HeadScene } from '@/components/Scene'
 import { coaching, coachingOutside, coachingPlans, school } from '@/content/school'
 import s from './coaching.module.css'
 
@@ -19,9 +19,6 @@ export default function Coaching() {
     <>
       <div className={s.head}>
         <div className={s.stars} aria-hidden="true" />
-        <Hills night className={s.hills} />
-        <School night className={s.school} />
-        <Sprig night className={s.sprig} />
         <div className={`wrap ${s.headIn}`}>
           <p className={s.name}>
             <Leaflet className={s.leaf} fill="#ffc83d" />
@@ -33,6 +30,7 @@ export default function Coaching() {
             welcome; about a third of every batch comes from outside.
           </p>
         </div>
+        <HeadScene name="head/night" className={s.scene} />
       </div>
 
       <section className="section">
@@ -43,6 +41,9 @@ export default function Coaching() {
               Two subjects an evening, an hour each. The Saturday session is a 45-minute test and then the paper is gone
               through question by question.
             </p>
+            <div className="side">
+              <Bit name="cards/lamp" sizes="(min-width: 900px) 40vw, 100vw" />
+            </div>
           </div>
           <ol className={s.evening}>
             {coaching.evening.map((x) => (
@@ -121,6 +122,9 @@ export default function Coaching() {
         <div className={`wrap ${s.cols}`}>
           <div>
             <h2>What parents ask about coaching</h2>
+            <div className="side sideNight">
+              <Bit name="yard/l-night" sizes="(min-width: 900px) 38vw, 100vw" />
+            </div>
           </div>
           <dl className={s.qa}>
             <div>

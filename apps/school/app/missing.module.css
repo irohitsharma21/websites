@@ -1,34 +1,62 @@
 .main {
-  background: var(--sky);
-  padding-block: clamp(28px, 6vw, 80px) clamp(48px, 8vw, 110px);
+  position: relative;
+  background: linear-gradient(#0b1436 0%, #1b2c6b 60%, #2f4488);
+  color: #fff;
+  padding-top: clamp(36px, 6vw, 90px);
   overflow: hidden;
+}
+.main :focus-visible {
+  outline-color: var(--sun);
 }
 .in {
   position: relative;
-}
-.sprig {
-  width: min(62vw, 300px);
-  height: auto;
-  aspect-ratio: 360 / 250;
-  margin-left: auto;
-  margin-right: calc(var(--gutter) * -1);
+  z-index: 1;
 }
 .in h1 {
-  max-width: 16ch;
-  margin-top: 8px;
+  max-width: 13ch;
+  font-size: clamp(38px, 6vw, 88px);
+  font-weight: 800;
 }
 .in p {
   margin-top: 16px;
-  max-width: 52ch;
-  color: var(--ink-2);
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 18px;
 }
 .links {
   margin-top: 22px;
   display: grid;
+  justify-items: start;
   gap: 2px;
 }
 .links a {
+  display: inline-flex;
   min-height: 44px;
   align-items: center;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+.scene {
+  width: 132vw;
+  margin: -4vw 0 0 -16vw;
+  pointer-events: none;
+}
+.scene img {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 860px) {
+  .main {
+    min-height: 46vw;
+    padding-bottom: 60px;
+  }
+  .in > * {
+    max-width: 46vw;
+  }
+  .scene {
+    position: absolute;
+    right: -4vw;
+    bottom: 0;
+    width: 66vw;
+    margin: 0;
+  }
 }

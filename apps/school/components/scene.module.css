@@ -1,0 +1,71 @@
+/* A stage is one camera's picture: it always covers its box, standing on the bottom edge. Every layer of a scene uses the
+   same stage, so the layers meet to the pixel. --fx picks which part of the picture is centred when the box is narrow. */
+.stage {
+  --w: max(106cqw, 60cqh);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 9 / 16;
+  left: calc(50cqw - var(--w) * var(--fx, 0.5));
+  bottom: calc(var(--drop, 1) * -1cqh);
+  pointer-events: none;
+}
+.stage > picture > img,
+.stage > img,
+.stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.bus {
+  position: absolute;
+  left: var(--p-x);
+  top: var(--p-y);
+  width: var(--p-w);
+  aspect-ratio: var(--p-ar);
+}
+.bus > picture > img,
+.wheel > picture > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.wheel {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--p-r) at var(--p-at));
+  transform-origin: var(--p-at);
+  animation: turn 2.4s cubic-bezier(0.16, 0.8, 0.24, 1) 0.5s both;
+}
+@keyframes turn {
+  from {
+    transform: rotate(-1080deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    animation: none;
+  }
+}
+@media (min-width: 700px) {
+  .stage {
+    --w: max(106cqw, 206cqh);
+    aspect-ratio: 2;
+  }
+  .bus {
+    left: var(--l-x);
+    top: var(--l-y);
+    width: var(--l-w);
+    aspect-ratio: var(--l-ar);
+  }
+  .wheel {
+    clip-path: circle(var(--l-r) at var(--l-at));
+    transform-origin: var(--l-at);
+  }
+}
+@media (min-width: 700px) and (max-aspect-ratio: 11/10) {
+  .stage {
+    --fx: 0.6;
+  }
+}

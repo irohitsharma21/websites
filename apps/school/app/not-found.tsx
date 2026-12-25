@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { Sprig } from '@/components/Sprig'
+import { HeadScene } from '@/components/Scene'
 import s from './missing.module.css'
 
 export const metadata = { title: 'Page not found' }
@@ -12,7 +12,6 @@ export default function NotFound() {
       <Header />
       <main id="main" className={s.main}>
         <div className={`wrap ${s.in}`}>
-          <Sprig className={s.sprig} />
           <h1>This page has gone home for the day.</h1>
           <p>The address may be mistyped, or the page was moved when the new session’s dates went up. These will get you where you were going.</p>
           <ul className={s.links}>
@@ -38,6 +37,7 @@ export default function NotFound() {
             </li>
           </ul>
         </div>
+        <HeadScene name="head/night" className={s.scene} />
       </main>
       <Footer />
     </>
