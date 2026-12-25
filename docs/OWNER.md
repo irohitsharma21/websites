@@ -1,6 +1,6 @@
 # OWNER: facts the showcase may state about Rohit Sharma
 
-Source: https://rohit-sharma-ai.vercel.app/ read in Chrome on 2026-12-25 (page text, link targets, and the static HTML). Parts A–E come from the hero, the contact section ("World 13") and the experience section ("World 11"). Part F comes from other sections of the same site and is kept separate. Nothing here comes from anywhere else.
+Source: https://rohit-sharma-ai.vercel.app/ read in Chrome on 2026-12-25 (page text, link targets, and the static HTML). Parts A–D come from the hero, the contact section ("World 13") and the experience section ("World 11"). Part E comes from other sections of the same site and is kept separate. Nothing here comes from anywhere else.
 
 **Standing rule:** the employer is never named. Wherever the site names it, this file says "a voice AI company". The role is always written as: **founding AI engineer at a voice AI company**.
 
@@ -56,17 +56,11 @@ The same section also shows five stage captions: Build, Optimize, Scale, Deploy,
 **Short factual summary** (built only from the points above):
 Rohit is a founding AI engineer at a voice AI company in Noida, in the role since March 2025. He built and deployed a production voice AI agent and its FastAPI backend, fine-tuned a text-to-speech model for expressive speech, built the multilingual speech data pipeline behind it, and connected LLMs, speech-to-text, text-to-speech and tool calling into low-latency pipelines. He deploys and monitors these services on AWS and GCP with Docker, Prometheus and Grafana.
 
-## D. Education (experience section, "Education" line)
-
-Verbatim: "B.Tech CSE · JSS Academy of Technical Education, Noida · expected August 2027 · CGPA 7.93/10"
-
-- Number: CGPA 7.93/10, from the experience section. Graduation is stated as expected (August 2027), not completed.
-
-## E. Skills named in the experience section
+## D. Skills named in the experience section
 
 Voice AI agents, FastAPI, TTS fine-tuning, speech dataset preparation, LLMs, STT, TTS, tool calling, AWS, GCP, Docker, Prometheus, Grafana.
 
-## F. Stated elsewhere on the same site (outside the contact and experience sections)
+## E. Stated elsewhere on the same site (outside the contact and experience sections)
 
 Use these only with the section named. Project links were copied from the site; the destination pages were not opened.
 
@@ -76,16 +70,11 @@ Use these only with the section named. Project links were copied from the site; 
 |---|---|---|---|
 | Siren Eyes | "Multimodal Ambulance Detection & Signal Preemption", 2024 – 2026. "An intersection that sees, hears and locates an ambulance, then decides whether it should get the green." Built with PyTorch, YOLOv8, FastAPI, React, Docker. | `https://github.com/irohitsharma21/siren-eyes` · `https://siren-eyes.onrender.com` | World 03 |
 | MeetAI | "Real-Time Meeting Platform with AI Minutes". "A Meet-grade call on LiveKit WebRTC that listens, transcribes, and turns what people commit to into scheduled work." Built with FastAPI, React, LiveKit, Deepgram, LLMs, Qdrant, MongoDB. | `https://github.com/irohitsharma21/meetai` · `https://meetai-beta.vercel.app` | World 04 |
-| Continuum | "The voice agent that never starts from zero." "Built for StarForge 2026 · Winner · Track 01 VoxForge". Built with LiveKit, Deepgram nova-3, Qdrant, MongoDB, Rime TTS, Groq / Bedrock / Claude, React. | `https://github.com/irohitsharma21/hack_voice` | World 05 |
+| Continuum | "The voice agent that never starts from zero." Built with LiveKit, Deepgram nova-3, Qdrant, MongoDB, Rime TTS, Groq / Bedrock / Claude, React. | `https://github.com/irohitsharma21/hack_voice` | World 05 |
 | Command Runbook | VS Code extension. "Saves terminal commands with auto-written descriptions, searchable and re-runnable in one click. Open source (MIT)." | `https://github.com/irohitsharma21/command-runbook` · `https://marketplace.visualstudio.com/search?term=Command%20Runbook&target=VSCode` | World 08 |
-| ShieldX | "AI Security Operations Center". "College final-year project · research prototype". "All response actions are simulated inside a sandboxed lab." | `https://shieldx-dashboard.vercel.app` | World 09 |
+| ShieldX | "AI Security Operations Center". "Research prototype". "All response actions are simulated inside a sandboxed lab." | `https://shieldx-dashboard.vercel.app` | World 09 |
 
 Numbers in the project sections: MeetAI transcription "~1.7 s" streaming latency (World 04). Continuum "12 / 12" scenarios, retrieval "8.1 ms" mean and "10.7 ms" p95, perceived latency "~0.9–1.3 s" (World 05).
-
-**Achievements** ("Signal received.", World 10):
-- ICACIS 2026: paper accepted, "Stereo-Aware Multi-Modal Ambulance Detection System".
-- StarForge 2026: hackathon winner with Continuum, Track 01 VoxForge, E-Cell, JSSATEN Noida. Prize: INR 20,000.
-- GATE 2026: qualified, Computer Science and Information Technology (CS).
 
 **Skills** ("Stack", World 12: "Forty technologies in five ecosystems"):
 - Intelligence: LLMs, Machine Learning, Deep Learning, NLP, Computer Vision, Agentic AI, PyTorch, Hugging Face
@@ -107,4 +96,4 @@ The five groups are drawn as 3D labels that appear on hover. The Generative AI g
 - **Quotes from the LinkedIn or GitHub profiles.** Linking to them is fine. Their content was not read and may name the employer.
 - **WhatsApp**, until the owner confirms the number (see B).
 - **Anything not listed in this file.** The page's code also holds a postcode, two course certificates and a one-sentence profile summary that the normal site does not display. They are left out here on purpose; the owner can supply them if wanted.
-- **Invented extras**: years of experience, number of projects or clients, testimonials, ratings, awards beyond the three in F. The site states none of these.
+- **Invented extras**: years of experience, number of projects or clients, testimonials, ratings, awards.

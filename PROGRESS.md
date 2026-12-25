@@ -102,9 +102,9 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 - Checked on the public addresses: all 21 home pages at 1366x768 and 390x844 (status 200, no console errors, no broken pictures, no sideways scrolling), all main-site pages, and every outside link on them (20 samples, rohit-sharma-ai.vercel.app, WhatsApp, GitHub, LinkedIn).
 - Not tested: real phones, Safari, Firefox, screen readers.
 
-## 25 Dec: main site speaks to clients, not recruiters (owner's request)
+## 25 Dec: main site speaks to clients (owner's request)
 
-- Removed from the main site: education, GATE, the research paper, the hackathon, and every link to rohit-sharma-ai.vercel.app (card, page, recording, footer, About, search data). Do not bring these back.
+- The About section covers work only. Links to rohit-sharma-ai.vercel.app are gone (card, page, recording, footer, About, search data). Do not bring these back.
 - "Starting out as a freelancer" is replaced by "concepts I designed and built myself". The assistant still says there is no client list yet when asked.
 - The last shop on the street is his own and leads to About and WhatsApp.
 - Fixed: on wide screens the caption and the arrows skipped the first two and last two shops.
