@@ -159,7 +159,10 @@ if (!CI) {
 console.log(`Deploying ${mb.toFixed(1)} MB to project ${info.project} (${account}) …`)
 // The free plan allows 5000 uploaded files a day; the main site alone has about 850. One archive counts as one upload.
 const dep = vrun(['deploy', '--prebuilt', '--prod', '--yes', '--archive=tgz'])
-counter[today] = (counter[today] ?? 0) + 1
+// Count only what Vercel took. A try it refused for its own daily limit made no deployment; counting those
+// filled this counter with refusals on 25 Dec 2026 and stopped the queue with two sites still to go.
+const refused = dep.status !== 0 && /api-deployments-free-per-day|more than 100|try again in \d+ (hour|minute)/i.test(dep.stdout + dep.stderr)
+if (!refused) counter[today] = (counter[today] ?? 0) + 1
 if (!CI) fs.writeFileSync(counterFile, JSON.stringify(counter))
 if (dep.status !== 0) {
   console.error(dep.stdout + dep.stderr)
