@@ -37,6 +37,42 @@
   .launch:active {
     transform: translateY(1px);
   }
+  /* narrow gutter: a round button beside the page; its words stay for screen readers and show on hover and focus */
+  .launch[data-compact] {
+    justify-content: center;
+    gap: 0;
+    width: 56px;
+    height: 56px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .launch[data-compact] .word {
+    position: absolute;
+    right: calc(100% + 0.6rem);
+    top: 50%;
+    padding: 0.4rem 0.8rem;
+    background: var(--navy);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 0.6rem;
+    box-shadow: 0 6px 20px rgba(11, 36, 64, 0.22);
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms var(--ease);
+  }
+  .launch[data-compact]:hover .word,
+  .launch[data-compact]:focus-visible .word {
+    opacity: 1;
+  }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .launch[data-compact] .word {
+    transition: none;
+  }
 }
 
 .dialog {

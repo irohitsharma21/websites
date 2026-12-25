@@ -8,7 +8,8 @@ import s from './assistant.module.css'
 
 const AssistantPanel = dynamic(() => import('./AssistantPanel'), { ssr: false })
 
-// Things a visitor aims at. A small one (a link, a button, a row) or any form field keeps the corner clear by its whole box.
+// Things a visitor aims at. A small one (a link, a button, a row: short, or under 240px both ways) or any form field
+// keeps the corner clear by its whole box.
 // A large tile or card does not: only the words on it do, so the button may rest on its picture.
 const CONTROLS = 'main a[href], main button, main summary, main input, main select, main textarea, footer a[href]'
 const FIELDS = 'input, select, textarea'
@@ -24,7 +25,7 @@ const seen = (el: Element | null) => !!el && (typeof el.checkVisibility !== 'fun
 function controlIn(z: Zone) {
   for (const n of document.querySelectorAll(CONTROLS)) {
     const r = n.getBoundingClientRect()
-    if (touches(r, z) && (r.width < SMALL_W || r.height < SMALL_H || n.matches(FIELDS)) && seen(n)) return true
+    if (touches(r, z) && (r.height < SMALL_H || (r.width < SMALL_W && r.height < SMALL_W) || n.matches(FIELDS)) && seen(n)) return true
   }
   return false
 }
@@ -44,6 +45,31 @@ function wordsIn(z: Zone) {
   return false
 }
 
+/** Where the page's words end on the right: the content column's own edge, without its padding. */
+function columnEdge() {
+  const wrap = document.querySelector('main .wrap') ?? document.querySelector('.wrap')
+  if (!wrap) return document.documentElement.clientWidth
+  return wrap.getBoundingClientRect().right - parseFloat(getComputedStyle(wrap).paddingRight)
+}
+
+/** The full pill only where the side gutter holds it. Otherwise a round button, set in the gutter beside the column. */
+function place(el: HTMLElement, pill: { width: number; right: number }) {
+  const gutter = document.documentElement.clientWidth - columnEdge()
+  if (!el.hasAttribute('data-compact')) {
+    pill.width = el.offsetWidth
+    pill.right = parseFloat(getComputedStyle(el).right) || 24
+  }
+  if (gutter >= pill.width + pill.right + 8) {
+    if (el.hasAttribute('data-compact')) {
+      el.removeAttribute('data-compact')
+      el.style.right = ''
+    }
+    return
+  }
+  el.setAttribute('data-compact', '')
+  el.style.right = `${Math.round(Math.min(pill.right, Math.max(4, (gutter - el.offsetWidth) / 2)))}px`
+}
+
 export function AssistantHost() {
   const [wanted, setWanted] = useState(false)
   const [open, setOpen] = useState(false)
@@ -61,16 +87,20 @@ export function AssistantHost() {
 
   // The header has its own "Ask a question". The floating one appears once the header has scrolled away,
   // and only while the corner it sits in is free: it never lies over words, a small link or button, or a field.
+  // Where the gutter beside the page is too narrow for the pill it is a round button in that gutter (place()).
   const [clear, setClear] = useState(false)
   const launch = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     let frame = 0
     let settle = 0
+    const pill = { width: 0, right: 24 }
     const free = () => {
       const el = launch.current
-      if (!el || window.scrollY <= 320 || !el.offsetWidth) return false
+      if (!el || !el.offsetWidth) return false
+      place(el, pill)
+      if (window.scrollY <= 320) return false
       const css = getComputedStyle(el)
-      const gap = 6
+      const gap = el.hasAttribute('data-compact') ? 4 : 6
       const right = document.documentElement.clientWidth - parseFloat(css.right) + gap
       const bottom = window.innerHeight - parseFloat(css.bottom) + gap
       const left = right - el.offsetWidth - gap * 2
@@ -112,7 +142,9 @@ export function AssistantHost() {
     <>
       <button ref={launch} type="button" className={`${s.launch} ${clear ? '' : s.launchOff}`} onClick={show} aria-haspopup="dialog">
         <IconAsk />
-        <T en="Ask a question" hi="सवाल पूछें" />
+        <span className={s.word}>
+          <T en="Ask a question" hi="सवाल पूछें" />
+        </span>
       </button>
       {wanted && <AssistantPanel open={open} onClose={hide} />}
     </>

@@ -188,6 +188,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Four tiles in a row on laptops: the name is sized to the narrower tile so one long word (Physiotherapy) stays whole. */
+@media (min-width: 900px) and (max-width: 1439px) {
+  .name {
+    font-size: clamp(1.1rem, 0.3rem + 1.55vw, 1.75rem);
+  }
+}
 @media (min-width: 900px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
