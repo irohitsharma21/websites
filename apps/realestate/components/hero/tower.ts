@@ -32,12 +32,24 @@ vec3 env(vec3 d, float lod){
 }
 vec3 film(vec3 x){ x*=.92; vec3 c=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); return c; }
 `
+// The floor a visitor points at grows (wider, deeper, taller) and everything above it makes room.
+const SWELL = /* glsl */ `
+uniform float uOut[36]; uniform float uRise[36]; uniform float uK; uniform float uBase;
+float grown(float level){ return uOut[int(clamp(level+.5,0.,35.))]; }
+vec3 swell(vec3 p, float level, float lid){
+  int i = int(clamp(level+.5,0.,35.)); float o = uOut[i];
+  float yb = uBase+(level-2.)*${F.toFixed(2)}-.34;
+  p.y = yb+(p.y-yb)*(1.+uK*o)+uRise[i];
+  float w = o; if (lid>.5 && i>0) w = max(o, uOut[i-1]);   // a slab is also the ceiling of the floor below
+  p.xz *= 1.+uK*w; return p;
+}`
 const GLASS_V = /* glsl */ `
+${SWELL}
 attribute vec4 aRoom; // offset in the room, room width, room depth, seed
 attribute vec4 aCell; // column, row, pane width, pane height
 varying vec2 vP; varying vec3 vD; varying vec4 vRoom; varying vec4 vCell; varying vec3 vT; varying vec3 vN; varying vec3 vW; varying float vFace;
 void main(){
-  mat4 m = modelMatrix*instanceMatrix; vec4 w = m*vec4(position,1.);
+  mat4 m = modelMatrix*instanceMatrix; vec4 l0 = instanceMatrix*vec4(position,1.); l0.xyz = swell(l0.xyz, aCell.y, 0.); vec4 w = modelMatrix*l0;
   vT = normalize(m[0].xyz); vec3 B = vec3(0.,1.,0.); vN = normalize(cross(vT,B));
   vec3 d = w.xyz-cameraPosition; vD = vec3(dot(d,vT),d.y,-dot(d,vN));
   vP = uv*aCell.zw; vRoom = aRoom; vCell = aCell; vW = w.xyz; vFace = aCell.x<14. ? 0. : 1.;
@@ -97,10 +109,13 @@ void main(){
   gl_FragColor = vec4(film(col),1.);
 }`
 const SOLID_V = /* glsl */ `
+${SWELL}
 attribute vec3 aTint; attribute vec2 aKind; // kind, level
-varying vec3 vW; varying vec3 vL; varying vec3 vNw; varying vec3 vNl; varying vec3 vTint; varying vec2 vKind; varying vec3 vBox; varying vec3 vSize;
+varying float vGrow; varying vec3 vW; varying vec3 vL; varying vec3 vNw; varying vec3 vNl; varying vec3 vTint; varying vec2 vKind; varying vec3 vBox; varying vec3 vSize;
 void main(){
-  mat4 m = modelMatrix*instanceMatrix; vec4 w = m*vec4(position,1.); vW = w.xyz; vL = (instanceMatrix*vec4(position,1.)).xyz;
+  float lid = aKind.x<.5 ? 1. : 0.; vec4 l0 = instanceMatrix*vec4(position,1.); l0.xyz = swell(l0.xyz, aKind.y, lid);
+  vGrow = aKind.x<1.5 ? max(grown(aKind.y), lid*grown(aKind.y-1.)) : 0.;
+  mat4 m = modelMatrix*instanceMatrix; vec4 w = modelMatrix*l0; vW = w.xyz; vL = (instanceMatrix*vec4(position,1.)).xyz;
   vNl = normal; vNw = normalize((modelMatrix*vec4(normal,0.)).xyz); vTint = aTint; vKind = aKind; vBox = position;
   vSize = vec3(length(instanceMatrix[0]),length(instanceMatrix[1]),length(instanceMatrix[2]));
   gl_Position = projectionMatrix*viewMatrix*w;
@@ -108,7 +123,7 @@ void main(){
 const SOLID_F = /* glsl */ `
 ${COMMON}
 uniform float uBase;
-varying vec3 vW; varying vec3 vL; varying vec3 vNw; varying vec3 vNl; varying vec3 vTint; varying vec2 vKind; varying vec3 vBox; varying vec3 vSize;
+varying float vGrow; varying vec3 vW; varying vec3 vL; varying vec3 vNw; varying vec3 vNl; varying vec3 vTint; varying vec2 vKind; varying vec3 vBox; varying vec3 vSize;
 float litAt(float col, float row){ return textureLod(uLit, vec2((col+.5)/${COLS}., (row+.5)/${ROWS}.), 0.).r*3.; }
 void main(){
   vec3 n = normalize(vNw); float k = vKind.x;
@@ -134,6 +149,7 @@ void main(){
   float grain = .94+.12*h2(floor(vL.xz*3.)+floor(vL.y*3.));
   vec3 col = vTint*grain*(amb*ao*.62+sun*ao+spill);
   float fres = pow(1.-max(dot(n,normalize(cameraPosition-vW)),0.),5.); col += env(reflect(normalize(vW-cameraPosition),n),4.)*fres*.18*step(k,3.5);
+  col += vec3(1.,.56,.24)*vGrow*.2;                                                                  // the floor being looked at is edged in lamp light
   gl_FragColor = vec4(film(col),1.);
 }`
 const RAIL_F = /* glsl */ `
@@ -145,12 +161,13 @@ void main(){
   c = film(c); float a = clamp(fr*.8+.05+joint*.25,0.,.8); gl_FragColor = vec4(c*(1.-joint*.5),a);
 }`
 const GLOW_V = /* glsl */ `
+${SWELL}
 attribute vec4 aGlow; varying vec2 vQ; varying float vI; uniform sampler2D uLit;
-void main(){ vQ = position.xy*2.; vec4 c = modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.); vI = textureLod(uLit, vec2((aGlow.x+.5)/${COLS}.,(aGlow.y+.5)/${ROWS}.),0.).r*3.*aGlow.z;
-  vec4 m = viewMatrix*c; m.xy += position.xy*aGlow.w; m.z += 3.; gl_Position = projectionMatrix*m; }`
+void main(){ vQ = position.xy*2.; vec4 l0 = instanceMatrix*vec4(0.,0.,0.,1.); l0.xyz = swell(l0.xyz, aGlow.y, 0.); vec4 c = modelMatrix*l0; vI = textureLod(uLit, vec2((aGlow.x+.5)/${COLS}.,(aGlow.y+.5)/${ROWS}.),0.).r*3.*aGlow.z;
+  vec4 m = viewMatrix*c; m.xy += position.xy*aGlow.w*(1.+uK*grown(aGlow.y)); m.z += 3.; gl_Position = projectionMatrix*m; }`
 const GLOW_F = /* glsl */ `varying vec2 vQ; varying float vI; void main(){ float r = dot(vQ,vQ); if (r>1.) discard; gl_FragColor = vec4(vec3(1.,.52,.20)*pow(1.-r,2.6)*vI,0.); }`
 
-export function mountTower(canvas: HTMLCanvasElement, progress: () => number, onReady: () => void) {
+export function mountTower(canvas: HTMLCanvasElement, progress: () => number, onReady: () => void, onPick: (level: number) => void = () => {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace // the shaders write finished screen colour
@@ -163,7 +180,9 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
   const litTex = new THREE.DataTexture(litData, COLS, ROWS)
   const target = new Float32Array(COLS * ROWS)
   const startAt = new Float32Array(COLS * ROWS)
-  const uniforms = { uEnv: { value: null as THREE.Texture | null }, uLit: { value: litTex }, uTime: { value: 0 }, uBase: { value: BASE } }
+  const outs = new Float32Array(36)
+  const rise = new Float32Array(36)
+  const uniforms = { uEnv: { value: null as THREE.Texture | null }, uLit: { value: litTex }, uTime: { value: 0 }, uBase: { value: BASE }, uOut: { value: outs }, uRise: { value: rise }, uK: { value: 0.9 } }
   const glassM = new THREE.ShaderMaterial({ vertexShader: GLASS_V, fragmentShader: GLASS_F, uniforms })
   const solidM = new THREE.ShaderMaterial({ vertexShader: SOLID_V, fragmentShader: SOLID_F, uniforms })
   const railM = new THREE.ShaderMaterial({ vertexShader: GLASS_V, fragmentShader: RAIL_F, uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide })
@@ -269,14 +288,14 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
         rails.push({ x: -19.85, y: y + 0.54, z: 0, w: 24.8, h: 1.05, west: true, room: [0, 1, 1, n], cell: [14, n, 24.8, 1.05] })
         rails.push({ x: -18.7, y: y + 0.54, z: 12.42, w: 2.3, h: 1.05, west: false, room: [0, 1, 1, n], cell: [0, n, 2.3, 1.05] })
         for (const x of [-11.3, 10]) rails.push({ x, y: y + 0.54, z: 12.42, w: 5.0, h: 1.05, west: false, room: [0, 1, 1, n], cell: [2, n, 5, 1.05] })
-        for (let i = 0; i < 3; i++) if (rnd(n * 9 + i) > 0.45) green.push({ at: [-19.2, y + 0.62, -11 + rnd(n * 5 + i) * 21, 0.75, 1.25 + rnd(n + i) * 0.7, 0.75], tint: LEAF, kind: 4 })
+        for (let i = 0; i < 3; i++) if (rnd(n * 9 + i) > 0.45) green.push({ at: [-19.2, y + 0.62, -11 + rnd(n * 5 + i) * 21, 0.75, 1.25 + rnd(n + i) * 0.7, 0.75], tint: LEAF, kind: 4, level: n })
       }
     }
     if (b.id !== 'podium') s.push({ at: [0.5, BASE + ((b.from + b.to + 1) / 2 - 2) * F, -1.5, 33, (b.to - b.from + 1) * F - 0.3, 20], tint: [0.05, 0.05, 0.06], kind: 3 })
     if (b.id === 'sky') {
-      for (let x = -19.6; x <= 19.7; x += 1.12) s.push({ at: [x, 119.6, 12.1, 0.16, 5.2, 0.7], tint: [0.55, 0.36, 0.22], kind: 2 })
-      for (let z = -12; z <= 12.1; z += 1.12) s.push({ at: [-19.6, 119.6, z, 0.7, 5.2, 0.16], tint: [0.55, 0.36, 0.22], kind: 2 })
-      s.push({ at: [0, 117.1, 0, 40, 0.5, 25], tint: CONCRETE, kind: 0, level: 34 }, { at: [0, 122.3, 12.1, 40, 0.35, 0.8], tint: CONCRETE, kind: 3 }, { at: [-19.6, 122.3, 0, 0.8, 0.35, 25], tint: CONCRETE, kind: 3 })
+      for (let x = -19.6; x <= 19.7; x += 1.12) s.push({ at: [x, 119.6, 12.1, 0.16, 5.2, 0.7], tint: [0.55, 0.36, 0.22], kind: 2, level: 34 })
+      for (let z = -12; z <= 12.1; z += 1.12) s.push({ at: [-19.6, 119.6, z, 0.7, 5.2, 0.16], tint: [0.55, 0.36, 0.22], kind: 2, level: 34 })
+      s.push({ at: [0, 117.1, 0, 40, 0.5, 25], tint: CONCRETE, kind: 0, level: 34 }, { at: [0, 122.3, 12.1, 40, 0.35, 0.8], tint: CONCRETE, kind: 3, level: 34 }, { at: [-19.6, 122.3, 0, 0.8, 0.35, 25], tint: CONCRETE, kind: 3, level: 34 })
     }
     solids(g, s)
     if (green.length) solids(g, green, ico)
@@ -312,12 +331,78 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
   }
   litTex.magFilter = litTex.minFilter = THREE.LinearFilter
 
+  let cw = 1
+  let ch = 1
   const size = () => {
     const r = canvas.getBoundingClientRect()
     if (!r.width || !r.height) return
     renderer.setSize(r.width, r.height, false)
     cam.aspect = r.width / r.height
     cam.updateProjectionMatrix()
+    cw = r.width
+    ch = r.height
+    // how much a floor grows: on a tall screen it must still fit between the edges
+    uniforms.uK.value = cam.aspect <= 1 ? 0.42 : cam.aspect < 1.5 ? 0.62 : 0.9
+  }
+
+  // Which floor is under the pointer: a ray against the box of each band of floors (they move apart on scroll).
+  const stage = canvas.parentElement as HTMLElement
+  let card: HTMLElement | null = null
+  const caster = new THREE.Raycaster()
+  const ndc = new THREE.Vector2()
+  const inv = new THREE.Matrix4()
+  const bx = new THREE.Box3()
+  const hit = new THREE.Vector3()
+  const anchor = new THREE.Vector3()
+  let px = 0
+  let py = 0
+  let over = false
+  let held = 0 // the floor chosen by a tap
+  let picked = 0
+  const levelAt = (x: number, y: number) => {
+    const r = canvas.getBoundingClientRect()
+    ndc.set(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2)
+    if (Math.abs(ndc.x) > 1 || Math.abs(ndc.y) > 1) return 0
+    caster.setFromCamera(ndc, cam)
+    caster.ray.applyMatrix4(inv.copy(root.matrixWorld).invert())
+    let best = Infinity
+    let level = 0
+    BANDS.forEach((b, i) => {
+      const from = Math.max(2, b.from)
+      const to = Math.min(32, b.to)
+      if (to < from) return
+      const oy = groups[i].position.y
+      bx.min.set(-20, BASE + (from - 2) * F - 0.34 + oy, -12.5)
+      bx.max.set(20, BASE + (to - 1) * F - 0.34 + oy, 12.5)
+      if (!caster.ray.intersectBox(bx, hit)) return
+      const d = hit.distanceToSquared(caster.ray.origin)
+      if (d < best) {
+        best = d
+        level = Math.min(to, Math.max(from, Math.floor((hit.y - oy - BASE + 0.34) / F) + 2))
+      }
+    })
+    return level
+  }
+  const hover = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return
+    px = e.clientX
+    py = e.clientY
+    over = true
+  }
+  const leave = () => {
+    over = false
+  }
+  let down: { x: number; y: number; t: number } | null = null
+  const press = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') down = { x: e.clientX, y: e.clientY, t: e.timeStamp }
+  }
+  const lift = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch' || !down) return
+    const tap = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12 && e.timeStamp - down.t < 500
+    down = null
+    if (!tap || (e.target as HTMLElement).closest('a, button, [data-card]')) return
+    const l = levelAt(e.clientX, e.clientY)
+    held = l === held ? 0 : l
   }
   let mx = 0
   let sx = 0
@@ -333,7 +418,22 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
     raf = 0
     if (dead) return
     const t = now - t0
-    const open = ease(clamp((progress() - 0.12) / 0.6))
+    const p = progress()
+    const open = ease(clamp((p - 0.12) / 0.6))
+    // the floor under the pointer, while the tower is still whole
+    if (p >= 0.1) held = 0
+    const want = p < 0.1 ? held || (over ? levelAt(px, py) : 0) : 0
+    if (want !== picked) {
+      picked = want
+      onPick(want)
+    }
+    let lifted = 0
+    for (let n = 2; n <= 34; n++) {
+      rise[n] = lifted
+      outs[n] += ((n === picked ? 1 : 0) - outs[n]) * 0.13
+      if (outs[n] < 0.002) outs[n] = 0
+      lifted += F * uniforms.uK.value * outs[n]
+    }
     if (!lit) {
       light(t)
       lit = t > 2400
@@ -348,6 +448,25 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
     cam.position.set(0, 26 + open * 200, (narrow ? 455 : 330) + open * (narrow ? 260 : 270))
     cam.lookAt(narrow ? open * 26 : open * 34, (narrow ? 69 : 93) + open * (narrow ? 7 : -7), 0)
     renderer.render(scene, cam)
+    if (picked) {
+      // the right-hand end of the grown floor, for the line that runs to its card
+      const k = 1 + uniforms.uK.value * outs[picked]
+      const bi = BANDS.findIndex((b) => picked >= b.from && picked <= b.to)
+      anchor.set(20 * k, BASE + (picked - 2) * F - 0.34 + (F * k) / 2 + rise[picked] + groups[bi].position.y, 12.5 * k).applyMatrix4(root.matrixWorld).project(cam)
+      const ax = (anchor.x * 0.5 + 0.5) * cw
+      const ay = (0.5 - anchor.y * 0.5) * ch
+      stage.style.setProperty('--ax', `${ax.toFixed(1)}px`)
+      stage.style.setProperty('--ay', `${ay.toFixed(1)}px`)
+      // The line runs from the floor's end to the nearest point on the card's edge: level when the card can sit
+      // beside the floor, slanted when it cannot (the lowest floors), and gone when the card is over the floor's end.
+      card ??= stage.querySelector<HTMLElement>('[data-card]')
+      if (card) {
+        const dx = card.offsetLeft - ax
+        const ly = Math.min(Math.max(ay, card.offsetTop + 18), card.offsetTop + card.offsetHeight - 18)
+        stage.style.setProperty('--ll', dx > 6 ? `${Math.hypot(dx, ly - ay).toFixed(1)}px` : '0px')
+        stage.style.setProperty('--la', `${Math.atan2(ly - ay, Math.max(dx, 1)).toFixed(4)}rad`)
+      }
+    }
     if (visible && !document.hidden) raf = requestAnimationFrame(frame)
   }
   const wake = () => {
@@ -357,6 +476,10 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
   const ro = new ResizeObserver(size)
   ro.observe(canvas)
   addEventListener('pointermove', move, { passive: true })
+  stage.addEventListener('pointermove', hover, { passive: true })
+  stage.addEventListener('pointerleave', leave)
+  stage.addEventListener('pointerdown', press, { passive: true })
+  stage.addEventListener('pointerup', lift, { passive: true })
   document.addEventListener('visibilitychange', wake)
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
@@ -384,6 +507,10 @@ export function mountTower(canvas: HTMLCanvasElement, progress: () => number, on
     io.disconnect()
     ro.disconnect()
     removeEventListener('pointermove', move)
+    stage.removeEventListener('pointermove', hover)
+    stage.removeEventListener('pointerleave', leave)
+    stage.removeEventListener('pointerdown', press)
+    stage.removeEventListener('pointerup', lift)
     document.removeEventListener('visibilitychange', wake)
     disposables.forEach((d) => d.dispose())
   }

@@ -28,7 +28,8 @@ export default function Homes() {
         return (
           <article key={type} className={`${s.band} ${layout}`} data-ground={ground} aria-labelledby={`home-${t.slug}`}>
             <div className={s.shot} data-ground="photo">
-              <Picture img={pictures[shot]} alt={alt} sizes="100vw" imgClassName={s.photo} />
+              {/* the frame is 92svh tall and the picture 16:10, so on a phone the file must be far wider than the screen */}
+              <Picture img={pictures[shot]} alt={alt} sizes="max(100vw, 147svh)" imgClassName={s.photo} />
               <h3 id={`home-${t.slug}`} className={`wrap ${s.name}`}>
                 {t.name}
               </h3>

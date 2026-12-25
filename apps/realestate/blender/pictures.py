@@ -137,11 +137,27 @@ def haze_mat(name, base, lights, density, haze):
             if isinstance(x, (int, float)): n.inputs[i].default_value = x
             else: L(x, n.inputs[i])
         return n.outputs[0]
-    h = mth('ADD', sep.outputs[0], sep.outputs[1]); cx = mth('FLOOR', mth('DIVIDE', h, 3.4)); cz = mth('FLOOR', mth('DIVIDE', sep.outputs[2], 3.3))
-    fx = mth('FRACT', mth('DIVIDE', h, 3.4)); fz = mth('FRACT', mth('DIVIDE', sep.outputs[2], 3.3)); cv = N('ShaderNodeCombineXYZ'); L(cx, cv.inputs[0]); L(cz, cv.inputs[1]); wn = N('ShaderNodeTexWhiteNoise'); L(cv.outputs[0], wn.inputs[0])
-    on = mth('GREATER_THAN', wn.outputs['Value'], 1 - lights); inx = mth('MULTIPLY', mth('GREATER_THAN', fx, .2), mth('GREATER_THAN', fz, .35)); nz = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], nz.inputs[0]); side = mth('LESS_THAN', mth('ABSOLUTE', nz.outputs[2]), .5)
-    win = mth('MULTIPLY', mth('MULTIPLY', on, inx), side); rp = N('ShaderNodeValToRGB'); L(wn.outputs['Color'], rp.inputs[0]); rp.color_ramp.elements[0].color = (1, .52, .2, 1); rp.color_ramp.elements[1].color = (1, .86, .66, 1)
-    e = N('ShaderNodeEmission'); L(rp.outputs[0], e.inputs[0]); L(mth('MULTIPLY', win, 1.5), e.inputs[1]); d = N('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (*base, 1); ad = N('ShaderNodeAddShader'); L(e.outputs[0], ad.inputs[0]); L(d.outputs[0], ad.inputs[1])
+    def rnd(a, b, k=0.):   # one steady random colour per cell
+        cv = N('ShaderNodeCombineXYZ'); L(a, cv.inputs[0]); L(b, cv.inputs[1]); cv.inputs[2].default_value = k
+        wn = N('ShaderNodeTexWhiteNoise'); L(cv.outputs[0], wn.inputs[0]); sp = N('ShaderNodeSeparateColor'); L(wn.outputs['Color'], sp.inputs[0]); return sp.outputs
+    def band(x, a, b): return mth('MULTIPLY', mth('GREATER_THAN', x, a), mth('LESS_THAN', x, b))
+    # each block (they stand on a 46 x 58 m grid) has its own share of lit homes, its own light and its own window width
+    X, Y, Z = sep.outputs; blk = rnd(mth('ROUND', mth('DIVIDE', X, 46)), mth('ROUND', mth('DIVIDE', Y, 58)), 7.)
+    h = mth('ADD', X, Y); bay = mth('ADD', 2.6, mth('MULTIPLY', blk[1], 1.6)); u = mth('DIVIDE', h, bay); w_ = mth('DIVIDE', Z, 3.3)
+    fx, fz = mth('FRACT', u), mth('FRACT', w_); win_ = rnd(mth('FLOOR', u), mth('FLOOR', w_), 1.); home = rnd(mth('FLOOR', mth('DIVIDE', u, 3)), mth('FLOOR', w_), 3.)
+    nz = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], nz.inputs[0]); side = mth('LESS_THAN', mth('ABSOLUTE', nz.outputs[2]), .5)
+    pane = mth('MULTIPLY', mth('ADD', band(fx, .14, .47), band(fx, .52, .86)), band(fz, .30, .84))   # two panes with a mullion between
+    share = mth('MULTIPLY', mth('ADD', .25, mth('MULTIPLY', blk[0], 1.5)), lights)
+    lit = mth('MAXIMUM', mth('LESS_THAN', win_[0], mth('MULTIPLY', share, .55)), mth('MULTIPLY', mth('LESS_THAN', home[0], mth('MULTIPLY', share, .8)), mth('GREATER_THAN', win_[1], .3)))
+    # most rooms are dim behind curtains, a few are bright; each is brighter near the ceiling
+    glow = mth('MULTIPLY', mth('ADD', .10, mth('MULTIPLY', mth('POWER', win_[2], 2.6), 1.25)), mth('ADD', .45, mth('MULTIPLY', fz, .8)))
+    win = mth('MULTIPLY', mth('MULTIPLY', mth('MULTIPLY', lit, pane), side), glow)
+    rp = N('ShaderNodeValToRGB'); L(mth('ADD', mth('MULTIPLY', home[1], .7), mth('MULTIPLY', blk[2], .3)), rp.inputs[0]); rp.color_ramp.elements[0].color = (1, .40, .11, 1); rp.color_ramp.elements[1].color = (.80, .88, 1, 1)
+    for at, col in ((.45, (1, .55, .22, 1)), (.8, (1, .74, .46, 1))): rp.color_ramp.elements.new(at).color = col
+    # the walls: pale slab edges, darker glass, so an unlit block still reads as floors and windows
+    slab = mth('MULTIPLY', mth('LESS_THAN', fz, .12), side); wall = mth('MULTIPLY', mth('ADD', .7, mth('MULTIPLY', blk[2], 1.1)), mth('SUBTRACT', mth('ADD', 1, mth('MULTIPLY', slab, .9)), mth('MULTIPLY', mth('MULTIPLY', pane, side), .6)))
+    bc = N('ShaderNodeVectorMath'); bc.operation = 'SCALE'; bc.inputs[0].default_value = base; L(wall, bc.inputs['Scale'])
+    e = N('ShaderNodeEmission'); L(rp.outputs[0], e.inputs[0]); L(mth('MULTIPLY', win, 1.5), e.inputs[1]); d = N('ShaderNodeBsdfDiffuse'); L(bc.outputs[0], d.inputs[0]); ad = N('ShaderNodeAddShader'); L(e.outputs[0], ad.inputs[0]); L(d.outputs[0], ad.inputs[1])
     cam = N('ShaderNodeCameraData'); fog = mth('SUBTRACT', 1, mth('EXPONENT', mth('MULTIPLY', cam.outputs['View Distance'], -density))); he = N('ShaderNodeEmission'); he.inputs[0].default_value = (*haze, 1); he.inputs[1].default_value = 1
     mx = N('ShaderNodeMixShader'); L(fog, mx.inputs[0]); L(ad.outputs[0], mx.inputs[1]); L(he.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0]); return m
 def city(cx, cy, facing, spread=75, near=260, far=7000, haze=(.12, .085, .12), density=.00036, n=2600, road=False):
@@ -359,5 +375,8 @@ S.view_settings.view_transform = 'AgX'
 try: S.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 S.view_settings.exposure = EXPO
+# a wide-open lens focused inside the room: the city, hundreds of metres away, goes soft as it does in a photograph
+FOCUS = {'deck': 5.2, 'living': 5.2, 'sky': 4.7}.get(SHOT)
+if FOCUS: S.camera.data.dof.use_dof = True; S.camera.data.dof.focus_distance = FOCUS; S.camera.data.dof.aperture_fstop = float(arg('fstop', '1.8'))
 out = os.path.join(SRC, 'test' if SCALE < 1 else 'img', f'{SHOT}.png'); os.makedirs(os.path.dirname(out), exist_ok=True); S.render.filepath = out
 bpy.ops.render.render(write_still=True); print('wrote', out)

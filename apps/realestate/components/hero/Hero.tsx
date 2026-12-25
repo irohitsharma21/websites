@@ -7,6 +7,7 @@ import { webglInfo } from '@rohit/kit/quality'
 import { prefersReducedMotion } from '@rohit/kit/reduced-motion'
 import { FloorPlate } from '@/components/plans/FloorPlate'
 import { formatCr, homeBands, homes, homesOnLevel, onSaleRange, rangeText, totals } from '@/content/homes'
+import FloorCard from './FloorCard'
 import s from './hero.module.css'
 
 const rows = homeBands
@@ -33,6 +34,9 @@ export default function Hero() {
   const wrap = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [level, setLevel] = useState(17)
+  // the floor under the pointer (0 = none), and the last one, so its card can fade out with its words still on it
+  const [pick, setPick] = useState(0)
+  const [shown, setShown] = useState(17)
   // wait: the unlit picture holds the place. live: the real-time tower has taken over. still: the lit picture stays.
   const [mode, setMode] = useState<'wait' | 'live' | 'still'>('wait')
   const router = useRouter()
@@ -55,7 +59,11 @@ export default function Hero() {
     let dead = false
     import('./tower')
       .then((m) => {
-        if (!dead && canvas.current) off = m.mountTower(canvas.current, progress, () => setMode('live'))
+        if (!dead && canvas.current)
+          off = m.mountTower(canvas.current, progress, () => setMode('live'), (l) => {
+            setPick(l)
+            if (l) setShown(l)
+          })
       })
       .catch(() => setMode('still'))
     return () => {
@@ -63,10 +71,23 @@ export default function Hero() {
       off?.()
     }
   }, [])
+  const openFloor = (l: number) => {
+    setLevel(l)
+    document.getElementById('floors')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }
   return (
     <>
       <section ref={wrap} className={s.scene} data-mode={mode} data-ground="photo" aria-label="The tower">
-        <div className={s.stage}>
+        <div
+          className={s.stage}
+          data-pick={pick ? '' : undefined}
+          onClick={(e) => {
+            // with a mouse, the floor itself is the button; by touch, the card has one
+            const type = (e.nativeEvent as PointerEvent).pointerType
+            const mouse = type ? type !== 'touch' : window.matchMedia('(hover: hover)').matches
+            if (pick && mouse && !(e.target as HTMLElement).closest('a, button')) openFloor(pick)
+          }}
+        >
           <div className={s.sky} aria-hidden="true" />
           <h1 className={s.name}>
             <span className="visually-hidden">Surmai by Dehleez Estates</span>
@@ -84,6 +105,12 @@ export default function Hero() {
           <canvas ref={canvas} className={s.canvas} role="img" aria-label="The tower at dusk. The lit windows are homes on sale." />
           <div className={s.copy}>
             <p>Every lit window is a home you can still buy.</p>
+            {mode === 'live' && (
+              <p className={s.hint}>
+                <span className={s.byMouse}>Point at a floor to see its homes and prices.</span>
+                <span className={s.byTouch}>Tap a floor to see its homes and prices.</span>
+              </p>
+            )}
             <a className="btn btn--lamp" href="#floors">
               Pick a floor
             </a>
@@ -100,6 +127,7 @@ export default function Hero() {
               </li>
             ))}
           </ul>
+          <FloorCard level={shown} on={pick > 0} onOpen={openFloor} />
         </div>
       </section>
       <section id="floors" className={s.picker} data-ground="blue" aria-labelledby="floors-h">

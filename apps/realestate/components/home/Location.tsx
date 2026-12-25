@@ -43,7 +43,7 @@ export default function Location() {
 
   return (
     <section ref={ref} className={s.section} data-ground="blue" data-state={state} aria-labelledby="location-title">
-      <Picture img={pictures.city} alt="" sizes="100vw" className={s.view} imgClassName={s.photo} />
+      <Picture img={pictures.city} alt="" sizes="max(100vw, 760px)" className={s.view} imgClassName={s.photo} />
       <div className={`wrap ${s.head}`}>
         <h2 id="location-title" className={s.title}>
           One road out, and the city is on it.

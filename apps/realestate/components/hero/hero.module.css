@@ -59,3 +59,55 @@
 .scene[data-mode='still'] .bands li { opacity: 1; transform: none; }
 .scene[data-mode='still'] .bands { position: static; width: auto; opacity: 1; gap: 16px 40px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding: 24px var(--gutter) 48px; }
 @media (prefers-reduced-motion: reduce) { .name svg { animation: none; } }
+
+/* The floor a visitor points at: a card with its plan and prices, tied to the floor by a line. */
+.stage[data-pick] { cursor: pointer; }
+.copy .hint { font-size: 1rem; font-weight: 500; font-stretch: 100%; line-height: 1.35; max-width: 26ch; color: var(--lamp); }
+.byTouch { display: none; }
+@media (hover: none) { .byMouse { display: none; } .byTouch { display: inline; } }
+.lead { position: absolute; z-index: 3; left: var(--ax, 50%); top: var(--ay, 50%); height: 1px; width: var(--ll, 0px); background: var(--lamp); opacity: 0; transform-origin: 0 50%; transform: rotate(var(--la, 0rad)) scaleX(0); transition: transform 420ms var(--ease), opacity 160ms; pointer-events: none; }
+.lead::before { content: ''; position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--lamp); }
+.lead[data-on] { opacity: 1; transform: rotate(var(--la, 0rad)); }
+.card { position: absolute; z-index: 4; right: var(--gutter); top: clamp(calc(var(--header-h) + 10px), calc(var(--ay, 50%) - 200px), calc(100svh - 580px)); width: 330px; padding: 16px 18px 14px; display: grid; gap: 12px; background: rgb(7 29 53 / 0.93); border: 1px solid var(--lamp); color: #f3f8fc; opacity: 0; visibility: hidden; transform: translateX(22px); transition: opacity 200ms, transform 460ms var(--ease), visibility 0s 200ms; pointer-events: none; }
+.card[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms, transform 460ms var(--ease); }
+.cardTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; font-size: 0.875rem; line-height: 1.3; color: rgb(232 242 250 / 0.86); text-align: right; }
+.cardTop b { font-size: 2.125rem; line-height: 0.9; font-weight: 800; font-stretch: 112%; color: var(--lamp); text-align: left; white-space: nowrap; }
+.cardBody { display: grid; gap: 10px; }
+.plate { display: block; width: 100%; height: auto; }
+.pSlab { fill: none; stroke: rgb(207 224 238 / 0.5); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pHome { fill: rgb(207 224 238 / 0.06); stroke: rgb(207 224 238 / 0.75); stroke-width: 2; }
+.plate g[data-status='available'] .pHome { fill: var(--lamp); stroke: var(--lamp); }
+.plate g[data-status='hold'] .pHome { fill: rgb(247 185 104 / 0.26); stroke: var(--lamp); }
+.pId { font-size: 25px; font-weight: 700; fill: #f3f8fc; }
+.plate g[data-status='available'] .pId { fill: #071d35; }
+.plate g[data-status='sold'] .pId { fill: rgb(232 242 250 / 0.7); }
+.pCore { fill: #071d35; stroke: rgb(207 224 238 / 0.75); stroke-width: 2; }
+.pLine { fill: none; stroke: rgb(207 224 238 / 0.75); stroke-width: 1.5; }
+.pCol { fill: #f3f8fc; }
+.pDim { font-size: 15px; fill: rgb(232 242 250 / 0.86); }
+.cardHomes { display: grid; margin: 0; padding: 0; list-style: none; }
+.cardHomes li { display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid rgb(207 224 238 / 0.22); font-size: 0.875rem; line-height: 1.3; }
+.cardHomes b { font-weight: 700; font-size: 1rem; }
+.cardHomes span { color: rgb(232 242 250 / 0.86); }
+.cardHomes strong { font-size: 1rem; font-weight: 700; color: var(--lamp); text-align: right; }
+.cardHomes em { grid-column: 2 / -1; font-style: normal; font-size: 0.8125rem; color: rgb(232 242 250 / 0.78); }
+.cardHomes li[data-status='sold'] strong { color: rgb(232 242 250 / 0.78); }
+.cardGo { display: none; }
+.cardHint { font-size: 0.8125rem; color: rgb(232 242 250 / 0.78); }
+@media (hover: none) { .card[data-on] { pointer-events: auto; } .cardGo { display: inline-flex; justify-content: center; } .cardHint { display: none; } }
+/* On narrower laptop screens the card is slimmer, so it stays clear of the floor's end. */
+@media (max-width: 1500px) { .card { width: 296px; padding-inline: 15px; } }
+/* Small landscape screens: no room beside the tower, so the card sits low on the left, clear of the floors. */
+@media (max-width: 1100px) and (min-width: 761px) and (min-aspect-ratio: 1/1) { .lead { display: none; } .card { right: auto; left: var(--gutter); top: auto; bottom: 14px; transform: translateY(22px); } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .lead { display: none; }
+  .card { left: var(--gutter); right: var(--gutter); top: auto; bottom: 14px; width: auto; padding: 12px 14px; gap: 10px; transform: translateY(22px); }
+  .cardBody { grid-template-columns: 42% 1fr; align-items: center; }
+  .cardHomes li { grid-template-columns: auto 1fr; padding: 5px 0; }
+  .cardHomes span { display: none; }
+  .cardHomes strong { text-align: right; }
+  .cardHomes em { grid-column: 1 / -1; }
+  .cardTop b { font-size: 1.75rem; }
+  .stage[data-pick] .copy { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .lead { transition: none; } }

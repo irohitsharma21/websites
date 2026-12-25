@@ -145,7 +145,7 @@ export default async function PlanPage({ params }: { params: Promise<{ type: str
       </section>
 
       <figure className={s.shot}>
-        <Picture img={pictures[copy.shot]} alt={copy.alt} sizes="100vw" imgClassName={s.photo} />
+        <Picture img={pictures[copy.shot]} alt={copy.alt} sizes="max(100vw, 480px)" imgClassName={s.photo} />
         <figcaption>A computer render, not a photograph.</figcaption>
       </figure>
 
