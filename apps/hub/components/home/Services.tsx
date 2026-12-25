@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { chatSamples, mediaFor, samples, visibleCategories, waLink } from '@/content/catalog'
+import { appSamples, chatSamples, mediaFor, samples, visibleCategories, waLink } from '@/content/catalog'
 import { kb, kbOptions } from '@/content/kb'
 import { services } from '@/content/site'
 import { IconArrow } from '@/lib/icons'
@@ -43,6 +43,17 @@ export function Services() {
                     <IconArrow />
                   </Link>
                 ) : null}
+                {sv.id === 'apps' && appSamples.length > 0 && (
+                  <p className={s.tryOn}>
+                    <strong>Try a working one:</strong>
+                    {appSamples.map((x) => (
+                      <a key={x.slug} href={x.url} target="_blank" rel="noopener">
+                        {x.name}
+                        <span className="vh"> (opens in a new tab)</span>
+                      </a>
+                    ))}
+                  </p>
+                )}
                 {sv.id === 'chatbots' && chatSamples.length > 0 && (
                   <p className={s.tryOn}>
                     <strong>Working on these samples:</strong>

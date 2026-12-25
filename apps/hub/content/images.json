@@ -1425,5 +1425,32 @@
     ],
     "blur": "data:image/webp;base64,UklGRi4BAABXRUJQVlA4ICIBAABwBgCdASoUACsAPu1krFAppSQiqrgMATAdiWQAnTKDMrZzBvAAvfbgwnIDTLDFpsxCFjLSSD+dSCmGyFwA/rp82vxcZbQRyHgZ0pz1yZLplNT+Cp9yvEr9b8IyBkBPpHXnnLiZf/VlepMe3VlSCfnrYbtJcKHByoT40mMtfdlDSQBdKnRkEDuk+ImymiAKywV5luGyZeKoO9/b+53aNw8JDvRaB8H3oLuWMyeGVfLLMFoCmmcIF6AxyvnChUTqHIxF952MGetEPA8KU0gJDAwEoGdXR2KPoVwRIBDk+zqZNUO0SuxXGdM5nY5Qiy77YbtIFYoTPRquVb+valMf6t3zws3KUm/J+z813pGEIlnvASYMC93ynprmNe6AQT8DMoUwAA==",
     "color": "#605564"
+  },
+  "samples/gym-app/desktop": {
+    "src": "/img/samples/gym-app/desktop",
+    "w": 2880,
+    "h": 1800,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560,
+      2560
+    ],
+    "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZACdABjyCN+IisAA/ubJyJJeX3l81yYBVHeyWsroPLcAQGqDPMobUadnLf5lGua/0M+NnVdPa6vIiv+QgdoGjYKW3Lb6mydh0GOk3NZsnfV+FGht19s311fPag/PLl4X9lUqh/lpsyAA",
+    "color": "#3c1946"
+  },
+  "samples/gym-app/phone": {
+    "src": "/img/samples/gym-app/phone",
+    "w": 780,
+    "h": 1688,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAACwBgCdASoUACsAPu1eqk8ppKOiMBqoATAdiWoAnTLCReJJn3yETCLzvebsef3tN5U17dI5dtIcCaKc+t0zgAD+6e9GcxWtpaQ4YwvZUr0FhDW7zwRDrixVF2f6+Su+MrSaGOV7ZzKOi9DVA2Pf8z+jvh+OdhIwc/X9UmIzmR+GLlqhCq9dB3gQY1ZVApwhMpwBFO16lrfVFM103yecrOQMmlcjdlxZX+U+iNGU0strAtkvMNK7WsD+2W1OFaBoE9bRxFZ57QqcY2TwhDvEtBmFiQLX0FRsUhfCps6VEVYTuT6JkdgwvSi+H0mCGMtb76BVSdLhf5qcBZD9rK3ioaMwrDV+Gnneuv+cAs9EwdytRsNRuJS8PNCXEjvrOo4GGGwXEFmkjdpPP5DjRVTsQKja9gAAAA==",
+    "color": "#472047"
   }
 }

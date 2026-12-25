@@ -6,7 +6,7 @@ import { Services } from '@/components/home/Services'
 import { HowIWork } from '@/components/home/HowIWork'
 import { About } from '@/components/home/About'
 import { Contact } from '@/components/home/Contact'
-import { conceptCount, img, listed, samples, sectors, waLink } from '@/content/catalog'
+import { appSamples, conceptCount, img, listed, samples, sectors, waLink, websites } from '@/content/catalog'
 import streetJson from '@/content/street.json'
 import s from './page.module.css'
 
@@ -25,7 +25,7 @@ const street = streetJson as StreetData
 export default function Home() {
   // shops in street order, only for samples that are visible and have their shopfront rendered
   const shops: Shop[] = street.tiles.flatMap((t) => {
-    const sample = samples.find((x) => x.shop === t.slug)
+    const sample = websites.find((x) => x.shop === t.slug)
     const off = img(`street/off/${t.slug}`)
     const on = img(`street/on/${t.slug}`)
     // my own shop closes the street: not a sample, it leads to the About section
@@ -44,7 +44,7 @@ export default function Home() {
     return [{ name, img: image as ImgEntry, w: sp.w, x: Math.round(street.cap + at * stripW * 1.05) }]
   })
   const groups = sectors
-    .map((sec) => ({ title: sec.title, items: listed.filter((x) => x.sector === sec.id).map((x) => ({ slug: x.slug, label: x.status === 'real' ? `${x.businessType} (real work)` : x.businessType })) }))
+    .map((sec) => ({ title: sec.title, items: listed.filter((x) => x.sector === sec.id && x.category === 'websites').map((x) => ({ slug: x.slug, label: x.status === 'real' ? `${x.businessType} (real work)` : x.businessType })) }))
     .filter((g) => g.items.length)
   const many = conceptCount >= 6 && shops.length >= 4
   const hasReal = samples.some((x) => x.status === 'real')
@@ -72,14 +72,14 @@ export default function Home() {
               <h2 id="samples-h">
                 {samples.length > 1 ? (
                   <>
-                    <span className={s.count}>{samples.length}</span> websites. Pick the one closest to yours.
+                    <span className={s.count}>{websites.length}</span> websites{appSamples.length === 1 ? ' and an app' : ''}. Pick the one closest to yours.
                   </>
                 ) : (
                   'The samples'
                 )}
               </h2>
               <p>
-                Each one opens as a full website. The businesses are fictional: these are concepts I designed and built to show my work{hasReal ? ', except my own portfolio, which is real.' : '.'}
+                Each one opens in full, ready to use. The businesses are fictional: these are concepts I designed and built to show my work{hasReal ? ', except my own portfolio, which is real.' : '.'}
               </p>
             </div>
             <SampleList />

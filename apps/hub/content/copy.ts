@@ -421,6 +421,49 @@ export const copy: Record<string, SampleCopy> = {
     kind: 'Heavy type, trial booking',
   },
 
+  'gym-app': {
+    businessType: 'Gym members’ app',
+    typeNoun: 'gym',
+    sector: 'health-beauty',
+    alsoFor: ['yoga studio', 'dance studio', 'coaching institute', 'clinic', 'salon', 'sports academy', 'swimming pool'],
+    place: 'Phase 7, Mohali',
+    pitch: 'Every class is a barbell that gets hotter as it fills. Book a place and your plate goes on white-hot.',
+    moment: 'Book a class on the phone, watch your name land at the front desk, then mark yourself here.',
+    does: [
+      'Members book for themselves, so the front desk is not answering “is there space at 6?” all evening.',
+      'A full class shows as full, and a freed place goes to the waiting list without a phone call.',
+      'The desk sees who is coming and who has arrived, on one screen.',
+      'It installs from the website, so there is no app store to wait for and nothing to update by hand.',
+    ],
+    features: [
+      'Class booking with places left, a waiting list and a weekly limit by plan',
+      'A front-desk screen that updates the moment someone books',
+      'Check-in, drop-outs, and a calendar file for each class',
+      'A plate calculator and a record of sets',
+      'Installs on the phone and opens without a signal',
+      'A demo: bookings stay on your own device and the members’ names are made up',
+    ],
+    addOns: [
+      {
+        title: 'Real accounts and a shared database',
+        detail: 'Members sign in with their phone number, and every booking reaches every screen at the gym.',
+      },
+      {
+        title: 'Fees and renewals by UPI',
+        detail: 'Members pay in the app and get a reminder before the plan ends.',
+      },
+      {
+        title: 'WhatsApp reminders',
+        detail: 'A message before the class, and one when a place comes free.',
+      },
+      {
+        title: 'Play Store and App Store versions',
+        detail: 'The same app, packaged for both stores, when your customers expect to find you there.',
+      },
+    ],
+    kind: 'Booking app, front desk',
+  },
+
   cafe: {
     businessType: 'Bakery & café',
     typeNoun: 'bakery and café',

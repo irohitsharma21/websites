@@ -138,5 +138,12 @@
     "w": 960,
     "h": 600,
     "seconds": 12.1
+  },
+  "gym-app": {
+    "mp4": "/clips/gym-app.mp4",
+    "poster": "samples/gym-app/desktop",
+    "w": 960,
+    "h": 600,
+    "seconds": 15.8
   }
 }

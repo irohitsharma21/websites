@@ -21,6 +21,7 @@ const EXTRA: Record<string, string> = {
   restaurant: 'restaurant food dining hotel eatery dhaba cafe',
   store: 'shop store ecommerce e-commerce online selling products boutique',
   gym: 'gym fitness yoga trainer workout',
+  'gym-app': 'app apps mobile android iphone booking bookings appointment appointments members',
   cafe: 'bakery cafe café coffee cakes sweets',
   salon: 'salon parlour parlor beauty spa hair makeup',
   weddings: 'wedding weddings event events planner decor shaadi',

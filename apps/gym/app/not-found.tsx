@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import Arrow from '@/components/Arrow'
+import SiteFrame from '@/components/SiteFrame'
 import s from './not-found.module.css'
 
 export const metadata = { title: 'Page not found' }
 
 export default function NotFound() {
   return (
+    <SiteFrame>
     <section className={`${s.nf} onCobalt`}>
       <div className="wrap">
         <p className={s.big} aria-hidden="true">
@@ -23,5 +25,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SiteFrame>
   )
 }

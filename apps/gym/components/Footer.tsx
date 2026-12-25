@@ -33,6 +33,7 @@ export default function Footer() {
             <li><Link className={s.a} href="/timetable/">Class timetable</Link></li>
             <li><Link className={s.a} href="/plans/">Plans and plan finder</Link></li>
             <li><Link className={s.a} href="/trial/">Book a free trial</Link></li>
+            <li><Link className={s.a} href="/app/">Members’ app</Link></li>
           </ul>
         </nav>
         <p className={s.concept}>

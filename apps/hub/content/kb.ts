@@ -1,9 +1,9 @@
 // What the assistant in the services section knows. It answers from the words on this site and nothing else.
 import type { AssistantOptions, KbEntry } from '@rohit/kit/assistant'
 import { owner } from '@rohit/kit/owner'
-import { chatSamples, samples } from './catalog'
+import { appSamples, chatSamples, samples } from './catalog'
 
-const concepts = samples.filter((s) => s.status !== 'real')
+const concepts = samples.filter((s) => s.status !== 'real' && s.category === 'websites')
 const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0])
 
 const general: KbEntry[] = [
@@ -106,8 +106,8 @@ const general: KbEntry[] = [
     label: 'Do you make mobile apps?',
     ask: ['can you make an app', 'do you make mobile apps', 'android app', 'iphone app', 'app development', 'web app', 'app banwana hai'],
     keywords: ['app', 'apps', 'android', 'iphone', 'ios', 'mobile'],
-    answer: 'Yes: simple Android and iPhone apps, built once for both, and web apps for bookings, orders, stock and records. There is no app among the samples yet. If a website that installs like an app would do, Rohit will say so.',
-    action: { label: 'Ask about an app', event: 'whatsapp' },
+    answer: `Yes: simple Android and iPhone apps, built once for both, and web apps for bookings, orders, stock and records.${appSamples.length ? ` You can try one now: the ${appSamples[0].name}, a gym’s booking app that installs from the browser.` : ''} If a website that installs like an app would do, Rohit will say so.`,
+    action: appSamples.length ? { label: 'Try the gym app', href: `/websites/${appSamples[0].slug}/` } : { label: 'Ask about an app', event: 'whatsapp' },
     next: ['services', 'price', 'automation'],
   },
   {

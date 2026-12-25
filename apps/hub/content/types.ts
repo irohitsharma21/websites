@@ -1,6 +1,6 @@
 // Shapes of the catalogue data. Copy lives in ./copy.ts, the list itself in ./catalog.ts.
 
-export type CategoryId = 'websites' | 'chatbots' | 'voice-agents'
+export type CategoryId = 'websites' | 'apps' | 'chatbots' | 'voice-agents'
 
 export interface Category {
   id: CategoryId

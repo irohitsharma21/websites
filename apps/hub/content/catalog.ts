@@ -18,6 +18,7 @@ export const SHOW_ALL = process.env.NEXT_PUBLIC_SHOW_ALL === '1'
 
 export const categories: Category[] = [
   { id: 'websites', title: 'Websites', singular: 'website', blurb: 'One finished sample for each kind of business. Open any of them on your phone.' },
+  { id: 'apps', title: 'Apps', singular: 'app', blurb: 'Apps that install from the browser, with no app store. Do something on the phone and watch it reach the business.' },
   { id: 'chatbots', title: 'Chatbots', singular: 'chatbot', blurb: 'Assistants that answer customers from your own content, on your website or on WhatsApp.' },
   { id: 'voice-agents', title: 'Voice agents', singular: 'voice agent', blurb: 'Agents that pick up the phone, answer in Hindi or English, and take the booking.' },
 ]
@@ -71,7 +72,19 @@ const concepts: Sample[] = kitSamples
  * Everything that is not one of the 20 concept sites. ADD NEW SAMPLES HERE: one object each.
  * `category` decides where it appears; a category with no visible sample is not shown at all.
  */
-export const extras: Sample[] = []
+export const extras: Sample[] = [
+  {
+    ...copy['gym-app'],
+    slug: 'gym-app',
+    shop: 'gym',
+    name: `${brands.gym.name} app`,
+    category: 'apps',
+    url: `${kitSamples.find((s) => s.slug === 'gym')?.url.replace(/\/$/, '')}/app/`,
+    live: true,
+    status: 'concept',
+    descriptor: 'The members’ app of a strength gym in Mohali.',
+  },
+]
 
 export const allSamples: Sample[] = [...concepts, ...extras]
 
@@ -84,6 +97,8 @@ export function getSample(slug: string): Sample | undefined {
 
 export const visibleCategories: Category[] = categories.filter((c) => samples.some((s) => s.category === c.id))
 export const visibleSectors: Sector[] = sectors.filter((x) => samples.some((s) => s.sector === x.id))
+export const websites: Sample[] = samples.filter((s) => s.category === 'websites')
+export const appSamples: Sample[] = samples.filter((s) => s.category === 'apps')
 export const conceptCount = samples.filter((s) => s.status === 'concept').length
 
 /** List order: by sector, then business type; a concept before the real one of the same type. */
@@ -132,6 +147,7 @@ export function mediaFor(s: Sample): SampleMedia {
 const GROUND: Record<string, string> = {
   realestate: '#0b2a4a', garage: '#c81e18', hotel: '#6f5f86', jewellery: '#4a1520', travel: '#e8541f', interiors: '#5f7a63',
   portfolio: '#6d6660', restaurant: '#0f4c45', store: '#b4641c', gym: '#1f3bff', cafe: '#c98a1b', salon: '#a03a22', weddings: '#e09a10',
+  'gym-app': '#4a0b86',
   company: '#00594c', clinic: '#ee5f3e', lawfirm: '#6b0f1a', accountants: '#1c5236', school: '#2f7fd0', saas: '#7fb800', industrial: '#0f6f98',
 }
 export function groundFor(s: Sample): string {

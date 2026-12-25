@@ -43,6 +43,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={s.app}>
+        <div className={`wrap ${s.appIn}`}>
+          <div className={s.appText}>
+            <Land as="h2" className="display">Train here? Book from your phone.</Land>
+            <p className="lede">The members’ app shows every class as a barbell. It gets hotter as people book, and your plate is the white-hot one.</p>
+            <Link href="/app/" className="btn signal">
+              Open the app <Arrow />
+            </Link>
+          </div>
+          <img className={s.appPic} src="/app/shot.webp" width={780} height={1200} loading="lazy" decoding="async" alt="The members’ app: a lifter seen through a thermal camera, above the time of the next class" />
+        </div>
+      </section>
+
       <section className={`${s.sec} ${s.blue}`}>
         <div className="wrap">
           <div className={s.priceH}>

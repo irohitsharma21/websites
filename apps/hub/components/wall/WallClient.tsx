@@ -180,7 +180,7 @@ function Tile({ c, shape, live, hot, named, eager }: { c: Card; shape: Shape; li
             </p>
           )}
         </div>
-        <a className={s.visit} href={c.url} target="_blank" rel="noopener" aria-label={`Visit the ${c.name} website (opens in a new tab)`}>
+        <a className={s.visit} href={c.url} target="_blank" rel="noopener" aria-label={`${c.category === 'apps' ? 'Open' : 'Visit'} the ${c.name}${c.category === 'websites' ? ' website' : ''} (opens in a new tab)`}>
           Visit site
           <IconOut />
         </a>
@@ -329,10 +329,10 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
   const shown = (r: Card) =>
     onlyCard
       ? r.slug === onlyCard.slug
-      : (!cat || r.category === cat) && (sector === 'all' || r.sector === sector) && tokens.every((t) => hit(r.hay, t))
+      : (tokens.length > 0 || !cat || r.category === cat) && (sector === 'all' || r.sector === sector) && tokens.every((t) => hit(r.hay, t))
   const count = cards.filter(shown).length
   const plan = useMemo(() => layout(count), [count])
-  const total = onlyCard ? cards.length : inCat.length
+  const total = onlyCard || tokens.length ? cards.length : inCat.length
   const filtered = Boolean(onlyCard) || sector !== 'all' || tokens.length > 0
   const reset = () => {
     setOnly(null)
@@ -445,7 +445,7 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
               </>
             ) : (
               <>
-                <strong>{total}</strong> {total === 1 ? 'sample' : 'samples'}, each one a full website
+                <strong>{total}</strong> {total === 1 ? 'sample, ready to use' : 'samples, each one ready to use'}
               </>
             )}
           </p>

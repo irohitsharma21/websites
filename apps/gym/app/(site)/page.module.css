@@ -125,3 +125,15 @@
   .lastSide { grid-area: 2 / 1; }
   .float { margin-top: 0; grid-area: 1 / 2 / span 2; width: min(100%, 520px); }
 }
+
+/* the members' app: its own hot world, seen through a phone at the bottom edge of the band */
+.app { overflow: hidden; background: radial-gradient(70% 120% at 76% 78%, #ff6a18 0%, #dc1f63 26%, #6b0d9e 52%, #1c0750 78%, #0a0320 100%); color: #fff6e6; }
+.appIn { display: grid; gap: 40px; padding-top: clamp(64px, 9vw, 130px); }
+.appText { display: grid; gap: 22px; justify-items: start; align-content: center; }
+.appText p { max-width: 38ch; }
+.appPic { justify-self: center; width: min(74vw, 330px); height: auto; margin-bottom: -40px; border-radius: 40px 40px 0 0; box-shadow: 0 0 0 9px #05010f; }
+@media (min-width: 900px) {
+  .appIn { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .appText { padding-bottom: clamp(64px, 9vw, 130px); }
+  .appPic { align-self: end; width: 370px; margin-bottom: -96px; transform: rotate(4deg); }
+}

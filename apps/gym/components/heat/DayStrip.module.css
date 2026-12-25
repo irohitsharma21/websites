@@ -1,0 +1,8 @@
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.day { position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 64px; padding: 0; border: 0; border-radius: 10px; background: color-mix(in oklab, #1a0a44, #a5178f calc(var(--w) * 70%)); color: #fff6e6; font: inherit; cursor: pointer; transition: background-color 0.25s, color 0.25s, transform 0.15s; }
+.day b { font-weight: 850; font-stretch: 100%; font-size: 21px; line-height: 1; }
+.wd { font-size: 12.5px; font-weight: 600; font-stretch: 88%; }
+.day[aria-pressed='true'] { background: #ffb21f; color: #130630; }
+.day:active { transform: scale(0.95); }
+.mine { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #fff6da; box-shadow: 0 0 8px 2px rgba(255, 178, 31, 0.9); }
+.day[aria-pressed='true'] .mine { background: #130630; box-shadow: none; }

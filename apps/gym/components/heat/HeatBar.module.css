@@ -1,0 +1,17 @@
+.bar { --ph: 34px; --pw: 9px; position: relative; display: grid; grid-template-columns: auto minmax(20px, 1fr) auto; align-items: center; height: var(--ph); }
+.bar[data-big] { --ph: 128px; --pw: clamp(13px, 4vw, 18px); }
+.side { position: relative; display: flex; align-items: center; gap: 3px; padding-inline: 7px; }
+.bar[data-big] .side { gap: 4px; padding-inline: 12px; }
+/* the sleeve runs through the plates */
+.side::before { content: ''; position: absolute; inset: calc(50% - 2px) 0; height: 4px; background: #57448c; }
+.shaft { height: 4px; background: #57448c; }
+.bar[data-big] .side::before { inset: calc(50% - 4px) 0; height: 8px; }
+.bar[data-big] .shaft { height: 6px; }
+.p { position: relative; display: block; width: var(--pw); height: calc(var(--ph) * var(--h)); border-radius: 3px; background: #0d0526; box-shadow: inset 0 0 0 1.5px #6d58a8; }
+.p[data-on] { background: var(--c); box-shadow: none; }
+.p[data-me] { background: #fff6da; box-shadow: 0 0 0 2px #ff5a16, 0 0 22px 4px rgba(255, 140, 30, 0.75); animation: rack 0.62s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.side[data-side='l'] .p { --from: -1; }
+.side[data-side='r'] .p { --from: 1; }
+@keyframes rack { 0% { transform: translateX(calc(var(--from) * 150px)); opacity: 0; } 62% { transform: translateX(calc(var(--from) * -3px)); opacity: 1; } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .p[data-me] { animation: none; } }

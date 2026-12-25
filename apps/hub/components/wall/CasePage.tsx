@@ -98,8 +98,8 @@ export function CasePage({ sample: x }: { sample: Sample }) {
             </div>
             <div className={s.act}>
               <div className={s.buttons}>
-                <a className={`btn ${s.view}`} href={x.url} target="_blank" rel="noopener" aria-label={`View the ${x.name} website (opens in a new tab)`}>
-                  View website
+                <a className={`btn ${s.view}`} href={x.url} target="_blank" rel="noopener" aria-label={`${x.category === 'apps' ? 'Open' : 'View'} the ${x.name}${x.category === 'websites' ? ' website' : ''} (opens in a new tab)`}>
+                  {x.category === 'apps' ? 'Open the app' : 'View website'}
                   <IconOut />
                 </a>
                 <a className="btn btn--line" href={wa} target="_blank" rel="noopener">

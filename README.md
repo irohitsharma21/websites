@@ -1,7 +1,7 @@
 # A street of sample websites
 
 The freelance showcase of Rohit Sharma, AI engineer in Noida. One main site, drawn as a street at dusk, and 20 sample
-websites for different kinds of business. Every sample business is fictional and says so on its own pages.
+websites for different kinds of business. Every sample business is fictional and says so on its own pages. The gym also has a working booking app (`/app/`).
 
 - Main site: https://rohit-sharma-studio.vercel.app (`apps/hub`)
 - Samples: `apps/<slug>`, one Vercel project each. All addresses are in `packages/kit/data/sites.json`.

@@ -32,6 +32,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 | portfolio | crafted | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-photo-portfolio.vercel.app | none found on the home page | none |
 | store | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-store.vercel.app | first screen on phones is a little crowded at the bottom | none |
 | gym | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-gym.vercel.app | faint picture edge behind the big plate | none |
+| gym app (`/app/` inside gym) | app | finished, checked; online since 25 Dec | https://rohit-gym.vercel.app/app/ | not tried on a real phone or in Safari | none |
 | cafe | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-cafe.vercel.app | none found on the home page after the patty photograph was rounded off (05:21) | none |
 | salon | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-salon.vercel.app | empty space around Who on phones | none |
 | weddings | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-weddings.vercel.app | empty colour under the courtyard on phones for part of the scroll | none |
@@ -113,3 +114,14 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 
 - Services are now: websites and online stores, mobile and web apps, chatbots and WhatsApp automation, voice agents, business automation and dashboards, care and support. New demos: an app booking landing on the owner's screen, and a monthly care checklist, both marked "Example".
 - The assistant answers for apps, stores, WhatsApp, automation and monthly care, and says there is no app among the samples yet.
+
+## 25 Dec: the first app sample
+
+The owner asked for a booking app for the gym, with a stronger theme than Bhaar's. It lives inside the gym site at `/app/` (members) and `/app/desk/` (front desk), so it needed no new Vercel project.
+
+- Theme "heat": everything is seen through a thermal camera (`apps/gym/lib/heat/thermal.ts`, one WebGL shader). Typeface Mona Sans, used by no other sample.
+- Rules (places, waiting list, three classes a week, clashes) are in `apps/gym/lib/heat/club.ts`; screens in `apps/gym/components/heat/`. All data stays in the browser under `bhaar-app:1`.
+- Installs and opens offline: `apps/gym/public/app/` (manifest, `sw.js`). Raise the number in `STORE` in `sw.js` if the list of saved pages changes.
+- The gym's own pages moved to `app/(site)/`; `SiteFrame` gives them their header and footer.
+- Main site: new "Apps" group, sample `gym-app` in `extras`. Clip: `apps/gym/app-record.script.mjs` (the command is in the file).
+- Checked: booking, limit, waiting list moved by the desk in a second tab, check-in, calendar file, offline, reduced motion, 320 to 1920 px, no accessibility faults, 60 fps, speed 92 (app), 92 (desk). Not checked: real phones, Safari, Firefox, screen readers.
