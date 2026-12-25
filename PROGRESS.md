@@ -137,7 +137,7 @@ The owner asked what was left to improve, then for a floor of the tower to open 
 - **Live voice call**: `services/voice-token/` (a zero-dependency function that hands out a 2-minute LiveKit room token; `scripts/deploy.mjs` copies it into the main site's output) and `apps/hub/components/demos/voice-live/`. It reuses the owner's own voice worker on LiveKit Cloud, sent a made-up restaurant's instructions with each call. The owner added `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_AGENT_NAME` to the Vercel project `rohit-studio`, and it is on since 13:27 (build with `NEXT_PUBLIC_VOICE_LIVE=0` to hide it). One real call from the live page at 13:28 with a fake microphone: token given, agent picked up after 20 s (it sleeps when idle), greeted as the made-up restaurant, audio and captions arrived, no console errors. Not tried: a person actually talking to it, a booking carried through, Hindi. Steps and limits: `services/voice-token/README.md`.
 - **Vercel's limit**: 100 deployments in 24 hours for the whole account, and the Git builds of the early morning still count. Slots come back roughly one every quarter of an hour. Live with today's changes by 13:30: main site (four demos and the live call), real estate, store, software, company, travel, interiors, restaurant, garage. Waiting in a queue that retries every few minutes: accountants, school, industrial, salon, weddings, gym, clinic, then the main site once more (the call's clock now starts at pick-up).
 
-Open: the owner's true calling hours and reply time for the contact section; his own domain and business email (the site sells both and uses neither); a model-training case study (mentioned, not asked for in detail).
+Open: the owner's true calling hours and reply time for the contact section; a business email (the site sells one and uses none); a model-training case study (mentioned, not asked for in detail).
 
 ## 25 Dec, 13:30 to 15:35 IST: the queue
 
@@ -146,4 +146,24 @@ Open: the owner's true calling hours and reply time for the contact section; his
 - **Then live**: clinic 15:17 (7 pages), main site 15:32 (30 pages). Both opened at 1440 and 390: every page answers, no console errors, no sideways scroll. The clinic's round Ask button was measured on the local build only; the publish script confirmed the live address serves that same build.
 - **Second real call, 15:35, from the live page with a silent test microphone**: token given, ringing at 3.5 s, picked up at 21 s. The clock stayed at 90 for the whole ring and counted down only after pick-up (89 at 22.7 s, 66 at 45.4 s). Greeting as the made-up restaurant, audio playing, hang-up ends the call, no console errors. Still not tried: a person talking to it, a booking carried through, Hindi.
 - **Everything of 25 Dec is now public.** All 20 samples and the main site carry the day's changes.
-- Still open from the checkers, none of it fixed: software pricing at 1440 (the comma of the big price sits behind the scooter), weddings at 1440 (the chandelier covers the middle of "Reception") and at 390 (Haldi and Mehndi run to the edges), focus falls to the page after clearing filters by keyboard (company careers, industrial chips), text of 11 to 12 px in spots (industrial, software home, travel route map), the interiors 404 button wraps at 360, garage under reduced motion at 390 leaves about 350 px of empty red, real estate at 1024 (the card covers the headline while a floor is open).
+- Open from the checkers at 15:35, all fixed since (next section): software pricing at 1440 (the comma of the big price sits behind the scooter), weddings at 1440 (the chandelier covers the middle of "Reception") and at 390 (Haldi and Mehndi run to the edges), focus falls to the page after clearing filters by keyboard (company careers, industrial chips), text of 11 to 12 px in spots (industrial, software home, travel route map), the interiors 404 button wraps at 360, garage under reduced motion at 390 leaves about 350 px of empty red, real estate at 1024 (the card covers the headline while a floor is open).
+
+## 25 Dec, 15:35 to 17:55 IST: Revoraa, the way back, and the faults
+
+- **The studio is Revoraa** (owner's decision): a studio led by Rohit Sharma. "We" on every page, in the assistant and in the demos; his background is stated as his own; no team, clients or numbers are claimed. New logo (`apps/hub/components/brand`), site icon, share card and the painted sign of the last shop. The samples' footers say "Concept by Revoraa". The brand's name lives in `packages/kit/src/owner.ts`.
+- **Address**: https://studio.revoraa.online, attached to the main site's Vercel project. The old rohit-sharma-studio.vercel.app still serves the same build. Every link in the code points at the new one.
+- **The way back**: "View website" opens the sample at `/view/<slug>/` under a bar with Back, a phone-size switch and WhatsApp. Back returns to the same page at the same scroll position.
+- **Main site live 17:03 and checked there**: five pages at 1440 and 390 without errors; all 21 samples load in the viewer; the there-and-back test passes; a real call from the new address (silent microphone) rang for 18 s, was picked up, greeted and hung up cleanly.
+- **The faults the checkers had listed, fixed and committed**:
+  - interiors: the 404 page's two buttons stay on one row on small phones
+  - company: keyboard focus stays on the careers filters
+  - clinic: the round Ask button keeps keyboard focus
+  - travel: route map labels are 13px or more and clear of the line
+  - real estate: the floor card stands clear of headline, button and floor, tablets on their side included
+  - industrial: focus moves to the next control when one removes itself (208 cases, 0 lost); no text under 13px at 360 to 1440
+  - weddings: the chandelier hangs below "Reception"; the four names keep a margin on phones
+  - software: riders never cover the price (60 states at each of four sizes); small labels at 13px
+  - garage: "Back together" ends 8px above the estimate bar on phones and tablets, motion on and off
+- **Publishing**: one site about every 15 minutes, because Vercel allows 100 deployments a day. Live with all of the above: company 16:31, real estate 16:48, main site 17:03, clinic 17:19, travel 17:36. In the queue: industrial, weddings, garage, software, then the samples that only change their footer.
+- **Known and left**: garage on a phone held sideways (the part cards run under the estimate bar and the running total sits behind the wheel's labels); software at 1080 to 1220 wide (the home planner's figures run under "Add a stop"); weddings on tablets (Haldi's right margin is 7 to 9px); industrial on phones with three filters (the chips stack in a narrow column); travel (a short sideways scroll while a window is dragged across 1000px).
+- **Not checked anywhere today**: real phones, Safari, Firefox, a screen reader, a voice call with a person talking.
