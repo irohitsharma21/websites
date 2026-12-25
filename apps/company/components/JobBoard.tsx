@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { bands, jobCities, jobFunctions, jobs } from '@/content/jobs'
 import { cities } from '@/content/network'
 import Arrow from './Arrow'
@@ -15,6 +15,7 @@ const stops = cities.filter((c) => jobCities.includes(c.name)).sort((a, b) => b.
 
 export default function JobBoard() {
   const [f, setF] = useState<Filters>(empty)
+  const first = useRef<HTMLSelectElement | null>(null)
 
   // Filters live in the address bar so a filtered list can be shared.
   useEffect(() => {
@@ -32,6 +33,13 @@ export default function JobBoard() {
     const qs = q.toString()
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
   }
+  // Clearing takes away the button that was pressed: one goes disabled, the other leaves with the empty state.
+  // Focus is handed to the first filter, so a keyboard is not dropped back at the top of the page.
+  // A click made with a key has detail 0 and may scroll to that filter; a mouse or a finger leaves the page where it is.
+  function clear(e: MouseEvent<HTMLButtonElement>) {
+    update(empty)
+    first.current?.focus({ preventScroll: e.detail > 0 })
+  }
 
   const list = jobs
     .filter((j) => (!f.fn || j.fn === f.fn) && (!f.city || j.city === f.city) && (!f.band || j.band === f.band))
@@ -43,7 +51,7 @@ export default function JobBoard() {
       <form className={s.filters} onSubmit={(e) => e.preventDefault()} aria-label="Filter openings">
         <div className={ui.field}>
           <label htmlFor="jf-fn">Function</label>
-          <select id="jf-fn" className={ui.input} value={f.fn} onChange={(e) => update({ fn: e.target.value })}>
+          <select id="jf-fn" ref={first} className={ui.input} value={f.fn} onChange={(e) => update({ fn: e.target.value })}>
             <option value="">All functions</option>
             {jobFunctions.map((v) => (
               <option key={v}>{v}</option>
@@ -68,7 +76,7 @@ export default function JobBoard() {
             ))}
           </select>
         </div>
-        <button type="button" className={`${ui.btn} ${ui.btnQuiet} ${s.clear}`} onClick={() => update(empty)} disabled={!active}>
+        <button type="button" className={`${ui.btn} ${ui.btnQuiet} ${s.clear}`} onClick={clear} disabled={!active}>
           Clear filters
         </button>
       </form>
@@ -113,7 +121,7 @@ export default function JobBoard() {
         <div className={s.none}>
           <h2 className={ui.h3}>No openings match all three filters.</h2>
           <p>Try removing one of them. New roles are added most weeks, usually at the hubs first.</p>
-          <button type="button" className={ui.btn} onClick={() => update(empty)}>
+          <button type="button" className={ui.btn} onClick={clear}>
             Show all {jobs.length} openings
           </button>
         </div>

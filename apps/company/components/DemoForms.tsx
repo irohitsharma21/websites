@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
 import { cities } from '@/content/network'
 import { services } from '@/content/site'
@@ -23,11 +23,16 @@ function Submit({ busy, label, busyLabel }: { busy: boolean; label: string; busy
   )
 }
 
-function useFocusOnDone(done: boolean) {
+// Focus follows the swap between the form and its receipt: to the receipt when it appears, and to the form's
+// first field when the receipt's button puts the form back. That button is gone by then, and focus would fall to the page.
+function useFocusOnDone(done: boolean, form: RefObject<HTMLFormElement | null>) {
   const ref = useRef<HTMLDivElement | null>(null)
+  const was = useRef(false)
   useEffect(() => {
     if (done) ref.current?.focus()
-  }, [done])
+    else if (was.current) form.current?.querySelector<HTMLElement>('input, select, textarea')?.focus()
+    was.current = done
+  }, [done, form])
   return ref
 }
 
@@ -49,7 +54,7 @@ export function ApplyForm({ role, city }: { role: string; city: string }) {
     },
   })
   const done = form.status === 'success'
-  const doneRef = useFocusOnDone(done)
+  const doneRef = useFocusOnDone(done, form.formRef)
   const f = (n: keyof typeof applyInitial) => form.field(n, 'ap')
 
   if (done) {
@@ -160,7 +165,7 @@ export function EnquiryForm() {
     },
   })
   const done = form.status === 'success'
-  const doneRef = useFocusOnDone(done)
+  const doneRef = useFocusOnDone(done, form.formRef)
   const f = (n: keyof typeof enquiryInitial) => form.field(n, 'en')
   // The lane picked on the truck arrives in the address: /contact/?from=ludhiana&to=kanpur
   const { set } = form
