@@ -80,6 +80,14 @@ const vout = path.join(dir, '.vercel/output')
 fs.rmSync(vout, { recursive: true, force: true })
 fs.mkdirSync(vout, { recursive: true })
 fs.cpSync(out, path.join(vout, 'static'), { recursive: true })
+// The main site carries one small function: it hands the voice demo a short-lived LiveKit room token.
+// Its keys live only in the Vercel project's environment variables; without them it answers "not set up".
+const tokenFn = path.join(ROOT, 'services/voice-token')
+if (slug === 'hub' && fs.existsSync(path.join(tokenFn, 'index.mjs'))) {
+  const fn = path.join(vout, 'functions/api/voice-token.func')
+  fs.mkdirSync(fn, { recursive: true })
+  for (const f of ['index.mjs', 'handler.mjs', 'agent-config.mjs', '.vc-config.json']) fs.copyFileSync(path.join(tokenFn, f), path.join(fn, f))
+}
 const buildId = crypto.randomBytes(8).toString('hex')
 fs.writeFileSync(path.join(vout, 'static/build-id.txt'), buildId)
 const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0)

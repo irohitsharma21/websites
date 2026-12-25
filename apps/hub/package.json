@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@rohit/kit": "*",
+    "livekit-client": "^2.26.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

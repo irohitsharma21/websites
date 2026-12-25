@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { waLink } from '@/content/catalog'
 import { SiteHeader } from '@/components/SiteHeader'
 import { VoiceDemo } from '@/components/demos/voice/VoiceDemo'
+import { LiveCall, liveAvailable } from '@/components/demos/voice-live'
 import s from '@/components/demos/voice/voice.module.css'
 
 export const metadata: Metadata = {
@@ -46,6 +47,9 @@ export default function VoiceDemoPage() {
       <SiteHeader current="/demos/voice/" />
       <main id="main" className={s.main} data-dusk>
         <VoiceDemo />
+
+        {/* The real call: shown only when the build has NEXT_PUBLIC_VOICE_LIVE=1 and the token function is set up. */}
+        {liveAvailable && <LiveCall />}
 
         <section className={s.does} aria-labelledby="does-h">
           <div className="wrap">

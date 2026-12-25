@@ -1,0 +1,12 @@
+{
+  "name": "voice-token",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hands the live voice demo a 2-minute LiveKit token for one new room with the voice worker dispatched. No dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node --env-file=.env server.mjs",
+    "check": "node test/check.mjs"
+  }
+}
