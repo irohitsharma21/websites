@@ -138,3 +138,10 @@ The owner asked what was left to improve, then for a floor of the tower to open 
 - **Vercel's limit**: 100 deployments in 24 hours for the whole account, and the Git builds of the early morning still count. Slots come back roughly one every quarter of an hour. Live with today's changes by 13:30: main site (four demos and the live call), real estate, store, software, company, travel, interiors, restaurant, garage. Waiting in a queue that retries every few minutes: accountants, school, industrial, salon, weddings, gym, clinic, then the main site once more (the call's clock now starts at pick-up).
 
 Open: the owner's true calling hours and reply time for the contact section; his own domain and business email (the site sells both and uses neither); a model-training case study (mentioned, not asked for in detail).
+
+## 25 Dec, 13:30 to 15:15 IST: the queue
+
+- **Live and checked** (every page answers, no console errors, no sideways scroll at 1440 and 390): accountants 13:43, school 13:57, industrial 14:14, salon 14:30, weddings 14:45, gym 15:02.
+- **Stopped by our own counter**: the clinic and the main site's second publish. `scripts/deploy.mjs` counted every try Vercel refused, so `.locks/deploys.json` read 92 with about 47 real deployments. Fixed: a refused try is no longer counted. Today's figure was corrected by the 45 refusals the queue's log shows.
+- **Retrying since 15:11**: clinic, then the main site (the call's clock starts at pick-up). See the next entry for the result.
+- Still open from the checkers, none of it fixed: software pricing at 1440 (the comma of the big price sits behind the scooter), weddings at 1440 (the chandelier covers the middle of "Reception") and at 390 (Haldi and Mehndi run to the edges), focus falls to the page after clearing filters by keyboard (company careers, industrial chips), text of 11 to 12 px in spots (industrial, software home, travel route map), the interiors 404 button wraps at 360, garage under reduced motion at 390 leaves about 350 px of empty red, real estate at 1024 (the card covers the headline while a floor is open).
