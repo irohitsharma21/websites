@@ -634,6 +634,15 @@
     transform: none;
   }
 }
+/* Reduced motion, phone and tablet layout, last screen ("Back together"): Corner.tsx sets data-end on the stage
+   and never does so while motion is on. The panel is only as tall as its words, so the link sits on the estimate
+   bar instead of leaving the card's spare room empty, and the script draws the assembled corner in that room. */
+.stage[data-end] .panel {
+  top: auto;
+}
+.stage[data-end] .card {
+  flex: none;
+}
 /* laptops: a short screen, so the claim stays below the name */
 @media (min-width: 1000px) and (min-aspect-ratio: 5/4) and (max-height: 820px) {
   .claim {

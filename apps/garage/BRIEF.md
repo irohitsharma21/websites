@@ -59,7 +59,9 @@ the wipe (the "before" is the same render dulled and browned in `blender/frames.
 brand marks.
 
 **Reduced motion.** No entrances, no breathing, no pointer lean; the scene snaps between two stills (assembled
-/ apart); the wheel in the interlude stands still with all five nuts marked; the wipe does not move by itself; the five moments of the day stand one under the other.
+/ apart): the first screen holds whole, then cuts straight to the corner apart with the first part's panel, and the
+eight parts share the scroll evenly; on the phone and tablet layout the last screen ("Back together") keeps its panel
+only as tall as its words and draws the assembled corner larger in the room above it; the wheel in the interlude stands still with all five nuts marked; the wipe does not move by itself; the five moments of the day stand one under the other.
 
 **Different from its neighbours.** The only site that is a red wall with black rubber and one yellow. Type is
 extra-condensed and enormous. The interaction is a scrubbed exploded view with prices riding on the parts.

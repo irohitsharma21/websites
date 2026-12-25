@@ -20,6 +20,9 @@ const NF = corner.frames
 const LAST = NF - 1
 const T = { hero: 0.045, apart: 0.35, parts: 0.82, back: 0.91 }
 const CLOSED = 0.6 // "Back together" appears only when the tyre is home on its hub
+// With motion the corner comes apart between hero and apart, and the eight parts share the scroll after that.
+// Reduced motion has no scrub, so the first screen cuts straight to the parts and they share all of it.
+const partsFrom = (still: boolean) => (still ? T.hero : T.apart)
 const AT = parts.map((p) => (corner.parts as Record<string, { at: number[][] }>)[p.id].at)
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => t * t * (3 - 2 * t)
@@ -44,6 +47,7 @@ export function Corner() {
   const poster = useRef<HTMLImageElement>(null)
   const spotsWrap = useRef<HTMLDivElement>(null)
   const tally = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
   const tallyNum = useRef<HTMLSpanElement>(null)
   const spots = useRef<(HTMLButtonElement | null)[]>([])
   const [active, setActive] = useState(-1)
@@ -55,8 +59,8 @@ export function Corner() {
   const sum = totals(est.jobs, est.size, est.pickup)
 
   useEffect(() => {
-    const rootEl = root.current, stageEl = stage.current, wordEl = word.current, introEl = intro.current, rigEl = rig.current, cv = canvas.current
-    if (!rootEl || !stageEl || !wordEl || !introEl || !rigEl || !cv) return
+    const rootEl = root.current, stageEl = stage.current, wordEl = word.current, introEl = intro.current, rigEl = rig.current, cv = canvas.current, panelEl = panel.current
+    if (!rootEl || !stageEl || !wordEl || !introEl || !rigEl || !cv || !panelEl) return
     const ctx = cv.getContext('2d')
     if (!ctx) return
     const reduced = prefersReducedMotion()
@@ -67,6 +71,7 @@ export function Corner() {
     let S = 0, stageH = 0, wide = false, y0 = 0, hs = 1
     let raf = 0, visible = true, lastP = -1, dirty = true, alive = true, drawn = false
     let phase = 0, amp = 0, still = 0, last = performance.now(), shownSum = 0
+    let ended = false, endRoom = 0
 
     const measure = () => {
       stageH = stageEl.clientHeight
@@ -147,7 +152,7 @@ export function Corner() {
       const r = rootEl.getBoundingClientRect()
       const p = clamp(-r.top / Math.max(1, r.height - stageH))
       let f = frameAt(p)
-      if (reduced) f = p > 0.2 && p < T.parts + 0.03 ? LAST : 0
+      if (reduced) f = p >= T.hero && p < T.parts + 0.03 ? LAST : 0
 
       // the corner breathes while the page rests at the top, and settles as soon as the page moves
       let idle = false
@@ -174,6 +179,20 @@ export function Corner() {
         if (tallyNum.current) tallyNum.current.textContent = formatINR(Math.round(shownSum))
       }
 
+      // Reduced motion, phone and tablet, last screen: the panel is only as tall as its words (CSS, data-end),
+      // and the assembled corner takes the room that leaves above it. Never on while motion is on. It starts once
+      // the card has changed and stops the moment the scroll leaves, so no half state is drawn in between.
+      const end = reduced && !wide && activeRef.current === 8 && p >= T.parts && f <= CLOSED
+      if (end !== ended) {
+        ended = end
+        stageEl.toggleAttribute('data-end', end)
+      }
+      const room = end ? Math.max(1, panelEl.offsetTop - rigEl.offsetTop) : 0
+      if (room !== endRoom) {
+        endRoom = room
+        dirty = true
+      }
+
       if (p === lastP && !dirty && !idle) {
         // at rest between two frames: settle on the nearer one, so no double edge is left standing
         if (++still === 10 && Math.abs(f - Math.round(f)) > 0.04) draw(Math.round(f))
@@ -184,17 +203,25 @@ export function Corner() {
       dirty = false
       draw(f)
 
-      const e = ease(clamp(p / 0.13))
-      const out = clamp((p - 0.012) / 0.06)
-      wordEl.style.transform = `translate3d(0, ${(-p * stageH * 1.25).toFixed(1)}px, 0)`
+      // Reduced motion: nothing slides, fades or shrinks with the scroll. The first screen holds whole (0), then
+      // cuts to the corner taken apart with the first part's panel (1), so no screen is left with the corner alone.
+      const cut = reduced ? (p < T.hero ? 0 : 1) : -1
+      const e = cut < 0 ? ease(clamp(p / 0.13)) : cut
+      const out = cut < 0 ? clamp((p - 0.012) / 0.06) : cut
+      const lift = cut < 0 ? p * stageH : 0
+      wordEl.style.transform = `translate3d(0, ${(-lift * 1.25).toFixed(1)}px, 0)`
       wordEl.style.opacity = String(1 - out)
       wordEl.style.visibility = out >= 1 ? 'hidden' : 'visible'
-      introEl.style.transform = `translate3d(0, ${(-p * stageH * 2).toFixed(1)}px, 0)`
-      introEl.style.opacity = String(1 - clamp(p / 0.045))
-      introEl.style.visibility = p >= 0.045 ? 'hidden' : 'visible'
-      rigEl.style.transform = wide
-        ? `scale(${(hs + (1 - hs) * e).toFixed(4)})`
-        : `translate3d(0, ${(y0 * (1 - e)).toFixed(1)}px, 0) scale(${(hs + (1 - hs) * e).toFixed(4)})`
+      introEl.style.transform = `translate3d(0, ${(-lift * 2).toFixed(1)}px, 0)`
+      introEl.style.opacity = String(cut < 0 ? 1 - clamp(p / 0.045) : 1 - cut)
+      introEl.style.visibility = (cut < 0 ? p >= 0.045 : cut === 1) ? 'hidden' : 'visible'
+      if (endRoom > 0) {
+        const k = clamp(endRoom / S, 0.5, (window.innerWidth * 1.5) / S)
+        rigEl.style.transform = `translate3d(0, ${((endRoom - k * S) / 2).toFixed(1)}px, 0) scale(${k.toFixed(4)})`
+      } else
+        rigEl.style.transform = wide
+          ? `scale(${(hs + (1 - hs) * e).toFixed(4)})`
+          : `translate3d(0, ${(y0 * (1 - e)).toFixed(1)}px, 0) scale(${(hs + (1 - hs) * e).toFixed(4)})`
 
       const fi = Math.min(NF - 2, Math.floor(f))
       const ft = f - fi
@@ -214,7 +241,8 @@ export function Corner() {
         tally.current.style.opacity = String(so)
         tally.current.style.visibility = so < 0.02 ? 'hidden' : 'visible'
       }
-      const ph = p < 0.15 ? -1 : p >= T.parts && f <= CLOSED ? 8 : clamp(Math.floor(((p - T.apart) / (T.parts - T.apart)) * 8), 0, 7)
+      const from = partsFrom(reduced)
+      const ph = p < (reduced ? T.hero : 0.15) ? -1 : p >= T.parts && f <= CLOSED ? 8 : clamp(Math.floor(((p - from) / (T.parts - from)) * 8), 0, 7)
       if (ph !== activeRef.current) {
         activeRef.current = ph
         setActive(ph)
@@ -290,7 +318,8 @@ export function Corner() {
       const el = root.current
       const st = stage.current
       if (!el || !st) return
-      const p = index >= 8 ? T.back + 0.01 : T.apart + ((index + 0.5) / 8) * (T.parts - T.apart)
+      const from = partsFrom(prefersReducedMotion())
+      const p = index >= 8 ? T.back + 0.01 : from + ((index + 0.5) / 8) * (T.parts - from)
       const top = el.getBoundingClientRect().top + window.scrollY + p * (el.offsetHeight - st.clientHeight)
       if (lenis) lenis.scrollTo(top, { duration: 1.1 })
       else window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
@@ -390,7 +419,7 @@ export function Corner() {
           </Link>
         </div>
 
-        <div className={s.panel} data-on={active >= 0}>
+        <div ref={panel} className={s.panel} data-on={active >= 0}>
           <div className={s.rail} role="group" aria-label="Parts">
             {parts.map((p, k) => (
               <button key={p.id} type="button" className={s.tick} data-state={k === active ? 'on' : k < active ? 'done' : 'todo'} onClick={() => go(k)} aria-label={p.name} aria-current={k === active ? 'true' : undefined} />
