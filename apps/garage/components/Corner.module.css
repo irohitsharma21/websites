@@ -634,3 +634,14 @@
     transform: none;
   }
 }
+/* laptops: a short screen, so the claim stays below the name */
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) and (max-height: 820px) {
+  .claim {
+    bottom: calc(4svh + 7.6rem);
+    font-size: clamp(2.3rem, 3.7vw, 3.2rem);
+  }
+  .lede {
+    max-width: 34rem;
+    font-size: 1rem;
+  }
+}

@@ -145,3 +145,5 @@
 
 @media (min-width: 900px) { .estGrid { grid-template-columns: 1.35fr 1fr; column-gap: clamp(32px, 5vw, 88px); align-items: start; } }
 @media (prefers-reduced-motion: reduce) { .tilt { transform: none !important; } .canvas, .chip, .thumb img, .send span { transition-duration: 0.01s; } .loadbar, .h1, .dock, .card, .poster img, .canvas { animation: none; } }
+/* laptops: every choice on one line, so the dock does not cover the room */
+@media (min-width: 1200px) and (max-width: 1365px) { .dock { gap: 12px 20px; } .pitch { flex-basis: 215px; } .hour { width: 76px; } }

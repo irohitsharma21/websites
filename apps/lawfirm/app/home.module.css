@@ -290,3 +290,20 @@
     padding-block: 6rem 7rem;
   }
 }
+/* laptops: a short screen, so the copy keeps clear of the firm's name and of the paper on the desk */
+@media (min-width: 60rem) and (max-height: 820px) and (min-aspect-ratio: 1/1) {
+  .headline {
+    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+  }
+  .sub {
+    max-width: 26vw;
+    font-size: 1rem;
+  }
+  .subMore {
+    display: none;
+  }
+  .cta {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}

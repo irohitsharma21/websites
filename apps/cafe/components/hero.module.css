@@ -499,3 +499,13 @@
     transform: translate3d(0, -40%, 0) scale(1.2, 1.5);
   }
 }
+/* small laptops: the bake keeps clear of the words on both sides */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .subject {
+    width: min(38vw, 74svh);
+  }
+  .clock,
+  .clock[data-long='true'] {
+    font-size: 25vw;
+  }
+}

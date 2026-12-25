@@ -137,3 +137,15 @@
   .note h2 { font-size: clamp(34px, 4vw, 52px); }
   .body { display: block; }
 }
+/* laptops: a short screen, so the links stay above the name */
+@media (min-width: 900px) and (max-height: 820px) and (orientation: landscape) {
+  .copy { top: clamp(64px, 10svh, 80px); }
+  .introLinks { margin-top: 8px; }
+  .lead { font-size: clamp(24px, 2.3vw, 32px); }
+  .title { font-size: min(14.1vw, 26.5svh); }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .foot { gap: 20px; }
+  .stopName { font-size: 12.5px; }
+  .rail { max-width: 640px; }
+}
