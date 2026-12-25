@@ -24,7 +24,7 @@ node scripts/deploy-all.mjs --go        # builds and deploys those, samples firs
 node scripts/deploy-all.mjs --go gym    # one site
 ```
 
-Vercel's free plan allows 100 deployments a day. The command stops when the limit is reached; run it again later and it
+Vercel's free plan allows 100 deployments and 5000 uploaded files a day; each site is sent as one packed file. The command stops when the limit is reached; run it again later and it
 carries on. Never connect the Vercel projects to this repository: every push would then try to build every site and use
 up the limit.
 

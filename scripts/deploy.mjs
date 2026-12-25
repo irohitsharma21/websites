@@ -149,7 +149,8 @@ if (!CI) {
   }
 }
 console.log(`Deploying ${mb.toFixed(1)} MB to project ${info.project} (${account}) …`)
-const dep = vrun(['deploy', '--prebuilt', '--prod', '--yes'])
+// The free plan allows 5000 uploaded files a day; the main site alone has about 850. One archive counts as one upload.
+const dep = vrun(['deploy', '--prebuilt', '--prod', '--yes', '--archive=tgz'])
 counter[today] = (counter[today] ?? 0) + 1
 if (!CI) fs.writeFileSync(counterFile, JSON.stringify(counter))
 if (dep.status !== 0) {

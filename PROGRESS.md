@@ -13,34 +13,34 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 - [x] Main site (hub) built
 - [x] All 20 samples built (6 upgraded ones are live, see the table)
 - [x] Cross-site review: `.shots/all-21-first-screens.jpg`
-- [ ] Deploy the rest: `node scripts/deploy-all.mjs --go` once Vercel accepts deployments again (about 03:00 IST, 26 Dec)
+- [x] All 21 sites deployed in their final versions (25 Dec, 09:17 IST)
 - [x] Speed and frame-rate tests on the finished builds of all 21
 
 ## Sites
 
 | Site | Tier | Status | URL | Open problems | Next step |
 |---|---|---|---|---|---|
-| hub | main | finished 05:34 with new pictures and recordings of all 20 samples; online version is the FIRST version | https://rohit-sharma-studio.vercel.app | hidden industrial page is shown only once industrial is live | deploy last |
+| hub | main | finished; FINAL version online since 25 Dec 09:17 | https://rohit-sharma-studio.vercel.app | none found on the home page | none |
 | realestate | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-realestate.vercel.app | city windows in the renders look blocky up close | none |
 | restaurant | crafted | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-restaurant.vercel.app | phone number wrap on /book/ at 390 not looked at again | none |
-| lawfirm | professional | finished, checked; first version online | https://rohit-lawfirm.vercel.app | no lawyer has read the text | deploy |
+| lawfirm | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-lawfirm.vercel.app | no lawyer has read the text | none |
 | garage | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-garage.vercel.app | key covers part of the G on its tag; 404 not walked by keyboard at 390 | none |
 | hotel | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-hotel.vercel.app | photographs come from different photographers | none |
 | jewellery | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-jewellery.vercel.app | 20 of 22 product pages have no accessibility score of their own | none |
 | travel | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-travel.vercel.app | /plan/ is plain; camp photographs are illustrative and say so | none |
 | interiors | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-interiors.vercel.app | first screen on phones crops out the window; 404 is plain | none |
 | portfolio | crafted | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-photo-portfolio.vercel.app | none found on the home page | none |
-| store | crafted | finished, checked; first version online | https://rohit-store.vercel.app | first screen on phones is a little crowded at the bottom | deploy |
-| gym | crafted | finished, checked; first version online | https://rohit-gym.vercel.app | faint picture edge behind the big plate | deploy |
-| cafe | crafted | finished, checked; first version online | https://rohit-cafe.vercel.app | none found on the home page after the patty photograph was rounded off (05:21) | deploy |
-| salon | crafted | finished, checked; first version online | https://rohit-salon.vercel.app | empty space around Who on phones | deploy |
-| weddings | crafted | finished, checked; first version online | https://rohit-weddings.vercel.app | empty colour under the courtyard on phones for part of the scroll | deploy |
-| company | professional | finished, checked; first version online | https://rohit-company.vercel.app | Services and Careers are mostly text | deploy |
-| clinic | professional | finished, checked; first version online | https://rohit-clinic.vercel.app | Ask button covers a line mid-scroll; "blood test report not responding" gets the 112 answer | deploy |
+| store | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-store.vercel.app | first screen on phones is a little crowded at the bottom | none |
+| gym | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-gym.vercel.app | faint picture edge behind the big plate | none |
+| cafe | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-cafe.vercel.app | none found on the home page after the patty photograph was rounded off (05:21) | none |
+| salon | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-salon.vercel.app | empty space around Who on phones | none |
+| weddings | crafted | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-weddings.vercel.app | empty colour under the courtyard on phones for part of the scroll | none |
+| company | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-company.vercel.app | Services and Careers are mostly text | none |
+| clinic | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-clinic.vercel.app | Ask button covers a line mid-scroll; "blood test report not responding" gets the 112 answer | none |
 | accountants | professional | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-accountants.vercel.app | paper-sheet text is 9 to 11 px at 390 | none |
-| school | professional | finished, checked; first version online | https://rohit-school.vercel.app | small lettering on the bus is soft; at 360x640 the notice covers the door | deploy |
-| saas | professional | finished, checked; first version online | https://rohit-saas.vercel.app | pricing, docs, start and 404 are tidy but plain | deploy |
-| industrial | professional | finished, checked; public address shows a placeholder | https://rohit-industrial.vercel.app | range table is plain at 1440 | first deployment |
+| school | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-school.vercel.app | small lettering on the bus is soft; at 360x640 the notice covers the door | none |
+| saas | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-saas.vercel.app | pricing, docs, start and 404 are tidy but plain | none |
+| industrial | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-industrial.vercel.app | range table is plain at 1440 | none |
 
 ## 25 Dec, 01:50 IST — owner's verdict and change of direction
 
@@ -94,3 +94,10 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 ## 25 Dec, 06:00 to 06:05 IST: nine samples public
 
 - `deploy-all.mjs --go` went through for nine samples, then the limit returned. Nine in 2 h 23 min after the last refusal suggests the allowance refills gradually (about four an hour), so the other 12 (store, gym, cafe, salon, weddings, company, clinic, lawfirm, school, saas, industrial, then hub) should fit from about 09:00. Same command again.
+
+## 25 Dec, 09:12 to 09:25 IST: everything public
+
+- The other 11 samples went online between 09:12 and 09:17, then the main site.
+- **The limit was misread before.** The refusal at 09:16 was for uploaded files (5000 a day, `api-upload-free`), not for deployments; the main site alone has about 850 files. `scripts/deploy.mjs` now uses `--archive=tgz`, which sends one packed file. The main site went through straight after that change.
+- Checked on the public addresses: all 21 home pages at 1366x768 and 390x844 (status 200, no console errors, no broken pictures, no sideways scrolling), all main-site pages, and every outside link on them (20 samples, rohit-sharma-ai.vercel.app, WhatsApp, GitHub, LinkedIn).
+- Not tested: real phones, Safari, Firefox, screen readers. Nothing pushed to GitHub.
