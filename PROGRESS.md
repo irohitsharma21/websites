@@ -108,3 +108,8 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 - "Starting out as a freelancer" is replaced by "concepts I designed and built myself". The assistant still says there is no client list yet when asked.
 - The last shop on the street is his own and leads to About and WhatsApp.
 - Fixed: on wide screens the caption and the arrows skipped the first two and last two shops.
+
+## 25 Dec: six services on the main site (owner's request)
+
+- Services are now: websites and online stores, mobile and web apps, chatbots and WhatsApp automation, voice agents, business automation and dashboards, care and support. New demos: an app booking landing on the owner's screen, and a monthly care checklist, both marked "Example".
+- The assistant answers for apps, stores, WhatsApp, automation and monthly care, and says there is no app among the samples yet.

@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
   siteName: 'Rohit Sharma',
   title: 'Rohit Sharma — websites, chatbots and voice agents for your business',
   description:
-    'I am an AI engineer in Noida who builds websites end to end and adds chatbots and voice agents to them. Open a finished sample for your kind of business.',
+    'I am an AI engineer in Noida. I build websites, online stores, apps, chatbots, voice agents and business automation. Open a finished sample for your kind of business.',
   url: SITE_URL,
   ogImageAlt: 'A market street at dusk where every shop is a sample website by Rohit Sharma',
   index: true,

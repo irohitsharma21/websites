@@ -3,15 +3,15 @@ import { chatSamples, mediaFor, samples, visibleCategories, waLink } from '@/con
 import { kb, kbOptions } from '@/content/kb'
 import { services } from '@/content/site'
 import { IconArrow } from '@/lib/icons'
-import { CallDemo, ChatDemo, FlowDemo, SiteDemo } from './Demos'
+import { AppDemo, CallDemo, CareDemo, ChatDemo, FlowDemo, SiteDemo } from './Demos'
 import s from './Services.module.css'
 
-const tones: Record<string, string> = { websites: 'night', chatbots: 'lamp', 'voice-agents': 'ember', 'end-to-end': 'green' }
+const tones: Record<string, string> = { websites: 'night', apps: 'blue', chatbots: 'lamp', 'voice-agents': 'ember', automation: 'green', care: 'paper' }
 
 export function Services() {
   const withSamples = new Set(visibleCategories.map((c) => c.id))
   // the laptop and the phone show real first screens of four very different samples
-  const shots = ['restaurant', 'gym', 'hotel', 'saas'].flatMap((slug) => {
+  const shots = ['restaurant', 'store', 'gym', 'hotel'].flatMap((slug) => {
     const x = samples.find((y) => y.slug === slug)
     const m = x && mediaFor(x)
     return x && m?.desktop ? [{ name: x.name, desk: { ...m.desktop, blur: '' }, phone: m.phone && { ...m.phone, blur: '' } }] : []
@@ -21,20 +21,13 @@ export function Services() {
       <div className="wrap">
         <header className={s.head}>
           <h2 id="services-h">What I build</h2>
-          <p className={s.lede}>Four things, on their own or together, all by one person.</p>
+          <p className={s.lede}>Six things, on their own or together, all by one person.</p>
         </header>
         <ul className={s.stack}>
           {services.map((sv, i) => (
             <li key={sv.id} className={s.panel} data-tone={tones[sv.id] ?? 'night'} style={{ ['--i' as string]: i }}>
               <div className={s.words}>
-                <h3 className={s.name}>{sv.title.startsWith('End-to-end') ? (
-                    <>
-                      <span className={s.keep}>End-to-end</span> builds
-                    </>
-                  ) : (
-                    sv.title
-                  )}
-                </h3>
+                <h3 className={s.name}>{sv.title}</h3>
                 <div className={s.lines}>
                   {sv.body.map((line) => (
                     <p key={line}>{line}</p>
@@ -69,8 +62,12 @@ export function Services() {
                   <ChatDemo kb={kb} options={kbOptions} whatsapp={waLink()} />
                 ) : sv.id === 'voice-agents' ? (
                   <CallDemo />
-                ) : (
+                ) : sv.id === 'apps' ? (
+                  <AppDemo />
+                ) : sv.id === 'automation' ? (
                   <FlowDemo />
+                ) : (
+                  <CareDemo />
                 )}
               </div>
             </li>

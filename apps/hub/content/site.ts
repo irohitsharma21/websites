@@ -16,21 +16,31 @@ export interface Service {
 export const services: Service[] = [
   {
     id: 'websites',
-    title: 'Websites',
+    title: 'Websites and online stores',
     body: [
-      'Designed and built by me, from the first sketch to the live site. No page builder.',
-      'Quick on a mid-range phone, because that is where your customers are.',
-      'You get the files and every login. The site is yours.',
+      'Designed and built by me, from the first sketch to the live site. Quick on a mid-range phone, because that is where your customers are.',
+      'Stores with a cart, UPI and card payments, and orders you can manage yourself. On Shopify, if you would rather run it there.',
+      'Domain, hosting, business email, Google Business profile and analytics set up. You get the files and every login.',
     ],
     goodFor: 'Shops, clinics, restaurants, hotels, schools, firms and factories.',
     category: 'websites',
   },
   {
-    id: 'chatbots',
-    title: 'Website chatbots',
+    id: 'apps',
+    title: 'Mobile and web apps',
     body: [
-      'An assistant that answers from your own menu, price list, timings and policies.',
-      'On the website or on WhatsApp, in Hindi or English, at any hour.',
+      'Simple Android and iPhone apps, built once for both.',
+      'Web apps that open in the browser: bookings, orders, stock, staff and customer records.',
+      'If a website that installs like an app would do the job for less, I will say so.',
+    ],
+    goodFor: 'Businesses whose customers come back, and teams that work from a phone.',
+  },
+  {
+    id: 'chatbots',
+    title: 'Chatbots and WhatsApp automation',
+    body: [
+      'An assistant that answers from your own menu, price list, timings and policies, in Hindi or English, at any hour.',
+      'On WhatsApp it can also take bookings, send order updates and remind people of appointments.',
       'When it does not know, it says so and hands over to a person.',
     ],
     goodFor: 'Clinics, hotels, coaching centres, online shops, property projects.',
@@ -48,13 +58,24 @@ export const services: Service[] = [
     category: 'voice-agents',
   },
   {
-    id: 'end-to-end',
-    title: 'End-to-end builds',
+    id: 'automation',
+    title: 'Business automation and\u00a0dashboards',
     body: [
-      'Domain, hosting, business email, booking, payments, Google Business profile and analytics, set up by one person.',
-      'I show you how to change your own prices and photos.',
+      'Leads, invoices, sheets and follow-ups that move on their own, so nobody copies and pastes.',
+      'AI added to the software you already use: search your documents, sum up calls, read bills and PDFs.',
+      'One screen that shows the day: enquiries, bookings, orders and payments.',
     ],
-    goodFor: 'Owners who want one person instead of four vendors.',
+    goodFor: 'Owners and small teams who run the day on WhatsApp and Excel.',
+  },
+  {
+    id: 'care',
+    title: 'Care and support',
+    body: [
+      'A monthly plan, if you want one: updates, backups and the small changes you send me on WhatsApp.',
+      'I read what the chatbot or voice agent has been saying, and correct it.',
+      'You talk to the person who built it.',
+    ],
+    goodFor: 'Anyone who would rather run the business than the website.',
   },
 ]
 

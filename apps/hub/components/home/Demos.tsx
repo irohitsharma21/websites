@@ -256,3 +256,93 @@ export function FlowDemo() {
     </figure>
   )
 }
+
+const slots = ['9:30', '10:15', '11:00', '4:30', '5:15', '6:00']
+const picked = 2
+const dayList = [
+  { time: '9:30', who: 'Asha', what: 'Haircut' },
+  { time: '10:15', who: 'Imran', what: 'Beard trim' },
+]
+
+/** An app on the customer's phone and the owner's screen beside it: a booking made on one lands on the other. */
+export function AppDemo() {
+  // 0 choosing a time, 1 time chosen, 2 booked on the phone, 3 on the owner's screen
+  const { ref, step } = useSteps<HTMLElement>(3, 1500, 4600)
+  return (
+    <figure className={s.app} ref={ref}>
+      <figcaption className="vh">Example: a customer picks 11:00 in the app, and the booking appears on the owner’s screen.</figcaption>
+      <div className={s.admin} aria-hidden="true">
+        <p className={s.adminTop}>
+          <strong>Today</strong>
+          <span>Example</span>
+        </p>
+        <p className={s.count}>
+          <b>{step >= 3 ? 3 : 2}</b> bookings
+        </p>
+        <ul className={s.rows}>
+          {dayList.map((r) => (
+            <li key={r.time}>
+              <b>{r.time}</b>
+              <span>{r.who}</span>
+              <span>{r.what}</span>
+            </li>
+          ))}
+          <li className={s.newRow} data-state={step >= 3 ? 'in' : 'out'}>
+            <b>11:00</b>
+            <span>Neha</span>
+            <span>Hair colour</span>
+          </li>
+        </ul>
+      </div>
+      <div className={s.phone} aria-hidden="true">
+        <span className={s.phoneBar} />
+        <p className={s.phoneTitle}>Hair colour</p>
+        <p className={s.phoneSub}>Pick a time</p>
+        <div className={s.slots}>
+          {slots.map((t, i) => (
+            <span key={t} data-on={(i === picked && step >= 1) || undefined} data-gone={i < picked || undefined}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <span className={s.book} data-on={step >= 2 || undefined}>
+          {step >= 2 ? 'Booked' : 'Book'}
+        </span>
+      </div>
+    </figure>
+  )
+}
+
+const chores = [
+  { what: 'Backup saved', when: 'Every week' },
+  { what: 'Updates installed', when: 'Every month' },
+  { what: 'Enquiry form tested', when: 'Every month' },
+  { what: 'Assistant’s answers read and corrected', when: 'Every month' },
+  { what: 'New prices put up', when: 'When you ask' },
+]
+
+/** A month of looking after a site, ticked off line by line. */
+export function CareDemo() {
+  const { ref, step } = useSteps<HTMLElement>(chores.length, 900, 4200, 1)
+  return (
+    <figure className={s.care} ref={ref}>
+      <figcaption className={s.careTop}>
+        <strong>This month</strong>
+        <span>Example</span>
+      </figcaption>
+      <ul className={s.chores}>
+        {chores.map((c, i) => (
+          <li key={c.what} data-on={step > i || undefined}>
+            <span className={s.tick} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" />
+              </svg>
+            </span>
+            <span className={s.choreWhat}>{c.what}</span>
+            <span className={s.choreWhen}>{c.when}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  )
+}
