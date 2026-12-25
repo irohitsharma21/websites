@@ -20,7 +20,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 
 | Site | Tier | Status | URL | Open problems | Next step |
 |---|---|---|---|---|---|
-| hub | main | finished; FINAL version online since 25 Dec 09:17 | https://rohit-sharma-studio.vercel.app | none found on the home page | none |
+| hub | main | finished; FINAL version online since 25 Dec 09:17 | https://studio.revoraa.online (the old https://rohit-sharma-studio.vercel.app still serves it) | none found on the home page | none |
 | realestate | cinematic | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-realestate.vercel.app | city windows in the renders look blocky up close | none |
 | restaurant | crafted | finished, checked; FINAL version online since 25 Dec 06:03 | https://rohit-restaurant.vercel.app | phone number wrap on /book/ at 390 not looked at again | none |
 | lawfirm | professional | finished, checked; FINAL version online since 25 Dec 09:16 | https://rohit-lawfirm.vercel.app | no lawyer has read the text | none |

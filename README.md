@@ -1,9 +1,9 @@
 # A street of sample websites
 
-The freelance showcase of Rohit Sharma, AI engineer in Noida. One main site, drawn as a street at dusk, and 20 sample
+The showcase of Revoraa, a studio in Noida led by Rohit Sharma, AI engineer. One main site, drawn as a street at dusk, and 20 sample
 websites for different kinds of business. Every sample business is fictional and says so on its own pages. The gym also has a working booking app (`/app/`).
 
-- Main site: https://rohit-sharma-studio.vercel.app (`apps/hub`)
+- Main site: https://studio.revoraa.online (`apps/hub`)
 - Samples: `apps/<slug>`, one Vercel project each. All addresses are in `packages/kit/data/sites.json`.
 - State of the work, open problems and next steps: `PROGRESS.md`. The brief: `PROMPT.md`. The visual bar: `docs/RAISE.md`.
 

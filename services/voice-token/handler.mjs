@@ -28,7 +28,7 @@ export function readConfig(env) {
     apiKey: (env.LIVEKIT_API_KEY || '').trim(),
     apiSecret: (env.LIVEKIT_API_SECRET || '').trim(),
     agentName: (env.LIVEKIT_AGENT_NAME || '').trim(),
-    origins: (env.VOICE_ALLOWED_ORIGINS || 'https://rohit-sharma-studio.vercel.app,http://localhost:4100')
+    origins: (env.VOICE_ALLOWED_ORIGINS || 'https://studio.revoraa.online,https://rohit-sharma-studio.vercel.app,http://localhost:4100')
       .split(',')
       .map((s) => s.trim().replace(/\/+$/, ''))
       .filter(Boolean),
