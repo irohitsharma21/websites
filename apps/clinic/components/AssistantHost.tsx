@@ -8,8 +8,41 @@ import s from './assistant.module.css'
 
 const AssistantPanel = dynamic(() => import('./AssistantPanel'), { ssr: false })
 
-const KEEP_CLEAR =
-  'main a[href], main button, main input, main select, main textarea, main summary, main label, main .num, footer a[href]'
+// Things a visitor aims at. A small one (a link, a button, a row) or any form field keeps the corner clear by its whole box.
+// A large tile or card does not: only the words on it do, so the button may rest on its picture.
+const CONTROLS = 'main a[href], main button, main summary, main input, main select, main textarea, footer a[href]'
+const FIELDS = 'input, select, textarea'
+const SMALL_W = 240
+const SMALL_H = 120
+
+interface Zone { left: number; top: number; right: number; bottom: number }
+const touches = (r: DOMRect, z: Zone) => r.width > 0 && r.height > 0 && r.right > z.left && r.left < z.right && r.bottom > z.top && r.top < z.bottom
+/** Drawn at all: not inside a closed <details>, not faded out, not hidden. */
+const seen = (el: Element | null) => !!el && (typeof el.checkVisibility !== 'function' || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
+
+/** Is a small control or a form field inside the zone? */
+function controlIn(z: Zone) {
+  for (const n of document.querySelectorAll(CONTROLS)) {
+    const r = n.getBoundingClientRect()
+    if (touches(r, z) && (r.width < SMALL_W || r.height < SMALL_H || n.matches(FIELDS)) && seen(n)) return true
+  }
+  return false
+}
+
+/** Is a line of writing inside the zone? Measured line by line, so a wide paragraph only counts where its words are. */
+function wordsIn(z: Zone) {
+  const range = document.createRange()
+  for (const root of document.querySelectorAll('main, footer')) {
+    if (!touches(root.getBoundingClientRect(), z)) continue
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.nodeValue?.trim()) continue
+      range.selectNodeContents(n)
+      if (Array.from(range.getClientRects()).some((r) => r.width > 1 && touches(r, z)) && seen(n.parentElement)) return true
+    }
+  }
+  return false
+}
 
 export function AssistantHost() {
   const [wanted, setWanted] = useState(false)
@@ -27,7 +60,7 @@ export function AssistantHost() {
   }, [])
 
   // The header has its own "Ask a question". The floating one appears once the header has scrolled away,
-  // and only while the corner it sits in is free: it never lies over a link, a button, a field or a fee.
+  // and only while the corner it sits in is free: it never lies over words, a small link or button, or a field.
   const [clear, setClear] = useState(false)
   const launch = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -37,15 +70,13 @@ export function AssistantHost() {
       const el = launch.current
       if (!el || window.scrollY <= 320 || !el.offsetWidth) return false
       const css = getComputedStyle(el)
-      const gap = 14
+      const gap = 6
       const right = document.documentElement.clientWidth - parseFloat(css.right) + gap
       const bottom = window.innerHeight - parseFloat(css.bottom) + gap
       const left = right - el.offsetWidth - gap * 2
       const top = bottom - el.offsetHeight - gap * 2
-      return !Array.from(document.querySelectorAll(KEEP_CLEAR)).some((n) => {
-        const r = n.getBoundingClientRect()
-        return r.width > 0 && r.height > 0 && r.right > left && r.left < right && r.bottom > top && r.top < bottom
-      })
+      const zone = { left, top, right, bottom }
+      return !controlIn(zone) && !wordsIn(zone)
     }
     // hide at once, come back only when the page has settled
     const check = () => {

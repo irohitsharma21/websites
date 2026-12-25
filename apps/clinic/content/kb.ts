@@ -104,7 +104,7 @@ const fixed: Entry[] = [
   {
     id: 'reports',
     label: l('Reports', 'रिपोर्ट'),
-    ask: ['when will i get my report', 'how do i collect reports', 'report kab milegi', 'can i get reports on whatsapp', 'test results'],
+    ask: ['when will i get my report', 'how do i collect reports', 'report kab milegi', 'can i get reports on whatsapp', 'test results', 'blood test report', 'blood report'],
     askHi: ['रिपोर्ट कब मिलेगी', 'रिपोर्ट कैसे मिलेगी', 'क्या रिपोर्ट व्हाट्सऐप पर मिल सकती है'],
     keywords: ['report', 'reports', 'results'],
     keywordsHi: ['रिपोर्ट'],
@@ -241,13 +241,27 @@ const fixed: Entry[] = [
     label: l('Front desk number', 'फ़्रंट डेस्क का नंबर'),
     ask: ['what is the phone number', 'how can i call the clinic', 'contact number', 'i want to talk to someone', 'phone number kya hai'],
     askHi: ['फ़ोन नंबर क्या है', 'क्लिनिक का नंबर', 'किसी से बात करनी है'],
-    keywords: ['phone', 'number', 'contact', 'call', 'helpline'],
+    keywords: ['phone', 'number', 'contact', 'call', 'helpline', 'reception', 'receptionist', 'desk'],
     keywordsHi: ['फ़ोन', 'फोन', 'नंबर', 'संपर्क'],
     answer: l(
       `The front desk number is ${clinic.phone}. It is answered ${clinic.deskHours.en}, Monday to Saturday, and 9 am – 1 pm on Sunday.`,
       `फ़्रंट डेस्क का नंबर ${clinic.phone} है। सोमवार से शनिवार ${clinic.deskHours.hi} और रविवार को सुबह 9 से दोपहर 1 बजे तक फ़ोन उठाया जाता है।`,
     ),
     next: ['timings', 'book'],
+  },
+  {
+    id: 'website',
+    label: l('Website not working', 'वेबसाइट नहीं चल रही'),
+    ask: ['website', 'website loading', 'page loading', 'app link'],
+    askHi: ['वेबसाइट', 'पेज', 'लिंक', 'ऐप'],
+    keywords: ['website', 'site', 'page', 'app', 'link', 'loading', 'internet'],
+    keywordsHi: ['वेबसाइट', 'साइट', 'पेज', 'लिंक', 'ऐप', 'एप', 'इंटरनेट'],
+    answer: l(
+      `Please check your internet connection and load the page again. If it still does not work, the front desk number is ${clinic.phone} (${clinic.deskHours.en}).`,
+      `अपना इंटरनेट देखें और पेज दोबारा खोलें। फिर भी न चले तो फ़्रंट डेस्क का नंबर ${clinic.phone} है (${clinic.deskHours.hi})।`,
+    ),
+    hg: `Apna internet check karein aur page dobara kholein. Phir bhi na chale to front desk ka number ${clinic.phone} hai (${clinic.deskHours.en}).`,
+    next: ['contact', 'reports', 'book'],
   },
 ]
 
@@ -341,7 +355,9 @@ const EMERGENCY_LATIN = [
   '(bleed|blood).{0,24}(heavy|heavily|badly|a lot|too much|wont stop|not stop|doesnt stop|non ?stop|everywhere)',
   '(vomit|cough|throw)\\w*( up)? blood|blood (in|while) (vomit|cough)',
   'faint(ed|ing|s)?\\b|passed out|passing out|blacked out|unconscious|collapsed|lost consciousness|unresponsive',
-  '(not|wont|isnt|doesnt|cant|stopped|no).{0,12}(respon|waking|wake up|moving)',
+  '(not|wont|isnt|arent|doesnt|didnt|hasnt|wasnt|cant|stopped|\\bno(?:body| one)?\\b).{0,12}(respon|repond|respnd|respod|waking|wake up|moving)',
+  '(respon\\w*|react\\w*)( (hi|bhi|koi))? (nah?i|nhi|nai) (de|di|kar|ho|aa|d)|aa?nkh\\w* (hi |bhi )?(nah?i|nhi|nai) khol|(uth|jaag|jag) (hi |bhi )?(nah?i|nhi|nai) rah',
+  '\\b(papa|pita\\w*|mummy|maa|mata\\w*|dada|dadi|nana|nani|pati|patni|bhai|behe?n|uncle|aunty|mareez|mariz|patient|wo|woh|vo|voh|koi)\\b.{0,24}(jawab|respon\\w*|hil|harkat).{0,8}(nah?i|nhi|nai) (de|di|rah|kar)',
   'stroke|paralys|(face|mouth).{0,12}(droop|twist|crooked)|slurr|(one side|arm|face).{0,20}(numb|weak)',
   'poison|overdose|swallow.{0,24}(bleach|acid|phenyl|battery|coin|tablets|pills|kerosene)|snake ?bit|bitten by a snake',
   'seizure|convuls|(having|had|got|getting|has) fits|suicid|kill (my|him|her)self|electric shock|serious accident|severe burn',
@@ -376,6 +392,7 @@ const EMERGENCY_HI = [
   '(एक्सीडेंट|ऐक्सिडेंट|दुर्घटना) (हो|हुआ|हुई|मे)|डूब (ग|रह)|(जल|झुलस) (गय|गई|चुक)|आग लग',
   '(सिर|सर) (मे|पर) .{0,10}चोट|(जीभ|होंठ|चेहर).{0,14}सूज|(नीला|नीली) (पड|हो)|चक्कर.{0,20}गिर|(छत|सीढी|सीढियो) से .{0,8}गिर|गिर (गय|गई|गए|पड).{0,40}नही',
   '(प्रसव|लेबर|डिलीवरी) (का |की )?(दर्द|पीडा|पेन)|(गर्भवती|प्रेगनेंट|प्रेग्नेंट|गर्भ).{0,40}(खून|ब्लीडिंग)|पानी की थैली',
+  '(जवाब|रिस्पॉन्स|रेस्पॉन्स|रिस्पॉन्ड|रेस्पॉन्ड|रिएक्ट)( (भी|ही))? नही (दे|कर)|(उठ|हिल|जाग)( (भी|ही))? नही रह|आंख\\S* (भी |ही )?नही खोल',
   'मरना चाह|जान दे|खुदकुशी|मर (रहा|रही|जाए)|झटके आ',
 ]
 const EMERGENCY_RE = new RegExp([...EMERGENCY_LATIN, ...EMERGENCY_HI].join('|'))
@@ -390,10 +407,55 @@ const plain = (q: string) =>
     .replace(/[^a-z0-9\u0900-\u097f]+/g, ' ')
     .trim()
 
+/**
+ * "Not responding" is said of a patient and of a phone. It is taken as a phone, a report or a website only when that thing
+ * is named right beside the words and no person is mentioned anywhere in the question. Anything less certain stays an emergency.
+ */
+const NAHI = '(?:nah?i|nhi|nai)'
+const ANSWER = '(?:respon|repond|respnd|respod|reply|replie|answer|pick|mov)[a-z]*'
+const NOT = '(?:not|wont|isnt|arent|doesnt|dont|didnt|hasnt|havent|wasnt|cant|cannot|never|stopped|no)'
+const PAPER =
+  '(?:reports?|results?|website|web ?site|web ?page|site|page|app|application|link|form|portal|internet|wifi|net|chat ?bot|chat|assistant|button|screen|calendar|whats ?app|emails?|mails?|messages?|msg)'
+const LINE = '(?:phones?|telephone|mobile|call(?:s|ed)?|numbers?|helpline|landline|front ?desk|desk|reception|receptionist|clinic|counter|staff|lab)'
+const BETWEEN =
+  '(?: (?:is|are|was|were|has|have|been|still|just|also|again|at|all|now|today|yesterday|since|morning|twice|times|\\d+|many|number|section|page|online|here|your|the|this|there|hai|hain|bhi|abhi|kuch|koi|mein|me|mai|par|pe|pr|se|ka|ki|ke|to|toh))*'
+const OWN = '(?:(?:the|your|this|my|our|clinic|front|blood|test|lab|x ray) )*'
+const thingRules = (thing: string) =>
+  new RegExp(
+    [
+      `\\b${thing}${BETWEEN} ${NOT}(?: (?:been|even|yet|at|all|properly))* ${ANSWER}`,
+      `\\b${thing}${BETWEEN} (?:unresponsive|(?:respon|reply|jawab|uth|khul|hil|chal)[a-z]*(?: (?:hi|bhi|koi))? ${NAHI})`,
+      `\\bno (?:response|reply|answer)(?: yet)? (?:from|on|at|by|to|about|for|regarding) ${OWN}${thing}\\b`,
+      `\\b(?:nobody|no one|noone)(?: (?:is|was|has))* ${ANSWER}(?: up)?(?: (?:to|on|at|from|any))* ${OWN}${thing}\\b`,
+      `\\b(?:nobody|no one|noone) (?:at|on|from) ${OWN}${thing}(?: (?:is|was|has))* ${ANSWER}`,
+    ].join('|'),
+    'g',
+  )
+const PAPER_RE = thingRules(PAPER)
+const LINE_RE = thingRules(LINE)
+const THING_HI =
+  /(रिपोर्ट|वेबसाइट|साइट|पेज|ऐप|एप|लिंक|फॉर्म|वॉट्सऐप|व्हाट्सऐप|व्हाट्सएप|फोन|कॉल|नंबर|क्लिनिक|रिसेप्शन|डेस्क|काउंटर)( (पर|से|का|की|के|मे|कोई|भी|अभी|तक|तो|ही))* (जवाब|रिस्पॉन्स|रेस्पॉन्स|रिस्पॉन्ड|रेस्पॉन्ड|उठ|खुल|चल|हिल)( (भी|ही))? नही/g
+const PERSON_RE =
+  /\b(he|she|him|his|her|hes|shes|they|them|theyre|their|someone|somebody|person|people|patients?|mareez|mariz|marij|rogi|man|woman|lady|boy|girl|guy|uncle|aunty|auntie|chacha|chachi|mama|mami|nana|nani|dada|dadi|fathers?|dads?|daddy|papas?|pita\w*|mothers?|moms?|mums?|mummys?|maa|mata\w*|parents?|husbands?|wife|wifes|pati|patni|sons?|daughters?|beta|beti|bete|child|childs|children|kids?|babys?|babies|infant|newborn|toddler|bacch?\w*|bachh?\w*|bachch\w*|shishu|brothers?|sisters?|bhai\w*|behe?n|behan|didi|friends?|dost|neighbou?rs?|grand\w+|wo|woh|vo|voh|un(ko|ka|ki|ke|hone)|us(ko|ka|ki|ke|ne)|body|eyes?|hands?|legs?|arms?|pulse|haath)\b|(^| )(वह|वो|वे|उन\S*|उस\S*|मरीज|रोगी|आदमी|औरत|पापा|पिता\S*|मम्मी|मां|माता\S*|पति|पत्नी|बेटा|बेटी|बेटे|बच्चा|बच्ची|बच्चे|बेबी|शिशु|भाई|बहन|दादा|दादी|नाना|नानी|चाचा|चाची|दोस्त)(?= |$)/
+/** "My father's report", "papa ki report": the person only owns the paper. "Can someone help": nobody is ill. */
+const OWNER_RE =
+  /\b((my|our) )?(his|her|their|fathers|dads|mothers|moms|mums|mummys|husbands|wifes|sons|daughters|childs|babys|brothers|sisters|patients|uski|unki|(papa|pitaji|mummy|maa|pati|patni|bete|beti|bacche|bachhe|bachche|dadi|dada|nani|nana|bhai|mareez) ki) (?=((blood|lab|test|x ray|xray|sugar|thyroid|urine) )*(reports?|results?)\b)|\b(can|could|will|would|please) (someone|somebody|anyone)\b/g
+/** "In the clinic not responding", "after the report not responding": the thing is only where or when it happened. */
+const PLACE_RE = new RegExp(
+  `\\b(?:in|at|on|inside|outside|near) ${OWN}${LINE}${BETWEEN} (?:${NOT}|unrespon|respon)|\\b(?:after|during) ${OWN}(?:${PAPER}|${LINE})${BETWEEN} (?:${NOT}|unrespon|respon)`,
+)
+
+function withoutThings(p: string) {
+  const q = p.replace(OWNER_RE, ' ').replace(/ +/g, ' ')
+  if (PERSON_RE.test(q)) return p
+  const lines = q.replace(PAPER_RE, ' ').replace(THING_HI, ' ')
+  return PLACE_RE.test(q) ? p : lines.replace(LINE_RE, ' ')
+}
+
 export function isEmergency(q: string) {
   // physiotherapy after a stroke that is over is an ordinary question
-  const p = plain(q)
-    .replace(/(blood|khoo?n|खून|ब्लड) (ki |ka |की |का )?(test|report|sample|jaa?nch|जांच|टेस्ट|रिपोर्ट)\S*|(phone|desk|website|site|page|nobody|call) (\w+ ){0,2}not respond\w*/g, ' ')
+  const p = withoutThings(plain(q))
+    .replace(/(blood|khoo?n|खून|ब्लड) (ki |ka |की |का )?(test|report|sample|jaa?nch|जांच|टेस्ट|रिपोर्ट)\S*/g, ' ')
     .replace(/(exercise|physio\w*|therapy|rehab\w*|recovery) (for |after |from |post )?(a |an |my |his |her )?(old )?(stroke|paralysis)|(after|post) (a |an |my |his |her )?stroke (exercise|physio\w*|therapy|rehab\w*|recovery)|(लकवे|लकवा|स्ट्रोक) के बाद (की )?(कसरत|फिजियो\S*)/g, ' ')
   return EMERGENCY_RE.test(p)
 }
