@@ -249,6 +249,13 @@
     grid-row: 1 / span 3;
   }
 }
+/* Small laptops: the wide tile's picture gives way so its name (General medicine) keeps whole words. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .tile:first-child:not([open]) .art {
+    width: clamp(11rem, 24vw, 17rem);
+    margin-right: clamp(0.4rem, 2.2vw, 3.4rem);
+  }
+}
 /* tiles arrive one after another */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
