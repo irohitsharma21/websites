@@ -9,7 +9,8 @@ import s from '@/components/demos/voice/voice.module.css'
 export const metadata: Metadata = {
   title: 'Hear a voice agent take a call',
   description:
-    'Press play and hear a voice agent answer the phone for a made-up restaurant: it takes a table booking in English or Hinglish, and passes the caller to a person when it does not know. A scripted demo read by your browser.',
+    'Press play and hear a voice agent answer the phone for a made-up restaurant: it takes a table booking in English or Hinglish, and passes the caller to a person when it does not know. A scripted demo read by your browser' +
+    (liveAvailable ? ', and a live call you can make yourself.' : '.'),
   alternates: { canonical: '/demos/voice/' },
 }
 

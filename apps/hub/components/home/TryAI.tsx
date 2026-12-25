@@ -18,7 +18,7 @@ export function TryAI() {
           <h2 id="try-h">
             Try the AI <span>yourself</span>
           </h2>
-          <p className={s.note}>Four demos you can use right now. The businesses are made up, and each demo runs in your browser from fixed content: no AI model is called, and nothing is sent anywhere unless you press send yourself.</p>
+          <p className={s.note}>Four demos you can use right now. The businesses are made up. They run in your browser from fixed content and send nothing unless you press send. The one exception is the live call on the voice page: that is a real AI model.</p>
         </header>
         <ul className={s.cards}>
           {demos.map((d, i) => (
