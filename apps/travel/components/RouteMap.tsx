@@ -8,7 +8,8 @@ import { CAMP_I, R, RELIEF, RELIEF_LINE, STOPS } from '../content/hampta'
 import s from './RouteMap.module.css'
 
 const relief = (images as unknown as Record<string, ImgEntry>)['relief']
-const POS = ['b', 't', 't', 'b', 'r', 'r']
+// Which side of its camp each label sits on, chosen so none covers the line, another camp or the frame edge.
+const POS = ['b', 'tl', 'bl', 'b', 'l', 't']
 
 export function RouteMap() {
   const ref = useRef<HTMLElement>(null)
@@ -24,11 +25,15 @@ export function RouteMap() {
             <circle key={i} cx={R.reliefUV[ci][0] * RELIEF.w} cy={R.reliefUV[ci][1] * RELIEF.h} r="10" className={s.dot} style={{ transitionDelay: `${0.25 + (R.camps[i].km / R.totalKm) * 1.5}s` }} />
           ))}
         </svg>
-        {CAMP_I.map((ci, i) => (
-          <span key={i} className={s.tag} data-pos={POS[i]} style={{ left: `${R.reliefUV[ci][0] * 100}%`, top: `${R.reliefUV[ci][1] * 100}%`, transitionDelay: `${0.35 + (R.camps[i].km / R.totalKm) * 1.5}s` }}>
-            {STOPS[i].name} <em className="num">{groupIN(STOPS[i].alt)}</em>
-          </span>
-        ))}
+        {CAMP_I.map((ci, i) => {
+          // the last word of a long name is its own piece, so the name can stand on two lines on a small map
+          const name = STOPS[i].name, cut = name.lastIndexOf(' ')
+          return (
+            <span key={i} className={s.tag} data-pos={POS[i]} style={{ left: `${R.reliefUV[ci][0] * 100}%`, top: `${R.reliefUV[ci][1] * 100}%`, transitionDelay: `${0.35 + (R.camps[i].km / R.totalKm) * 1.5}s` }}>
+              {cut < 0 ? name : <>{name.slice(0, cut)} <span className={s.last}>{name.slice(cut + 1)}</span></>} <em className="num">{groupIN(STOPS[i].alt)}</em>
+            </span>
+          )
+        })}
       </div>
       <figcaption className={s.cap}>
         The ground is drawn from open elevation data; the line is the walking route between the real camps. North is up. Kullu is the green side, Lahaul the brown.

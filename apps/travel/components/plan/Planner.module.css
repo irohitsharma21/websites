@@ -118,7 +118,7 @@
 .day { display: grid; grid-template-columns: minmax(0, 1fr) 8px; column-gap: 14px; padding: 16px 0 18px; border-bottom: 1px solid var(--line); animation: rise 0.55s var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
 .dayN { grid-column: 1 / -1; font-weight: 700; font-size: 14.5px; color: var(--glacier); margin-bottom: 4px; }
 .dayTitle { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
-.addedTag { display: inline-block; margin-left: 10px; padding: 2px 7px 3px; border: 1px solid var(--line-2); border-radius: 2px; font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); vertical-align: 2px; }
+.addedTag { display: inline-block; margin-left: 10px; padding: 2px 7px 3px; border: 1px solid var(--line-2); border-radius: 2px; font-size: 13px; line-height: 1.1; font-weight: 500; letter-spacing: 0; color: var(--ink-2); vertical-align: 2px; }
 .dayMeta { margin-top: 5px; font-size: 14.5px; color: var(--ink-2); }
 .dayNote { margin-top: 7px; font-size: 15.5px; color: var(--ink-2); max-width: 60ch; }
 .day[data-kind='road'] .dayTitle, .day[data-kind='rest'] .dayTitle { font-weight: 500; }
