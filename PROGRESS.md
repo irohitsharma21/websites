@@ -14,13 +14,13 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 - [x] All 20 samples built (6 upgraded ones are live, see the table)
 - [x] Cross-site review: `.shots/all-21-first-screens.jpg`
 - [ ] Deploy the rest: `node scripts/deploy-all.mjs --go` once Vercel accepts deployments again (about 03:00 IST, 26 Dec)
-- [x] Speed and frame-rate tests on the finished builds (school and realestate still to do)
+- [x] Speed and frame-rate tests on the finished builds of all 21
 
 ## Sites
 
 | Site | Tier | Status | URL | Open problems | Next step |
 |---|---|---|---|---|---|
-| hub | main | finished 04:39, checked at 390 and 1440 by the lead; new sample pictures and clips being made; online version is the FIRST version | https://rohit-sharma-studio.vercel.app | one 83 ms frame at 1440; hidden industrial page not checked | rebuild with new pictures, deploy last |
+| hub | main | finished 05:34 with new pictures and recordings of all 20 samples; online version is the FIRST version | https://rohit-sharma-studio.vercel.app | hidden industrial page is shown only once industrial is live | deploy last |
 | realestate | cinematic | finished, checked, six pages at four widths; an older version with the plain tower is online | https://rohit-realestate.vercel.app | city windows in the renders look blocky up close | deploy |
 | restaurant | crafted | finished, checked; older version online | https://rohit-restaurant.vercel.app | phone number wrap on /book/ at 390 not looked at again | deploy |
 | lawfirm | professional | finished, checked; first version online | https://rohit-lawfirm.vercel.app | no lawyer has read the text | deploy |
@@ -38,7 +38,7 @@ URLs live in `packages/kit/data/sites.json` (written by `scripts/deploy.mjs`).
 | company | professional | finished, checked; first version online | https://rohit-company.vercel.app | Services and Careers are mostly text | deploy |
 | clinic | professional | finished, checked; first version online | https://rohit-clinic.vercel.app | Ask button covers a line mid-scroll; "blood test report not responding" gets the 112 answer | deploy |
 | accountants | professional | finished, checked; older version online WITH the calculator mistakes | https://rohit-accountants.vercel.app | paper-sheet text is 9 to 11 px at 390 | deploy FIRST |
-| school | professional | built and ready on disk 03:29 IST, reviewed, waits for Vercel's limit | https://rohit-school.vercel.app | flat drawing style, the plainest of the set; admissions card covers the school door at 768 | deploy, then richer drawing |
+| school | professional | finished, checked; first version online | https://rohit-school.vercel.app | small lettering on the bus is soft; at 360x640 the notice covers the door | deploy |
 | saas | professional | finished, checked; first version online | https://rohit-saas.vercel.app | pricing, docs, start and 404 are tidy but plain | deploy |
 | industrial | professional | finished, checked; public address shows a placeholder | https://rohit-industrial.vercel.app | range table is plain at 1440 | first deployment |
 
@@ -80,3 +80,13 @@ Claude Code restarted somewhere between 02:27 and 02:57 and stopped every builde
 - `--clock 10:40` on `scripts/capture.mjs` and `scripts/record.mjs` pictures a sample in opening hours; several samples follow the time of day.
 - Never tested: real phones, Safari, Firefox, screen readers.
 - Local commits are NOT pushed on purpose (see DO NOT PUSH above).
+
+## 25 Dec, 05:25 to 06:00 IST: laptop screens and last checks
+
+- First screens looked at on 1280x720, 1366x768, 1024x768 and 1536x730. Text or buttons collided or fell below the screen on nine sites; all fixed with rules for short or narrow laptops, so 1440x900 and phones are unchanged.
+- School finished: a 3D campus, a day in four lights, rendered objects on the cards.
+- 606 page views (every site, 360 to 1920 wide, long catalogues sampled): no console errors. Three layout faults found and fixed: company's job list at tablet widths, the valve catalogue at 1024, the photographer's header at 360. Gym and school timetable pages measure a few pixels wide for the first second while letters slide in; the page cannot be scrolled sideways.
+- Cafe: small text was too faint for a few minutes at dawn and dusk; now passes at every hour, on both pages.
+- Home pages, phone setting, quiet machine: Lighthouse performance 99 or 100 (restaurant gave 90 once, 100 on the rerun), accessibility 100, best practices 100. Samples score 63 to 66 on SEO because they are kept out of search on purpose; the main site scores 100.
+- Scrolling about 60 frames a second at 1440 and on the slowed phone setting on all sites measured this round (ten).
+- Not checked: real phones, Safari, Firefox, screen readers.
