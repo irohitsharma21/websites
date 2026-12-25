@@ -37,18 +37,6 @@ export function About() {
             ))}
           </ul>
           <p className={s.honest}>{about.honest}</p>
-          <ul className={s.record}>
-            {owner.achievements.map((a) => (
-              <li key={a.title} className={s.item}>
-                <strong>{a.title}</strong>
-                <span>{a.detail}</span>
-              </li>
-            ))}
-            <li className={s.item}>
-              <strong>B.Tech</strong>
-              <span>{owner.education.replace(/^B\.Tech,\s*/, '').replace(' — ', ', ')}. Expected August 2027.</span>
-            </li>
-          </ul>
           <ul className={s.links}>
             {links.map((l) => (
               <li key={l.href}>

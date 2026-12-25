@@ -27,11 +27,4 @@ export const owner = {
     'Built low-latency pipelines that join LLMs, speech-to-text, text-to-speech, tool calling and business workflows.',
     'Deploys, monitors and maintains production AI services on AWS and GCP.',
   ],
-  /** Achievements listed on the site. */
-  achievements: [
-    { year: '2026', title: 'ICACIS 2026', detail: 'Paper accepted: “Stereo-Aware Multi-Modal Ambulance Detection System”' },
-    { year: '2026', title: 'StarForge 2026', detail: 'Hackathon winner, with a team (E-Cell, JSSATEN Noida)' },
-    { year: '2026', title: 'GATE 2026', detail: 'Qualified, Computer Science and Information Technology' },
-  ],
-  education: 'B.Tech, Computer Science and Engineering — JSS Academy of Technical Education, Noida',
 } as const
