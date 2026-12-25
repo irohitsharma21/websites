@@ -1,10 +1,16 @@
 'use client'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
+import Scoot, { Road } from './Scoot'
+import type { TradeId } from './toys'
 import s from './StartForm.module.css'
 
 const TRADES = ['Dairy', 'Water cans', 'Gas cylinders', 'Kirana', 'Pharmacy', 'Laundry', 'Something else']
 
+const LOAD: Record<string, TradeId> = { Dairy: 'dairy', 'Water cans': 'water', 'Gas cylinders': 'gas', Kirana: 'kirana', Pharmacy: 'pharmacy', Laundry: 'laundry' }
+
+/** The form paints the shop: its name goes on the board, its trade on the scooters, its riders on the road. */
 export default function StartForm() {
   const f = useDemoForm({
     initial: { shop: '', name: '', phone: '', trade: '', riders: '1' },
@@ -15,8 +21,12 @@ export default function StartForm() {
       trade: rules.required('Choose the closest one'),
     },
   })
-  if (f.status === 'success') {
-    return (
+  const done = f.status === 'success'
+  const name = f.values.shop.trim().slice(0, 26)
+  const board = name || 'Your shop'
+  const load = LOAD[f.values.trade] ?? 'dairy'
+  const count = Math.min(5, parseInt(f.values.riders, 10) || 5)
+  const thanks = (
       <div className={s.done} role="status">
         <h2>That is where the demo ends.</h2>
         <p>
@@ -31,15 +41,14 @@ export default function StartForm() {
           </button>
         </div>
       </div>
-    )
-  }
+  )
   const err = (k: 'shop' | 'name' | 'phone' | 'trade') =>
     f.errors[k] ? (
       <p id={`s-${k}-error`} className={s.error}>
         {f.errors[k]}
       </p>
     ) : null
-  return (
+  const form = (
     <form ref={f.formRef} onSubmit={f.submit} noValidate className={s.form}>
       <div className={s.fieldRow}>
         <label htmlFor="s-shop">Shop or business name</label>
@@ -86,5 +95,25 @@ export default function StartForm() {
       </button>
       <p className={s.demo}>This is a demo form. Nothing you type is sent or stored, and no account is made.</p>
     </form>
+  )
+  return (
+    <div data-wall="lime" className={s.hero}>
+      <div className={`wrap ${s.grid}`}>
+        <h1>Plan tomorrow’s round tonight.</h1>
+        <div className={s.shop} aria-hidden="true">
+          <img src="/img/shop.webp" width={1200} height={1147} alt="" fetchPriority="high" />
+          <p className={s.board} style={{ '--len': Math.max(5, board.length) } as CSSProperties}>
+            <span key={name ? 'named' : 'blank'}>{board}</span>
+          </p>
+        </div>
+        <div className={s.riders} style={{ '--n': count } as CSSProperties} aria-hidden="true">
+          {Array.from({ length: count }, (_, i) => (
+            <Scoot key={`${load}-${i}`} load={load} className={done ? s.off : s.in} style={{ '--i': i } as CSSProperties} />
+          ))}
+        </div>
+        <div className={s.panel}>{done ? thanks : form}</div>
+      </div>
+      <Road className={s.road} />
+    </div>
   )
 }

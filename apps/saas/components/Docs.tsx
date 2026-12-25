@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { SECTIONS, sectionText } from '@/content/docs'
 import s from './Docs.module.css'
 
@@ -28,10 +28,37 @@ export default function Docs() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // the parts are stops on a round: the rider stands at the one being read
+  const [at, setAt] = useState(0)
+  useEffect(() => {
+    let raf = 0
+    const read = () => {
+      raf = 0
+      let i = 0
+      found.forEach(({ sec }, k) => {
+        const el = document.getElementById(sec.id)
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) i = k
+      })
+      if (window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 320 && found.length) i = found.length - 1
+      setAt(i)
+    }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(read)
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', on)
+    }
+  }, [found])
+
   return (
-    <div className={`wrap ${s.page}`}>
-      <header className={s.head}>
+    <>
+      <header data-wall="lime" className={s.head}>
         <h1>Docs</h1>
+        <img className={s.town} src="/img/og-town.webp" alt="" fetchPriority="high" />
+        <div className={`wrap ${s.find}`}>
         <p>Everything about planning a round with Pheri, on one page. Search it, or jump to a part.</p>
         <div className={s.search} role="search">
           <label htmlFor="docs-q" className="vh">
@@ -66,14 +93,19 @@ export default function Docs() {
         <p id="docs-count" className={s.count} role="status" aria-live="polite">
           {tokens.length ? (found.length ? `${found.length} of ${SECTIONS.length} parts mention “${q.trim()}”.` : `Nothing in the docs mentions “${q.trim()}”.`) : `${SECTIONS.length} parts. Press / to search.`}
         </p>
+        </div>
       </header>
 
-      <div className={s.body}>
+      <div className={`wrap ${s.body}`}>
         <nav className={s.toc} aria-label="On this page">
-          <ul>
-            {found.map(({ sec }) => (
+          <ul style={{ '--at': at, '--of': Math.max(1, found.length - 1) } as CSSProperties}>
+            {found.length > 0 && <li className={s.bike} aria-hidden="true"><img src="/img/go-top.webp" width={300} height={150} alt="" /></li>}
+            {found.map(({ sec }, i) => (
               <li key={sec.id}>
-                <a href={`#${sec.id}`}>{sec.title}</a>
+                <a href={`#${sec.id}`} className={i <= at ? s.past : undefined} aria-current={i === at ? 'location' : undefined}>
+                  <i aria-hidden="true" />
+                  {sec.title}
+                </a>
               </li>
             ))}
           </ul>
@@ -155,6 +187,6 @@ export default function Docs() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   )
 }

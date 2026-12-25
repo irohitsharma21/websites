@@ -2,12 +2,16 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { bands, jobCities, jobFunctions, jobs } from '@/content/jobs'
+import { cities } from '@/content/network'
 import Arrow from './Arrow'
 import ui from './ui.module.css'
 import s from './JobBoard.module.css'
 
 const empty = { fn: '', city: '', band: '' }
 type Filters = typeof empty
+
+// The openings are set out along the road, north to south, the way the trucks run.
+const stops = cities.filter((c) => jobCities.includes(c.name)).sort((a, b) => b.lat - a.lat)
 
 export default function JobBoard() {
   const [f, setF] = useState<Filters>(empty)
@@ -74,21 +78,37 @@ export default function JobBoard() {
       </p>
 
       {list.length ? (
-        <ul className={s.list}>
-          {list.map((j) => (
-            <li key={j.slug}>
-              <Link href={`/careers/${j.slug}/`}>
-                <span className={s.title}>{j.title}</span>
-                <span className={s.sum}>{j.summary}</span>
-                <span className={s.meta}>{j.fn}</span>
-                <span className={s.meta}>{j.city}</span>
-                <span className={s.meta}>{j.band}</span>
-                <span className={s.posted}>Posted {j.posted}</span>
-                <Arrow size={18} />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ol className={s.road}>
+          {stops
+            .map((c) => ({ c, here: list.filter((j) => j.city === c.name) }))
+            .filter((x) => x.here.length > 0)
+            .map(({ c, here }) => (
+              <li key={c.id} className={s.stop}>
+                <div className={s.place}>
+                  <h2>{c.name}</h2>
+                  <p>
+                    {here.length === 1 ? '1 opening' : `${here.length} openings`}
+                    {c.hub ? '. We run a hub here.' : ''}
+                  </p>
+                </div>
+                <ul className={s.list}>
+                  {here.map((j) => (
+                    <li key={j.slug}>
+                      <Link href={`/careers/${j.slug}/`}>
+                        <span className={s.title}>{j.title}</span>
+                        <span className={s.sum}>{j.summary}</span>
+                        <span className={s.meta}>
+                          <span>{j.fn}</span> <span>{j.band}</span> <span>{j.ctc}</span>
+                        </span>
+                        <span className={s.posted}>Posted {j.posted}</span>
+                        <Arrow size={22} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+        </ol>
       ) : (
         <div className={s.none}>
           <h2 className={ui.h3}>No openings match all three filters.</h2>

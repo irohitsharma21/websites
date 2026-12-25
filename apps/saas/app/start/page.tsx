@@ -9,9 +9,9 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div className={`wrap ${s.page}`}>
-      <div>
-        <h1>Plan tomorrow’s round tonight.</h1>
+    <>
+      <StartForm />
+      <div className={`wrap ${s.after}`}>
         <p className={s.lede}>One rider and 25 stops a round are free, with no card and no UPI mandate. Four things to fill in; the rest you set up inside.</p>
         <ol className={s.next}>
           <li>
@@ -28,9 +28,6 @@ export default function Page() {
           </li>
         </ol>
       </div>
-      <div className={s.panel}>
-        <StartForm />
-      </div>
-    </div>
+    </>
   )
 }

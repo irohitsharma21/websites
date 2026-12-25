@@ -1,0 +1,43 @@
+/* A wall of mint, the title set behind the truck, and the four services lettered on its side in turn. */
+.top { --side: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); position: relative; overflow: hidden; background: var(--green); color: var(--amber-ink); }
+.title { padding: clamp(36px, 3.4vw, 60px) var(--side) 0; margin-left: -0.05em; font-size: 21vw; font-weight: 800; letter-spacing: -0.065em; line-height: 0.82; }
+.title span { display: block; }
+.stage { position: relative; z-index: 1; margin-top: 3vw; }
+.truck { position: relative; width: 98vw; aspect-ratio: 1800 / 801; margin-inline: auto; animation: in 1.9s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+.truck picture img { width: 100%; height: 100%; }
+@keyframes in { from { transform: translate3d(-125%, 0, 0); } }
+.side { position: absolute; left: 3.6%; top: 7.5%; width: 67%; height: 55%; display: grid; align-content: center; gap: 0.02em; container-type: size; }
+.side b { display: block; overflow: hidden; font-family: var(--display); font-weight: 800; font-size: min(52cqh, calc(100cqw / (var(--n) * 0.66))); line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; color: #f3faf6; animation: letter 0.55s var(--ease) both; }
+.side .second { color: var(--amber); animation-delay: 0.08s; }
+@keyframes letter { from { clip-path: inset(0 100% 0 0); transform: translateX(-0.2em); } to { clip-path: inset(0 -5% 0 0); transform: none; } }
+.door { position: absolute; left: 82.6%; top: 52.6%; width: 3.6%; }
+.door svg { width: 100%; height: auto; }
+.rim { position: absolute; width: 7.38%; height: auto; bottom: 5.62%; animation: roll 1.9s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+/* 125% of the truck's length over a wheel 1/8.4 of it wide: 3.34 turns */
+@keyframes roll { from { transform: rotate(-1203deg); } }
+.front { left: 83.45%; }
+.rear { left: 14.76%; }
+.road { position: relative; margin-top: -3.4vw; padding: calc(3.4vw + 30px) 0 clamp(36px, 4vw, 64px); background: var(--paper); color: var(--ink); }
+.road::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: #1d4538; }
+.road::after { content: ''; position: absolute; left: -84px; right: 0; top: calc(3.4vw + 10px); height: 4px; background: repeating-linear-gradient(90deg, rgba(234, 242, 238, 0.5) 0 44px, transparent 44px 84px); animation: dash 1.9s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+@keyframes dash { from { transform: translateX(84px); } }
+.index { display: grid; }
+.index a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--line); font-family: var(--display); font-weight: 700; font-size: 1.625rem; letter-spacing: -0.025em; line-height: 1.1; text-decoration: none; transition: color 0.25s var(--ease), box-shadow 0.35s var(--ease); }
+.index svg { flex: none; transform: rotate(90deg); transition: transform 0.3s var(--ease); }
+.index a[data-on] { color: var(--amber); box-shadow: inset 0 -4px 0 var(--amber); }
+@media (hover: hover) { .index a:hover { color: var(--amber); } .index a:hover svg { transform: rotate(90deg) translateX(5px); } }
+.lede { margin-top: 24px; max-width: 46em; color: var(--ink-2); font-size: 1.125rem; }
+@media (min-width: 640px) {
+  .title { font-size: min(16.6vw, 15.8rem); white-space: nowrap; }
+  .title span { display: inline; }
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+}
+@media (min-width: 900px) {
+  .stage { margin-top: max(-4.6vw, -70px); }
+  .truck { width: min(66vw, 112svh, 1400px); margin-right: var(--side); }
+  .road { margin-top: -24px; padding-top: 50px; }
+  .road::after { top: 30px; }
+  .index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .index a { min-height: 68px; font-size: clamp(1.375rem, 2.1vw, 2rem); }
+}
+@media (prefers-reduced-motion: reduce) { .truck, .rim, .road::after, .side b { animation: none; } }

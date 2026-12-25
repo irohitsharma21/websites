@@ -153,7 +153,9 @@ export default function Studio({ poster }: { poster: ImgEntry }) {
     const el = stageRef.current
     const r = el ? el.clientWidth / Math.max(1, el.clientHeight) : 4 / 3
     const visible = Math.min(1, r / (4 / 3))
-    return 0.5 + (pct / 100 - 0.5) * visible
+    // phones hold the picture to its window side, wider screens to its middle
+    const held = canvasRef.current ? parseFloat(getComputedStyle(canvasRef.current).objectPosition) / 100 : 0.5
+    return (1 - visible) * (Number.isFinite(held) ? held : 0.5) + (pct / 100) * visible
   }, [])
   useEffect(() => {
     if (!comp.current) return

@@ -18,12 +18,46 @@
 .done strong { color: #0d1117; background: var(--lime); padding: 0 4px; border-radius: 3px; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
-.page { padding-bottom: clamp(56px, 8vw, 112px); padding-top: clamp(28px, 5vw, 72px); display: grid; gap: 32px 64px; }
-.page h1 { font-size: clamp(44px, 8vw, 116px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.9; max-width: 9ch; color: var(--lime); }
-.lede { margin-top: clamp(20px, 2.6vw, 36px); color: var(--ink-2); max-width: 42ch; }
-.next { margin-top: 28px; border-top: 1px solid var(--line-2); }
-.next li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.next span { font-weight: 600; }
-.next p { color: var(--ink-2); }
-.panel { background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px; padding: clamp(18px, 2.6vw, 32px); align-self: start; }
-@media (min-width: 900px) { .page { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+/* a lime wall with the visitor's own shop on it */
+.hero { position: relative; padding-top: 60px; overflow: hidden; }
+.grid { position: relative; z-index: 1; display: grid; padding-bottom: 28px; }
+.hero h1 { font-size: clamp(44px, 12.4vw, 60px); font-weight: 800; letter-spacing: -0.065em; line-height: 0.88; padding-top: 12px; }
+.shop { position: relative; width: min(84vw, 400px); margin: 16px auto 0; }
+.shop img { width: 100%; height: auto; }
+.board { position: absolute; left: 3.4%; right: 3.6%; top: 21.4%; height: 19.4%; container-type: size; display: grid; place-items: center; color: var(--lime); overflow: hidden; }
+.board span { font-size: min(78cqh, calc(172cqw / var(--len))); font-weight: 800; letter-spacing: -0.055em; line-height: 1.1; white-space: nowrap; }
+.riders { --w: min(46vw, calc(92vw / (var(--n) * 0.6 + 0.4))); position: relative; z-index: 2; display: flex; justify-content: flex-end; margin-top: calc(var(--w) * -0.62); pointer-events: none; }
+.riders > span { flex: none; width: var(--w); margin-left: calc(var(--w) * -0.4); }
+.riders > span:first-child { margin-left: 0; }
+.panel { position: relative; z-index: 3; background: #0d1117; color: var(--ink); --focus: #b6f000; border-radius: 12px; padding: clamp(18px, 2.4vw, 34px); align-self: center; }
+.road { height: 520px; --dash: 70px; }
+@media (prefers-reduced-motion: no-preference) {
+  .board span { animation: paint 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+  .in { animation: park 1.2s cubic-bezier(0.16, 0.84, 0.3, 1) both; animation-delay: calc(0.12s * var(--i)); }
+  .in img { animation-iteration-count: 5 !important; }
+  .off { animation: off 1.5s cubic-bezier(0.55, 0, 0.8, 0.4) both; animation-delay: calc(0.14s * (var(--n) - var(--i))); }
+}
+@media (prefers-reduced-motion: reduce) { .road i, .road b { animation: none; } }
+@keyframes paint { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes park { from { transform: translateX(-120vw); } 80% { transform: translateX(3%) rotate(2deg); } to { transform: none; } }
+@keyframes off { to { transform: translateX(130vw); } }
+
+/* what happens next: three moments, set as large as the page allows */
+.after { padding-top: clamp(44px, 6vw, 96px); padding-bottom: clamp(48px, 7vw, 112px); }
+.lede { font-size: clamp(21px, 2.3vw, 34px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; max-width: 30ch; }
+.next { margin-top: clamp(24px, 4vw, 56px); }
+.next li { display: grid; gap: 8px 48px; padding: clamp(18px, 2.4vw, 34px) 0; border-top: 2px solid var(--line-2); }
+.next span { font-size: clamp(54px, 10.6vw, 168px); font-weight: 800; letter-spacing: -0.07em; line-height: 0.84; color: var(--c); white-space: nowrap; margin-left: -0.03em; }
+.next p { color: var(--ink-2); font-size: clamp(16px, 1.3vw, 20px); max-width: 42ch; }
+.next li:nth-child(1) { --c: #b6f000; }
+.next li:nth-child(2) { --c: #7d9aff; }
+.next li:nth-child(3) { --c: #ff7a55; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto; column-gap: clamp(32px, 5vw, 84px); min-height: calc(max(100svh, 700px) - 60px); padding-bottom: 34px; align-content: end; }
+  .hero h1 { grid-column: 1; font-size: clamp(56px, 6.5vw, 108px); padding-top: 14px; }
+  .shop { grid-column: 1; grid-row: 2; width: min(100%, calc((100svh - 330px) * 1.02), 620px); min-width: 380px; margin: 14px 0 0; }
+  .riders { --w: min(300px, calc(50vw / (var(--n) * 0.6 + 0.4))); grid-column: 1; grid-row: 3; margin-top: -150px; }
+  .panel { grid-column: 2; grid-row: 1 / 4; }
+  .road { height: 150px; --dash: 96px; }
+  .next li { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
+}

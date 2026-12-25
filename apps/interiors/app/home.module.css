@@ -147,12 +147,6 @@
 .close :focus-visible { outline-color: var(--lime); }
 @supports (animation-timeline: view()) { .closeH { animation: slideIn linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; } }
 
-/* ---------- 404 ---------- */
-.lost { min-height: 62svh; padding: clamp(40px, 8vw, 120px) var(--gut); display: grid; align-content: center; gap: 18px; }
-.lost h1 { margin: 0; font-size: clamp(40px, 8vw, 120px); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em; max-width: 12ch; }
-.lost p { margin: 0; max-width: 46ch; color: var(--ink-2); }
-.lost a { justify-self: start; display: inline-flex; align-items: center; height: 52px; padding: 0 24px; background: var(--ink); color: var(--lime); border-radius: 2px; font-weight: 600; text-decoration: none; }
-
 @media (prefers-reduced-motion: reduce) {
   .ba, .giant span, .lookFrame, .lookName, .tile, .paint i, .feesPic img, .fee, .closeH { animation: none !important; }
   .look { position: relative; height: auto; min-height: 0; }

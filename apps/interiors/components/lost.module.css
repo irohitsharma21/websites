@@ -1,0 +1,39 @@
+/* ---------- 404: a room that is not on the plan ---------- */
+.lost { position: relative; background: #1d2a22; color: var(--lime); }
+.room { position: relative; width: 100%; aspect-ratio: 1.04; overflow: hidden; background: #34503f; }
+.pic, .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+.pic img { transform-origin: 6% 42%; animation: step 2.4s var(--ease) both; }
+@keyframes step { from { transform: scale(1.32); } to { transform: none; } }
+/* the lamp comes on from the lamp outwards */
+.night { --lx: 71%; clip-path: circle(0% at calc(var(--lx) / 0.78) 42%); transition: clip-path 1.1s var(--ease); }
+.room[data-lamp='true'] .night { clip-path: circle(150% at calc(var(--lx) / 0.78) 42%); }
+
+.card { padding: 24px var(--gut) 40px; display: grid; gap: 16px; }
+.h { margin: 0 0 0 -0.03em; font-size: clamp(44px, 13vw, 84px); font-weight: 600; line-height: 0.88; letter-spacing: -0.055em; max-width: 10ch; animation: up 0.9s var(--ease) 0.15s both; }
+.p { margin: 0; max-width: 40ch; line-height: 1.45; color: rgba(238, 240, 233, 0.86); }
+@keyframes up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.back, .switch { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px; border-radius: 2px; font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.16s var(--ease); }
+.back { background: var(--lime); color: #14271d; }
+.back span { transition: transform 0.4s var(--ease); }
+.switch { padding-left: 12px; border: 1px solid rgba(238, 240, 233, 0.5); background: transparent; color: var(--lime); cursor: pointer; }
+.back:active, .switch:active { transform: translateY(1px) scale(0.985); }
+/* a rocker switch on its plate */
+.plate { display: block; width: 34px; height: 36px; padding: 5px 9px; background: var(--lime); border-radius: 3px; }
+.plate i { display: block; width: 100%; height: 100%; border-radius: 2px; background: linear-gradient(#fff 0 50%, #a9b0a4 50%); box-shadow: 0 0 0 1px rgba(20, 39, 29, 0.5); transition: background 0.2s; }
+.switch[aria-checked='true'] .plate i { background: linear-gradient(#e3a27e 0 50%, #fff 50%); }
+.lost :focus-visible { outline-color: var(--lime); }
+@media (hover: hover) { .back:hover { background: #fff; } .back:hover span { transform: translateX(6px); } .switch:hover { background: rgba(238, 240, 233, 0.14); } }
+:global(body:has([data-lamp])) :global(.foot) { margin-top: 0; }
+
+@media (min-width: 600px) and (max-width: 899px) { .room { aspect-ratio: 4 / 3; } .night { --lx: 55.4%; } }
+@media (min-width: 900px) {
+  .room { aspect-ratio: auto; height: calc(100svh - 60px); min-height: 600px; max-height: 1240px; }
+  .pic, .pic img { object-position: 50% 30%; }
+  .night { --lx: 55.4%; }
+  .card { position: absolute; left: var(--gut); right: var(--gut); bottom: 24px; padding: 22px 26px 24px; grid-template-columns: auto minmax(0, 34ch) auto; align-items: center; justify-content: space-between; gap: 20px 40px; background: #14271d; border-radius: 3px; box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.7); }
+  .h { font-size: clamp(38px, 4vw, 66px); max-width: 11ch; }
+  .p { font-size: 16.5px; }
+  .acts { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pic img, .h { animation: none; } .night { clip-path: none; opacity: 0; transition: none; } .room[data-lamp='true'] .night { clip-path: none; opacity: 1; } }

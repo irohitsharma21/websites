@@ -2,9 +2,10 @@ import Link from 'next/link'
 import { ValveDrawing } from '@/components/ValveDrawing'
 import { Stage, type StagePart } from '@/components/Stage'
 import { Crate } from '@/components/Crate'
+import { RangeTable } from '@/components/RangeTable'
 import { TestGauge } from '@/components/TestGauge'
 import { Arrow, HomeFinder } from '@/components/HomeFinder'
-import { MATERIALS, products, sizeRange, TYPES, type MaterialKey, type TypeKey } from '@/content/products'
+import { products, sizeRange } from '@/content/products'
 import s from './home.module.css'
 
 const STANDARDS: { code: string; verb: 'Made to' | 'Tested to'; covers: string; models: string[] }[] = [
@@ -21,8 +22,6 @@ const STANDARDS: { code: string; verb: 'Made to' | 'Tested to'; covers: string; 
 ]
 
 export default function Home() {
-  const types = Object.keys(TYPES) as TypeKey[]
-  const mats = Object.keys(MATERIALS) as MaterialKey[]
   const hero = products.find((p) => p.model === 'VG-150-CS')!
   const keys = ['body', 'bonnet', 'wedge', 'stem', 'seat', 'packing', 'bush', 'wheel'] as const
   const sides = ['l', 'l', 'l', 'r', 'r', 'r', 'l', 'r'] as const
@@ -67,51 +66,7 @@ export default function Home() {
             {products.length} series. Each cell opens the catalogue filtered to that type and body material.
           </p>
         </div>
-        <div className="sheet">
-          <table className={`data ${s.matrix}`}>
-            <thead>
-              <tr>
-                <th scope="col">Type</th>
-                {mats.map((m) => (
-                  <th key={m} scope="col">
-                    {MATERIALS[m]}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {types.map((t) => (
-                <tr key={t}>
-                  <th scope="row">
-                    <span className={s.thumb}>
-                      <ValveDrawing kind={products.find((p) => p.type === t)!.drawing} ends={products.find((p) => p.type === t)!.drawEnds} variant="thumb" />
-                    </span>
-                    <Link href={`/products/?type=${t}`}>{TYPES[t]}</Link>
-                  </th>
-                  {mats.map((m) => {
-                    const list = products.filter((p) => p.type === t && p.material === m)
-                    return (
-                      <td key={m} data-label={MATERIALS[m]} data-empty={list.length === 0}>
-                        {list.length === 0 ? (
-                          <span className={s.none} aria-label="Not made">
-                            –
-                          </span>
-                        ) : (
-                          <Link href={`/products/?type=${t}&body=${m}`} className={s.cell}>
-                            <b>
-                              DN {Math.min(...list.map((p) => p.sizes[0]))}–{Math.max(...list.map((p) => p.sizes[p.sizes.length - 1]))}
-                            </b>
-                            <span>{[...new Set(list.map((p) => p.rating))].join(', ')}</span>
-                          </Link>
-                        )}
-                      </td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RangeTable />
       </section>
 
       <section className={`wrap ${s.section}`} aria-labelledby="test">

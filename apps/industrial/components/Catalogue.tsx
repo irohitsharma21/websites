@@ -170,11 +170,11 @@ export function Catalogue() {
                   <th scope="col">
                     <span className="vh">Compare</span>
                   </th>
-                  <Th k="model">Model</Th>
-                  <Th k="type">Series</Th>
-                  <Th k="body">Body</Th>
-                  <Th k="size">Sizes</Th>
-                  <Th k="rating">Rating</Th>
+                  {Th({ k: 'model', children: 'Model' })}
+                  {Th({ k: 'type', children: 'Series' })}
+                  {Th({ k: 'body', children: 'Body' })}
+                  {Th({ k: 'size', children: 'Sizes' })}
+                  {Th({ k: 'rating', children: 'Rating' })}
                   <th scope="col">Ends</th>
                   <th scope="col">Design standard</th>
                   <th scope="col">Service</th>
@@ -203,11 +203,11 @@ export function Catalogue() {
                     </td>
                     <td>{MATERIALS[p.material]}</td>
                     <td className={s.nowrap}>
-                      {sizeRange(p)}
+                      <b className={s.size}>{sizeRange(p)}</b>
                       <span className={s.pattern}>{inchRange(p)}</span>
                     </td>
                     <td className={s.nowrap}>
-                      {p.rating}
+                      <b className={s.size}>{p.rating}</b>
                       {p.alsoRated ? <span className={s.pattern}>also {p.alsoRated.join(', ')}</span> : null}
                     </td>
                     <td>{endsText(p)}</td>

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { all, rules, useDemoForm } from '@rohit/kit/form'
 import { formatINR } from '@rohit/kit/inr'
 import { useInView } from '@rohit/kit/in-view'
-import { addOns, treks, type Grade } from '../../content/treks'
+import { addOns } from '../../content/treks'
 import {
   DEFAULT_STATE,
   FITNESS,
@@ -25,6 +25,7 @@ import {
   type PlanDay,
   type TripState,
 } from '../../lib/trip'
+import { Poster, SCENES } from './Poster'
 import s from './Planner.module.css'
 
 const metres = (n: number) => `${n.toLocaleString('en-IN')} m`
@@ -67,16 +68,6 @@ function useEased(target: number) {
   return value
 }
 
-function Peaks({ grade }: { grade: Grade }) {
-  const n = grade === 'Easy' ? 1 : grade === 'Moderate' ? 2 : 3
-  return (
-    <svg width="27" height="12" viewBox="0 0 27 12" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <path key={i} d={`M${1 + i * 8.5} 11l4-9.5 4 9.5z`} fill={i < n ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-      ))}
-    </svg>
-  )
-}
 const Arrow = () => (
   <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
     <path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -144,14 +135,13 @@ function Profile({ plan, start, name }: { plan: PlanDay[]; start: number; name: 
   const line = pts.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`).join(' ')
   return (
     <div className={s.profile} role="img" aria-label={`Altitude through the ${plan.length} days of ${name}: highest point ${metres(peak.alt)}, lowest ${metres(Math.min(...alts))}.`}>
-      <div className={s.pBox}>
+      <div className={s.pBox}><div className={s.pIn}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d={`${line} L100 100 L0 100Z`} fill="var(--ice-2)" />
+          <path d={`${line} L100 100 L0 100Z`} fill="var(--low)" />
           {plan.slice(1).map((d, i) => (
-            <path key={d.day} d={`M${x(i + 1)} 0V100`} stroke="var(--line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <path key={d.day} d={`M${x(i + 1)} 0V100`} stroke="rgba(255, 255, 255, 0.28)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           ))}
-          <path d="M0 100H100" stroke="var(--line-2)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-          <path d={line} fill="none" stroke="var(--ink)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={line} fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
         {plan.map((d, i) => (
           <i key={d.day} className={s.pDot} style={{ left: `${x(i + 1)}%`, top: `${y(d.altM)}%` }} />
@@ -160,7 +150,7 @@ function Profile({ plan, start, name }: { plan: PlanDay[]; start: number; name: 
         <span className={`${s.pPeakLabel} num`} data-side={peak.x > 80 ? 'left' : peak.x < 20 ? 'right' : 'mid'} style={{ left: `${peak.x}%`, top: `${peak.y}%` }}>
           {metres(peak.alt)}
         </span>
-      </div>
+      </div></div>
       <div className={`${s.pDays} num`} aria-hidden="true">
         {plan.map((d) => (
           <span key={d.day}>{plan.length > 6 ? d.day : `Day ${d.day}`}</span>
@@ -221,6 +211,7 @@ export function Planner() {
   const cost = useMemo(() => price(state), [state])
   const tips = useMemo(() => advice(state), [state])
   const eased = useEased(cost.perPerson)
+  const altitude = useEased(trek.maxAltM)
   const shareUrl = `${origin}/plan/?${encode(state)}`
   const warnings = tips.filter((t) => t.tone === 'warn')
   const planKey = `${state.trek}-${state.days}-${state.addOns.includes('acclim')}`
@@ -290,38 +281,12 @@ export function Planner() {
   const sentTrip = sent ? { trek: trekOf(sent.trip), cost: price(sent.trip) } : null
 
   return (
-    <div className={`wrap ${s.page}`}>
-      <header className={s.head}>
-        <h1 className={s.h1}>Build your trek</h1>
-        <p className={s.lede}>
-          Pick a route, the days you have and who is coming. You get the plan day by day and an honest price per person, with nothing sent anywhere until you ask.
-        </p>
-      </header>
-
+    <>
+    <Poster trek={trek} altitude={altitude} summary={describe(state)} each={formatINR(cost.perPerson)} onPick={pickTrek} />
+    <div className={`wrap ${s.page}`} style={{ ['--sky' as string]: SCENES[trek.slug].sky, ['--low' as string]: SCENES[trek.slug].low }}>
       <div className={s.grid}>
         <div className={s.controls}>
-          <fieldset className={s.field}>
-            <legend className={s.legend}>Which trek?</legend>
-            <div className={s.treks}>
-              {treks.map((t) => (
-                <label key={t.slug} className={s.trek} data-on={state.trek === t.slug}>
-                  <input className={s.native} type="radio" name="trek" value={t.slug} checked={state.trek === t.slug} onChange={() => pickTrek(t.slug)} />
-                  <span className={s.dot} aria-hidden="true" />
-                  <span className={s.trekMain}>
-                    <span className={s.trekName}>{t.name}</span>
-                    <span className={s.trekWhere}>{t.region}, {t.state}</span>
-                  </span>
-                  <span className={`${s.trekFacts} num`}>
-                    <span>{t.days} days · {metres(t.maxAltM)}</span>
-                    <span className={s.grade}><Peaks grade={t.grade} /> {t.grade}</span>
-                  </span>
-                </label>
-              ))}
-            </div>
-            <p className={s.blurb} key={trek.slug}>{trek.blurb} <span className={s.season}>Season: {trek.season.charAt(0).toLowerCase() + trek.season.slice(1)}.</span></p>
-            <Tips list={tips} about="trek" />
-          </fieldset>
-
+          <Tips list={tips} about="trek" />
           <div className={s.pair}>
             <div>
               <Stepper
@@ -564,5 +529,6 @@ export function Planner() {
         <a className="btn btn--ink" href="#cost" tabIndex={dockHidden ? -1 : undefined}>See the cost</a>
       </div>
     </div>
+    </>
   )
 }

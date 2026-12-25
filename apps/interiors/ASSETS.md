@@ -40,3 +40,5 @@ Every picture on the site comes from two Blender files (Cycles): `blender/room.p
 Window, curtain, lamp, books and the room shell are modelled in `blender/room.py`; beds, tables, dining chairs, shelves, books, crockery, cane lamps, rugs,
 cushions and curtains of the finished rooms in `blender/rooms.py`. The KAMRA wall lettering is
 drawn by hand as vector strokes in `tools/letters.mjs` (own work); it is not a font file.
+
+**404 room.** `public/img/room/lost-day-*`, `lost-night-*`: baked by `tools/lost.mjs` from the same light layers as the home room, with "404" painted on the wall. No new source files.

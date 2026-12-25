@@ -1,13 +1,33 @@
-.board { padding-bottom: clamp(16px, 2vw, 32px); }
-.how { display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
-.how > div { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px var(--gap); }
-.how dt { font-family: var(--display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; }
-.how dd { color: var(--ink-2); max-width: 36em; }
-@media (min-width: 760px) {
-  .how > div { grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: baseline; }
-  .how dt { grid-column: 1 / span 3; }
-  .how dd { grid-column: 4 / span 5; }
-}
+/* The working night: the highway after dark with the departure time across it. */
+.night { position: relative; min-height: min(calc(100svh - 74px), 940px); display: grid; align-items: end; overflow: hidden; background: #030f0c; }
+.slot { position: absolute; inset: 0 auto 0 0; width: 1px; pointer-events: none; }
+.film { position: absolute; inset: auto 0 0; width: 100%; height: 112%; }
+.film img, .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 100%; }
+.film canvas { opacity: 0; transition: opacity 0.4s var(--ease); }
+.film canvas[data-on] { opacity: 1; }
+.night::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--paper) 0%, rgba(4, 19, 15, 0.82) 26%, rgba(4, 19, 15, 0.12) 70%, rgba(4, 19, 15, 0.3) 100%); pointer-events: none; }
+.nightText { position: relative; z-index: 1; width: 100%; padding-block: 48px clamp(28px, 3.4vw, 52px); }
+.night h1 { font-weight: 700; font-size: clamp(1.75rem, 1rem + 3.2vw, 4rem); letter-spacing: -0.035em; line-height: 1; }
+.night h1 span { display: block; }
+.night h1 b { display: block; font-weight: 800; font-size: min(25.5vw, 47svh, 26rem); letter-spacing: -0.075em; line-height: 0.84; color: var(--amber); margin: 0.04em 0 0.1em -0.05em; white-space: nowrap; animation: arrive 1s var(--ease) both; }
+@keyframes arrive { from { transform: translateX(-7%); clip-path: inset(-10% 100% -20% 0); } to { transform: none; clip-path: inset(-10% -5% -20% 0); } }
+.night p { margin-top: 20px; max-width: 34em; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); line-height: 1.45; color: var(--ink); }
+@media (min-width: 1000px) { .nightText { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; align-items: end; column-gap: var(--gap); } .night h1 { grid-column: 1 / -1; } .night h1 span:last-child { max-width: calc(100% - 27rem); } .night p { grid-column: 2; margin-top: -3.4em; } }
+@media (prefers-reduced-motion: reduce) { .night h1 b { animation: none; } }
+.board { padding-bottom: clamp(48px, 7vw, 112px); }
+
+/* four promises on one amber field */
+.how { background: var(--amber); color: var(--amber-ink); padding-block: clamp(44px, 5vw, 80px) clamp(48px, 6vw, 96px); }
+.how h2 { font-size: clamp(2.5rem, 1.4rem + 5vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.92; }
+.how ol { margin-top: clamp(24px, 3vw, 44px); border-top: 4px solid var(--amber-ink); display: grid; }
+.how li { display: grid; gap: 12px; padding: 26px 0; border-bottom: 1px solid rgba(10, 26, 20, 0.4); }
+.how li:last-child { border-bottom: 0; }
+.big { font-family: var(--display); font-weight: 800; font-size: clamp(6.5rem, 3rem + 11vw, 13rem); letter-spacing: -0.07em; line-height: 0.8; margin-left: -0.04em; white-space: nowrap; }
+.big small { font-size: 1.375rem; letter-spacing: -0.02em; margin-left: 0.5em; }
+.how h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+.how li div p { max-width: 30em; }
+@media (min-width: 700px) { .how ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); } .how li:nth-child(3) { border-bottom: 0; } }
+@media (min-width: 1100px) { .how ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } .how li, .how li:nth-child(3) { border-bottom: 0; padding: 40px 20px 0 0; gap: 28px; align-content: start; } .big { font-size: min(13vw, 13rem); } }
 
 /* role page */
 .role { padding-bottom: clamp(40px, 6vw, 88px); }

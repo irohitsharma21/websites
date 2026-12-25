@@ -1,3 +1,4 @@
+import { LoopVideo } from '@/components/Bits'
 import JobBoard from '@/components/JobBoard'
 import ui from '@/components/ui.module.css'
 import { jobCities, jobs } from '@/content/jobs'
@@ -8,43 +9,48 @@ export const metadata = {
   description: 'Current openings at Uttarpath Group across operations, fleet, warehousing, cold chain, last mile, sales, technology and finance. Filter by function, city and experience.',
 }
 
+const how = [
+  { big: '7', unit: 'days', title: 'A call within a week', text: 'A recruiter from the city you applied to calls every applicant who meets the listed requirements.' },
+  { big: '1', unit: 'visit', title: 'One visit, not three', text: 'The interview and the site walk happen on the same day, at the hub or depot where you would work.' },
+  { big: '5', unit: 'days', title: 'An answer either way', text: 'You hear the decision within five working days of the visit, including when it is a no.' },
+  { big: '₹0', unit: '', title: 'We never ask for money', text: 'Uttarpath does not charge for applications, uniforms, training or joining. Nobody acting for us should either.' },
+]
+
 export default function Careers() {
   return (
     <>
-      <section className={`${ui.frame} ${ui.pageTop}`}>
-        <h1 className={ui.h1}>Work that leaves at <span className={ui.nb}>9:00 pm</span> and arrives by morning.</h1>
-        <p className={ui.lede}>
-          {jobs.length} openings in {jobCities.length} cities. Most of our managers started on a dock or in a control room, and we still hire that way.
-        </p>
+      <section className={s.night}>
+        <i id="slot-careers" className={s.slot} aria-hidden="true" />
+        <LoopVideo name="road" watch="slot-careers" className={s.film} />
+        <div className={`${ui.frame} ${s.nightText}`}>
+          <h1>
+            <span>Work that leaves at</span> <b>9:00 pm</b> <span>and arrives by morning.</span>
+          </h1>
+          <p>
+            {jobs.length} openings in {jobCities.length} cities. Most of our managers started on a dock or in a control room, and we still hire that way.
+          </p>
+        </div>
       </section>
       <section className={`${ui.frame} ${s.board}`} aria-label="Openings">
         <JobBoard />
       </section>
-      <section className={`${ui.frame} ${ui.section}`} aria-labelledby="h-how">
-        <div className={ui.grid}>
-          <div className={ui.head}>
-            <h2 className={ui.h2} id="h-how">
-              How hiring works
-            </h2>
-          </div>
-          <dl className={`${ui.body} ${s.how}`}>
-            <div>
-              <dt>A call within a week</dt>
-              <dd>A recruiter from the city you applied to calls every applicant who meets the listed requirements.</dd>
-            </div>
-            <div>
-              <dt>One visit, not three</dt>
-              <dd>The interview and the site walk happen on the same day, at the hub or depot where you would work.</dd>
-            </div>
-            <div>
-              <dt>An answer either way</dt>
-              <dd>You hear the decision within five working days of the visit, including when it is a no.</dd>
-            </div>
-            <div>
-              <dt>We never ask for money</dt>
-              <dd>Uttarpath does not charge for applications, uniforms, training or joining. Nobody acting for us should either.</dd>
-            </div>
-          </dl>
+      <section className={s.how} aria-labelledby="h-how">
+        <div className={ui.frame}>
+          <h2 id="h-how">How hiring works</h2>
+          <ol>
+            {how.map((x) => (
+              <li key={x.title}>
+                <p className={s.big} aria-hidden="true">
+                  {x.big}
+                  {x.unit && <small>{x.unit}</small>}
+                </p>
+                <div>
+                  <h3>{x.title}</h3>
+                  <p>{x.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </>

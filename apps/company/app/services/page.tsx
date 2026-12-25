@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import Arrow from '@/components/Arrow'
+import { LoopVideo } from '@/components/Bits'
+import ServiceTruck from '@/components/ServiceTruck'
 import ui from '@/components/ui.module.css'
 import { services } from '@/content/site'
-import { cities, type Service } from '@/content/network'
+import { cities, counts, type Service } from '@/content/network'
 import s from './services.module.css'
 
 export const metadata = {
@@ -12,75 +14,79 @@ export const metadata = {
 
 const film: Record<string, string> = { 'road-freight': 'road', warehousing: 'warehouse', 'cold-chain': 'cold', 'last-mile': 'lastmile' }
 const key: Record<string, Service> = { 'road-freight': 'freight', warehousing: 'warehouse', 'cold-chain': 'cold', 'last-mile': 'lastmile' }
-function where(id: string) {
-  const list = cities.filter((c) => c.services.includes(key[id]))
-  if (list.length === cities.length) return `All ${cities.length} cities on the network.`
-  return `${list.length} cities: ${list.map((c) => c.name).join(', ')}.`
+// The one figure to remember about each service.
+const figure: Record<string, { big: string; unit?: string; text: string }> = {
+  'road-freight': { big: '9:00', unit: 'pm', text: 'The line haul leaves. Book by 6:00 pm and your load is on it.' },
+  warehousing: { big: String(counts.warehouses), text: 'warehouses next to the highway, so your stock sits closer to your buyers.' },
+  'cold-chain': { big: '−18', unit: '°C', text: 'and below for frozen. +2 °C to +8 °C for chilled.' },
+  'last-mile': { big: '3', text: 'delivery attempts as standard, with a call before arrival.' },
 }
 
 export default function Services() {
   return (
     <>
-      <section className={`${ui.frame} ${ui.pageTop}`}>
-        <h1 className={ui.h1}>Four services. Use one, or all of them.</h1>
-        <p className={ui.lede}>Each is sold on its own. Together they run on one booking and one consignment number, so nothing is re-entered and nothing waits for a handover.</p>
-        <nav aria-label="On this page" className={s.jump}>
-          <ul>
-            {services.map((v) => (
-              <li key={v.id}>
-                <a href={`#${v.id}`}>{v.name}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </section>
+      <ServiceTruck />
 
-      {services.map((v) => (
-        <section key={v.id} id={v.id} className={`${ui.frame} ${s.service}`} aria-labelledby={`h-${v.id}`}>
-          <div className={`${ui.grid} ${s.in}`}>
-            <div className={ui.head}>
-              <h2 className={ui.h2} id={`h-${v.id}`}>
-                {v.name}
-              </h2>
-              <p>{v.line}</p>
-              <img className={s.pic} src={`/media/${film[v.id]}.jpg`} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+      {services.map((v) => {
+        const at = cities.filter((c) => c.services.includes(key[v.id]))
+        const f = figure[v.id]
+        return (
+          <section key={v.id} id={v.id} className={s.chapter} data-film={film[v.id]} aria-labelledby={`h-${v.id}`}>
+            <div className={s.stick}>
+              <i id={`slot-${v.id}`} className={s.slot} aria-hidden="true" />
+              <LoopVideo name={film[v.id]} watch={`slot-${v.id}`} className={s.film} />
+              <div className={s.name}>
+                <h2 id={`h-${v.id}`}>{v.name}</h2>
+                <p>{v.line}</p>
+              </div>
             </div>
-            <div className={`${ui.body} ${s.detail}`}>
+            <div className={s.sheet}>
+              <p className={s.figure}>
+                <strong>
+                  {f.big}
+                  {f.unit && <small>{f.unit}</small>}
+                </strong>{' '}
+                <span>{f.text}</span>
+              </p>
               <p className={s.intro}>{v.body}</p>
-              <div className={s.included}>
+              <div>
                 <h3>What is included</h3>
-                <ul>
+                <ul className={s.included}>
                   {v.included.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
               </div>
-              <dl className={s.facts}>
-                <div>
-                  <dt>Who it is for</dt>
-                  <dd>{v.forWhom}</dd>
-                </div>
-                <div>
-                  <dt>How it is charged</dt>
-                  <dd>{v.charged}</dd>
-                </div>
-                <div>
-                  <dt>Where</dt>
-                  <dd>{where(v.id)}</dd>
-                </div>
-              </dl>
+              <div>
+                <h3>Who it is for</h3>
+                <p>{v.forWhom}</p>
+              </div>
+              <div>
+                <h3>How it is charged</h3>
+                <p>{v.charged}</p>
+              </div>
+              <div>
+                <h3>{at.length === cities.length ? `All ${at.length} cities` : `In ${at.length} cities`}</h3>
+                <ul className={s.cities}>
+                  {at.map((c) => (
+                    <li key={c.id} data-hub={c.hub || undefined}>
+                      {c.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        )
+      })}
 
-      <section className={`${ui.frame} ${ui.section}`}>
-        <div className={`${ui.grid} ${s.next}`}>
-          <h2 className={ui.h2}>Not sure which one fits?</h2>
-          <div>
+      <section className={s.next} aria-labelledby="h-next">
+        <div className={ui.frame}>
+          <h2 id="h-next">Not sure which one fits?</h2>
+          <div className={s.nextBar}>
             <p>Send us the lane, the load and how often it moves. We will reply with the service that suits it and a rate.</p>
             <div className={s.nextLinks}>
-              <Link href="/contact/" className={ui.btn}>
+              <Link href="/contact/" className={s.dark}>
                 Send a freight enquiry <Arrow />
               </Link>
               <Link href="/network/" className={ui.more}>

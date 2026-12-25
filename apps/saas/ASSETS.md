@@ -9,7 +9,8 @@ No photographs, downloaded models, textures or pictures are used on this site. E
 | `components/toys.ts`, `components/ride.ts` | The delivery scooter, rider, road and the six loads (milk, water cans, gas cylinders, kirana, medicine box, laundry), and the four objects of "What Pheri does not do", as three.js geometry | Made for this site | Rohit Sharma (concept build) | Own work |
 | `public/img/ride-*.webp`, `public/img/ride-*-tall.webp` | Stills of that same scooter scene, shown until the live one starts and where there is no WebGL | Made for this site | Rohit Sharma (concept build) | Own work |
 | `public/img/not-*.webp` | Renders of the map pin on a target, the traffic light, the khata with coins and the lamp from `components/toys.ts` | Made for this site | Rohit Sharma (concept build) | Own work |
-| `public/img/og-town.webp` | Cutout of this site's own 3D town, used only by the `/og/` route | Made for this site | Rohit Sharma (concept build) | Own work |
+| `public/img/go-*.webp`, `public/img/shop.webp` | Cutouts of the same scooter (four wheel positions side by side; one from above) and of a little shop, rendered from `components/toys.ts` solids for the pricing, start, docs and 404 pages | Made for this site | Rohit Sharma (concept build) | Own work |
+| `public/img/og-town.webp` | Cutout of this site's own 3D town, used by the `/og/` route and the docs page | Made for this site | Rohit Sharma (concept build) | Own work |
 | three.js r188 | 3D library, bundled from npm | https://threejs.org | three.js authors | MIT |
 | `components/Mark.tsx`, `app/icon.svg` | Pheri mark and favicon | Made for this site | Rohit Sharma (concept build) | Own work |
 | `public/og.jpg` | Share image, a screenshot of this site's own `/og/` route | Made for this site | Rohit Sharma (concept build) | Own work |

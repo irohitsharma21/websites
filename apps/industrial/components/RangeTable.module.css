@@ -1,0 +1,349 @@
+/* The range, set large on the graphite. Amber marks the row in hand; the white plate beside it is that valve cut open. */
+.range {
+  display: grid;
+  gap: 20px clamp(24px, 2.6vw, 40px);
+}
+.plate {
+  display: none;
+  margin: 0;
+}
+.table {
+  border-bottom: 1px solid var(--ink);
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 0;
+  font-weight: 400;
+}
+.table thead th {
+  padding: 0 12px 10px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 1.12rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.table thead th:first-child {
+  padding-left: 10px;
+}
+.table tbody tr {
+  border-top: 1px solid var(--hair);
+  transition: background-color 220ms var(--ease), color 160ms var(--ease);
+}
+.table tbody tr:first-child {
+  border-top-color: var(--ink);
+}
+.type {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 98px;
+  padding: 8px 12px 8px 10px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.1vw, 3rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.type > svg {
+  width: 26px;
+  height: auto;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 200ms var(--ease), transform 260ms var(--ease);
+}
+.thumb {
+  flex: none;
+  width: 58px;
+}
+.cell {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 98px;
+  padding: 8px 12px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.cell b {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.9vw, 1.8rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+.cell small {
+  font-size: 0.62em;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.cell i,
+.key i {
+  position: relative;
+  display: block;
+  height: 5px;
+  background: var(--hair);
+}
+.cell i::after {
+  content: '';
+  position: absolute;
+  inset: 0 var(--b) 0 var(--a);
+  background: var(--hot);
+}
+.cell span {
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+.none {
+  display: block;
+  width: 14px;
+  height: 2px;
+  margin-left: 12px;
+  background: var(--hair);
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-3);
+  font-size: 0.92rem;
+}
+.key i {
+  flex: none;
+  width: 44px;
+  background: linear-gradient(90deg, var(--hair) 30%, var(--hot) 30% 78%, var(--hair) 78%);
+}
+.table a:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+@media (min-width: 760px) {
+  .table tr[data-on] {
+    background: var(--hot);
+    color: #14171a;
+  }
+  .table tr[data-on] .type,
+  .table tr[data-on] .cell,
+  .table tr[data-on] .cell small,
+  .table tr[data-on] .cell span {
+    color: #14171a;
+  }
+  .table tr[data-on] .thumb {
+    --ink: #14171a;
+    --paper: #ffa800;
+    color: #14171a;
+  }
+  .table tr[data-on] .cell i {
+    background: rgba(20, 23, 26, 0.28);
+  }
+  .table tr[data-on] .cell i::after,
+  .table tr[data-on] .none {
+    background: #14171a;
+  }
+  .table tr[data-on] .type > svg {
+    opacity: 1;
+    transform: none;
+  }
+  .table tr[data-on] a:focus-visible {
+    outline-color: #14171a;
+  }
+  .table tr[data-on] .cell:hover,
+  .table tr[data-on] .cell:focus-visible {
+    background: #14171a;
+    color: var(--hot);
+    outline-color: var(--hot);
+  }
+  .table tr[data-on] .cell:hover :is(small, span),
+  .table tr[data-on] .cell:focus-visible :is(small, span) {
+    color: #f1f3f4;
+  }
+  .table tr[data-on] .cell:hover i::after,
+  .table tr[data-on] .cell:focus-visible i::after {
+    background: var(--hot);
+  }
+  .table tr[data-on] .cell:hover i,
+  .table tr[data-on] .cell:focus-visible i {
+    background: var(--hair);
+  }
+}
+@media (min-width: 760px) and (max-width: 1179px) {
+  .type {
+    font-size: 1.7rem;
+    gap: 8px;
+  }
+  .type > svg {
+    display: none;
+  }
+  .thumb {
+    width: 40px;
+  }
+  .cell,
+  .table thead th {
+    padding-inline: 8px;
+  }
+  .cell b {
+    font-size: 1.3rem;
+  }
+}
+@media (min-width: 1180px) {
+  .range {
+    grid-template-columns: minmax(0, 372px) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .plate {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 0;
+    min-height: 100%;
+    overflow: hidden;
+    background: linear-gradient(#e9eef1 1px, transparent 1px) 0 -1px / 100% 24px, linear-gradient(90deg, #e9eef1 1px, transparent 1px) -1px 0 / 24px 100%, var(--paper);
+  }
+  .draw {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+    padding: 14px 20px 14px;
+    animation: plot 620ms var(--ease) both;
+  }
+  .draw svg {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto !important;
+  }
+  .draw ol {
+    margin: 10px 0 0;
+    padding: 10px 0 0 1.4em;
+    border-top: 1px solid var(--ink);
+    columns: 2;
+    column-gap: 2.4em;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .draw li::marker {
+    font-family: var(--cond);
+    font-weight: 700;
+    color: var(--blue-ink);
+  }
+  .plate figcaption {
+    display: grid;
+    padding: 14px 20px 16px;
+    background: var(--hot);
+    color: #14171a;
+  }
+  .plate figcaption b {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 4.4rem;
+    line-height: 0.86;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .plate figcaption span {
+    font-family: var(--cond);
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-top: 8px;
+  }
+  .key {
+    grid-column: 2;
+  }
+  .thumb {
+    display: none;
+  }
+}
+@keyframes plot {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* phone: each type is a full-width heading with its valve, then the bodies it is made in */
+@media (max-width: 759px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    padding-bottom: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  .table tbody tr:first-child {
+    border-top: 0;
+    margin-top: -20px;
+  }
+  .table tbody th {
+    grid-column: 1 / -1;
+  }
+  .type {
+    min-height: 92px;
+    padding: 12px 0 6px;
+    font-size: 3.5rem;
+    color: var(--hot);
+    justify-content: space-between;
+    flex-direction: row;
+  }
+  .type > svg {
+    display: none;
+  }
+  .thumb {
+    order: 2;
+    width: 78px;
+    color: var(--ink);
+  }
+  .table a:focus-visible {
+    outline-offset: 3px;
+  }
+  .table td[data-empty] {
+    display: none;
+  }
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    padding-top: 10px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .cell {
+    min-height: 44px;
+    padding: 4px 0 8px;
+  }
+  .cell b {
+    font-size: 1.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    animation: none;
+  }
+}
+@media print {
+  .type,
+  .cell {
+    min-height: 0;
+  }
+}

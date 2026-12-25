@@ -129,5 +129,29 @@
     ],
     "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYgCdEf/gLo13mDCfKGCSFgAA9kx7p2Pr7tOeEjE0ocFx8zGsJiZdimCQ20DzRDEVvmm6WWY++w5u5KvDbpavjrSHCyB9DV/dzU6YlVpsl/j5yDtemwO0gPfWkNEXe/kiUNd8nisxXzgunjWAAA==",
     "color": "#7a633f"
+  },
+  "room/lost-day": {
+    "src": "/img/room/lost-day",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JQBadA9HQ4QOrH4mC43AA/VFe5nKh7k+FzFxvrvBWitNZbU3B8QeYTErw0vMUxwoDJMAq5tD/gEJWCVi9/K2r4/uoUVO0f9IecyFC07XW1hZ3cZHyCpK64pAAAA==",
+    "color": "#4b5145"
+  },
+  "room/lost-night": {
+    "src": "/img/room/lost-night",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      768,
+      1080,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoUAA8APu1iqU2ppaQiMAgBMB2JYgCdLwAVgSx+uzoqkBK4jtAA/tDWovdvit8580kLqlbYBSpenZfEA0GEv0T3e9KpfGlHexZLEc+iQIrkOrIfCusYWHXXSjj7+NsF9EBq2ePyAf/P1PLoAAA=",
+    "color": "#2b2a22"
   }
 }

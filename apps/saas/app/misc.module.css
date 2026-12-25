@@ -1,8 +1,22 @@
-.lost { padding-bottom: clamp(56px, 8vw, 112px); padding-top: clamp(48px, 10vw, 140px); }
-.lost h1 { font-size: clamp(40px, 8vw, 112px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.92; max-width: 11ch; margin-top: 10px; color: var(--lime); }
-.lost p { margin-top: 14px; color: var(--ink-2); max-width: 44ch; }
-.code { display: inline-block; background: var(--lime); color: #0d1117 !important; font-weight: 700; padding: 2px 10px; border-radius: 5px; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.lost { min-height: max(100svh, 600px); padding-top: 60px; display: flex; flex-direction: column; overflow: hidden; }
+.code { flex: 1; display: flex; align-items: center; justify-content: center; font-size: min(56vw, 76svh); line-height: 0.74; font-weight: 800; letter-spacing: -0.06em; color: #fff; user-select: none; }
+.code b { font-weight: 800; margin-top: -0.06em; }
+.code svg { flex: none; height: 0.82em; width: auto; overflow: visible; margin: 0 0.02em 0 0.05em; }
+.rider { offset-path: path('M150 40H190A110 110 0 0 1 300 150V310A110 110 0 0 1 190 420H150A110 110 0 0 1 40 310V150A110 110 0 0 1 150 40Z'); offset-rotate: auto; offset-distance: 8%; }
+@media (prefers-reduced-motion: no-preference) {
+  .rider { animation: round 5.2s linear infinite; }
+  .code b { animation: drop 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+  .code b:last-child { animation-delay: 0.1s; }
+}
+@keyframes round { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes drop { from { transform: translateY(-60%); opacity: 0; } to { transform: none; opacity: 1; } }
+.say { display: grid; gap: 16px 48px; padding-bottom: clamp(24px, 4vw, 52px); }
+.say h1 { font-size: clamp(36px, 5.4vw, 84px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.92; max-width: 12ch; }
+.say p { font-size: 17px; font-weight: 500; line-height: 1.4; max-width: 38ch; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.row a { min-height: 50px; }
+.dark { background: #0d1117; border-color: #0d1117; color: #fff; }
+@media (min-width: 860px) { .say { grid-template-columns: 1fr auto; align-items: end; } }
 
 .og { position: fixed; inset: 0; z-index: 100; width: 1200px; height: 630px; background: #b6f000; color: #0d1117; overflow: hidden; }
 .ogWord { position: absolute; left: 30px; top: -10px; font-size: 400px; font-weight: 800; letter-spacing: -0.075em; line-height: 0.8; }

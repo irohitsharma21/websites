@@ -81,3 +81,14 @@ mark { background: var(--lime); color: #0d1117; border-radius: 2px; padding: 0 1
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* inner pages open on a coloured wall: the header sits on it, in the wall's own ink */
+body:has([data-wall]) > header { position: absolute; left: 0; right: 0; border-bottom-color: transparent; --lime: #fff; --ink: #fff; --ink-2: #fff; --mark-bg: #b6f000; --mark-fg: #0d1117; --focus: #fff; color: #fff; }
+body:has([data-wall='lime']) > header { --lime: #0d1117; --ink: #0d1117; --ink-2: #0d1117; --mark-bg: #0d1117; --mark-fg: #b6f000; --focus: #0d1117; color: #0d1117; }
+body:has([data-wall]) > header .btn { background: #0d1117; border-color: #0d1117; color: #fff; }
+body:has([data-wall='lime']) > header .btn { color: #b6f000; }
+@media (hover: hover) { body:has([data-wall]) > header .btn:hover { background: #fff; border-color: #fff; color: #0d1117; } }
+[data-wall] { --focus: #fff; background: var(--wall); color: var(--on); transition: background-color 0.45s var(--ease), color 0.3s var(--ease); }
+[data-wall='lime'] { --wall: #b6f000; --on: #0d1117; --big: #0d1117; --focus: #0d1117; }
+[data-wall='blue'] { --wall: #2b59ff; --on: #fff; --big: #b6f000; }
+[data-wall='red'] { --wall: #d63e17; --on: #fff; --big: #fff; }

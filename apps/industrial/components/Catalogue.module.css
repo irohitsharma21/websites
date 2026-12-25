@@ -96,8 +96,23 @@
 .table tbody tr {
   transition: background-color 160ms var(--ease);
 }
-.table tbody tr:hover {
-  background: var(--band);
+/* the row in hand turns amber, as in the range table on the home page */
+.table tbody tr:hover,
+.table tbody tr:focus-within {
+  --ink-2: #14202b;
+  --ink-3: #14202b;
+  --blue-ink: #14202b;
+  background: #ffa800;
+}
+.table tbody tr:hover .cAdd :global(.btn),
+.table tbody tr:focus-within .cAdd :global(.btn) {
+  background: #14202b;
+  border-color: #14202b;
+  color: #fff;
+}
+.table tbody tr:hover .thumb,
+.table tbody tr:focus-within .thumb {
+  transform: scale(1.16);
 }
 .sort {
   display: inline-flex;
@@ -132,16 +147,25 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-size: 1.12rem;
-  min-height: 44px;
+  font-size: 1.45rem;
+  line-height: 1;
+  min-height: 64px;
 }
 .modelLink:hover :global(.model) {
   text-decoration: underline;
 }
 .thumb {
-  width: 44px;
+  width: 58px;
   flex: none;
   color: var(--ink);
+  transition: transform 260ms var(--ease);
+}
+.size {
+  display: block;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
 }
 .name {
   font-weight: 600;

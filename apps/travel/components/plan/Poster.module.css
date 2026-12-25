@@ -1,0 +1,55 @@
+/* The chosen trek as a poster: its height in the sky, its own ground in front of the figures, the seven treks along the foot. */
+.poster {
+  --iw: calc(var(--phone, 1.7) * 100vw); --ry: calc(var(--bar) + 25vw);
+  position: relative; min-height: calc(100svh - 68px); display: grid; align-content: end; overflow: clip; color: #fff;
+  background: linear-gradient(180deg, transparent calc(var(--ry) + 24vw), var(--low) calc(var(--ry) + 60vw)), linear-gradient(180deg, rgba(4, 18, 34, 0.42), rgba(4, 18, 34, 0) 20vw, rgba(255, 255, 255, 0.34) 62vw) var(--sky);
+  transition: background-color 0.9s var(--ease);
+}
+.alt { position: absolute; left: 0; right: 0; top: calc(var(--bar) + 3.4vw); display: flex; justify-content: center; align-items: baseline; gap: 1vw; font-size: 49vw; font-weight: 800; font-variation-settings: 'wdth' 75; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 0.76; white-space: nowrap; color: #fff; animation: up 1.3s var(--ease) both; }
+.alt small { font-size: 0.2em; letter-spacing: 0; align-self: flex-start; line-height: 1; }
+.each { display: none; }
+.ground { position: absolute; left: 50%; width: var(--iw); margin-left: calc(var(--x) * var(--iw) * -1); top: calc(var(--ry) - var(--ridge) * var(--iw)); -webkit-mask-image: linear-gradient(#000 74%, transparent 99%); mask-image: linear-gradient(#000 74%, transparent 99%); animation: rise 1.25s var(--ease) both; }
+/* when a wide picture is held off-centre it must still reach both edges */
+.pic, .pic img { display: block; width: 100%; height: auto; }
+.pic img { animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+.shade { position: absolute; inset: auto 0 0; height: 62%; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--low) 78%, transparent) 46%, var(--low) 74%); }
+@keyframes up { from { transform: translate3d(0, 34vw, 0); } to { transform: none; } }
+@keyframes rise { from { transform: translate3d(0, 22%, 0); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+
+.words { position: relative; padding: 0 var(--gut); display: grid; gap: 12px; }
+.h1 { font-size: clamp(48px, 15.6vw, 130px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.86; animation: words 0.9s var(--ease) 0.2s both; }
+.now { display: grid; gap: 6px; animation: words 0.7s var(--ease) both; }
+.live { text-wrap: balance; font-size: clamp(18px, 1.7vw, 24px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.blurb { max-width: 58ch; font-size: 16px; line-height: 1.42; color: rgba(255, 255, 255, 0.92); }
+@keyframes words { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* the seven treks: one strip, the chosen one is the orange block */
+.pick { position: relative; border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
+.strip { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-left: var(--gut); padding: 0 var(--gut) 18px; scroll-behavior: smooth; }
+.strip::-webkit-scrollbar { display: none; }
+.trek { position: relative; flex: 0 0 152px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 12px 13px; border-top: 3px solid rgba(255, 255, 255, 0.55); cursor: pointer; -webkit-tap-highlight-color: transparent; background: linear-gradient(var(--tent), var(--tent)) no-repeat 0 100% / 100% 0; transition: background-size 0.5s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease); }
+.trek[data-on='true'] { background-size: 100% 100%; border-color: var(--tent); color: var(--ink); }
+.name { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.facts { font-size: 14px; line-height: 1.3; font-weight: 500; }
+.native { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.trek:has(.native:focus-visible) { outline: 3px solid #fff; outline-offset: -6px; }
+@media (hover: hover) { .trek:not([data-on='true']):hover { background-size: 100% 7px; border-color: #fff; } }
+
+@media (min-width: 760px) {
+  .poster { --iw: max(100vw, 1100px); --ry: calc(var(--bar) + 17.6vw); min-height: min(100svh, 1080px); }
+  .alt { top: calc(var(--bar) + 2vw); font-size: 36vw; gap: 0.6vw; transform: translate3d(calc(var(--px, 0) * -26px), 0, 0); }
+  .alt small { font-size: 0.72em; align-self: auto; line-height: inherit; }
+  .each { display: inline; }
+  .shade { height: 50%; }
+  .ground { --x: 0.5 !important; }
+  .words { grid-template-columns: auto minmax(0, 46ch); align-items: end; justify-content: space-between; gap: 16px 48px; }
+  .h1 { font-size: clamp(64px, 9vw, 150px); }
+  .pick { margin: 26px var(--gut) 0; }
+  .strip { padding: 0 0 26px; }
+  .trek { flex: 1 0 150px; min-height: 116px; }
+}
+/* short phones: the words start below the figures; tablets leave room for the price bar */
+@media (max-width: 759px) { .poster { padding-top: calc(var(--ry) + 22vw); } }
+@media (min-width: 760px) and (max-width: 979px) { .poster { min-height: calc(100svh - 68px); } }
+@media (prefers-reduced-motion: reduce) { .alt, .ground, .pic img, .h1, .now { animation: none; } .poster, .trek { transition: none; } .strip { scroll-behavior: auto; } .alt { transform: none; } }

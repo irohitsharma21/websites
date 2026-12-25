@@ -1,0 +1,13 @@
+.scoot { display: block; aspect-ratio: 520 / 430; overflow: hidden; pointer-events: none; }
+.scoot img { width: 400%; max-width: none; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .scoot:not(.still) img { animation: roll 0.26s steps(4) infinite; }
+  .road i, .road b { animation: slide 0.9s linear infinite; }
+}
+@keyframes roll { to { transform: translateX(-100%); } }
+@keyframes slide { to { transform: translateX(-120px); } }
+/* asphalt, a painted kerb and a lime dashed line that slides past */
+.road { position: absolute; inset: auto 0 0; display: block; overflow: hidden; background: #10151d; }
+.road i, .road b { position: absolute; left: 0; right: -120px; display: block; }
+.road i { top: 0; height: 10px; background: repeating-linear-gradient(90deg, #f4f6f9 0 60px, #2a3240 60px 120px); }
+.road b { top: var(--dash, 46%); height: 6px; background: repeating-linear-gradient(90deg, #b6f000 0 64px, transparent 64px 120px); }
