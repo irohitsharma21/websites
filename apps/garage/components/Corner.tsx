@@ -52,6 +52,7 @@ export function Corner() {
   const spots = useRef<(HTMLButtonElement | null)[]>([])
   const [active, setActive] = useState(-1)
   const activeRef = useRef(-1)
+  const refit = useRef<() => void>(() => {})
   const lenis = useLenis()
   const est = useEstimate()
   const sizeRef = useRef<SizeId>(est.size)
@@ -72,6 +73,42 @@ export function Corner() {
     let raf = 0, visible = true, lastP = -1, dirty = true, alive = true, drawn = false
     let phase = 0, amp = 0, still = 0, last = performance.now(), shownSum = 0
     let ended = false, endRoom = 0
+    let drop = 0, kEnd = 1, yEnd = 0, closingOn = false, quietOn = false
+    let ghost: HTMLElement | null = null
+    // the words ride on the CSS `translate` property: a browser without it keeps the plain last screen
+    const rides = typeof CSS !== 'undefined' && CSS.supports('translate', '0 1px')
+
+    // Phone and tablet layout, motion on. The last card ("Back together") is short: its words can drop to sit on
+    // the estimate bar, and the assembled corner can be drawn larger in the room that leaves. On a short landscape
+    // screen it is the other way round: the words move up and the corner is drawn smaller, so they clear the bar.
+    // Layout is read here only, from measure() and when the card changes, never while the page scrolls.
+    const fitEnd = () => {
+      drop = 0
+      kEnd = 1
+      yEnd = 0
+      if (reduced || !rides) return
+      const card = panelEl.children[1] as HTMLElement | undefined
+      if (!card) return
+      // That card is in the panel before the first part and after the last. Keep a copy of it, so its words can
+      // still be measured (hidden, in its place, and taken out again at once) while a part's card is in the panel.
+      const isBack = card.hasAttribute('data-back')
+      if (isBack && !ghost) ghost = card.cloneNode(true) as HTMLElement
+      const el = isBack ? card : ghost
+      if (wide || S <= 0 || !el) return
+      if (!isBack) {
+        const pad = getComputedStyle(panelEl)
+        el.style.cssText = `position:absolute;top:0;left:${pad.paddingLeft};right:${pad.paddingRight};visibility:hidden;pointer-events:none;animation:none`
+        panelEl.appendChild(el)
+      }
+      const words = el.lastElementChild ? el.lastElementChild.getBoundingClientRect().bottom - el.getBoundingClientRect().top : 0
+      if (!isBack) el.remove()
+      drop = card.offsetHeight - words
+      const room = S + drop
+      kEnd = clamp(room / S, 0.3, (window.innerWidth * 1.5) / S)
+      yEnd = (room - kEnd * S) / 2
+      dirty = true
+    }
+    refit.current = fitEnd
 
     const measure = () => {
       stageH = stageEl.clientHeight
@@ -113,6 +150,7 @@ export function Corner() {
         hs = Math.max(0.8, best / S)
         y0 = wordBottom - bk * S * hs - header
       }
+      fitEnd()
       dirty = true
       lastP = -1
     }
@@ -193,6 +231,10 @@ export function Corner() {
         dirty = true
       }
 
+      // Phone and tablet layout, motion on: the last nine frames of the closing draw the corner larger (see fitEnd)
+      const closing = !reduced && !wide && p >= T.parts
+      const g = closing ? ease(1 - clamp(f / 9)) : 0
+
       if (p === lastP && !dirty && !idle) {
         // at rest between two frames: settle on the nearer one, so no double edge is left standing
         if (++still === 10 && Math.abs(f - Math.round(f)) > 0.04) draw(Math.round(f))
@@ -221,7 +263,7 @@ export function Corner() {
       } else
         rigEl.style.transform = wide
           ? `scale(${(hs + (1 - hs) * e).toFixed(4)})`
-          : `translate3d(0, ${(y0 * (1 - e)).toFixed(1)}px, 0) scale(${(hs + (1 - hs) * e).toFixed(4)})`
+          : `translate3d(0, ${(y0 * (1 - e) + yEnd * g).toFixed(1)}px, 0) scale(${((hs + (1 - hs) * e) * (1 + (kEnd - 1) * g)).toFixed(4)})`
 
       const fi = Math.min(NF - 2, Math.floor(f))
       const ft = f - fi
@@ -240,6 +282,22 @@ export function Corner() {
       if (tally.current) {
         tally.current.style.opacity = String(so)
         tally.current.style.visibility = so < 0.02 ? 'hidden' : 'visible'
+      }
+      // While the corner closes (phone and tablet layout, motion on) the last part's card fades with the labels,
+      // then the rail and the card ride down under the growing corner, so "Back together" arrives on the estimate
+      // bar. Scrubbed both ways. CSS reads --fade and --drop under data-closing: opacity and translate only.
+      if (closing !== closingOn) {
+        closingOn = closing
+        panelEl.toggleAttribute('data-closing', closing)
+      }
+      const quiet = closing && so < 0.02
+      if (quiet !== quietOn) {
+        quietOn = quiet
+        panelEl.toggleAttribute('data-quiet', quiet)
+      }
+      if (closing) {
+        panelEl.style.setProperty('--fade', so.toFixed(3))
+        panelEl.style.setProperty('--drop', `${(drop * g).toFixed(1)}px`)
       }
       const from = partsFrom(reduced)
       const ph = p < (reduced ? T.hero : 0.15) ? -1 : p >= T.parts && f <= CLOSED ? 8 : clamp(Math.floor(((p - from) / (T.parts - from)) * 8), 0, 7)
@@ -306,12 +364,18 @@ export function Corner() {
     if (!reduced) window.addEventListener('pointermove', onMove, { passive: true })
     return () => {
       alive = false
+      refit.current = () => {}
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
     }
   }, [])
+
+  // the last card has just come into the panel (or the panel is back to it at the top): fit the end state to it
+  useEffect(() => {
+    if (active === 8 || active === -1) refit.current()
+  }, [active])
 
   const go = useCallback(
     (index: number) => {
@@ -450,7 +514,7 @@ export function Corner() {
               </ul>
             </div>
           ) : (
-            <div className={s.card} key="back">
+            <div className={s.card} key="back" data-back>
               <div className={s.head}>
                 <h2 className={`display ${s.name}`}>Back together</h2>
               </div>

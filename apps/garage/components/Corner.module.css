@@ -643,6 +643,20 @@
 .stage[data-end] .card {
   flex: none;
 }
+/* Phone and tablet layout, motion on: Corner.tsx sets data-closing on the panel while the corner closes and on
+   the last screen. The last part's card fades out with the labels on the corner (--fade), then the rail and the
+   card ride down (--drop) under the corner as it is drawn larger, so "Back together" arrives sitting on the
+   estimate bar. Only translate and opacity change with the scroll; the layout stays where it is. */
+.panel[data-closing] .rail,
+.panel[data-closing] .card {
+  translate: 0 var(--drop, 0px);
+}
+.panel[data-closing] .card:not([data-back]) {
+  opacity: var(--fade, 1);
+}
+.panel[data-quiet] .card:not([data-back]) {
+  visibility: hidden;
+}
 /* laptops: a short screen, so the claim stays below the name */
 @media (min-width: 1000px) and (min-aspect-ratio: 5/4) and (max-height: 820px) {
   .claim {
