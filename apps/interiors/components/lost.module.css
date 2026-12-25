@@ -25,6 +25,14 @@
 .lost :focus-visible { outline-color: var(--lime); }
 @media (hover: hover) { .back:hover { background: #fff; } .back:hover span { transform: translateX(6px); } .switch:hover { background: rgba(238, 240, 233, 0.14); } }
 :global(body:has([data-lamp])) :global(.foot) { margin-top: 0; }
+/* narrow phones: the two actions stay side by side. Under 375 the pair is drawn tighter; under 350 the arrow goes as well */
+@media (max-width: 374px) {
+  .acts { gap: 8px; }
+  .back, .switch { gap: 8px; }
+  .back { padding: 0 16px; }
+  .switch { padding: 0 14px 0 8px; }
+}
+@media (max-width: 349px) { .back span { display: none; } }
 
 @media (min-width: 600px) and (max-width: 899px) { .room { aspect-ratio: 4 / 3; } .night { --lx: 55.4%; } }
 @media (min-width: 900px) {
