@@ -70,6 +70,17 @@ function place(el: HTMLElement, pill: { width: number; right: number }) {
   el.style.right = `${Math.round(Math.min(pill.right, Math.max(4, (gutter - el.offsetWidth) / 2)))}px`
 }
 
+/** Is the keyboard on it (the focus ring is drawn)? A click or a tap leaves focus on a button too, without the ring. */
+function ringOn(el: Element) {
+  try {
+    return el.matches(':focus-visible')
+  } catch {
+    return false
+  }
+}
+/** Focus goes to the page's main region, where the skip link also sends it, rather than nowhere. The page does not move. */
+const focusMain = () => document.getElementById('main')?.focus({ preventScroll: true })
+
 export function AssistantHost() {
   const [wanted, setWanted] = useState(false)
   const [open, setOpen] = useState(false)
@@ -82,7 +93,10 @@ export function AssistantHost() {
   }, [])
   const hide = useCallback(() => {
     setOpen(false)
-    opener.current?.focus?.()
+    const back = opener.current
+    back?.focus?.()
+    // the floating button may have left while the panel was open (the page behind it moved): it cannot take focus back
+    if (back && back !== document.body && document.activeElement !== back) focusMain()
   }, [])
 
   // The header has its own "Ask a question". The floating one appears once the header has scrolled away,
@@ -108,12 +122,21 @@ export function AssistantHost() {
       const zone = { left, top, right, bottom }
       return !controlIn(zone) && !wordsIn(zone)
     }
+    // A button that holds focus is never hidden: that drops focus on <body>. The stylesheet keeps it on screen while it has
+    // focus, so under the keyboard it stays until focus moves on. Focus left on it by a click or a tap (no ring) goes to
+    // the main region first, and for the mouse and for touch the corner clears as it always did. The same when the
+    // window narrows, or is zoomed, past the width where the button is drawn at all (it has no box then).
+    const set = (ok: boolean) => {
+      const el = launch.current
+      if (!ok && el && document.activeElement === el && (!ringOn(el) || !el.offsetWidth)) focusMain()
+      setClear(ok)
+    }
     // hide at once, come back only when the page has settled
     const check = () => {
       frame = 0
-      if (!free()) setClear(false)
+      if (!free()) set(false)
       window.clearTimeout(settle)
-      settle = window.setTimeout(() => setClear(free()), 180)
+      settle = window.setTimeout(() => set(free()), 180)
     }
     const on = () => {
       if (!frame) frame = requestAnimationFrame(check)

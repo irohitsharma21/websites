@@ -24,7 +24,9 @@
       opacity 220ms var(--ease),
       visibility 220ms;
   }
-  .launchOff {
+  /* Never while it holds focus: a hidden button drops focus on <body>. The keyboard keeps it until focus moves on;
+     focus left by a click or a tap is handed to the main region first (AssistantHost), so the corner still clears. */
+  .launchOff:not(:focus) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
