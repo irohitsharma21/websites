@@ -27,8 +27,8 @@ export function Services() {
     <section id="services" data-dusk aria-labelledby="services-h" className={s.section}>
       <div className="wrap">
         <header className={s.head}>
-          <h2 id="services-h">What I build</h2>
-          <p className={s.lede}>Six things, on their own or together, all by one person.</p>
+          <h2 id="services-h">What we build</h2>
+          <p className={s.lede}>Six things, on their own or together, all from one studio.</p>
         </header>
         <ul className={s.stack}>
           {services.map((sv, i) => (

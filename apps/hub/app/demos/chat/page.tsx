@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { owner } from '@rohit/kit/owner'
 import { waLink } from '@/content/catalog'
 import { SiteHeader } from '@/components/SiteHeader'
 import { IconBack, IconChat } from '@/lib/icons'
@@ -8,8 +9,7 @@ import s from '@/components/demos/chat/chat.module.css'
 
 export const metadata: Metadata = {
   title: 'Chat assistant demo: a shop that answers after closing',
-  description:
-    'Try a chat assistant for a made-up sweet shop: ask timings and prices, order a box, change or cancel it, or ask for a person, and watch the owner’s screen update. A demo by Rohit Sharma of what he sets up on WhatsApp.',
+  description: `Try a chat assistant for a made-up sweet shop: ask timings and prices, order a box, change or cancel it, or ask for a person, and watch the owner’s screen update. A demo by ${owner.brand} of what we set up on WhatsApp.`,
   alternates: { canonical: '/demos/chat/' },
 }
 
@@ -100,11 +100,11 @@ export default function ChatDemoPage() {
             <h2 id="cta-h" className={s.ctaH}>
               Put this on <span>your shop&rsquo;s number.</span>
             </h2>
-            <p className={s.ctaP}>Send me your price list and timings. I will tell you what the assistant can answer for your business, and what should still come to you.</p>
+            <p className={s.ctaP}>Send us your price list and timings. We will tell you what the assistant can answer for your business, and what should still come to you.</p>
             <div className={s.ctaBtns}>
               <a className="btn" href={waLink()} target="_blank" rel="noopener">
                 <IconChat />
-                WhatsApp me
+                WhatsApp us
               </a>
               <Link className="btn btn--line" href="/">
                 <IconBack />

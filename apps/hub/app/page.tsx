@@ -30,9 +30,9 @@ export default function Home() {
     const sample = websites.find((x) => x.shop === t.slug)
     const off = img(`street/off/${t.slug}`)
     const on = img(`street/on/${t.slug}`)
-    // my own shop closes the street: not a sample, it leads to the About section
+    // the studio's own shop closes the street: not a sample, it leads to the About section
     if (t.slug === 'rohit' && off && on)
-      return [{ slug: 'rohit', name: owner.name, type: 'Websites, chatbots, voice agents', pitch: 'The last shop is mine. Tell me what yours sells, and I will tell you what I would build for it.', real: false, own: true, url: waLink(), w: t.w, off, on, spill: img(`street/spill/${t.slug}`) }]
+      return [{ slug: 'rohit', name: owner.brand, type: 'Websites, chatbots, voice agents', pitch: 'The last shop is ours. Tell us what yours sells, and we will tell you what we would build for it.', real: false, own: true, url: waLink(), w: t.w, off, on, spill: img(`street/spill/${t.slug}`) }]
     if (!sample || !off || !on) return []
     return [{ slug: sample.slug, name: sample.name, type: sample.businessType, pitch: sample.pitch, real: sample.status === 'real', url: sample.url, w: t.w, off, on, spill: img(`street/spill/${t.slug}`) }]
   })
@@ -62,8 +62,9 @@ export default function Home() {
         ground={street.ground}
         spillW={street.spill}
         sprites={sprites}
-        line={many ? ['Every shop', 'on this street', 'is a website', 'I built.'] : ['Websites that', 'bring you', 'bookings, orders', 'and calls.']}
-        lede="I’m Rohit, an AI engineer in Noida. Find the shop closest to your business and open it."
+        line={many ? ['Every shop', 'on this street', 'is a website', 'we built.'] : ['Websites that', 'bring you', 'bookings, orders', 'and calls.']}
+        lede={`${owner.brand} is a studio in ${owner.city}, led by AI engineer ${owner.name}. Find the shop closest to your business and open it.`}
+        brand={owner.brand}
         contact={{ wa: waLink(), tel: owner.phoneHref, mail: owner.emailHref }}
         groups={groups}
       />
@@ -81,7 +82,7 @@ export default function Home() {
                 )}
               </h2>
               <p>
-                Each one opens in full, ready to use. The businesses are fictional: these are concepts I designed and built to show my work{hasReal ? ', except my own portfolio, which is real.' : '.'}
+                Each one opens in full, ready to use. The businesses are fictional: these are concepts we designed and built to show our work{hasReal ? ', except the one marked “Real work”.' : '.'}
               </p>
             </div>
             <SampleList />

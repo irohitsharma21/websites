@@ -1,27 +1,29 @@
 import type { ReactNode } from 'react'
+// The base rules come first, so a component's own class can override a shared one such as .btn.
+import './globals.css'
 import { buildMetadata, buildViewport, jsonLd } from '@rohit/kit/seo'
 import { owner } from '@rohit/kit/owner'
 import { display, textFont } from '@/lib/fonts'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ReturnPlace } from '@/components/view/ReturnPlace'
 import { SITE_URL } from '../site'
-import './globals.css'
 
 export const metadata = buildMetadata({
-  siteName: 'Rohit Sharma',
-  title: 'Rohit Sharma — websites, chatbots and voice agents for your business',
-  description:
-    'I am an AI engineer in Noida. I build websites, online stores, apps, chatbots, voice agents and business automation. Open a finished sample for your kind of business.',
+  siteName: owner.brand,
+  title: `${owner.brand} — websites, chatbots and voice agents for your business`,
+  description: `${owner.brand} is a studio in ${owner.city}, led by AI engineer ${owner.name}. We build websites, online stores, apps, chatbots, voice agents and business automation. Open a finished sample for your kind of business.`,
   url: SITE_URL,
-  ogImageAlt: 'A market street at dusk where every shop is a sample website by Rohit Sharma',
+  ogImageAlt: `A market street at dusk where every shop is a sample website by ${owner.brand}`,
   index: true,
 })
 export const viewport = buildViewport('#0E1A2F')
 
+// The studio is the organisation; the person who leads it is its founder, and his profiles belong to him.
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Rohit Sharma — websites, chatbots and voice agents',
+  name: owner.brand,
+  description: 'A studio that builds websites, online stores, apps, chatbots, voice agents and business automation.',
   url: SITE_URL,
   telephone: owner.phone,
   email: owner.email,

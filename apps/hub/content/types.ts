@@ -53,7 +53,7 @@ export interface SampleCopy {
   does: string[]
   /** 4–6 things that really work on the sample. */
   features: string[]
-  /** 3–4 things Rohit can add for this kind of business. */
+  /** 3–4 things the studio can add for this kind of business. */
   addOns: AddOn[]
   /** Two or three words for the list: "3D building + flat finder". */
   kind: string

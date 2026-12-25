@@ -1,4 +1,5 @@
 // Templates for the agent-brief builder demo. Everything here is fixed text filled in the browser: no model, no network.
+import { owner } from '@rohit/kit/owner'
 
 export type AskId = 'table' | 'appointment' | 'visit' | 'order' | 'room'
 export type Lang = 'en' | 'hi'
@@ -251,7 +252,8 @@ export function waText(i: Input): string {
   const ask = ASKS.find((a) => a.id === i.ask) ?? ASKS[1]
   const greet = i.lang === 'hi' ? i.trade.hi(i.name) : i.trade.en(i.name)
   const lines = [
-    'Hi Rohit, I made this agent brief on your demo page.',
+    // the visitor is speaking, so "I" stays; the greeting is to the studio
+    `Hi ${owner.brand}, I made this agent brief on your demo page.`,
     `Business: ${i.name} (${i.trade.label})`,
     `Hours: ${i.hours}`,
     `Customers mostly want to: ${ask.verb}`,

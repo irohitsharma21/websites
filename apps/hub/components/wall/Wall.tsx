@@ -69,6 +69,7 @@ export function Wall({ compact = false, id, wide = false }: { compact?: boolean;
       sectors={visibleSectors.map((x) => ({ id: x.id, title: x.title }))}
       wa={waLink()}
       waNumber={owner.whatsapp}
+      brand={owner.brand}
     />
   )
 }

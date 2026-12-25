@@ -160,10 +160,12 @@ export const chatSamples: Sample[] = WITH_ASSISTANT.flatMap((slug) => samples.fi
 
 // ── contact ────────────────────────────────────────────────────────────
 export function waMessage(s?: Sample): string {
-  if (!s) return 'Hi Rohit, I saw your website samples. I’d like to talk about a website for my business.'
-  if (s.status === 'real') return 'Hi Rohit, I saw your own portfolio site. I’d like something of that kind for myself.'
+  // the visitor is speaking, so "I" stays; the greeting is to the studio
+  const hi = `Hi ${owner.brand},`
+  if (!s) return `${hi} I saw your website samples. I’d like to talk about a website for my business.`
+  if (s.status === 'real') return `${hi} I saw the ${s.typeNoun} on your site that is marked as real work. I’d like something of that kind for myself.`
   const cat = categories.find((c) => c.id === s.category)?.singular ?? 'website'
-  return `Hi Rohit, I saw the ${s.typeNoun} ${cat} sample. I’d like something similar for my business.`
+  return `${hi} I saw the ${s.typeNoun} ${cat} sample. I’d like something similar for my business.`
 }
 export function waLink(s?: Sample): string {
   return whatsappLink(owner.whatsapp, waMessage(s))

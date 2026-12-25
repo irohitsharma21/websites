@@ -2,6 +2,7 @@
 // A small WhatsApp button that stays in the corner of the home page once the street (and its header) has gone,
 // and steps aside for the contact section, the footer, and any form or button it would sit on.
 import { useEffect, useRef, useState } from 'react'
+import { owner } from '@rohit/kit/owner'
 import { IconChat } from '@/lib/icons'
 import s from './WaPill.module.css'
 
@@ -59,7 +60,7 @@ export function WaPill({ href }: { href: string }) {
     <a ref={ref} className={s.pill} data-on={on || undefined} href={href} target="_blank" rel="noopener">
       <IconChat />
       WhatsApp
-      <span className="vh"> Rohit (opens in a new tab)</span>
+      <span className="vh"> {owner.brand} (opens in a new tab)</span>
     </a>
   )
 }

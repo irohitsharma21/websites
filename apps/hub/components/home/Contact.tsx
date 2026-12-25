@@ -17,10 +17,11 @@ export function Contact() {
       ) : null}
       <div className={`wrap ${s.inner}`}>
         <h2 id="contact-h" className={s.line}>
-          Tell me about your business.
+          Tell us about your business.
         </h2>
         <p className={s.lede}>
-          Send a WhatsApp message with what you do and where you are. That is the quickest way to reach me. {about.based}
+          Send a WhatsApp message with what you do and where you are. That is the quickest way to reach us, and it goes to{' '}
+          {owner.name}, who leads {owner.brand}. {about.based}
         </p>
         <ul className={s.ways}>
           <li>

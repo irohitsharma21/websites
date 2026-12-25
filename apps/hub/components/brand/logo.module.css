@@ -1,0 +1,8 @@
+/* Revoraa: tile + word. Sized in em so the place that uses it sets one font-size. */
+.logo { display: inline-flex; align-items: center; gap: 0.5em; font-size: 1.3rem; line-height: 1; color: inherit; white-space: nowrap; }
+.logo[data-size='lg'] { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); }
+.mark { flex: none; width: 1.55em; height: 1.55em; display: block; }
+.word { font-family: var(--font-d); font-weight: 700; letter-spacing: -0.015em; }
+/* the last letter is lit: lamp on dark ground, a deeper amber where the ground is light */
+.lit { color: var(--logo-lit, var(--lamp)); }
+:global([data-paper]) .lit { color: var(--logo-lit, #c46a12); }

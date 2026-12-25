@@ -8,10 +8,11 @@
   padding-top: 0.6rem;
 }
 .row[data-wide] { max-width: 116rem; }
-.brand { grid-area: brand; display: grid; align-content: center; min-height: 2.75rem; text-decoration: none; min-width: 0; }
-.name { font-family: var(--font-d); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+.brand { grid-area: brand; display: grid; align-content: center; justify-items: start; gap: 0.2rem; min-height: 2.75rem; text-decoration: none; min-width: 0; }
+/* the logo is sized in em: one font-size here sets the tile and the word together */
+.brand .logo { font-size: 1.2rem; }
 .tag { display: none; font-size: 0.8125rem; color: var(--on-dusk-muted); line-height: 1.3; white-space: nowrap; }
-.brand:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--lamp); }
+.brand:hover .logo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: var(--lamp); }
 
 .contact { grid-area: contact; display: flex; align-items: center; gap: 0.25rem; }
 .quiet {
@@ -46,14 +47,19 @@
   .quiet span { display: inline; }
   .quiet { padding: 0 0.75rem; }
   .wa { min-height: 3rem; padding-inline: 1.15rem; margin-left: 0.5rem; }
-  .name { font-size: 1.35rem; }
+  .brand .logo { font-size: 1.3rem; }
 }
 
-/* phones: keep the name clear of the contact buttons */
+/* phones: keep the logo clear of the contact buttons */
 @media (max-width: 519px) {
   .row { column-gap: 0.4rem; }
-  .name { font-size: 1.05rem; }
+  .brand .logo { font-size: 1.1rem; }
   .contact { gap: 0.1rem; }
   .quiet { padding: 0; }
   .wa { padding-inline: 0.65rem; gap: 0.4rem; margin-left: 0.15rem; }
+}
+/* the smallest phones: the four section links fit the row without touching its right edge */
+@media (max-width: 379px) {
+  .nav ul { gap: 0.15rem; padding-inline: calc(var(--gutter) - 0.45rem); }
+  .nav a { padding: 0 0.45rem; }
 }

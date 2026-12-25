@@ -83,10 +83,10 @@ export default function VoiceDemoPage() {
             <h2 id="cta-h" className={s.ctaH}>
               Want this on <span>your number?</span>
             </h2>
-            <p className={s.ctaP}>Tell me what your callers ask most. I will set up an agent that answers in your words.</p>
+            <p className={s.ctaP}>Tell us what your callers ask most. We will set up an agent that answers in your words.</p>
             <div className={s.ctaBtns}>
               <a className="btn" href={waLink()} target="_blank" rel="noopener noreferrer">
-                Message me on WhatsApp
+                Message us on WhatsApp
               </a>
               <Link className="btn btn--line" href="/">
                 Back to the main site

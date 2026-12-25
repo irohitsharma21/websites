@@ -41,6 +41,8 @@ interface Props {
   sectors: { id: string; title: string }[]
   wa: string
   waNumber: string
+  /** the studio's name: the typed-business WhatsApp message greets it */
+  brand: string
   compact?: boolean
   wide?: boolean
   id?: string
@@ -193,7 +195,7 @@ function Tile({ c, shape, live, hot, named, eager }: { c: Card; shape: Shape; li
   )
 }
 
-export function WallClient({ cards, categories, sectors, wa, waNumber, compact = false, wide = false, id }: Props) {
+export function WallClient({ cards, categories, sectors, wa, waNumber, brand, compact = false, wide = false, id }: Props) {
   const inputId = useId()
   const root = useRef<HTMLDivElement>(null)
   const badge = useRef<HTMLSpanElement>(null)
@@ -345,7 +347,7 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
   }
   const typed = q.trim()
   const askWa = typed
-    ? whatsappLink(waNumber, `Hi Rohit, I saw your website samples. My business: ${typed}. What would you build for it?`)
+    ? whatsappLink(waNumber, `Hi ${brand}, I saw your website samples. My business: ${typed}. What would you build for it?`)
     : wa
   let at = -1
 
@@ -509,11 +511,11 @@ export function WallClient({ cards, categories, sectors, wa, waNumber, compact =
             'No sample here yet.'
           )}
         </p>
-        <p className={s.emptyText}>That only means I have not made a concept for it. Send me the name of your business and I will tell you what I would build.</p>
+        <p className={s.emptyText}>That only means we have not made a concept for it. Send us the name of your business and we will tell you what we would build.</p>
         <div className={s.emptyActions}>
           <a className="btn" href={askWa} target="_blank" rel="noopener">
             <IconChat />
-            {typed ? 'Ask me on WhatsApp' : 'WhatsApp me'}
+            {typed ? 'Ask us on WhatsApp' : 'WhatsApp us'}
           </a>
           <button type="button" className="btn btn--line" onClick={() => swap(reset)}>
             Show all samples

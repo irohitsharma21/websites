@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { owner } from '@rohit/kit/owner'
 import { IconChat } from '@/lib/icons'
 import { ASKS, TRADES, buildChat, buildSections, briefText, clean, waText, type AskId, type Input, type Lang } from './templates'
 import s from './builder.module.css'
@@ -281,13 +282,13 @@ export function Builder({ wa }: { wa: string }) {
             The last step <span>is a real one.</span>
           </h2>
           <p className={s.sendP}>
-            Nothing has left this page. If you press the button, WhatsApp opens with your brief as the message, and you decide whether to send it. From there I write the real one and test it with a language model against your own price list and rules.
+            Nothing has left this page. If you press the button, WhatsApp opens with your brief as the message, and you decide whether to send it. From there we write the real one and test it with a language model against your own price list and rules.
           </p>
           <div className={s.btns}>
             {ready ? (
               <a className="btn" href={href} target="_blank" rel="noopener" data-wa>
                 <IconChat />
-                Send this brief to Rohit on WhatsApp
+                Send this brief to {owner.brand} on WhatsApp
               </a>
             ) : (
               <p className={s.need}>Fill the trade, name and hours first: {done} of 3 done.</p>
@@ -309,7 +310,7 @@ export function Builder({ wa }: { wa: string }) {
         {ready ? (
           <a className="btn" href={href} target="_blank" rel="noopener">
             <IconChat />
-            Send to Rohit
+            Send to {owner.brand}
           </a>
         ) : (
           <span className={s.barHint}>Trade, name, hours</span>

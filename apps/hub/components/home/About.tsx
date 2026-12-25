@@ -5,9 +5,11 @@ import { about } from '@/content/site'
 import { IconOut } from '@/lib/icons'
 import s from './About.module.css'
 
+// The studio is the subject. The person who leads it is named, and his background is stated as his own.
+const first = owner.name.split(' ')[0]
 const links = [
-  { label: 'LinkedIn', href: owner.linkedin, note: 'irohitsharma21' },
-  { label: 'GitHub', href: owner.github, note: 'irohitsharma21' },
+  { label: `${first} on LinkedIn`, href: owner.linkedin, note: 'irohitsharma21' },
+  { label: `${first} on GitHub`, href: owner.github, note: 'irohitsharma21' },
 ]
 
 export function About() {
@@ -24,11 +26,13 @@ export function About() {
         ) : null}
         <div className={s.main}>
           <h2 id="about-h" className={s.name}>
-            {owner.name}
+            {owner.brand}
           </h2>
-          <p className={s.intro}>
-            AI engineer in {owner.city}. Since {owner.since}, a founding AI engineer at a voice AI company, where I build voice
-            agents that run in production.
+          <p className={s.intro}>{about.studio}</p>
+          <h3 className={s.leadH}>Led by {owner.name}, an AI engineer</h3>
+          <p className={s.lead}>
+            Since {owner.since}, {first} has been a founding AI engineer at a voice AI company, where he builds voice agents that
+            run in production.
           </p>
           <ul className={s.work}>
             {about.work.map((line) => (

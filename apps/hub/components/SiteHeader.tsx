@@ -2,12 +2,13 @@ import Link from 'next/link'
 import { owner } from '@rohit/kit/owner'
 import { waLink } from '@/content/catalog'
 import { IconChat, IconMail, IconPhone } from '@/lib/icons'
+import { Logo } from '@/components/brand/Logo'
 import s from './SiteHeader.module.css'
 
 const NAV = [
   { href: '/websites/', label: 'Samples' },
   { href: '/#services', label: 'Services' },
-  { href: '/#process', label: 'How I work' },
+  { href: '/#process', label: 'How we work' },
   { href: '/#about', label: 'About' },
 ]
 
@@ -17,7 +18,7 @@ export function SiteHeader({ current }: { current?: string }) {
     <header className={s.header} data-dusk>
       <div className={`wrap ${s.row}`} data-wide={current === '/websites/' || undefined}>
         <Link href="/" className={s.brand}>
-          <span className={s.name}>Rohit Sharma</span>
+          <Logo className={s.logo} />
           <span className={s.tag}>Websites · chatbots · voice agents</span>
         </Link>
         <nav className={s.nav} aria-label="Main">
@@ -32,11 +33,11 @@ export function SiteHeader({ current }: { current?: string }) {
           </ul>
         </nav>
         <div className={s.contact}>
-          <a className={s.quiet} href={owner.phoneHref} aria-label={`Call Rohit on ${owner.phone}`}>
+          <a className={s.quiet} href={owner.phoneHref} aria-label={`Call ${owner.brand} on ${owner.phone}`}>
             <IconPhone />
             <span>Call</span>
           </a>
-          <a className={s.quiet} href={owner.emailHref} aria-label={`Email Rohit at ${owner.email}`}>
+          <a className={s.quiet} href={owner.emailHref} aria-label={`Email ${owner.brand} at ${owner.email}`}>
             <IconMail />
             <span>Email</span>
           </a>

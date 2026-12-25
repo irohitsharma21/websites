@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { owner } from '@rohit/kit/owner'
 import { waLink } from '@/content/catalog'
 import { SiteHeader } from '@/components/SiteHeader'
 import { Demo } from '@/components/demos/documents/Demo'
@@ -7,8 +8,7 @@ import s from './page.module.css'
 
 export const metadata: Metadata = {
   title: 'Ask your documents: a working demo',
-  description:
-    'Ask a question and watch the page find the answer in a shelf of sample documents, with the exact lines it used. A demo by Rohit Sharma of an assistant that answers from your own files.',
+  description: `Ask a question and watch the page find the answer in a shelf of sample documents, with the exact lines it used. A demo by ${owner.brand} of an assistant that answers from your own files.`,
   alternates: { canonical: '/demos/documents/' },
 }
 
@@ -63,10 +63,10 @@ export default function DocumentsDemo() {
           <h2 className={s.ctaH}>
             Put your own files <span>on this shelf.</span>
           </h2>
-          <p>Price lists, policies, manuals, contracts. Tell me what your staff or customers keep asking, and I will show you what it would take.</p>
+          <p>Price lists, policies, manuals, contracts. Tell us what your staff or customers keep asking, and we will show you what it would take.</p>
           <div className={s.ctaRow}>
             <a className="btn" href={waLink()} target="_blank" rel="noopener noreferrer">
-              Message me on WhatsApp
+              Message us on WhatsApp
             </a>
             <Link className="btn btn--line" href="/">
               Back to the main site

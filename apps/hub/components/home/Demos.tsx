@@ -3,6 +3,7 @@
 // Without JavaScript or with reduced motion they show their final state.
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { createAssistant, type AssistantOptions, type AssistantReply, type KbEntry } from '@rohit/kit/assistant'
+import { owner } from '@rohit/kit/owner'
 import { Picture, type ImgEntry } from '@rohit/kit/picture'
 import { IconArrow, IconChat, IconPhone, IconStreet } from '@/lib/icons'
 import s from './Demos.module.css'
@@ -104,8 +105,8 @@ export function ChatDemo({ kb, options, whatsapp }: { kb: KbEntry[]; options: As
 
   const ask = (question: string, reply: AssistantReply | null) => {
     if (!reply) return
-    // the kit's fixed words speak of a team; here there is one person
-    const said = reply.kind === 'identity' ? 'I am an automated assistant, not a person. I answer from what is written on this site. For anything else, Rohit replies himself.' : reply.text
+    // the kit's fixed words speak of a team; this site does not describe one, it names the person who replies
+    const said = reply.kind === 'identity' ? `I am an automated assistant, not a person. I answer from what is written on this site. For anything else, ${owner.name}, who leads ${owner.brand}, replies himself.` : reply.text
     setLines((old) => [...old, { who: 'c', text: question }])
     setTyping(true)
     setText('')

@@ -1,4 +1,6 @@
 // What the assistant in the services section knows. It answers from the words on this site and nothing else.
+// Voice: “I” is the assistant itself (an automated one, and it says so). The studio is “we” or its name. The person
+// who leads it is named where a visitor asks who is behind it; his background is his, not the studio’s record.
 import type { AssistantOptions, KbEntry } from '@rohit/kit/assistant'
 import { owner } from '@rohit/kit/owner'
 import { appSamples, chatSamples, samples } from './catalog'
@@ -21,7 +23,7 @@ const general: KbEntry[] = [
     label: 'How does it work?',
     ask: ['how do you work', 'what are the steps', 'what is the process', 'how do we start', 'kaise shuru kare'],
     keywords: ['process', 'steps', 'start'],
-    answer: 'We talk about what you sell. You get a plan in writing. You see a real first page early, on your phone. Then I build while you check a private link, and it goes live with every login handed over.',
+    answer: 'We talk about what you sell. You get a plan in writing. You see a real first page early, on your phone. Then we build while you check a private link, and it goes live with every login handed over.',
     action: { label: 'See the steps', href: '#process' },
     next: ['price', 'after', 'hindi'],
   },
@@ -30,8 +32,8 @@ const general: KbEntry[] = [
     label: 'How long does it take?',
     ask: ['how long does it take', 'how many days', 'when will my website be ready', 'kitne din lagenge'],
     keywords: ['days', 'weeks', 'deadline', 'long', 'ready', 'din'],
-    answer: 'This site does not promise a number of days, because it depends on what you need. Ask Rohit with your pages in mind and he can tell you.',
-    action: { label: 'Ask Rohit', event: 'whatsapp' },
+    answer: 'This site does not promise a number of days, because it depends on what you need. Message us with your pages in mind and we can tell you.',
+    action: { label: `Ask ${owner.brand}`, event: 'whatsapp' },
     next: ['steps', 'price'],
   },
   {
@@ -47,7 +49,7 @@ const general: KbEntry[] = [
     label: 'What happens after launch?',
     ask: ['what happens after launch', 'do you give support', 'can you fix things later', 'maintenance', 'can i change prices and photos myself'],
     keywords: ['support', 'maintenance', 'changes', 'update', 'launch'],
-    answer: 'Small fixes after launch are part of the job. Bigger additions are quoted separately. I also show you how to change your own prices and photos. If you want updates and backups looked after, there is a monthly plan.',
+    answer: 'Small fixes after launch are part of the job. Bigger additions are quoted separately. We also show you how to change your own prices and photos. If you want updates and backups looked after, there is a monthly plan.',
     next: ['care', 'own', 'price'],
   },
   {
@@ -72,7 +74,7 @@ const general: KbEntry[] = [
     label: 'What is a voice agent?',
     ask: ['what is a voice agent', 'can it answer phone calls', 'missed calls', 'who picks up the phone'],
     keywords: ['voice', 'calls', 'missed', 'phone'],
-    answer: 'It picks up the phone when you cannot, takes the booking or the callback, and the details reach you on WhatsApp. Building voice agents is also my day job.',
+    answer: `It picks up the phone when you cannot, takes the booking or the callback, and the details reach you on WhatsApp. Building voice agents is also the day job of ${owner.name}, who leads ${owner.brand}.`,
     action: { label: 'Hear a call', href: '/demos/voice/' },
     next: ['chatbot', 'documents', 'price'],
   },
@@ -81,25 +83,35 @@ const general: KbEntry[] = [
     label: 'Who are your clients?',
     ask: ['who are your clients', 'show me your clients', 'do you have reviews', 'are these real businesses', 'are the samples real'],
     keywords: ['clients', 'reviews', 'testimonials', 'real', 'fictional'],
-    answer: 'There is no client list yet. The sample businesses are fictional: I designed and built every one myself, to show the standard of work you will get.',
+    answer: 'There is no client list yet. The sample businesses are fictional: we designed and built every one ourselves, to show the standard of work you will get.',
     action: { label: 'See all samples', href: '/websites/' },
     next: ['who', 'price'],
   },
   {
     id: 'who',
-    label: 'Who is Rohit?',
-    ask: ['who is rohit', 'who are you', 'tell me about yourself', 'what is your experience'],
-    keywords: ['rohit', 'experience', 'background'],
-    answer: `Rohit Sharma is an AI engineer in ${owner.city}. Since ${owner.since} he has been a founding AI engineer at a voice AI company.`,
+    label: `Who is behind ${owner.brand}?`,
+    ask: ['who is behind revoraa', 'what is revoraa', 'who is rohit', 'who are you', 'tell me about yourself', 'what is your experience', 'who runs this studio', 'who leads revoraa', 'name of your company', 'what is your company called'],
+    keywords: ['revoraa', 'rohit', 'experience', 'background', 'studio', 'founder'],
+    answer: `${owner.brand} is a studio in ${owner.city} that builds websites, apps, chatbots and voice agents. It is led by ${owner.name}, an AI engineer. Since ${owner.since} he has been a founding AI engineer at a voice AI company.`,
     action: { label: 'Read more', href: '#about' },
     next: ['clients', 'where', 'contact'],
   },
   {
+    // a studio invites this question; the site describes no team, so the answer names who leads it and stops there
+    id: 'team',
+    label: 'How big is the team?',
+    ask: ['how big is your team', 'how many people work at revoraa', 'do you have a team', 'are you an agency or a freelancer', 'is this an agency', 'are you a freelancer', 'team size'],
+    keywords: ['team', 'agency', 'freelancer'],
+    answer: `${owner.brand} is a studio led by ${owner.name}, an AI engineer in ${owner.city}. This site does not list a team or its size, so I will not guess. Ask on WhatsApp who would work on your project.`,
+    action: { label: `Ask ${owner.brand} on WhatsApp`, event: 'whatsapp' },
+    next: ['who', 'steps', 'contact'],
+  },
+  {
     id: 'employer',
-    label: 'What is your day job?',
-    ask: ['which company do you work at', 'where do you work', 'name of your company', 'who is your employer', 'your day job'],
+    label: 'What is Rohit’s day job?',
+    ask: ['which company do you work at', 'which company does rohit work at', 'where do you work', 'where does rohit work', 'who is your employer', 'your day job'],
     keywords: ['employer', 'job'],
-    answer: 'At a voice AI company, as a founding AI engineer. This site does not name it.',
+    answer: `${owner.name}, who leads ${owner.brand}, is a founding AI engineer at a voice AI company. This site does not name it.`,
     next: ['who', 'clients', 'contact'],
   },
   {
@@ -107,7 +119,7 @@ const general: KbEntry[] = [
     label: 'Do you make mobile apps?',
     ask: ['can you make an app', 'do you make mobile apps', 'android app', 'iphone app', 'app development', 'web app', 'app banwana hai'],
     keywords: ['app', 'apps', 'android', 'iphone', 'ios', 'mobile'],
-    answer: `Yes: simple Android and iPhone apps, built once for both, and web apps for bookings, orders, stock and records.${appSamples.length ? ` You can try one now: the ${appSamples[0].name}, a gym’s booking app that installs from the browser.` : ''} If a website that installs like an app would do, Rohit will say so.`,
+    answer: `Yes: simple Android and iPhone apps, built once for both, and web apps for bookings, orders, stock and records.${appSamples.length ? ` You can try one now: the ${appSamples[0].name}, a gym’s booking app that installs from the browser.` : ''} If a website that installs like an app would do, we will say so.`,
     action: appSamples.length ? { label: 'Try the gym app', href: `/websites/${appSamples[0].slug}/` } : { label: 'Ask about an app', event: 'whatsapp' },
     next: ['services', 'price', 'automation'],
   },
@@ -135,7 +147,7 @@ const general: KbEntry[] = [
     ask: ['what can you automate', 'business automation', 'can you build a dashboard', 'admin panel', 'connect my excel sheet', 'add ai to my software', 'read invoices and pdf'],
     keywords: ['automation', 'dashboard', 'excel', 'sheet', 'invoice', 'invoices', 'crm', 'pdf'],
     answer: 'Leads, invoices, sheets and follow-ups that move without copying and pasting, a dashboard that shows the day on one screen, and AI added to software you already use, such as searching documents or reading bills.',
-    action: { label: 'Tell Rohit what takes your time', event: 'whatsapp' },
+    action: { label: 'Tell us what takes your time', event: 'whatsapp' },
     next: ['whatsapp-auto', 'apps', 'price'],
   },
   {
@@ -160,8 +172,8 @@ const general: KbEntry[] = [
     label: 'How do I contact you?',
     ask: ['how do i contact you', 'your phone number', 'whatsapp number', 'email address'],
     keywords: ['contact'],
-    answer: `WhatsApp is quickest. You can also call ${owner.phone} or write to ${owner.email}.`,
-    action: { label: 'WhatsApp Rohit', event: 'whatsapp' },
+    answer: `WhatsApp is quickest. You can also call ${owner.phone} or write to ${owner.email}. You reach ${owner.name}, who leads ${owner.brand}.`,
+    action: { label: `WhatsApp ${owner.brand}`, event: 'whatsapp' },
     next: ['price', 'steps'],
   },
   {
@@ -196,8 +208,8 @@ const general: KbEntry[] = [
     label: 'Do you make logos or run ads?',
     ask: ['do you make logos', 'logo design', 'do you do seo', 'google ads', 'facebook ads', 'instagram marketing', 'social media marketing', 'branding for my shop'],
     keywords: ['logo', 'seo', 'ads', 'instagram', 'facebook', 'social media', 'branding', 'marketing'],
-    answer: 'That is not listed as a service on this site. Ask Rohit if you need it along with a website.',
-    action: { label: 'Ask Rohit on WhatsApp', event: 'whatsapp' },
+    answer: 'That is not listed as a service on this site. Ask us if you need it along with a website.',
+    action: { label: `Ask ${owner.brand} on WhatsApp`, event: 'whatsapp' },
     next: ['services', 'price'],
   },
   {
@@ -206,7 +218,7 @@ const general: KbEntry[] = [
     ask: ['what are the payment terms', 'how do i pay you', 'payment kaise karna hai', 'advance dena padega', 'do i pay in advance', 'gst bill milega kya', 'will i get a gst invoice', 'do you give discount', 'part payment', 'refund if i do not like it', 'what if you disappear after taking advance'],
     keywords: ['advance', 'discount', 'gst bill', 'payment terms', 'disappear'],
     answer: 'Payment terms are not written on this site. They are in the written plan you get after the first chat, and nothing starts until you agree to it.',
-    action: { label: 'Ask Rohit on WhatsApp', event: 'whatsapp' },
+    action: { label: `Ask ${owner.brand} on WhatsApp`, event: 'whatsapp' },
     next: ['price', 'steps', 'own'],
   },
   {
@@ -214,7 +226,7 @@ const general: KbEntry[] = [
     label: 'Can you redo what I already have?',
     ask: ['website redesign of my old wordpress site', 'can you redo my existing website', 'meri purani website', 'revamp my wix site', 'i already have a website', 'rebuild my old site'],
     keywords: ['redesign', 'wordpress', 'wix', 'revamp', 'purani', 'existing', 'rebuild', 'redo'],
-    answer: 'Send Rohit the link to your current site. This site only shows new builds, so he will look at yours and tell you what a rebuild would involve.',
+    answer: 'Send us the link to your current site. This site only shows new builds, so we will look at yours and tell you what a rebuild would involve.',
     action: { label: 'Send the link on WhatsApp', event: 'whatsapp' },
     next: ['price', 'steps', 'time'],
   },
@@ -223,8 +235,8 @@ const general: KbEntry[] = [
     label: 'What if I am outside Noida?',
     ask: ['do you take projects outside noida', 'i am in another city', 'i am in a different city', 'can you do it remotely', 'do we have to meet', 'i am in delhi', 'client from mumbai'],
     keywords: ['outside', 'remote', 'remotely', 'delhi', 'mumbai', 'gurgaon', 'gurugram', 'ghaziabad', 'faridabad', 'bangalore', 'bengaluru', 'pune', 'hyderabad', 'chennai', 'kolkata', 'jaipur', 'lucknow'],
-    answer: 'Rohit is in Noida. The work is shared online as a private link you check on your phone, so ask him about your city.',
-    action: { label: 'Ask Rohit on WhatsApp', event: 'whatsapp' },
+    answer: `${owner.brand} is in ${owner.city}. The work is shared online as a private link you check on your phone, so ask us about your city.`,
+    action: { label: `Ask ${owner.brand} on WhatsApp`, event: 'whatsapp' },
     next: ['steps', 'contact', 'price'],
   },
   {
@@ -232,8 +244,8 @@ const general: KbEntry[] = [
     label: 'What are your calling hours?',
     ask: ['when can i call you', 'kitne baje call karu', 'what are your working hours', 'are you free on sunday', 'how fast do you reply', 'you have a full time job will you have time for my work'],
     keywords: ['hours', 'baje', 'sunday', 'full time'],
-    answer: 'Calling hours are not written on this site. WhatsApp is the quickest way to reach Rohit: send a message any time.',
-    action: { label: 'WhatsApp Rohit', event: 'whatsapp' },
+    answer: 'Calling hours are not written on this site. WhatsApp is the quickest way to reach us: send a message any time.',
+    action: { label: `WhatsApp ${owner.brand}`, event: 'whatsapp' },
     next: ['contact', 'steps'],
   },
 ]
@@ -253,11 +265,11 @@ const trades: KbEntry[] = concepts.map((s) => ({
 export const kb: KbEntry[] = [...general, ...trades]
 
 export const kbOptions: AssistantOptions = {
-  business: owner.name,
+  business: owner.brand,
   greeting: 'Hello. I am an automated assistant. I answer only from what is written on this site.',
-  unknown: 'That is not written on this site, so I will not guess. Rohit can answer it himself.',
+  unknown: `That is not written on this site, so I will not guess. Ask ${owner.brand} on WhatsApp and ${owner.name}, who leads it, will answer.`,
   starters: ['own', 'price', 'steps', 'chatbot'],
   // "websites" and "sites" are the same word as "website" to a visitor
   synonyms: { website: ['websites', 'site', 'sites'] },
-  fallbackAction: { label: 'Ask Rohit on WhatsApp', event: 'whatsapp' },
+  fallbackAction: { label: `Ask ${owner.brand} on WhatsApp`, event: 'whatsapp' },
 }

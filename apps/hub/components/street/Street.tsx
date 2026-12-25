@@ -9,6 +9,7 @@ import { detectQuality } from '@rohit/kit/quality'
 import { sendFilter } from '@/lib/filter'
 import { IconArrow, IconBack, IconChat, IconDown, IconMail, IconOut, IconPhone } from '@/lib/icons'
 import { ViewLink } from '@/components/view/ViewLink'
+import { Logo } from '@/components/brand/Logo'
 import s from './Street.module.css'
 
 export interface Shop {
@@ -17,7 +18,7 @@ export interface Shop {
   type: string
   pitch: string
   real: boolean
-  /** my own shop: leads to the About section and WhatsApp, not to a sample */
+  /** the studio's own shop: leads to the About section and WhatsApp, not to a sample */
   own?: boolean
   url: string
   w: number
@@ -38,6 +39,8 @@ export interface StreetProps {
   /** the line, cut into four pieces: two rows on wide screens, four on a phone */
   line: [string, string, string, string]
   lede: string
+  /** the studio's name, for the labels of the call and email buttons */
+  brand: string
   contact: { wa: string; tel: string; mail: string }
   groups: { title: string; items: { slug: string; label: string }[] }[]
 }
@@ -347,21 +350,21 @@ export function Street(p: StreetProps) {
         <div className={s.stars} aria-hidden="true" />
         <header className={s.bar}>
           <Link href="/" className={s.brand}>
-            <span className={s.brandName}>Rohit Sharma</span>
+            <Logo className={s.logo} />
             <span className={s.brandLine}>Websites · chatbots · voice agents</span>
           </Link>
           <nav className={s.nav} aria-label="Sections">
             <a href="#samples">Samples</a>
             <a href="#services">Services</a>
-            <a href="#process">How I work</a>
+            <a href="#process">How we work</a>
             <a href="#about">About</a>
           </nav>
           <div className={s.reach}>
-            <a className={s.iconBtn} href={p.contact.tel} aria-label="Call Rohit">
+            <a className={s.iconBtn} href={p.contact.tel} aria-label={`Call ${p.brand}`}>
               <IconPhone />
               <span>Call</span>
             </a>
-            <a className={s.iconBtn} href={p.contact.mail} aria-label="Email Rohit">
+            <a className={s.iconBtn} href={p.contact.mail} aria-label={`Email ${p.brand}`}>
               <IconMail />
               <span>Email</span>
             </a>
@@ -399,11 +402,11 @@ export function Street(p: StreetProps) {
                 {shop.own ? (
                   <>
                     <a className="btn" href={shop.url} target="_blank" rel="noopener">
-                      WhatsApp me
+                      WhatsApp us
                       <IconChat />
                     </a>
                     <a className="btn btn--line" href="#about">
-                      About me
+                      About us
                       <IconArrow />
                     </a>
                   </>
@@ -459,7 +462,7 @@ export function Street(p: StreetProps) {
                     data-lit={isLit || undefined}
                     data-ignite={i % 3}
                     style={{ '--w': x.w, '--i': Math.min(i, 9) } as CSSProperties}
-                    aria-label={x.own ? `${x.name}: about me` : `${x.name}: ${x.type} sample`}
+                    aria-label={x.own ? `${x.name}: about us` : `${x.name}: ${x.type} sample`}
                     onFocus={(e) => {
                       if (mode === 'walk' && e.currentTarget.matches(':focus-visible')) goTo(i)
                     }}

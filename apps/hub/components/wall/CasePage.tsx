@@ -21,9 +21,9 @@ export function caseWords(x: Sample) {
       cat,
       title: `${x.businessType} — real work`,
       mark: 'Real work',
-      about: `My own site, live at ${host(x.url)}.`,
+      about: `Real work, live at ${host(x.url)}.`,
       does: 'What a site like this does for you',
-      adds: 'What I can add to yours',
+      adds: 'What we can add to yours',
       want: 'Want a site like this for yourself?',
     }
   }
@@ -32,10 +32,10 @@ export function caseWords(x: Sample) {
     title: `${x.businessType} ${cat}`,
     mark: 'Concept',
     about: personal
-      ? `${x.name} is fictional: the portfolio of a made-up ${x.slug === 'portfolio' ? 'photographer' : 'person'} in ${x.place}, designed and built by me.`
-      : `${x.name} is fictional: a made-up ${x.typeNoun} in ${x.place}, designed and built by me.`,
+      ? `${x.name} is fictional: the portfolio of a made-up ${x.slug === 'portfolio' ? 'photographer' : 'person'} in ${x.place}, designed and built by us.`
+      : `${x.name} is fictional: a made-up ${x.typeNoun} in ${x.place}, designed and built by us.`,
     does: personal ? 'What a portfolio like this does for you' : `What it does for ${an(x.typeNoun)} ${x.typeNoun}`,
-    adds: personal ? 'What I can add to yours' : `What I can add for your ${x.typeNoun}`,
+    adds: personal ? 'What we can add to yours' : `What we can add for your ${x.typeNoun}`,
     want: personal ? 'Want a portfolio like this?' : `Want this for your ${x.typeNoun}?`,
   }
 }
@@ -105,7 +105,7 @@ export function CasePage({ sample: x }: { sample: Sample }) {
                 </ViewLink>
                 <a className="btn btn--line" href={wa} target="_blank" rel="noopener">
                   <IconChat />
-                  WhatsApp me about this
+                  WhatsApp us about this
                 </a>
               </div>
               <p className={s.moment}>
@@ -192,11 +192,11 @@ export function CasePage({ sample: x }: { sample: Sample }) {
             {w.want}
           </h2>
           <div className={s.bandSide}>
-            <p className={s.bandText}>Send me a message with what your business does. I will reply with what I would build and what it needs from you.</p>
+            <p className={s.bandText}>Send us a message with what your business does. We will reply with what we would build and what it needs from you.</p>
             <div className={s.bandButtons}>
               <a className="btn btn--ink" href={wa} target="_blank" rel="noopener">
                 <IconChat />
-                WhatsApp me
+                WhatsApp us
               </a>
               <a className="btn btn--line" href={owner.phoneHref}>
                 <IconPhone />

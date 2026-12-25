@@ -15,7 +15,8 @@
 .links a:hover, .links a:active { color: var(--lamp); }
 .links svg { width: 0.95em; height: 0.95em; }
 .honest { max-width: 62ch; color: var(--on-dusk-muted); font-size: var(--small); }
-.sign { color: var(--on-dusk-muted); font-size: var(--small); }
+.sign { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; color: var(--on-dusk-muted); font-size: var(--small); }
+.sign .signLogo { font-size: 1.2rem; color: var(--on-dusk); }
 
 @media (min-width: 900px) {
   .top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: start; }
@@ -24,8 +25,9 @@
   .honest { margin-top: 0.5rem; }
 }
 
-/* night ground; the home page and the sample pages end with their own contact block, so the footer does not repeat it */
+/* night ground; the home page and the sample pages end with their own contact block, so the footer does not repeat it
+   (a later sibling, not the next one: on the home page the floating WhatsApp button sits between main and the footer) */
 .footer { background: var(--night); }
-:global(main:has(#contact, #want)) + .footer { padding-top: 1.5rem; }
-:global(main:has(#contact, #want)) + .footer .top { display: none; }
-:global(main:has(#contact, #want)) + .footer .bottom { border-top: 0; }
+:global(main:has(#contact, #want)) ~ .footer { padding-top: 1.5rem; }
+:global(main:has(#contact, #want)) ~ .footer .top { display: none; }
+:global(main:has(#contact, #want)) ~ .footer .bottom { border-top: 0; }

@@ -1477,7 +1477,7 @@ def b_rohit(c):
     top = 8.2
     base(c, wall, top, WOOD_L, pr(hx('#F3EEE2'), rough=0.9), plinthm=plaster(hx('#5A6270'), stain=0.4))
     sf_glass(c, WOOD_M, door='r', kick=0.3, kickm=WOOD_M, transom=None, mull=9, handle=BRASS)
-    sign(c, 'Rohit Sharma', 'Poppins-SemiBold', pr(hx('#0E1A2F'), rough=0.5), em(lamp, 8), size=0.48, sub='websites · chatbots · voice agents', subm=em(hx('#F3EEE2'), 2), up=0.02)
+    sign(c, 'Revoraa', 'Poppins-SemiBold', pr(hx('#0E1A2F'), rough=0.5), em(lamp, 8), size=0.54, sub='websites · chatbots · voice agents', subm=em(hx('#F3EEE2'), 2), up=0.02)
     lights(c, SOFT, power=95, n=2, tubes=False, spill=65)
     # the desk: two screens, a lamp, a shelf of books
     d0, d1 = c.X(0.3), c.X(0.82)
@@ -1504,7 +1504,7 @@ def b_rohit(c):
     framed(c.X(0.56), FLOOR + 1.5, 1.1, 0.62, YB, pr(hx('#F7F4EC'), rough=0.9), frame=WOOD_M)
     wire([(c.X(0.56) - 0.42 + i * 0.12, YB - 0.06, FLOOR + 1.62 + 0.3 * abs(math.sin(i * 1.1))) for i in range(8)], 0.008, pr(hx('#22344F'), rough=0.6))
     pendant(c.X(0.56), 1.9, 2.7, WARM, power=26, shade=pr(lamp, rough=0.4), kind='cone', r=0.24)
-    # first floor: he lives over the shop; warm window, small balcony
+    # first floor: a warm window over the shop, small balcony
     z1 = SIGN_TOP
     cornice(c, z1, trim, proj=0.12, h=0.1)
     upper(c, wall, z1 + 0.1, top - 0.85, [dict(x=c.X(0.3), w=1.15, lit=hx('#FFD08A'), curtain=hx('#F3EEE2')), dict(x=c.X(0.76), w=0.85)], z1 + 0.85, 1.6, frame=trim, shutters=pr(hx('#F3EEE2'), rough=0.7), chajja=True, es=2.8)

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { owner } from '@rohit/kit/owner'
 import { waLink } from '@/content/catalog'
 import { SiteHeader } from '@/components/SiteHeader'
 import { IconBack } from '@/lib/icons'
@@ -8,8 +9,7 @@ import s from '@/components/demos/builder/builder.module.css'
 
 export const metadata: Metadata = {
   title: 'Agent brief builder demo: describe your business, watch the brief get written',
-  description:
-    'Pick your trade, type your business name and hours, and watch a first brief for a phone or chat agent get written: its first line, what it answers, how it takes a booking and what it must never promise. A demo by Rohit Sharma that runs in your browser.',
+  description: `Pick your trade, type your business name and hours, and watch a first brief for a phone or chat agent get written: its first line, what it answers, how it takes a booking and what it must never promise. A demo by ${owner.brand} that runs in your browser.`,
   alternates: { canonical: '/demos/builder/' },
 }
 
@@ -38,7 +38,7 @@ export default function BuilderDemoPage() {
               <p className={s.lead}>Six small answers. A sheet of paper fills in the job your phone or chat agent would do: what it says first, what it answers, how it books, and where it stops.</p>
               <p className={s.honest}>
                 <strong>Demo</strong>
-                Here the brief is assembled in your browser from what you type, using fixed templates: no AI model is called, nothing is saved and nothing is sent. In a real build I write it and test it with a language model against your own price list and rules.
+                Here the brief is assembled in your browser from what you type, using fixed templates: no AI model is called, nothing is saved and nothing is sent. In a real build we write it and test it with a language model against your own price list and rules.
               </p>
             </div>
             <Builder wa={wa} />
@@ -59,7 +59,7 @@ export default function BuilderDemoPage() {
               <li>
                 <b aria-hidden="true">B</b>
                 <h3>Tested with hard questions</h3>
-                <p>Discounts, complaints, odd requests, Hinglish. I try to break it before your customers do, and you see the results.</p>
+                <p>Discounts, complaints, odd requests, Hinglish. We try to break it before your customers do, and you see the results.</p>
               </li>
               <li>
                 <b aria-hidden="true">C</b>

@@ -90,7 +90,7 @@ export function Demo() {
         </div>
         <div className={s.askWrap}>
           <p className={s.lede}>
-            Five documents from {COMPANY}, a courier firm I invented. Ask anything. Watch the search happen, then open the page behind every line of the answer.
+            Five documents from {COMPANY}, a courier firm we made up. Ask anything. Watch the search happen, then open the page behind every line of the answer.
           </p>
           <form className={s.ask} onSubmit={submit}>
             <label htmlFor="docq" className="vh">
