@@ -329,7 +329,6 @@
 }
 .tag span {
   font-weight: 600;
-  opacity: 0.86;
 }
 .tag[data-warm='true'] {
   background: var(--glow);

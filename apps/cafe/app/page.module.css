@@ -34,7 +34,6 @@
   margin: 0;
   max-width: 46ch;
   font-size: 1.0625rem;
-  opacity: 0.86;
 }
 .prices {
   margin: 24px 0 0;
@@ -56,7 +55,6 @@
   display: block;
   font-weight: 400;
   font-size: 0.875rem;
-  opacity: 0.8;
 }
 .prices dd {
   margin: 0;
