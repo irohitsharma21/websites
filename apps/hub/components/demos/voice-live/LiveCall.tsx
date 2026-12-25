@@ -156,18 +156,24 @@ export function LiveCall({ business = 'Baarah Chulhe', seconds = 90 }: { busines
       return
     }
 
-    // 3. the clock starts when the line is given, and the call hangs up by itself at zero
+    // 3. the clock starts when the agent picks up (a sleeping agent takes up to 20 seconds to wake, and that wait
+    //    is not the caller's time), and the call hangs up by itself at zero
     const cap = Math.max(5, Math.min(600, Number(ticket.maxSeconds) || seconds))
-    const endAt = performance.now() + cap * 1000
     setLeft(cap)
-    tick.current = window.setInterval(() => {
-      const now = Math.max(0, Math.ceil((endAt - performance.now()) / 1000))
-      setLeft(now)
-      if (now <= 0) finish('time')
-    }, 250)
+    let ticking = false
+    const startClock = () => {
+      if (ticking) return
+      ticking = true
+      const endAt = performance.now() + cap * 1000
+      tick.current = window.setInterval(() => {
+        const now = Math.max(0, Math.ceil((endAt - performance.now()) / 1000))
+        setLeft(now)
+        if (now <= 0) finish('time')
+      }, 250)
+    }
     ring.current = window.setTimeout(() => {
       if (phaseRef.current !== 'live') fail('no-answer')
-    }, 30000)
+    }, 40000)
 
     // 4. the room
     const room = new lk.Room({ adaptiveStream: false, dynacast: false })
@@ -179,6 +185,7 @@ export function LiveCall({ business = 'Baarah Chulhe', seconds = 90 }: { busines
       holder.current?.appendChild(el)
       void el.play().catch(() => {})
       window.clearTimeout(ring.current)
+      startClock()
       go('live')
     })
     room.on(lk.RoomEvent.ActiveSpeakersChanged, (list) => {
